@@ -553,6 +553,329 @@
    "hinweis": "Gruppen à 3–4 · ca. 40 Min.",
    "url": "lb3-muendigkeit/ebene-3-gruen-anwendung/e3-gruen_rollenspiel-zutrauen.html",
    "ord": 10
+  },
+  {
+   "id": "info-lb2-pp09-1",
+   "wocheId": "pp09",
+   "kategorie": "lehrtext",
+   "titel": "Wahrnehmung",
+   "url": "infotexte/LB2-01_Wahrnehmung.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb2-pp2p2-1",
+   "wocheId": "pp2p2",
+   "kategorie": "lehrtext",
+   "titel": "Gedächtnis",
+   "url": "infotexte/LB2-02_Gedaechtnis.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb2-pp2a1-1",
+   "wocheId": "pp2a1",
+   "kategorie": "lehrtext",
+   "titel": "Speichersysteme des Langzeitgedächtnisses",
+   "url": "infotexte/LB2-03_Speichersysteme-des-Langzeitgedaechtnisses.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb2-pp12-1",
+   "wocheId": "pp12",
+   "kategorie": "lehrtext",
+   "titel": "Strategien zum Wissenserwerb",
+   "url": "infotexte/LB2-04_Strategien-zum-Wissenserwerb.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb2-pp10-1",
+   "wocheId": "pp10",
+   "kategorie": "lehrtext",
+   "titel": "Emotion",
+   "url": "infotexte/LB2-05_Emotion.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb2-pp11-1",
+   "wocheId": "pp11",
+   "kategorie": "lehrtext",
+   "titel": "Motivation",
+   "url": "infotexte/LB2-06_Motivation.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb2-pp11-2",
+   "wocheId": "pp11",
+   "kategorie": "lehrtext",
+   "titel": "Attributionstheorie nach Weiner",
+   "url": "infotexte/LB2-07_Attributionstheorie-nach-Weiner.pdf",
+   "ord": 11
+  },
+  {
+   "id": "lb2-pp09-afb1",
+   "wocheId": "pp09",
+   "kategorie": "uebung",
+   "titel": "Lückentext: Definitionen zur Wahrnehmung",
+   "url": "lb2-erleben-verhalten/ebene-1-rot-begriffe/e1-rot_pp09-luecken.html",
+   "ord": 100,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp09-afb2",
+   "wocheId": "pp09",
+   "kategorie": "vertiefung2",
+   "titel": "Fall-Diagnose: Wahrnehmung",
+   "url": "lb2-erleben-verhalten/ebene-2-blau-theorie/e2-blau_pp09-fall-diagnose.html",
+   "ord": 110,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp2p2-afb1",
+   "wocheId": "pp2p2",
+   "kategorie": "uebung",
+   "titel": "Begriffe-Memory: Gedächtnis und Kontrollprozesse",
+   "url": "lb2-erleben-verhalten/ebene-1-rot-begriffe/e1-rot_pp2p2-memory.html",
+   "ord": 100,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp2p2-afb2",
+   "wocheId": "pp2p2",
+   "kategorie": "vertiefung2",
+   "titel": "Fall-Diagnose: Gedächtnis",
+   "url": "lb2-erleben-verhalten/ebene-2-blau-theorie/e2-blau_pp2p2-fall-diagnose.html",
+   "ord": 110,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp2a1-afb1",
+   "wocheId": "pp2a1",
+   "kategorie": "uebung",
+   "titel": "Verwechslungsgefahr: Speichersysteme",
+   "url": "lb2-erleben-verhalten/ebene-1-rot-begriffe/e1-rot_pp2a1-verwechslung.html",
+   "ord": 100,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp2a1-afb2",
+   "wocheId": "pp2a1",
+   "kategorie": "vertiefung2",
+   "titel": "Sortier-Labor: Speichersysteme",
+   "url": "lb2-erleben-verhalten/ebene-2-blau-theorie/e2-blau_pp2a1-sortier-labor.html",
+   "ord": 110,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp12-afb1",
+   "wocheId": "pp12",
+   "kategorie": "uebung",
+   "titel": "Lückentext: Elaboration und Wissenserwerb",
+   "url": "lb2-erleben-verhalten/ebene-1-rot-begriffe/e1-rot_pp12-luecken.html",
+   "ord": 100,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp12-afb2",
+   "wocheId": "pp12",
+   "kategorie": "vertiefung2",
+   "titel": "Sortier-Labor: Lernstrategien",
+   "url": "lb2-erleben-verhalten/ebene-2-blau-theorie/e2-blau_pp12-sortier-labor.html",
+   "ord": 110,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp10-afb1",
+   "wocheId": "pp10",
+   "kategorie": "uebung",
+   "titel": "Wer bin ich? Begriffe der Emotion",
+   "url": "lb2-erleben-verhalten/ebene-1-rot-begriffe/e1-rot_pp10-wer-bin-ich.html",
+   "ord": 100,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp10-afb2",
+   "wocheId": "pp10",
+   "kategorie": "vertiefung2",
+   "titel": "Sortier-Labor: Komponenten einer Emotion",
+   "url": "lb2-erleben-verhalten/ebene-2-blau-theorie/e2-blau_pp10-sortier-labor.html",
+   "ord": 110,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp11-afb1",
+   "wocheId": "pp11",
+   "kategorie": "uebung",
+   "titel": "Verwechslungsgefahr: Motivation und Weiner",
+   "url": "lb2-erleben-verhalten/ebene-1-rot-begriffe/e1-rot_pp11-verwechslung.html",
+   "ord": 100,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp11-afb2",
+   "wocheId": "pp11",
+   "kategorie": "vertiefung2",
+   "titel": "Weiner-Tafel",
+   "url": "lb2-erleben-verhalten/ebene-2-blau-theorie/e2-blau_pp11-weiner-tafel.html",
+   "ord": 110,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp09-afb3",
+   "wocheId": "pp09",
+   "kategorie": "praxis",
+   "titel": "Praxisauftrag: Wahrnehmungs-Parcours im Schulhaus",
+   "hinweis": "3er-Teams · ca. 60 Min.",
+   "url": "lb2-erleben-verhalten/ebene-3-gruen-anwendung/e3-gruen_wahrnehmungs-parcours.html",
+   "ord": 10,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp2p2-afb3",
+   "wocheId": "pp2p2",
+   "kategorie": "praxis",
+   "titel": "Praxisauftrag: Escape-Room „Akte Gedächtnis“",
+   "hinweis": "4er-Teams · ca. 45 Min.",
+   "url": "lb2-erleben-verhalten/ebene-3-gruen-anwendung/e3-gruen_escape-room-gedaechtnis.html",
+   "ord": 10,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp2a1-afb3",
+   "wocheId": "pp2a1",
+   "kategorie": "praxis",
+   "titel": "Praxisauftrag: Escape-Room „Akte Gedächtnis“",
+   "hinweis": "4er-Teams · ca. 45 Min.",
+   "url": "lb2-erleben-verhalten/ebene-3-gruen-anwendung/e3-gruen_escape-room-gedaechtnis.html",
+   "ord": 10,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp12-afb3",
+   "wocheId": "pp12",
+   "kategorie": "praxis",
+   "titel": "Praxisauftrag: Experiment „Pauken oder Verstehen?“",
+   "hinweis": "ganze Klasse · 2 × 20 Min.",
+   "url": "lb2-erleben-verhalten/ebene-3-gruen-anwendung/e3-gruen_experiment-lernstrategien.html",
+   "ord": 10,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp10-afb3",
+   "wocheId": "pp10",
+   "kategorie": "praxis",
+   "titel": "Praxisauftrag: Rollenspiel „Frühdienst auf Station 3B“",
+   "hinweis": "3er-Teams · ca. 50 Min.",
+   "url": "lb2-erleben-verhalten/ebene-3-gruen-anwendung/e3-gruen_rollenspiel-station-3b.html",
+   "ord": 10,
+   "auto": true
+  },
+  {
+   "id": "lb2-pp11-afb3",
+   "wocheId": "pp11",
+   "kategorie": "praxis",
+   "titel": "Praxisauftrag: Weiner-Galerie und Motivationsplan",
+   "hinweis": "2er-Teams, dann einzeln · ca. 45 Min.",
+   "url": "lb2-erleben-verhalten/ebene-3-gruen-anwendung/e3-gruen_weiner-galerie.html",
+   "ord": 10,
+   "auto": true
+  },
+  {
+   "id": "kprim-lb2-1",
+   "wocheId": "pp09",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB2-1 Wahrnehmung",
+   "url": "lb2-kprim/kprim_lb2-1_wahrnehmung.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb2-2",
+   "wocheId": "pp2p2",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB2-2 Gedächtnis",
+   "url": "lb2-kprim/kprim_lb2-2_gedaechtnis.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb2-3",
+   "wocheId": "pp2a1",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB2-3 Speichersysteme des Langzeitgedächtnisses",
+   "url": "lb2-kprim/kprim_lb2-3_speichersysteme.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb2-4",
+   "wocheId": "pp12",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB2-4 Strategien zum Wissenserwerb",
+   "url": "lb2-kprim/kprim_lb2-4_strategien.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb2-5",
+   "wocheId": "pp10",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB2-5 Emotion",
+   "url": "lb2-kprim/kprim_lb2-5_emotion.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb2-6",
+   "wocheId": "pp11",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB2-6 Motivation",
+   "url": "lb2-kprim/kprim_lb2-6_motivation.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb2-7",
+   "wocheId": "pp11",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB2-7 Attributionstheorie nach Weiner",
+   "url": "lb2-kprim/kprim_lb2-7_attributionstheorie-weiner.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb3-1",
+   "wocheId": "pp04",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB3-1 Was ist Erziehung?",
+   "url": "lb3-kprim/kprim_lb3-1_erziehungsbegriff.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb3-2",
+   "wocheId": "pp05",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB3-2 Erziehungsstile nach Baumrind",
+   "url": "lb3-kprim/kprim_lb3-2_baumrind.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb3-3",
+   "wocheId": "pp06",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB3-3 Mündigkeit nach Roth",
+   "url": "lb3-kprim/kprim_lb3-3_muendigkeit-roth.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb3-4",
+   "wocheId": "pp07",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB3-4 Kindergarten und BayBEP",
+   "url": "lb3-kprim/kprim_lb3-4_kindergarten-baybep.html",
+   "ord": 300,
+   "bib": true
   }
  ]
 }

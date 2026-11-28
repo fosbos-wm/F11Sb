@@ -91,7 +91,10 @@ Bei allen anderen Aufgabentypen kann zusätzlich `erklaerung` stehen. Der Text e
 | LB 3 | `pp07` | Bildungs- und Erziehungsbereiche des BayBEP |
 | LB 3 | `pp21a` | Der Kindergarten als Erziehungs- und Bildungseinrichtung (Nr. 21) |
 | LB 3 | `pp21b` | Der Bayerische Bildungs- und Erziehungsplan: Medien, Umwelt, Gesundheit (Nr. 21) |
+| LB 2 | `pp09` | Wahrnehmung |
+| LB 2 | `pp2p2` | Gedächtnis: Mehrspeicher-Modell |
 | LB 2 | `pp2a1` | Speichersysteme des Langzeitgedächtnisses nach Markowitsch |
+| LB 2 | `pp12` | Strategien zum Wissenserwerb |
 | LB 2 | `pp10` | Emotion: Begriff, Komponenten und Emotionsregulation |
 | LB 2 | `pp11` | Motivation und Attributionstheorie nach Weiner |
 | LB 4 | `pp15` | Sozial-kognitive Theorie nach Bandura |
