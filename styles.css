@@ -438,3 +438,18 @@ details.lxw-lb .lxw-chip:has(input:checked) span{color:#fff}
 .pr-z{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #dbe6ef;border-radius:12px;padding:10px 12px}
 .pr-t{display:flex;gap:10px;align-items:center;min-width:0;flex:1 1 280px}.pr-t b{display:block;font-size:15px;color:#17324b}.pr-t small{color:#4f677b;font-size:13px}
 .pr-b{display:flex;gap:8px;flex-wrap:wrap}.pr-hint{color:#4f677b;font-size:13px;margin:10px 2px}
+
+/* Einklappbare Woche + Auftragszeilen je Fach */
+.lx3-fold>summary{list-style:none;cursor:pointer}
+.lx3-fold>summary::-webkit-details-marker{display:none}
+.lx3-pf{display:inline-block;width:0;height:0;border-left:7px solid #4f677b;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:8px;transition:transform .15s;vertical-align:middle}
+.lx3-fold[open]>summary .lx3-pf{transform:rotate(90deg)}
+.lx3-w:not([open])>.lx3-kopf{margin-bottom:0}
+.lx3-fgs{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.lx3-fg{border:1px solid color-mix(in srgb,var(--fc) 45%,#fff);border-left:6px solid var(--fc);border-radius:12px;background:color-mix(in srgb,var(--fc) 8%,#fff);padding:0 10px}
+.lx3-fs{display:flex;align-items:center;gap:6px;padding:9px 0;font-size:15px;color:#17324b}
+.lx3-fs .lx3-pf{border-left-color:var(--fc)}
+.lx3-fs b{font-size:15px}
+.lx3-fs em{font-style:normal;font-size:12px;font-weight:700;color:#4f677b;margin-left:auto;background:#fff;border-radius:999px;padding:2px 10px}
+.lx3-fg .lx3-row{margin-top:0;padding-top:0}
+@media(max-width:700px){.lx3-fs{padding:6px 0}.lx3-fs b{font-size:13px}}
