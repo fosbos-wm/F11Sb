@@ -1,0 +1,501 @@
+{
+ "titel": "Strategien zum Wissenserwerb",
+ "modulart": "selbstlern",
+ "lb": 2,
+ "nr": "14",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Wie lerne ich so, dass es bleibt? – Lernstrategien verstehen und nutzen"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Wissenserwerb** und **Lernstrategie** definieren.\n- Du kannst Wiederholungs-, Organisations- und Elaborationsstrategien den **Kontrollprozessen** zuordnen.\n- Du kannst erklären, **warum** Mindmap und Karteikarten (Lernkartei) wirken.\n- Du kannst weitere wirksame Strategien und digitale Hilfsmittel beurteilen und eine Strategie für die eigene Prüfungsvorbereitung begründet auswählen."
+    },
+    {
+     "typ": "situation",
+     "label": "Einstieg: Der Spickzettel",
+     "text": "„Die beste Art zu lernen ist, einen Spickzettel zu schreiben“, behauptet ein Mitschüler.\n**Überlege:** Klingt nach einer Ausrede – oder steckt etwas Wahres darin?"
+    },
+    {
+     "typ": "frei",
+     "frage": "Was könnte am Spickzettel-Schreiben lernwirksam sein? Notiere eine Vermutung.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Wer einen Spickzettel schreibt, muss das Wichtigste auswählen und ordnen (Organisation), abkürzen und in Symbole übersetzen (Kodierung) und überlegen, was wirklich zählt (Elaboration). Am Ende des Kurses kannst du das fachlich begründen."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Vom Gedächtnis zur Lernstrategie",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Lernen heißt aus Sicht der Gedächtnispsychologie: Informationen so verarbeiten, dass sie im Langzeitgedächtnis ankommen und dort gespeichert werden."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Wissenserwerb",
+     "text": "Unter Wissenserwerb versteht man die Aufnahme von verarbeiteter Information in das Langzeitgedächtnis und deren dortige Speicherung."
+    },
+    {
+     "typ": "text",
+     "text": "Ob das gelingt, hängt von den **Kontrollprozessen** ab (Aufmerksamkeit, Wiederholung, Kodierung, Organisation, Elaboration). Lernstrategien sind nichts anderes als Wege, diese Prozesse **bewusst einzusetzen**:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Wiederholungsstrategien",
+       "text": "nutzen den Kontrollprozess Wiederholung · Karteikarten, sich selbst abfragen, laut aufsagen, verteilt wiederholen",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Organisationsstrategien",
+       "text": "nutzen den Kontrollprozess Organisation · Mindmap, Tabelle, Schaubild, Stichpunkte, Struktur legen",
+       "farbe": "blau"
+      },
+      {
+       "label": "Elaborationsstrategien",
+       "text": "nutzen Elaboration (und Kodierung) · eigene Beispiele finden, Fragen stellen, jemandem den Stoff erklären, Eselsbrücken",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Drei Gruppen von Lernstrategien"
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Lernstrategie",
+     "text": "Lernstrategien sind Vorgehensweisen, die Lernende gezielt einsetzen, um die Aufnahme, Verarbeitung und Speicherung von Informationen zu steuern und zu verbessern."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Welche Strategiegruppe?",
+     "kategorien": [
+      {
+       "name": "Wiederholung",
+       "items": [
+        "Karteikarten",
+        "sich selbst abfragen"
+       ]
+      },
+      {
+       "name": "Organisation",
+       "items": [
+        "Mindmap",
+        "Tabelle erstellen"
+       ]
+      },
+      {
+       "name": "Elaboration",
+       "items": [
+        "dem Mitschüler den Stoff erklären",
+        "eigene Beispiele finden"
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Unter Wissenserwerb versteht man die Aufnahme von {{verarbeiteter}} Information in das {{Langzeitgedächtnis}} und deren dortige {{Speicherung}}.",
+     "woerter": [
+      "verarbeiteter",
+      "Langzeitgedächtnis",
+      "Speicherung",
+      "Kurzzeitgedächtnis",
+      "Wiederholung"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Die Mindmap",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Eine Mindmap ist eine „Gedankenlandkarte“: Das Thema steht in der Mitte, davon gehen **Hauptäste** mit Oberbegriffen ab, an diesen hängen **Unteräste** mit Details. So geht’s (Beispiel: Thema „Gedächtnis“):"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "1. Zentrum",
+       "text": "Thema in die Mitte schreiben, gern mit kleinem Bild („Gedächtnis“ mit einer Gehirn-Skizze)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "2. Hauptäste",
+       "text": "die wichtigsten Oberbegriffe als dicke Äste (Begriff · Mehrspeicher-Modell · Kontrollprozesse · Speichersysteme)",
+       "farbe": "blau"
+      },
+      {
+       "label": "3. Unteräste",
+       "text": "Details als dünnere Äste; nur Schlüsselwörter, keine Sätze (bei „Kontrollprozesse“: Aufmerksamkeit, Wiederholung, Kodierung …)",
+       "farbe": "gruen"
+      },
+      {
+       "label": "4. Gestalten",
+       "text": "Farben pro Hauptast, Symbole, Pfeile für Verbindungen (Pfeil von „Elaboration“ zum Langzeitgedächtnis)",
+       "farbe": "gelb"
+      }
+     ],
+     "beschriftung": "Schaubild: Eine Mindmap entsteht"
+    },
+    {
+     "typ": "text",
+     "text": "**Warum wirkt das?** Die Mindmap ist eine **Organisationsstrategie**: Der Stoff wird geordnet und auf das Wesentliche reduziert. Beim Erstellen musst du entscheiden, was wohin gehört – das ist **Elaboration**. Schlüsselwörter und Bilder sind außerdem eine Form der **Kodierung**."
+    },
+    {
+     "typ": "merke",
+     "label": "Wichtig",
+     "text": "Am meisten lernst du, wenn du die Mindmap **selbst erstellst**, statt eine fertige nur anzuschauen. Digital geht das z. B. in OneNote, GoodNotes oder mit Tools wie Miro – praktisch, weil sich Äste leicht verschieben lassen."
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Bringe die Schritte beim Mindmap-Erstellen in die richtige Reihenfolge.",
+     "absaetze": [
+      "Thema in die Mitte schreiben, gern mit kleinem Bild",
+      "Die wichtigsten Oberbegriffe als dicke Hauptäste zeichnen",
+      "Details als dünnere Unteräste mit Schlüsselwörtern anfügen",
+      "Farben, Symbole und Pfeile für Verbindungen einsetzen"
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum ist die Mindmap vor allem eine Organisationsstrategie?",
+     "optionen": [
+      "Weil man sie nur digital erstellen kann",
+      "Weil der Stoff geordnet und auf das Wesentliche reduziert wird",
+      "Weil man dabei nur wiederholt",
+      "Weil sie ohne Nachdenken entsteht"
+     ],
+     "richtig": 1,
+     "erklaerung": "Beim Erstellen wird der Stoff geordnet und reduziert; das Entscheiden, was wohin gehört, ist zugleich Elaboration."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Karteikarten und Lernkartei",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Auf die Vorderseite kommt eine **Frage oder ein Begriff**, auf die Rückseite die **Antwort**. Besonders wirksam wird das mit einer **Lernkartei mit fünf Fächern** (Leitner-System). Die Abstände sind Beispielwerte:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Fach 1 · täglich",
+       "text": "Alle neuen Karten starten hier. Gewusst → ins nächste Fach. Nicht gewusst → bleibt in Fach 1.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Fach 2 · alle 2–3 Tage",
+       "text": "Gewusst → weiter. Nicht gewusst → zurück in Fach 1.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Fach 3 · einmal pro Woche",
+       "text": "Gewusst → weiter. Nicht gewusst → zurück in Fach 1.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Fach 4 · alle 2 Wochen",
+       "text": "Gewusst → weiter. Nicht gewusst → zurück in Fach 1.",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Fach 5 · vor der Prüfung",
+       "text": "Diese Karten sitzen sicher im Langzeitgedächtnis.",
+       "farbe": "rot"
+      }
+     ],
+     "beschriftung": "Die Lernkartei mit fünf Fächern"
+    },
+    {
+     "typ": "text",
+     "text": "**Warum wirkt das?** Du wiederholst genau das, was du noch nicht kannst – und zwar in **wachsenden Abständen**. Außerdem musst du die Antwort **reproduzieren**, nicht nur wiedererkennen. Gerade dieses aktive Abrufen festigt die Gedächtnisspur. Apps wie Anki oder Quizlet berechnen die Abstände automatisch. Auch hier gilt: **Selbst geschriebene Karten** bringen mehr als fertige Kartensätze, weil schon das Formulieren Elaboration ist."
+    },
+    {
+     "typ": "mc",
+     "frage": "Du hast eine Karte aus Fach 3 nicht gewusst. Was passiert?",
+     "optionen": [
+      "Sie bleibt in Fach 3.",
+      "Sie wandert in Fach 4.",
+      "Sie geht zurück in Fach 1.",
+      "Sie wird aussortiert."
+     ],
+     "richtig": 2,
+     "erklaerung": "Nicht gewusst heißt: zurück in Fach 1 – dort wird sie wieder täglich wiederholt."
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum sind selbst geschriebene Karten wirksamer als fertige Kartensätze?",
+     "optionen": [
+      "Sie sind hübscher.",
+      "Schon das Formulieren ist Elaboration.",
+      "Sie müssen seltener wiederholt werden.",
+      "Man muss nichts reproduzieren."
+     ],
+     "richtig": 1,
+     "erklaerung": "Beim eigenen Formulieren verarbeitest du den Stoff tief – das ist Elaboration."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Weitere Strategien und digitale Hilfsmittel",
+   "bloecke": [
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Verteilt lernen",
+       "text": "Stoff auf mehrere Tage oder Wochen verteilen. Wirkt, weil Wiederholung mit Pausen Gedächtnisspuren festigt; „Bulimielernen“ wird schnell vergessen.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Sich selbst testen",
+       "text": "Buch zu, aufschreiben, was man noch weiß; Übungsfragen lösen. Abrufen trainiert genau das, was in der Prüfung gebraucht wird.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Erklären",
+       "text": "Den Stoff in eigenen Worten erklären. Elaboration: Man merkt sofort, wo man etwas noch nicht verstanden hat.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Mnemotechniken",
+       "text": "Eselsbrücken, Merksätze, Geschichtentechnik. Kodierung: Neues wird mit Bekanntem und Bildern verknüpft.",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Mehrere Kanäle nutzen",
+       "text": "Laut sprechen, mitschreiben, Skizzen zeichnen, Farben einsetzen. Je mehr Verknüpfungen, desto leichter der Abruf.",
+       "farbe": "rot"
+      },
+      {
+       "label": "Ablenkung ausschalten",
+       "text": "Handy in einen anderen Raum, Fokus-Modus, feste Lernzeiten mit Pausen. Ohne Aufmerksamkeit erreicht der Stoff das Arbeitsgedächtnis nicht.",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Weitere wirksame Strategien"
+    },
+    {
+     "typ": "merke",
+     "label": "Achtung, Mythos!",
+     "text": "Oft hört man, jeder Mensch sei ein bestimmter „Lerntyp“ (z. B. visuell oder auditiv) und solle nur so lernen. Dafür gibt es **keine wissenschaftlichen Belege**. Lernen ist ein umfassender Prozess – alle profitieren davon, mehrere Sinne anzusprechen."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Karteikarten-Apps (Anki, Quizlet)",
+       "text": "Wiederholung im richtigen Abstand, Abfragen unterwegs · Karten möglichst selbst formulieren",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Mindmap-/Notiz-Apps (OneNote, GoodNotes, Miro)",
+       "text": "Organisation: Stoff ordnen, umstellen, verknüpfen · Inhalt vor Design",
+       "farbe": "blau"
+      },
+      {
+       "label": "Lernvideos",
+       "text": "anschauliche Erklärungen · beim Zuschauen erkennt man nur wieder – danach selbst erklären oder Fragen beantworten",
+       "farbe": "gruen"
+      },
+      {
+       "label": "KI-Chatbots",
+       "text": "Übungsfragen erstellen, sich abfragen lassen · Antworten prüfen; lässt du die KI zusammenfassen, übernimmt sie die Elaboration, und du lernst weniger",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Timer- und Fokus-Apps",
+       "text": "feste Lernphasen mit Pausen (z. B. 25 Minuten lernen, 5 Minuten Pause) · Benachrichtigungen ausschalten",
+       "farbe": "rot"
+      }
+     ],
+     "beschriftung": "Digitale Hilfsmittel sinnvoll nutzen"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welche Strategie passt zu welchem Kontrollprozess?",
+     "paare": [
+      [
+       "Karteikarten im Leitner-System",
+       "Wiederholung"
+      ],
+      [
+       "Mindmap erstellen",
+       "Organisation"
+      ],
+      [
+       "Dem Publikum den Stoff erklären",
+       "Elaboration"
+      ],
+      [
+       "Eselsbrücke bauen",
+       "Kodierung"
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Schülerin lässt eine KI das ganze Kapitel zusammenfassen und liest nur die Zusammenfassung. Was ist das Problem?",
+     "optionen": [
+      "Die KI übernimmt die Elaboration, die Schülerin lernt weniger.",
+      "KI darf nie genutzt werden.",
+      "Zusammenfassungen sind immer falsch.",
+      "Sie nutzt zu viele Sinne."
+     ],
+     "richtig": 0,
+     "erklaerung": "Elaboration ist die tiefe Verarbeitung – die muss man selbst leisten. Die KI eignet sich besser, um sich abfragen zu lassen."
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Strategien beurteilen",
+   "bloecke": [
+    {
+     "typ": "frei",
+     "frage": "Und der Spickzettel? Begründe mit Kontrollprozessen, warum das Schreiben eines Spickzettels lernwirksam ist (benutzen darf man ihn in der Prüfung natürlich nicht).",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Organisation:** Das Wichtigste auswählen und ordnen.\n- **Kodierung:** abkürzen und in Symbole übersetzen.\n- **Elaboration:** überlegen, was wirklich zählt.\n- Danach braucht man den Zettel oft gar nicht mehr. Erlaubt und genauso wirksam: eine Lernzusammenfassung auf einer Seite."
+    },
+    {
+     "typ": "frei",
+     "frage": "Wähle für die Abschlussprüfung eine Lernstrategie aus, nenne den Kontrollprozess, den sie nutzt, und begründe deine Wahl.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Beispiel: **Karteikarten** (Wiederholungsstrategie): selbst formulierte Karten, Leitner-System mit wachsenden Abständen, aktives Abrufen (Reproduzieren) festigt die Gedächtnisspur. Ergänzend: verteilt lernen und sich selbst testen."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Definition passt zu „Wissenserwerb“?",
+     "optionen": [
+      "Die Aufnahme von verarbeiteter Information in das Langzeitgedächtnis und deren dortige Speicherung.",
+      "Die Veränderung und Umwandlung einer Information zu einer sinnvollen Einheit.",
+      "Der Prozess der mehrmaligen Darbietung einer Information.",
+      "Die Ordnung und Gliederung einer Informationsmenge."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die anderen drei sind Kodierung, Wiederholung und Organisation."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne die Strategie der Gruppe zu.",
+     "paare": [
+      [
+       "Karteikarten",
+       "Wiederholungsstrategie"
+      ],
+      [
+       "Mindmap",
+       "Organisationsstrategie"
+      ],
+      [
+       "Erklären und Eselsbrücken",
+       "Elaborationsstrategie"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Wer die Mindmap selbst erstellt, lernt mehr als beim Anschauen einer fertigen.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Bulimielernen festigt die Gedächtnisspuren besonders gut.",
+       "richtig": false,
+       "erklaerung": ""
+      },
+      {
+       "text": "Für „Lerntypen“ gibt es keine wissenschaftlichen Belege.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Beim Leitner-System wandert eine nicht gewusste Karte zurück in Fach 1.",
+       "richtig": true,
+       "erklaerung": ""
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum ist Sich-selbst-Testen wirksam?",
+     "optionen": [
+      "Weil Abrufen genau das trainiert, was in der Prüfung gebraucht wird.",
+      "Weil man dabei nichts reproduzieren muss.",
+      "Weil es die Aufmerksamkeit ausschaltet.",
+      "Weil es nur Wiedererkennen trainiert."
+     ],
+     "richtig": 0,
+     "erklaerung": "Abrufen trainiert genau das, was in der Prüfung gebraucht wird."
+    },
+    {
+     "typ": "mc",
+     "frage": "Wer Lieder, Reime und Fingerspiele mit Kindern nutzt, setzt vor allem welche Strategien ein?",
+     "optionen": [
+      "Wiederholung und Mnemotechnik",
+      "Organisation und Reproduzieren",
+      "Ablenkung ausschalten",
+      "Verteiltes Lernen am Vorabend"
+     ],
+     "richtig": 0,
+     "erklaerung": "Lieder, Reime und Fingerspiele sind Wiederholung und Mnemotechnik zugleich."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "label": "Auf den Punkt gebracht",
+     "text": "Unter Wissenserwerb versteht man die Aufnahme verarbeiteter Information in das Langzeitgedächtnis und ihre Speicherung. Lernstrategien setzen die **Kontrollprozesse** gezielt ein: **Wiederholungs-** (z. B. Karteikarten), **Organisations-** (z. B. Mindmap) und **Elaborationsstrategien** (z. B. Erklären, Eselsbrücken). Am wirksamsten ist es, **verteilt zu lernen, sich selbst abzufragen und Inhalte selbst zu gestalten** – digitale Hilfsmittel unterstützen das, ersetzen es aber nicht."
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Wissenserwerb und Lernstrategie definieren.\n- Ich kann Strategien den Kontrollprozessen zuordnen.\n- Ich kann erklären, warum Mindmap und Lernkartei wirken.\n- Ich kann eine Strategie für meine Prüfungsvorbereitung begründet auswählen."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Lernen hängt nicht nur vom Gedächtnis ab, sondern auch von **Gefühlen** und **Motivation**. Das sind die nächsten Kurse."
+    }
+   ]
+  }
+ ]
+}

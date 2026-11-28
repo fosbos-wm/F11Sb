@@ -1,0 +1,463 @@
+{
+ "titel": "Emotion: Begriff, Komponenten und Emotionsregulation",
+ "modulart": "selbstlern",
+ "lb": 2,
+ "nr": "15",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Warum zittern die Hände, obwohl man doch gelernt hat? – Emotionen verstehen und regulieren"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Emotion** definieren sowie Stimmung und Affekt davon unterscheiden.\n- Du kannst die **drei Komponenten** einer Emotion beschreiben und an einem Beispiel zeigen.\n- Du kannst **Emotionsregulation** definieren.\n- Du kannst antezedenzfokussierte und reaktionsfokussierte Strategien unterscheiden und Beispiele zuordnen."
+    },
+    {
+     "typ": "situation",
+     "label": "Einstieg: Die Nacht vor der Schulaufgabe",
+     "text": "Morgen ist die Schulaufgabe. Eigentlich hast du gut gelernt – trotzdem liegst du nachts wach, das Herz klopft, und morgens bekommst du keinen Bissen runter.\n**Überlege:** Gefühle wie Angst passieren uns einfach, oder?"
+    },
+    {
+     "typ": "frei",
+     "frage": "Welche Dinge „passieren“ hier – im Körper, im Kopf und im Verhalten? Sammle drei Beobachtungen.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Körper: Herzklopfen, kein Appetit, Schlafprobleme. Kopf: Sorgen, Gedanken wie „Ich kann das nicht“. Verhalten: wach liegen, nichts essen. Genau diese **drei Ebenen** nennt man die Komponenten einer Emotion – und man kann Emotionen gezielt beeinflussen."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Emotionen als psychische Kräfte",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Emotionen gehören zusammen mit der **Motivation** zu den psychischen Kräften: Sie aktivieren und steuern unser Erleben und Verhalten. Bei Emotionen geht es vor allem um unsere **Befindlichkeit** – also darum, was eine Person, ein Gegenstand oder eine Situation in uns auslöst. In der Fachliteratur wird „Emotion“ meist gleichbedeutend mit „Gefühl“ verwendet."
+    },
+    {
+     "typ": "text",
+     "text": "Zwei verwandte Begriffe solltest du **unterscheiden**:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Stimmung",
+       "text": "ein eher längerer, wenig intensiver Zustand (z. B. den ganzen Tag schlecht gelaunt sein)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Affekt",
+       "text": "ein sehr heftiges, kurzes Gefühl, das eher unbewusst abläuft und kaum reflektiert wird (z. B. vor Wut die Tür zuknallen)",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Stimmung und Affekt"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Stimmung oder Affekt?",
+     "kategorien": [
+      {
+       "name": "Stimmung",
+       "items": [
+        "Jana ist seit dem Aufstehen leicht gereizt – den ganzen Tag über."
+       ]
+      },
+      {
+       "name": "Affekt",
+       "items": [
+        "Im Streit wirft Tom das Handy aufs Sofa, bevor er überhaupt nachdenkt.",
+        "Vor Wut knallt Lea die Tür zu."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Was kennzeichnet einen Affekt?",
+     "optionen": [
+      "lang andauernd und wenig intensiv",
+      "sehr heftig, kurz und kaum reflektiert",
+      "immer bewusst gesteuert",
+      "ein Mangelzustand"
+     ],
+     "richtig": 1,
+     "erklaerung": "Eine Stimmung ist länger andauernd und wenig intensiv – ein Affekt dagegen sehr heftig, kurz und eher unbewusst."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Die Komponenten einer Emotion",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Eine Emotion ist mehr als „ein Gefühl im Bauch“. Sie besteht aus **drei Komponenten**, die zusammenwirken:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "körperliche (organische) Komponente",
+       "text": "körperliche Veränderungen wie schnellere Atmung, Herzklopfen, Schweißausbruch, Zittern, Muskelanspannung, Magen-Darm-Beschwerden. Sie werden als Erregung – Beruhigung bzw. Spannung – Entspannung erlebt und sind unterschiedlich intensiv. (Vor dem Referat schwitzen die Hände, das Herz rast.)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "psychische Komponente",
+       "text": "Man bemerkt, dass man aus dem Gleichgewicht ist; Wahrnehmung und Denken verändern sich. Die Erregung wird interpretiert (z. B. als Freude, Angst, Ärger) und als angenehm – unangenehm bzw. Lust – Unlust bewertet. („Ich bin total nervös – das fühlt sich furchtbar an.“)",
+       "farbe": "blau"
+      },
+      {
+       "label": "Verhaltenskomponente",
+       "text": "Emotionen beeinflussen das Verhalten: Sie können antreiben oder lähmen und Annäherung oder Vermeidung auslösen. Man sieht sie außerdem an Mimik, Gestik und Körperhaltung. (Man meldet sich nicht mehr oder sagt das Referat kurzfristig ab.)",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Drei Komponenten einer Emotion"
+    },
+    {
+     "typ": "text",
+     "text": "**Entscheidend ist die subjektive Interpretation:** Dieselbe körperliche Erregung kann ganz unterschiedlich erlebt werden. Herzklopfen vor dem ersten Date fühlt sich wie **Vorfreude** an, Herzklopfen vor der mündlichen Prüfung wie **Angst**. Und wer gerade drei Stockwerke mit einem Getränkekasten hochgelaufen ist, erlebt sein Herzklopfen gar nicht als Gefühl, sondern als **Anstrengung**. Wie stark ein Gefühl ist, hängt von der Stärke der körperlichen Erregung ab."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Emotion",
+     "text": "Emotionen (Gefühle) sind subjektive Erlebensweisen, die sich in körperlichen Veränderungen und psychischen Vorgängen äußern und das Verhalten eines Menschen beeinflussen."
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Emotionen (Gefühle) sind {{subjektive}} Erlebensweisen, die sich in {{körperlichen}} Veränderungen und {{psychischen}} Vorgängen äußern und das {{Verhalten}} eines Menschen beeinflussen.",
+     "woerter": [
+      "subjektive",
+      "körperlichen",
+      "psychischen",
+      "Verhalten",
+      "objektive",
+      "sozialen"
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Welche Komponente?",
+     "kategorien": [
+      {
+       "name": "körperlich",
+       "items": [
+        "Herr S. hat am Abend vor der OP kalte, feuchte Hände.",
+        "Das Herz rast, die Atmung wird flach."
+       ]
+      },
+      {
+       "name": "psychisch",
+       "items": [
+        "Er denkt: „Was, wenn ich nicht mehr aufwache?“",
+        "„Ich bin total nervös – das fühlt sich furchtbar an.“"
+       ]
+      },
+      {
+       "name": "Verhalten",
+       "items": [
+        "Er sagt das Referat kurzfristig ab.",
+        "Er meldet sich im Unterricht nicht mehr."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Beispiel Prüfungsangst",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Angst ist eine der wichtigsten Emotionen überhaupt: Sie **warnt vor Gefahren** und macht den Körper bereit, schnell zu reagieren. Ein bisschen Aufregung vor einer Prüfung ist deshalb sogar hilfreich – man ist wach und konzentriert. Wird die Angst zu stark, **blockiert** sie jedoch. So sehen die Komponenten bei Prüfungsangst aus:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "körperlich",
+       "text": "Herzrasen, flache Atmung, feuchte Hände, Übelkeit, schlechter Schlaf in der Nacht davor → Folge: Der Körper ist im „Alarmmodus“ – Energie fürs Kämpfen oder Fliehen, nicht fürs Nachdenken.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "psychisch",
+       "text": "Gedanken wie „Ich kann das nicht“, „Wenn ich durchfalle, ist alles aus“; Gefühl von Kontrollverlust → Folge: Sorgen belegen das Arbeitsgedächtnis – es bleibt weniger Platz für den Prüfungsstoff.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Verhalten",
+       "text": "Aufschieben des Lernens, Blackout, im Extremfall Fehlen am Prüfungstag → Folge: Vermeidung beruhigt kurzfristig, verstärkt die Angst aber langfristig.",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Prüfungsangst und ihre Komponenten"
+    },
+    {
+     "typ": "merke",
+     "label": "Gut zu wissen",
+     "text": "Wenn Angst über lange Zeit sehr stark ist oder den Alltag einschränkt, ist das **kein persönliches Versagen**. Dann lohnt es sich, mit der Beratungslehrkraft, der Schulpsychologie oder einer Hausärztin bzw. einem Hausarzt zu sprechen."
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Schülerin macht vor der Prüfung ständig Pausen und schiebt das Lernen auf. Welche Komponente zeigt sich hier?",
+     "optionen": [
+      "körperliche Komponente",
+      "psychische Komponente",
+      "Verhaltenskomponente",
+      "keine Komponente"
+     ],
+     "richtig": 2,
+     "erklaerung": "Aufschieben ist Vermeidungsverhalten – das gehört zur Verhaltenskomponente. Es beruhigt kurzfristig, verstärkt die Angst aber langfristig."
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum fällt es bei starker Angst schwerer, sich Stoff zu merken?",
+     "optionen": [
+      "Sorgen belegen das Arbeitsgedächtnis",
+      "Das Langzeitgedächtnis ist gelöscht",
+      "Man hat keine körperliche Erregung",
+      "Man nimmt keine Reize wahr"
+     ],
+     "richtig": 0,
+     "erklaerung": "Sorgengedanken belegen das Arbeitsgedächtnis – es bleibt weniger Platz für den Prüfungsstoff."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Emotionen regulieren",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Emotionen laufen teils unbewusst, teils bewusst ab. Was uns bewusst wird, können wir gezielt steuern – also **regulieren**. Dabei gibt es eine Falle: Wer ein unangenehmes Gefühl einfach wegdrücken will, denkt oft erst recht daran. Wer sich nachts sagt „Denk nicht an die Prüfung!“, denkt garantiert an die Prüfung."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Emotionsregulation",
+     "text": "Unter Emotionsregulation versteht man den Prozess, in welchem eine Person Einfluss darauf nimmt, welche Emotionen sie wann hat und wie sie diese erlebt und ausdrückt."
+    },
+    {
+     "typ": "text",
+     "text": "Man unterscheidet **zwei Arten** von Strategien – je nachdem, **wann** sie ansetzen:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "antezedenzfokussiert (bedingungsfokussiert)",
+       "text": "setzt an den Bedingungen an, **bevor** die Emotion voll da ist: Situation verändern, Aufmerksamkeit umlenken oder die Situation kognitiv neu bewerten. Beispiel Prüfungsangst: Kognitive Neubewertung – statt „Wenn ich versage, ist alles vorbei“ denkt man: „Es ist eine von mehreren Noten – und mein Herzklopfen zeigt, dass mein Körper bereit ist.“",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "reaktionsfokussiert",
+       "text": "setzt an, **wenn die Emotion schon in vollem Gang ist**, und beeinflusst ihre Auswirkungen, z. B. durch Akzeptanz, Unterdrücken oder Beruhigung des Körpers. Beispiel: In der Prüfung merkst du Panik, nimmst sie wahr („Okay, ich bin aufgeregt“), atmest mehrmals langsam aus und beginnst mit einer leichten Aufgabe.",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Zwei Arten der Emotionsregulation"
+    },
+    {
+     "typ": "text",
+     "text": "Untersuchungen zeigen: **Antezedenzfokussierte Strategien sind meist wirksamer**, weil sie greifen, bevor die Emotion Fahrt aufnimmt. Gefühle dauerhaft zu **unterdrücken** ist dagegen eher ungünstig – sie kommen oft stärker zurück. Sehr wirkungsvoll sind außerdem Achtsamkeits- und Entspannungsübungen (z. B. kurze Meditation, Yoga, Progressive Muskelentspannung)."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Antezedenzfokussiert oder reaktionsfokussiert?",
+     "kategorien": [
+      {
+       "name": "antezedenzfokussiert",
+       "items": [
+        "Rechtzeitig mit dem Lernen anfangen und eine Probeprüfung schreiben.",
+        "Vor der Prüfung Musik hören statt den Stoff „durchzupanikern“.",
+        "Kognitive Neubewertung: „Es ist nur eine von mehreren Noten.“"
+       ]
+      },
+      {
+       "name": "reaktionsfokussiert",
+       "items": [
+        "Schultern anspannen und lockerlassen, 4 Sekunden ein-, 6 Sekunden ausatmen.",
+        "Panik wahrnehmen, mehrmals langsam ausatmen und mit einer leichten Aufgabe beginnen."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum sind antezedenzfokussierte Strategien meist wirksamer?",
+     "optionen": [
+      "Weil sie greifen, bevor die Emotion Fahrt aufnimmt",
+      "Weil sie Gefühle dauerhaft unterdrücken",
+      "Weil sie erst nach der Prüfung helfen",
+      "Weil sie keine Gedanken verändern"
+     ],
+     "richtig": 0,
+     "erklaerung": "Gefühle dauerhaft zu unterdrücken ist dagegen eher ungünstig – sie kommen oft stärker zurück."
+    },
+    {
+     "typ": "merke",
+     "label": "Für die Praxis",
+     "text": "Kinder lernen Emotionsregulation von Erwachsenen. Fachkräfte helfen, indem sie Gefühle **benennen** („Du bist traurig, weil Mama gegangen ist“) statt sie zu verbieten („Du musst doch keine Angst haben!“). Ein festes Abschiedsritual in der Kita wirkt antezedenzfokussiert, Trösten und gemeinsames ruhiges Atmen reaktionsfokussiert."
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Regulation erkennen",
+   "bloecke": [
+    {
+     "typ": "zuordnung",
+     "titel": "Welche Art der Emotionsregulation liegt vor?",
+     "paare": [
+      [
+       "Am Abend vor der praktischen Prüfung notiert Mia: „Mein Herzklopfen zeigt nur, dass mein Körper bereit ist. Es ist eine Note von vielen.“",
+       "antezedenzfokussiert (kognitive Neubewertung)"
+      ],
+      [
+       "Mitten im Referat merkt Jonas Panik, denkt „Okay, ich bin aufgeregt“, atmet zweimal langsam aus und macht mit der nächsten Folie weiter.",
+       "reaktionsfokussiert (Akzeptanz und Atmen)"
+      ],
+      [
+       "Ein festes Abschiedsritual in der Kita",
+       "antezedenzfokussiert"
+      ],
+      [
+       "Trösten und gemeinsames ruhiges Atmen",
+       "reaktionsfokussiert"
+      ]
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Beschreibe die Komponenten einer Emotion am Beispiel „Aufregung vor einem Vorstellungsgespräch“ und nenne je eine antezedenz- und eine reaktionsfokussierte Strategie.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Körperlich:** Herzklopfen, feuchte Hände, flache Atmung.\n- **Psychisch:** Gedanken wie „Hoffentlich vergesse ich nichts“; Erregung wird als Nervosität/Angst interpretiert und als unangenehm bewertet.\n- **Verhalten:** Unruhe, Zögern, Vermeidung.\n- **Antezedenzfokussiert:** rechtzeitig vorbereiten, Probegespräch, kognitive Neubewertung („Die Aufregung zeigt, dass mir das wichtig ist“).\n- **Reaktionsfokussiert:** ruhig ein- und ausatmen (4 s ein, 6 s aus), die Aufregung akzeptieren."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Definition passt zu „Emotionsregulation“?",
+     "optionen": [
+      "Der Prozess, in welchem eine Person Einfluss darauf nimmt, welche Emotionen sie wann hat und wie sie diese erlebt und ausdrückt.",
+      "Die Veränderung und Umwandlung einer Information zu einer sinnvollen Einheit.",
+      "Ein sehr heftiges, kurzes Gefühl.",
+      "Ein längerer, wenig intensiver Zustand."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die anderen Aussagen beschreiben Kodierung, Affekt und Stimmung."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne die Komponente dem Beispiel zu.",
+     "paare": [
+      [
+       "körperliche Komponente",
+       "Herzklopfen, Zittern, Schwitzen"
+      ],
+      [
+       "psychische Komponente",
+       "Interpretation der Erregung als Angst und Bewertung als unangenehm"
+      ],
+      [
+       "Verhaltenskomponente",
+       "Vermeidung, Rückzug, Mimik und Gestik"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Dieselbe körperliche Erregung kann je nach Interpretation unterschiedlich erlebt werden.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Gefühle dauerhaft zu unterdrücken ist eine besonders wirksame Strategie.",
+       "richtig": false,
+       "erklaerung": ""
+      },
+      {
+       "text": "Eine Stimmung ist ein sehr heftiges, kurzes Gefühl.",
+       "richtig": false,
+       "erklaerung": "Das ist der Affekt."
+      },
+      {
+       "text": "Kognitive Neubewertung ist eine antezedenzfokussierte Strategie.",
+       "richtig": true,
+       "erklaerung": ""
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welcher Satz beschreibt reaktionsfokussierte Regulation?",
+     "optionen": [
+      "Eine Probeprüfung schreiben",
+      "Panik wahrnehmen und mehrmals langsam ausatmen",
+      "Die Situation vorher verändern",
+      "Die Prüfung neu bewerten, bevor sie beginnt"
+     ],
+     "richtig": 1,
+     "erklaerung": "Reaktionsfokussiert heißt: Die Emotion ist schon in vollem Gang, ihre Auswirkungen werden beeinflusst."
+    },
+    {
+     "typ": "mc",
+     "frage": "Emotion und Motivation gehören zu …",
+     "optionen": [
+      "den psychischen Fähigkeiten",
+      "den psychischen Funktionen",
+      "den psychischen Kräften",
+      "den Kognitionen"
+     ],
+     "richtig": 2,
+     "erklaerung": "Emotionen und Motivation sind psychische Kräfte: Sie aktivieren und steuern Erleben und Verhalten."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "label": "Auf den Punkt gebracht",
+     "text": "Emotionen sind subjektive Erlebensweisen mit **drei Komponenten**: **körperlich** (Erregung), **psychisch** (Erleben und Bewertung) und **Verhalten**. Wie eine Erregung erlebt wird, hängt von ihrer **Interpretation** ab. Emotionsregulation kann **antezedenzfokussiert** (vorher, z. B. kognitive Neubewertung) oder **reaktionsfokussiert** (währenddessen, z. B. Akzeptanz, Atmen) erfolgen."
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Emotion definieren sowie Stimmung und Affekt unterscheiden.\n- Ich kann die drei Komponenten einer Emotion an einem Beispiel zeigen.\n- Ich kann Emotionsregulation definieren.\n- Ich kann antezedenz- und reaktionsfokussierte Strategien unterscheiden."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Emotionen sind psychische Kräfte – ebenso die **Motivation**. Im nächsten Kurs geht es um Motivation und die Frage, wie wir uns Erfolg und Misserfolg erklären."
+    }
+   ]
+  }
+ ]
+}

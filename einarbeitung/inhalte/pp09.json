@@ -1,0 +1,655 @@
+{
+ "titel": "Wahrnehmung: Begriff, Prozess und Einflussfaktoren",
+ "modulart": "selbstlern",
+ "lb": 2,
+ "nr": "11",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Sehen wir alle dasselbe? – Wahrnehmung verstehen"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst erklären, wie psychische Fähigkeiten, Funktionen und Kräfte zusammenspielen.\n- Du kannst **Wahrnehmung**, **Empfindung**, **Aufmerksamkeit** und **Erwartung** definieren.\n- Du kannst den **Prozess der Wahrnehmung** in seinen fünf Schritten beschreiben.\n- Du kannst erklären, warum Wahrnehmung **subjektiv** ist, und individuelle und soziale Einflussfaktoren nennen."
+    },
+    {
+     "typ": "situation",
+     "label": "Einstieg: Das Kleid",
+     "text": "2015 stritt das halbe Internet über ein einziges Handyfoto: Ist das Kleid **blau-schwarz** oder **weiß-gold**? Beide Seiten waren sich absolut sicher.\n**Überlege:** Wie kann es sein, dass Menschen dasselbe Foto so unterschiedlich sehen?"
+    },
+    {
+     "typ": "frei",
+     "frage": "Schreibe deine Vermutung in zwei bis drei Sätzen auf.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Mögliche Gedanken: Jeder Mensch verarbeitet die Reize im Gehirn etwas anders; Erfahrungen und Erwartungen spielen mit. Genau das lernst du in diesem Kurs: Wahrnehmung ist **kein Abbild** der Welt, sondern eine **subjektive Konstruktion**. Am Ende kannst du die Frage fachlich beantworten."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Die drei Bausteine",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Damit wir unsere Umwelt aufnehmen, verarbeiten und auf sie reagieren können, wirken drei Bausteine zusammen. Sie funktionieren bei allen Menschen nach demselben Grundmuster."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "psychische Fähigkeiten",
+       "text": "Voraussetzungen, damit eine Handlung oder Leistung überhaupt möglich ist (z. B. Intelligenz, Sprache, Gedächtnis)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "psychische Funktionen",
+       "text": "zweckgerichtete Aktivitäten des Organismus (z. B. Wahrnehmen, Denken, Behalten)",
+       "farbe": "blau"
+      },
+      {
+       "label": "psychische Kräfte",
+       "text": "Antriebe, die Erleben und Verhalten aktivieren und steuern (z. B. Gefühle, Bedürfnisse, Interessen)",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Schaubild: Drei Bausteine des Erlebens und Verhaltens"
+    },
+    {
+     "typ": "merke",
+     "label": "Beispiel: Mia lernt Vokabeln",
+     "text": "Mia hat ein gutes Gedächtnis (**Fähigkeit**), also kann sie sich die Vokabeln merken. Sie behält die Vokabeln und denkt beim Test darüber nach, welches Wort passt (**Funktion**). Sie lernt, weil sie unbedingt ein Auslandsjahr in Kanada machen will (**Kraft**)."
+    },
+    {
+     "typ": "merke",
+     "label": "Merke",
+     "text": "Fähigkeiten und Funktionen, die der Aufnahme, Verarbeitung, Speicherung und dem Abruf von Informationen dienen, nennt man zusammenfassend **Kognitionen**. Die Wahrnehmung ist dabei unser „Tor zur Welt“: Ohne sie gäbe es nichts zu denken, zu lernen oder zu fühlen."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welcher Baustein ist gemeint?",
+     "paare": [
+      [
+       "Mia möchte unbedingt nach Kanada und lernt deshalb",
+       "psychische Kraft"
+      ],
+      [
+       "Mia kann sich Vokabeln gut merken",
+       "psychische Fähigkeit"
+      ],
+      [
+       "Mia denkt nach, welches Wort passt",
+       "psychische Funktion"
+      ]
+     ],
+     "erklaerung": "Fähigkeit = Voraussetzung, Funktion = Tätigkeit, Kraft = Antrieb."
+    },
+    {
+     "typ": "mc",
+     "frage": "Was versteht man unter Kognitionen?",
+     "optionen": [
+      "Alle Gefühle eines Menschen",
+      "Fähigkeiten und Funktionen, die der Aufnahme, Verarbeitung, Speicherung und dem Abruf von Informationen dienen",
+      "Nur die Sinnesorgane",
+      "Bedürfnisse und Interessen"
+     ],
+     "richtig": 1,
+     "erklaerung": "Kognitionen sind die informationsverarbeitenden Fähigkeiten und Funktionen. Gefühle und Bedürfnisse gehören zu den psychischen Kräften."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Der Begriff „Wahrnehmung“",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Wahrnehmung beginnt damit, dass wir über unsere **Sinnesorgane** Informationen aufnehmen. Diese **Reize** können aus zwei Richtungen kommen:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Umweltreize",
+       "text": "Informationen aus der Umgebung: Menschen, Dinge, Geräusche, Gerüche (z. B. das Handy vibriert in der Hosentasche; aus der Küche riecht es nach Pizza)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Körperreize",
+       "text": "Informationen aus dem Körperinneren (z. B. Kopfschmerzen nach vier Stunden am Bildschirm; der Magen knurrt)",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Zwei Arten von Reizen"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Umweltreiz oder Körperreiz?",
+     "kategorien": [
+      {
+       "name": "Umweltreiz",
+       "items": [
+        "Das Handy vibriert in der Hosentasche.",
+        "Aus der Küche riecht es nach Pizza."
+       ]
+      },
+      {
+       "name": "Körperreiz",
+       "items": [
+        "Der Magen knurrt.",
+        "Nach vier Stunden am Bildschirm schmerzt der Kopf."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "Die aufgenommenen Reize werden über das Nervensystem an das Gehirn weitergeleitet und dort verarbeitet. Mit „Wahrnehmung“ meint man deshalb **zweierlei**: den Vorgang selbst und das, was am Ende dabei herauskommt."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Wahrnehmung",
+     "text": "Wahrnehmung ist der Prozess und das Ergebnis der Informationsgewinnung und -verarbeitung von Reizen aus der Umwelt und dem Körperinneren."
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Wahrnehmung ist der {{Prozess}} und das {{Ergebnis}} der Informationsgewinnung und -verarbeitung von Reizen aus der {{Umwelt}} und dem {{Körperinneren}}.",
+     "woerter": [
+      "Prozess",
+      "Ergebnis",
+      "Umwelt",
+      "Körperinneren",
+      "Gedächtnis",
+      "Gefühl"
+     ],
+     "erklaerung": "Vorgang **und** Resultat – beides heißt Wahrnehmung."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Der Prozess der Wahrnehmung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Was im Alltag in Sekundenbruchteilen passiert, lässt sich in **fünf Schritte** zerlegen. Beispiel: Du sitzt mit Freunden im Café, plötzlich leuchtet dein Handydisplay auf."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "1. Reizaufnahme",
+       "text": "Ein Reiz trifft auf ein Sinnesorgan. Rezeptoren wandeln ihn in elektrische Impulse um – es entsteht eine Empfindung. (Das Licht trifft auf die Netzhaut, du empfindest etwas Helles.)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "2. Weiterleitung",
+       "text": "Die Impulse werden über Nervenbahnen zum Gehirn geleitet. (Der Sehnerv leitet die Signale ins Gehirn.)",
+       "farbe": "blau"
+      },
+      {
+       "label": "3. Verarbeitung",
+       "text": "Das Gehirn fügt die Reize zu einem sinnvollen Ganzen zusammen und vergleicht sie mit dem Gedächtnis. („Das ist eine Nachricht – von Lena.“)",
+       "farbe": "gruen"
+      },
+      {
+       "label": "4. Bewertung der Empfindung",
+       "text": "Das Wahrgenommene wird aufgrund bisheriger Erfahrungen bewertet. Erst jetzt spricht man von Wahrnehmung. („Lena schreibt nur, wenn etwas Wichtiges los ist!“)",
+       "farbe": "gelb"
+      },
+      {
+       "label": "5. Reaktion",
+       "text": "Das Gehirn schickt Signale an Muskeln und Drüsen; es kommt zu einem bestimmten Erleben und Verhalten. (Du greifst zum Handy.)",
+       "farbe": "rot"
+      }
+     ],
+     "beschriftung": "Schaubild: Fünf Schritte der Wahrnehmung"
+    },
+    {
+     "typ": "merke",
+     "label": "Merkhilfe",
+     "text": "Merkhilfe für die Reihenfolge: **A**uf**nehmen** – **W**eiterleiten – **V**erarbeiten – **B**ewerten – **R**eagieren. Erst nach der **Bewertung** (Schritt 4) spricht man von Wahrnehmung; vorher ist es nur eine Empfindung."
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Bringe die Schritte in die richtige Reihenfolge.",
+     "absaetze": [
+      "Reizaufnahme: Der Reiz trifft auf ein Sinnesorgan.",
+      "Weiterleitung: Impulse laufen über Nervenbahnen zum Gehirn.",
+      "Verarbeitung: Das Gehirn fügt die Reize zusammen und vergleicht sie mit dem Gedächtnis.",
+      "Bewertung der Empfindung: Das Wahrgenommene wird aufgrund von Erfahrungen bewertet.",
+      "Reaktion: Das Gehirn schickt Signale an Muskeln und Drüsen."
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Du hörst nachts den Rauchmelder piepen und springst auf. Welcher Schritt ist „du springst auf“?",
+     "optionen": [
+      "Reizaufnahme",
+      "Verarbeitung",
+      "Bewertung der Empfindung",
+      "Reaktion"
+     ],
+     "richtig": 3,
+     "erklaerung": "Die Handlung ist die Reaktion: Das Gehirn schickt Signale an Muskeln und Drüsen."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Empfindung und Aufmerksamkeit",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "**Empfindung** und **Aufmerksamkeit** sind zwei Begriffe, die du genau unterscheiden musst."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Empfindung",
+     "text": "Als Empfindung bezeichnet man die Folge der Einwirkung eines Reizes auf ein Sinnesorgan."
+    },
+    {
+     "typ": "merke",
+     "label": "Achtung, Verwechslungsgefahr!",
+     "text": "Im Alltag bedeutet „Empfindung“ oft „Gefühl“ („Was empfindest du für ihn?“). In der Wahrnehmungspsychologie ist damit **nur der reine Sinneseindruck** gemeint. Wie stark er ist, hängt von der Reizstärke ab: Musik über In-Ear-Kopfhörer auf voller Lautstärke wird intensiver empfunden als leise Hintergrundmusik."
+    },
+    {
+     "typ": "text",
+     "text": "Ständig strömen unzählige Reize auf uns ein. Wir nehmen aber nur einen kleinen Teil davon bewusst wahr. Ausgewählt werden vor allem Reize, die **interessant, auffällig oder persönlich wichtig** sind – man sagt, sie haben einen **Aufforderungscharakter**. Beim Scrollen bleibt der Daumen bei knalligen Thumbnails hängen; in einer lauten Mensa hören wir sofort, wenn jemand unseren Namen sagt."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Aufmerksamkeit",
+     "text": "Aufmerksamkeit aus wahrnehmungspsychologischer Sicht bezeichnet den Sachverhalt, aus der Fülle von Reizen, die auf uns einströmen, interessante, hervorstechende und/oder persönlich wichtige auszuwählen."
+    },
+    {
+     "typ": "text",
+     "text": "Starke Konzentration kann uns sogar „blind“ machen: In einem bekannten Experiment sollten Versuchspersonen zählen, wie oft sich Basketballspieler den Ball zupassen. Etwa die Hälfte übersah eine Person im Gorillakostüm, die mitten durchs Bild lief (Simons/Chabris, 1999). Außerdem arbeiten unsere Sinne zusammen (**sensorische Integration**): Ein schön angerichteter Burger schmeckt besser als derselbe Burger in zerdrückter Verpackung."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Empfindung oder Aufmerksamkeit?",
+     "kategorien": [
+      {
+       "name": "Empfindung",
+       "items": [
+        "Die Musik im In-Ear ist so laut, dass es fast wehtut – ein reiner Sinneseindruck."
+       ]
+      },
+      {
+       "name": "Aufmerksamkeit",
+       "items": [
+        "Im Stimmengewirr der Mensa hörst du sofort deinen Namen.",
+        "Beim Scrollen bleibst du bei einem knalligen Thumbnail hängen."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum übersehen viele Versuchspersonen den Gorilla?",
+     "optionen": [
+      "Der Gorilla war zu klein",
+      "Starke Konzentration auf eine Aufgabe lässt andere Reize unbemerkt",
+      "Sie hatten schlechte Augen",
+      "Der Gorilla war nicht im Video"
+     ],
+     "richtig": 1,
+     "erklaerung": "Die Aufmerksamkeit war ganz auf das Zählen der Ballpässe gerichtet; der Gorilla hatte für die Aufgabe keinen Aufforderungscharakter."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 5",
+   "titel": "Wahrnehmung ist subjektiv",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Was wir sehen, hören oder schmecken, ist **kein Foto der Realität**. Deshalb unterscheidet man zwei Begriffe:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Realität",
+       "text": "wie die Welt „an sich“ ist: physikalische Reize wie Lichtwellen, Schallwellen, Moleküle, Temperatur (Das Kleid auf dem Foto ist objektiv blau-schwarz.)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Wirklichkeit",
+       "text": "wie die Welt von einem Menschen wahrgenommen wird und ihm erscheint (Viele Menschen sahen das Kleid weiß-gold – für sie war es wirklich so.)",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Realität und Wirklichkeit"
+    },
+    {
+     "typ": "text",
+     "text": "Der **Konstruktivismus** geht deshalb davon aus, dass unser Gehirn die Welt nicht abbildet, sondern **konstruiert**: Jeder Mensch entwirft sich seine eigene Welt. Schon die Biologie setzt der Wahrnehmung Grenzen:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Beschaffenheit der Sinnesorgane",
+       "text": "Jedes Sinnesorgan kann nur bestimmte Reize aufnehmen; die Leistung ist von Mensch zu Mensch verschieden (sehr hohe Töne hören oft nur Jugendliche).",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Stärke der Reize",
+       "text": "Ein Reiz muss eine Reizschwelle überschreiten, damit wir ihn wahrnehmen. Zu starke Reize überschreiten die Schmerzschwelle.",
+       "farbe": "blau"
+      },
+      {
+       "label": "begrenzte Kapazität",
+       "text": "Wir können nicht alles gleichzeitig aufnehmen und verarbeiten (wer beim Radfahren tippt, übersieht das Auto von rechts).",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Aufforderungscharakter",
+       "text": "Auffällige und persönlich wichtige Reize werden bevorzugt ausgewählt (die blinkende Push-Nachricht).",
+       "farbe": "gelb"
+      }
+     ],
+     "beschriftung": "Biologische Grenzen der Wahrnehmung"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welcher Begriff passt?",
+     "paare": [
+      [
+       "Das Kleid ist physikalisch blau-schwarz",
+       "Realität"
+      ],
+      [
+       "Viele sehen das Kleid weiß-gold",
+       "Wirklichkeit"
+      ],
+      [
+       "Das Gehirn bildet die Welt nicht ab, sondern entwirft sie",
+       "Konstruktivismus"
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Wer beim Radfahren Nachrichten tippt, übersieht leicht das Auto von rechts. Welcher Einflussfaktor wirkt hier?",
+     "optionen": [
+      "Beschaffenheit der Sinnesorgane",
+      "Stärke der Reize",
+      "begrenzte Kapazität",
+      "Vorurteile"
+     ],
+     "richtig": 2,
+     "erklaerung": "Wir können nicht alles gleichzeitig aufnehmen und verarbeiten – die Kapazität ist begrenzt."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 6",
+   "titel": "Individuelle und soziale Einflüsse",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Wir nehmen nie „reine“ Empfindungen wahr, sondern verknüpfen sie sofort mit unseren **Erfahrungen**. Ein unsauber geschriebenes Zeichen, das halb wie „B“ und halb wie „13“ aussieht, lesen wir in der Reihe „12 – ? – 14“ als Zahl, in der Reihe „A – ? – C“ als Buchstaben. Eine besonders große Rolle spielen **Erwartungen**: Was wir erwarten, nehmen wir eher wahr (z. B. „Yanny oder Laurel?“, 2018)."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Erwartung",
+     "text": "Eine Erwartung im wahrnehmungstheoretischen Sinn ist eine feste Vermutung, was in einer Situation zukünftig eintreten wird."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Erfahrungen",
+       "text": "Neue Reize werden im Licht früherer Erlebnisse bewertet (nach einem Hundebiss wirkt jeder große Hund gefährlich).",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Bedürfnisse",
+       "text": "Was wir gerade brauchen, fällt uns besonders auf (mit leerem Magen siehst du jeden Döner-Laden).",
+       "farbe": "blau"
+      },
+      {
+       "label": "Gefühle und Stimmungen",
+       "text": "Gute Laune färbt die Welt positiver, Angst lässt Bedrohliches größer erscheinen.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Interessen und Werte",
+       "text": "Was uns wichtig ist, sehen wir genauer (ein Sneaker-Fan erkennt limitierte Schuhe sofort).",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Einstellungen und Vorurteile",
+       "text": "Wir sehen eher, was unsere Meinung bestätigt (Fans bewerten dieselbe VAR-Entscheidung gegensätzlich).",
+       "farbe": "rot"
+      }
+     ],
+     "beschriftung": "Individuelle Einflussfaktoren"
+    },
+    {
+     "typ": "text",
+     "text": "Gefährlich wird es, wenn **Vorurteile** die Wahrnehmung verfälschen: Allport und Postman (1947) zeigten ein Bild, auf dem ein Weißer ein Rasiermesser hielt – später berichteten viele, der Schwarze auf dem Bild habe das Messer gehabt. Vorurteile und Stereotype können sich so selbst bestätigen."
+    },
+    {
+     "typ": "text",
+     "text": "**Soziale Einflussfaktoren:** Auch die Gesellschaft und andere Menschen prägen, was und wie wir wahrnehmen."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Kultur",
+       "text": "Westliche Kulturen achten eher auf das zentrale Objekt, ostasiatische eher auf den Hintergrund und den Zusammenhang.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Werte und Normen",
+       "text": "Bruner und Goodman (1947): Kinder aus armen Familien schätzten Münzen deutlich größer ein als Kinder aus reichen.",
+       "farbe": "blau"
+      },
+      {
+       "label": "andere Personen und Gruppen",
+       "text": "Asch (1951): Viele schlossen sich dem falschen Urteil der Gruppe über die Länge einer Linie an. Sherif (1935): Schätzungen in der Gruppe glichen sich an.",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Soziale Einflussfaktoren"
+    },
+    {
+     "typ": "merke",
+     "label": "Kritisch betrachtet",
+     "text": "Ob beim Asch-Experiment wirklich die Wahrnehmung verändert wurde oder ob sich die Versuchspersonen nur dem Gruppendruck beugten, ist umstritten. Klar ist: Die Meinung der Mehrheit kann unser eigenes Urteil stark beeinflussen."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Individueller oder sozialer Einflussfaktor?",
+     "kategorien": [
+      {
+       "name": "individuell",
+       "items": [
+        "Wer Angst vor Spinnen hat, schätzt eine Spinne größer ein.",
+        "Mit leerem Magen fällt jeder Döner-Laden auf.",
+        "Wer schon einmal gebissen wurde, sieht jeden großen Hund als Gefahr."
+       ]
+      },
+      {
+       "name": "sozial",
+       "items": [
+        "Ein Video mit 2 Millionen Likes wirkt lustiger.",
+        "Ostasiatische Betrachter achten eher auf den Hintergrund eines Fotos.",
+        "Viele schließen sich dem falschen Urteil der Gruppe an."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Wahrnehmung im Alltag erkennen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Jetzt wendest du dein Wissen auf Fälle an. Achte darauf, **welcher Schritt** des Prozesses oder **welcher Faktor** gemeint ist."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welcher Einflussfaktor wirkt?",
+     "paare": [
+      [
+       "Herr D. (79) hört nachts Schritte auf dem Flur und ist überzeugt, ein Einbrecher sei unterwegs. Tagsüber bleibt er beim gleichen Geräusch ruhig.",
+       "Gefühle und Stimmungen (Angst)"
+      ],
+      [
+       "Auf dem Heimweg fallen dir plötzlich alle Döner-Läden auf – du hast seit dem Morgen nichts gegessen.",
+       "Bedürfnisse"
+      ],
+      [
+       "Ein Pfleger dokumentiert hochkonzentriert und bemerkt nicht, dass hinter ihm ein Gerät piept.",
+       "begrenzte Kapazität / Aufmerksamkeit"
+      ],
+      [
+       "Du hörst bei einer Aufnahme genau das Wort, das du vorher gelesen hattest.",
+       "Erwartung"
+      ]
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Die Praxisanleiterin sagt über einen Praktikanten: „Der steht nur rum und ist total faul.“ Erkläre mit der Wahrnehmungspsychologie, wie es zu diesem Urteil kommen kann und was die Anleiterin tun könnte.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Erwartung/Vorurteil:** Wer einen Jugendlichen als „Störenfried“ oder „faul“ erwartet, deutet auch harmloses Verhalten entsprechend.\n- **Subjektivität:** Wahrnehmung ist eine Konstruktion, kein Abbild der Realität.\n- **Praxis:** Beobachtungen bewusst von Bewertungen trennen und Eindrücke im Team abgleichen."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Definition passt zu „Wahrnehmung“?",
+     "optionen": [
+      "Wahrnehmung ist die Fähigkeit des Organismus, Informationen zu verarbeiten, zu speichern und abzurufen.",
+      "Wahrnehmung ist der Prozess und das Ergebnis der Informationsgewinnung und -verarbeitung von Reizen aus der Umwelt und dem Körperinneren.",
+      "Wahrnehmung ist die Folge der Einwirkung eines Reizes auf ein Sinnesorgan.",
+      "Wahrnehmung ist eine feste Vermutung, was zukünftig eintreten wird."
+     ],
+     "richtig": 1,
+     "erklaerung": "Die zweite Aussage ist die Definition. Die erste beschreibt das Gedächtnis, die dritte die Empfindung, die vierte die Erwartung."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne den Begriff der Beschreibung zu.",
+     "paare": [
+      [
+       "Empfindung",
+       "Folge der Einwirkung eines Reizes auf ein Sinnesorgan"
+      ],
+      [
+       "Aufmerksamkeit",
+       "Auswahl interessanter, hervorstechender und/oder persönlich wichtiger Reize"
+      ],
+      [
+       "Erwartung",
+       "feste Vermutung, was zukünftig eintreten wird"
+      ],
+      [
+       "Realität",
+       "wie die Welt „an sich“ ist"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Man spricht erst nach der Bewertung der Empfindung von Wahrnehmung.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Realität und Wirklichkeit bedeuten dasselbe.",
+       "richtig": false,
+       "erklaerung": ""
+      },
+      {
+       "text": "Körperreize kommen aus dem Körperinneren.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Nach dem Konstruktivismus bildet das Gehirn die Welt genau ab.",
+       "richtig": false,
+       "erklaerung": ""
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welcher Schritt des Wahrnehmungsprozesses kommt direkt nach der Weiterleitung?",
+     "optionen": [
+      "Reizaufnahme",
+      "Verarbeitung",
+      "Reaktion",
+      "Bewertung der Empfindung"
+     ],
+     "richtig": 1,
+     "erklaerung": "Reihenfolge: Reizaufnahme – Weiterleitung – Verarbeitung – Bewertung – Reaktion."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage über das Asch-Experiment ist korrekt?",
+     "optionen": [
+      "Es beweist, dass sich die Wahrnehmung verändert.",
+      "Es ist umstritten, ob die Wahrnehmung oder nur das Urteil unter Gruppendruck verändert wurde.",
+      "Es handelt sich um einen Körperreiz.",
+      "Es zeigt den Einfluss von Bedürfnissen."
+     ],
+     "richtig": 1,
+     "erklaerung": "Klar ist nur: Die Meinung der Mehrheit kann unser Urteil stark beeinflussen."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "label": "Auf den Punkt gebracht",
+     "text": "Wahrnehmung ist der **Prozess und das Ergebnis** der Aufnahme und Verarbeitung von Reizen: Reizaufnahme, Weiterleitung, Verarbeitung, Bewertung, Reaktion. Sie ist **kein Abbild**, sondern eine **subjektive Konstruktion** der Wirklichkeit und wird von **individuellen** (Erfahrungen, Erwartungen, Bedürfnisse, Gefühle, Einstellungen) und **sozialen Faktoren** (Kultur, Werte, andere Menschen) beeinflusst."
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Wahrnehmung, Empfindung, Aufmerksamkeit und Erwartung definieren.\n- Ich kann die fünf Schritte des Wahrnehmungsprozesses beschreiben.\n- Ich kann Realität und Wirklichkeit unterscheiden.\n- Ich kann individuelle und soziale Einflussfaktoren an Beispielen erkennen."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Was wir wahrnehmen, vergleicht das Gehirn mit dem Gedächtnis. Im nächsten Kurs lernst du, wie das **Gedächtnis** aufgebaut ist."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,556 @@
+{
+ "titel": "Gedächtnis: Mehrspeicher-Modell und Kontrollprozesse",
+ "modulart": "selbstlern",
+ "lb": 2,
+ "nr": "12",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Warum ist der Stoff in der Prüfung plötzlich weg? – das Gedächtnis verstehen"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Gedächtnis** und **Erinnerung** definieren und die drei Leistungen des Gedächtnisses nennen.\n- Du kannst Reproduzieren und Wiedererkennen unterscheiden.\n- Du kannst das **Mehrspeicher-Modell** (Atkinson und Shiffrin) mit seinen drei Speichern beschreiben.\n- Du kannst die Kontrollprozesse **Aufmerksamkeit, Wiederholung, Kodierung, Organisation und Elaboration** erklären und auf Lernsituationen anwenden."
+    },
+    {
+     "typ": "situation",
+     "label": "Einstieg: Blackout",
+     "text": "Am Abend vorher hast du drei Stunden gelernt und alles saß. In der Schulaufgabe dann: **Blackout**. Und auf dem Heimweg fällt dir plötzlich wieder alles ein.\n**Überlege:** Wo war das Wissen in der Zwischenzeit?"
+    },
+    {
+     "typ": "frei",
+     "frage": "Was könnte passiert sein? Schreibe zwei bis drei Sätze.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Das Wissen war vermutlich im **Langzeitgedächtnis** gespeichert, aber der **Abruf** hat in der Aufregung nicht geklappt – die Aufregung belegt zusätzlich das Arbeitsgedächtnis. Im Kurs lernst du den Aufbau des Gedächtnisses und was du für sicheres Behalten tun kannst."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Der Begriff „Gedächtnis“",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Ohne Gedächtnis müssten wir jeden Morgen neu lernen, wie man Zähne putzt, wer unsere Freunde sind und wie man das Handy entsperrt. Das Gedächtnis gehört zu den **psychischen Fähigkeiten**. Es speichert nicht nur Schulstoff, sondern auch Gefühle, Erlebnisse und Fertigkeiten. Dabei erbringt es **drei Leistungen**:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Verarbeiten",
+       "text": "Informationen werden aufgenommen, entschlüsselt und ausgewertet (du liest eine Erklärung und verstehst, was gemeint ist).",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Speichern (Behalten)",
+       "text": "Informationen werden festgehalten – oft für Jahre (die PIN der Bankkarte). In der Psychologie spricht man von Behalten.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Abrufen",
+       "text": "Gespeicherte Informationen werden bei Bedarf wieder hervorgeholt (in der Prüfung fällt dir die Definition ein).",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Drei Leistungen des Gedächtnisses"
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Gedächtnis",
+     "text": "Das Gedächtnis ist die Fähigkeit des Organismus, Informationen zu verarbeiten, zu speichern und abrufen zu können."
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Das Gedächtnis ist die {{Fähigkeit}} des Organismus, Informationen zu {{verarbeiten}}, zu {{speichern}} und {{abrufen}} zu können.",
+     "woerter": [
+      "Fähigkeit",
+      "verarbeiten",
+      "speichern",
+      "abrufen",
+      "vergessen",
+      "Funktion"
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "Beim **Abrufen** unterscheidet man zwei Formen:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Reproduzieren",
+       "text": "Man holt eine Information selbst aus dem Gedächtnis, ohne dass sie vorgegeben ist (offene Prüfungsfrage: „Definieren Sie Gedächtnis.“).",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Wiedererkennen",
+       "text": "Die Information ist vorgegeben; man erkennt sie als bekannt (im K-Prim-Test erkennst du, welche Aussagen stimmen).",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Zwei Formen des Abrufens"
+    },
+    {
+     "typ": "merke",
+     "label": "Merke",
+     "text": "Wiedererkennen ist meist leichter als Reproduzieren. Das zeigt sich auch bei Sprachen: Wörter, die du selbst benutzt (aktiver Wortschatz), reproduzierst du; viele Wörter, die du nur verstehst (passiver Wortschatz), erkennst du lediglich wieder."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Erinnerung",
+     "text": "Mit Erinnerung bezeichnet man eine gespeicherte Information, die gewollt oder ungewollt in das Bewusstsein tritt."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Reproduzieren oder Wiedererkennen?",
+     "kategorien": [
+      {
+       "name": "Reproduzieren",
+       "items": [
+        "Offene Prüfungsfrage: „Definieren Sie Gedächtnis.“",
+        "Ein Vokabel aus dem aktiven Wortschatz selbst nennen."
+       ]
+      },
+      {
+       "name": "Wiedererkennen",
+       "items": [
+        "Im K-Prim-Test die richtigen Aussagen markieren.",
+        "Ein Wort lesen und verstehen, das man selbst nie benutzen würde."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Im Radio läuft ein Song, und du bist gedanklich wieder im letzten Sommerurlaub. Was ist das?",
+     "optionen": [
+      "Erinnerung",
+      "Wiederholung",
+      "Kodierung",
+      "Empfindung"
+     ],
+     "richtig": 0,
+     "erklaerung": "Eine gespeicherte Information tritt – hier ungewollt – ins Bewusstsein: Erinnerung."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Das Mehrspeicher-Modell",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Wie das Gedächtnis aufgebaut ist, kann man nicht direkt sehen. Die Psychologie arbeitet deshalb mit **Modellen**. Das bekannteste ist das **Mehrspeicher-Modell von Atkinson und Shiffrin (1968)**: Eine Information durchläuft nacheinander **drei Speicher**. Zwischen den Speichern entscheiden **Kontrollprozesse**, ob sie weitergegeben wird oder verloren geht."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Reize aus Umwelt und Körper",
+       "text": "werden von den Sinnesorganen aufgenommen",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Ultrakurzzeitgedächtnis",
+       "text": "registrieren",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Kurzzeitgedächtnis",
+       "text": "bearbeiten",
+       "farbe": "blau"
+      },
+      {
+       "label": "Langzeitgedächtnis",
+       "text": "dauerhaft speichern",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Schaubild: Der Weg einer Information (Abruf zurück ins Arbeitsgedächtnis)"
+    },
+    {
+     "typ": "text",
+     "text": "**Ultrakurzzeitgedächtnis (sensorisches Gedächtnis):** Hier landet zunächst alles, was die Sinnesorgane aufnehmen. Die Reize werden nur registriert, noch nicht verarbeitet, und höchstens etwa **1,5 Sekunden** festgehalten. In dieser Zeit wird entschieden, ob die Information weitergeleitet wird. (Beispiel: Wunderkerze im Kreis bewegen – du siehst einen leuchtenden Kreis.)"
+    },
+    {
+     "typ": "text",
+     "text": "**Kurzzeitgedächtnis (Arbeitsgedächtnis):** Hier werden Informationen bewusst verarbeitet: verstanden, verknüpft, mit Vorwissen verglichen. Ohne Wiederholung bleiben sie nur bis zu etwa **einer Minute**. Die Kapazität ist sehr klein: nur etwa **sieben Elemente** passen gleichzeitig hinein. (Beispiel: den sechsstelligen Code der Banking-App abtippen – fünf Minuten später ist er weg.)"
+    },
+    {
+     "typ": "text",
+     "text": "**Langzeitgedächtnis (Wissensgedächtnis):** Es bekommt nur einen kleinen Teil der Informationen, speichert diese aber in der Regel **dauerhaft** – durch biochemische Veränderungen im Gehirn, sogenannte **Gedächtnisspuren**. Die Kapazität ist nahezu unbegrenzt. Das Wissen liegt aber nicht ständig bereit: Es muss bei Bedarf **aktiviert**, also ins Arbeitsgedächtnis zurückgeholt werden."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Ultrakurzzeitgedächtnis",
+       "text": "Aufgabe: Reize registrieren und kurz festhalten · Kapazität: nahezu unbegrenzt · Dauer: max. ca. 1,5 Sekunden · Speicherung: bioelektrisch",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Kurzzeitgedächtnis",
+       "text": "Aufgabe: Informationen bearbeiten und verknüpfen · Kapazität: sehr gering (ca. 7 Elemente) · Dauer: bis ca. 1 Minute ohne Wiederholung · Speicherung: bioelektrisch",
+       "farbe": "blau"
+      },
+      {
+       "label": "Langzeitgedächtnis",
+       "text": "Aufgabe: alles Wissen dauerhaft speichern · Kapazität: nahezu unbegrenzt · Dauer: Jahre bis lebenslang · Speicherung: biochemisch (Gedächtnisspuren)",
+       "farbe": "gruen"
+      }
+     ],
+     "beschriftung": "Die drei Speicher im Vergleich"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welcher Speicher ist gemeint?",
+     "paare": [
+      [
+       "höchstens etwa 1,5 Sekunden",
+       "Ultrakurzzeitgedächtnis"
+      ],
+      [
+       "nur etwa sieben Elemente",
+       "Kurzzeitgedächtnis"
+      ],
+      [
+       "Gedächtnisspuren, nahezu unbegrenzte Kapazität",
+       "Langzeitgedächtnis"
+      ]
+     ]
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Der Weg eines Namens: Bringe die Stationen in die richtige Reihenfolge.",
+     "absaetze": [
+      "Der Klang des Namens wird kurz im Ultrakurzzeitgedächtnis registriert.",
+      "Weil du aufmerksam bist, gelangt er ins Kurzzeitgedächtnis.",
+      "Du verarbeitest ihn, wiederholst ihn und verknüpfst ihn mit Bekanntem.",
+      "Er wird im Langzeitgedächtnis dauerhaft gespeichert."
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Wenn die Lehrkraft fragt: „Erinnert ihr euch an den Begriff Aufmerksamkeit?“ – was passiert?",
+     "optionen": [
+      "Das Ultrakurzzeitgedächtnis speichert den Begriff neu.",
+      "Das Arbeitsgedächtnis holt das Wissen aus dem Langzeitgedächtnis.",
+      "Der Begriff wird aus dem Langzeitgedächtnis gelöscht.",
+      "Das Wissen liegt dauerhaft im Arbeitsgedächtnis bereit."
+     ],
+     "richtig": 1,
+     "erklaerung": "Wissen liegt im Langzeitgedächtnis und muss bei Bedarf ins Arbeitsgedächtnis zurückgeholt (aktiviert) werden."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Kontrollprozesse: Was bleibt hängen?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Ob eine Information im Langzeitgedächtnis ankommt, ist **kein Zufall**. Es hängt davon ab, welche **Kontrollprozesse** wirken. Wer sie kennt, kann sein eigenes Lernen gezielt steuern."
+    },
+    {
+     "typ": "text",
+     "text": "**Aufmerksamkeit – der Türsteher zum Arbeitsgedächtnis:** Vom Ultrakurzzeit- ins Kurzzeitgedächtnis gelangt nur, worauf wir unsere Aufmerksamkeit richten. Wer im Unterricht auf dem Handy chattet, nimmt die Worte der Lehrkraft zwar mit den Ohren auf – im Arbeitsgedächtnis kommen sie aber nie an."
+    },
+    {
+     "typ": "text",
+     "text": "**Wiederholung:** Wer eine Information immer wieder laut oder in Gedanken aufsagt, hält sie im Kurzzeitgedächtnis fest. Allein reicht das aber nicht für dauerhaftes Behalten: Die WLAN-Nummer, die du dir vorsagst, ist am nächsten Tag weg. Wiederholung ist trotzdem wichtig, weil sie Zeit für die anderen Prozesse verschafft."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Wiederholung",
+     "text": "Wiederholung ist der Prozess der mehrmaligen Darbietung einer Information."
+    },
+    {
+     "typ": "text",
+     "text": "**Kodierung:** Informationen werden so verändert, dass sie für uns sinnvoll werden. Die Zahlenfolge 017623459812 kann man sich kaum merken – als Handynummer „0176 – 234 – 598 – 12“ schon eher. Auch Eselsbrücken sind Kodierungen."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Kodierung",
+     "text": "Kodierung bedeutet die Veränderung und Umwandlung einer Information zu einer sinnvollen Einheit."
+    },
+    {
+     "typ": "text",
+     "text": "**Organisation:** Neue Informationen werden geordnet, gegliedert und in ein Ordnungssystem eingebaut. Dadurch wird die Menge kleiner und leichter abrufbar. Wer den Stoff in Stichpunkten, einer Tabelle oder einem Schaubild zusammenfasst, muss sich am Ende nur noch die Struktur merken – die Details hängen daran."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Organisation",
+     "text": "Organisation ist die Ordnung und Gliederung einer Informationsmenge."
+    },
+    {
+     "typ": "text",
+     "text": "**Elaboration:** Entscheidend ist, wie **tief** wir uns mit einer Information beschäftigen. Wer eigene Beispiele sucht, Fragen stellt oder den Stoff jemandem erklärt, verknüpft die neue Information mit vielen vorhandenen Gedächtnisinhalten. Faustregel: Je tiefer verarbeitet, desto besser bleibt es im Gedächtnis. Wiederholung und Elaboration brauchen einander. Zusätzlich gilt: Was uns emotional berührt, wird besonders intensiv gespeichert."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Elaboration",
+     "text": "Unter Elaboration versteht man eine tiefe, gründliche und ausführliche Verarbeitung von Informationen."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welcher Kontrollprozess ist gemeint?",
+     "paare": [
+      [
+       "Die Zahl 017623459812 wird zu „0176 – 234 – 598 – 12“.",
+       "Kodierung"
+      ],
+      [
+       "Du fasst das Kapitel in einer Tabelle mit drei Spalten zusammen.",
+       "Organisation"
+      ],
+      [
+       "Du erklärst einer Freundin den Stoff mit eigenen Beispielen.",
+       "Elaboration"
+      ],
+      [
+       "Du sagst dir die WLAN-Nummer immer wieder vor.",
+       "Wiederholung"
+      ]
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definitionen.",
+     "text": "Unter Elaboration versteht man eine {{tiefe}}, gründliche und ausführliche {{Verarbeitung}} von Informationen. Organisation ist die {{Ordnung}} und Gliederung einer Informationsmenge. Wiederholung ist der Prozess der {{mehrmaligen}} Darbietung einer Information.",
+     "woerter": [
+      "tiefe",
+      "Verarbeitung",
+      "Ordnung",
+      "mehrmaligen",
+      "oberflächliche",
+      "einmaligen"
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage über Wiederholung ist richtig?",
+     "optionen": [
+      "Wiederholung allein führt sicher ins Langzeitgedächtnis.",
+      "Wiederholung hält Informationen im Kurzzeitgedächtnis fest und verschafft Zeit für die anderen Prozesse.",
+      "Wiederholung ersetzt Elaboration.",
+      "Wiederholung gehört zum Ultrakurzzeitgedächtnis."
+     ],
+     "richtig": 1,
+     "erklaerung": "Allein reicht Wiederholung nicht – Wiederholung und Elaboration brauchen einander."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Phänomene aus Schule und Beruf erklären",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Mit dem Mehrspeicher-Modell lassen sich viele Alltagserfahrungen erklären. Überlege jeweils zuerst selbst – dann lies die Erklärung."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "„Ich hab’s gelesen, aber nichts behalten.“",
+       "text": "Ohne Aufmerksamkeit erreicht der Text das Arbeitsgedächtnis kaum; ohne Elaboration gelangt er nicht ins Langzeitgedächtnis. Was hilft: Handy weg, beim Lesen Fragen beantworten, eigene Beispiele notieren.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "„Bulimielernen“",
+       "text": "Viel Wiederholung in kurzer Zeit, aber kaum Organisation und Elaboration – der Stoff ist nach der Prüfung schnell wieder weg. Was hilft: über mehrere Tage verteilt lernen, Stoff ordnen und erklären.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Blackout in der Prüfung",
+       "text": "Das Wissen ist im Langzeitgedächtnis, aber der Abruf ins Arbeitsgedächtnis klappt nicht; starke Aufregung belegt das Arbeitsgedächtnis zusätzlich. Was hilft: gut organisiertes Wissen, Probeprüfungen, ruhig durchatmen, mit einer leichten Aufgabe starten.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Erster Tag im Kita-Praktikum",
+       "text": "Das Arbeitsgedächtnis fasst nur ca. sieben Elemente – 20 neue Namen auf einmal gehen verloren. Was hilft: Namen nach und nach lernen und mit Merkmalen verknüpfen (Elaboration).",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Multiple-Choice fühlt sich leichter an",
+       "text": "Wiedererkennen ist einfacher als Reproduzieren. Was hilft: beim Lernen selbst abfragen, nicht nur wiedererkennen.",
+       "farbe": "rot"
+      }
+     ],
+     "beschriftung": "Phänomene und ihre Erklärung"
+    },
+    {
+     "typ": "merke",
+     "label": "Kritisch betrachtet",
+     "text": "Das Mehrspeicher-Modell ist eine **Vereinfachung**. Nicht jede Gedächtnisleistung lässt sich eindeutig einem Speicher zuordnen – Prüfungsstoff, den man ein paar Tage behält und dann vergisst, passt weder richtig ins Kurz- noch ins Langzeitgedächtnis. Als Erklärungshilfe für das Lernen ist das Modell trotzdem sehr nützlich."
+    },
+    {
+     "typ": "mc",
+     "frage": "Leon schreibt alle 40 Vokabeln am Vorabend fünfmal ab. Eine Woche später weiß er kaum noch etwas. Welche Kontrollprozesse kamen zu kurz?",
+     "optionen": [
+      "Wiederholung",
+      "Organisation und Elaboration",
+      "Aufmerksamkeit",
+      "Wiedererkennen"
+     ],
+     "richtig": 1,
+     "erklaerung": "Er hat viel wiederholt, aber die Vokabeln kaum geordnet oder tief verarbeitet."
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum überfordert die Anweisung „Räum die Bausteine weg, zieh Schuhe und Jacke an, hol deine Mütze und stell dich an die Tür!“ viele Kita-Kinder?",
+     "optionen": [
+      "Kinder haben kein Langzeitgedächtnis.",
+      "Das Arbeitsgedächtnis fasst nur wenige Elemente gleichzeitig.",
+      "Kinder können nicht wiedererkennen.",
+      "Das Ultrakurzzeitgedächtnis ist bei Kindern zu groß."
+     ],
+     "richtig": 1,
+     "erklaerung": "Auch Kinder haben nur ein kleines Arbeitsgedächtnis. Besser: Aufträge einzeln geben und an Bekanntes anknüpfen."
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Das Modell anwenden",
+   "bloecke": [
+    {
+     "typ": "frei",
+     "frage": "Sara fällt im Vorstellungsgespräch auf die Frage nach ihren Stärken nichts ein. Auf dem Heimweg sprudeln die Antworten nur so. Erkläre mit dem Mehrspeicher-Modell, was passiert ist.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- Das Wissen über ihre Stärken ist im **Langzeitgedächtnis** gespeichert.\n- In der Aufregung klappt der **Abruf** ins Arbeitsgedächtnis nicht; die Aufregung belegt das Arbeitsgedächtnis zusätzlich.\n- Auf dem Heimweg ist die Anspannung weg, der Abruf funktioniert.\n- Hilfe: Antworten vorher üben (Probeprüfung), gut organisiertes Wissen, ruhig durchatmen."
+    },
+    {
+     "typ": "frei",
+     "frage": "Entwirf einen Lernplan für den Test nächste Woche: Welche **Kontrollprozesse** setzt du ein und wie?",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Mögliche Antwort: **Aufmerksamkeit** (Handy weg), **Wiederholung** (verteilt auf mehrere Tage), **Kodierung** (Eselsbrücken, sinnvolle Einheiten), **Organisation** (Tabelle/Schaubild), **Elaboration** (eigene Beispiele, jemandem erklären, sich selbst abfragen)."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Definition passt zu „Gedächtnis“?",
+     "optionen": [
+      "Die Fähigkeit des Organismus, Informationen zu verarbeiten, zu speichern und abrufen zu können.",
+      "Der Prozess der mehrmaligen Darbietung einer Information.",
+      "Eine gespeicherte Information, die gewollt oder ungewollt ins Bewusstsein tritt.",
+      "Die Ordnung und Gliederung einer Informationsmenge."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die anderen Aussagen beschreiben Wiederholung, Erinnerung und Organisation."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne dem Speicher die Dauer zu.",
+     "paare": [
+      [
+       "Ultrakurzzeitgedächtnis",
+       "max. ca. 1,5 Sekunden"
+      ],
+      [
+       "Kurzzeitgedächtnis",
+       "bis ca. 1 Minute ohne Wiederholung"
+      ],
+      [
+       "Langzeitgedächtnis",
+       "Jahre bis lebenslang"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Das Mehrspeicher-Modell stammt von Atkinson und Shiffrin.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Das Arbeitsgedächtnis fasst etwa sieben Elemente.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Reproduzieren ist meist leichter als Wiedererkennen.",
+       "richtig": false,
+       "erklaerung": ""
+      },
+      {
+       "text": "Je tiefer eine Information verarbeitet wird, desto besser bleibt sie im Gedächtnis.",
+       "richtig": true,
+       "erklaerung": ""
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welcher Kontrollprozess verändert eine Information zu einer sinnvollen Einheit?",
+     "optionen": [
+      "Organisation",
+      "Kodierung",
+      "Wiederholung",
+      "Elaboration"
+     ],
+     "richtig": 1,
+     "erklaerung": "Kodierung = Veränderung und Umwandlung einer Information zu einer sinnvollen Einheit."
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Schülerin fasst den Stoff in einem Schaubild zusammen. Welcher Kontrollprozess?",
+     "optionen": [
+      "Organisation",
+      "Wiederholung",
+      "Kodierung",
+      "Aufmerksamkeit"
+     ],
+     "richtig": 0,
+     "erklaerung": "Ordnen und Gliedern einer Informationsmenge = Organisation."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "label": "Auf den Punkt gebracht",
+     "text": "Das Gedächtnis ist die Fähigkeit, Informationen zu **verarbeiten, zu speichern und abzurufen** (Reproduzieren oder Wiedererkennen). Nach dem **Mehrspeicher-Modell** durchläuft eine Information Ultrakurzzeit-, Kurzzeit- und Langzeitgedächtnis. **Kontrollprozesse** entscheiden, was weitergegeben wird: Aufmerksamkeit, Wiederholung, Kodierung, Organisation und Elaboration."
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Gedächtnis und Erinnerung definieren.\n- Ich kann Reproduzieren und Wiedererkennen unterscheiden.\n- Ich kann die drei Speicher und ihre Merkmale beschreiben.\n- Ich kann die fünf Kontrollprozesse erklären und auf mein Lernen anwenden."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Das Langzeitgedächtnis ist selbst wieder in verschiedene Systeme gegliedert. Im nächsten Kurs lernst du die **Speichersysteme nach Markowitsch** kennen."
+    }
+   ]
+  }
+ ]
+}

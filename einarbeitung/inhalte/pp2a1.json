@@ -1,0 +1,489 @@
+{
+ "titel": "Speichersysteme des Langzeitgedächtnisses nach Markowitsch",
+ "modulart": "selbstlern",
+ "lb": 2,
+ "nr": "13",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Warum kannst du Fahrrad fahren, aber kaum erklären, wie es geht?"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Wissen** definieren und deklaratives von prozeduralem Wissen unterscheiden.\n- Du kannst das **deklarative** und das **nicht deklarative Gedächtnis** definieren und vergleichen.\n- Du kannst die **fünf Speichersysteme** nach Tulving und Markowitsch nennen, einteilen und mit Beispielen belegen.\n- Du kannst erklären, wie die Systeme im Alltag zusammenarbeiten."
+    },
+    {
+     "typ": "situation",
+     "label": "Einstieg: Drei Gedächtnisinhalte",
+     "text": "Du weißt, dass Berlin die Hauptstadt von Deutschland ist. Du erinnerst dich an den Tag, an dem du deinen Führerschein bekommen hast. Und du tippst Nachrichten, ohne auf die Tastatur zu schauen.\n**Überlege:** Sind das drei gleichartige Gedächtnisinhalte?"
+    },
+    {
+     "typ": "frei",
+     "frage": "Was unterscheidet die drei Beispiele? Schreibe zwei bis drei Sätze.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Das Faktenwissen kannst du in Worte fassen, das persönliche Erlebnis erinnerst du als Episode, das Tippen läuft automatisch ab und lässt sich kaum erklären. All das steckt im Langzeitgedächtnis – aber nicht in derselben „Schublade“. Im Kurs lernst du die Speichersysteme kennen."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Ein Speicher – viele Systeme",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Im Mehrspeicher-Modell wirkt das Langzeitgedächtnis wie ein einziger großer Speicher. Die heutige Gedächtnisforschung zeigt jedoch: Es besteht aus **mehreren Speichersystemen**, die für unterschiedliche Inhalte zuständig sind. Man kann es sich weniger wie einen riesigen Kleiderschrank vorstellen, sondern eher wie **mehrere kleine Schränke**, die an verschiedenen Stellen im Zimmer stehen."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: Wissen",
+     "text": "Mit Wissen bezeichnet man die von einem Individuum im Gedächtnis verarbeiteten und gespeicherten Informationen."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "deklaratives (explizites) Wissen",
+       "text": "Faktenwissen; in der Regel bewusst zugänglich und in Worte zu fassen (du kannst erklären, was das Mehrspeicher-Modell ist).",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "prozedurales (implizites) Wissen",
+       "text": "Wissen um Abläufe und Fertigkeiten; nicht unmittelbar bewusst zugänglich (du schaltest beim Autofahren, ohne über Kupplung und Gang nachzudenken).",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Zwei Wissensarten"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Deklaratives oder prozedurales Wissen?",
+     "kategorien": [
+      {
+       "name": "deklarativ",
+       "items": [
+        "Du erklärst, was das Mehrspeicher-Modell ist.",
+        "Du weißt, dass Berlin die Hauptstadt ist."
+       ]
+      },
+      {
+       "name": "prozedural",
+       "items": [
+        "Du schaltest beim Autofahren ohne nachzudenken.",
+        "Du bindest deine Schuhe."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Mit Wissen bezeichnet man die von einem Individuum im {{Gedächtnis}} {{verarbeiteten}} und {{gespeicherten}} Informationen.",
+     "woerter": [
+      "Gedächtnis",
+      "verarbeiteten",
+      "gespeicherten",
+      "vergessenen",
+      "Bewusstsein"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Deklarativ und nicht deklarativ",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Ordnet man die Speichersysteme nach ihren Inhalten, unterscheidet man **zwei große Bereiche**. „Deklarativ“ heißt: Man kann es mit Worten beschreiben. Statt deklarativ und nicht deklarativ sagt man auch **explizites** und **implizites** Gedächtnis."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "deklaratives Gedächtnis",
+       "text": "auch explizites Gedächtnis · Inhalt: bewusste Fakten und Ereignisse · in Worte fassen: ja, gut möglich · Arbeitsweise: schnell und flexibel, aber nicht immer zuverlässig · Systeme: episodisches und semantisches Gedächtnis",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "nicht deklaratives Gedächtnis",
+       "text": "auch implizites oder reflexives Gedächtnis · Inhalt: unbewusste Prozesse (Fertigkeiten, unbewusste Erinnerungen) · in Worte fassen: schwer · Arbeitsweise: relativ langsam und wenig flexibel, dafür sehr zuverlässig · Systeme: Priming und prozedurales Gedächtnis",
+       "farbe": "blau"
+      }
+     ],
+     "beschriftung": "Die beiden Bereiche im Vergleich"
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: deklaratives Gedächtnis",
+     "text": "Das deklarative Gedächtnis ist der bewusste Speicher für Fakten und Ereignisse."
+    },
+    {
+     "typ": "merke",
+     "label": "Definition: nicht deklaratives Gedächtnis",
+     "text": "Das nicht deklarative (reflexive) Gedächtnis ist der Speicher für unbewusste Prozesse."
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definitionen.",
+     "text": "Das deklarative Gedächtnis ist der {{bewusste}} Speicher für {{Fakten}} und {{Ereignisse}}. Das nicht deklarative Gedächtnis ist der Speicher für {{unbewusste}} Prozesse.",
+     "woerter": [
+      "bewusste",
+      "Fakten",
+      "Ereignisse",
+      "unbewusste",
+      "schnelle",
+      "Gefühle"
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage über das nicht deklarative Gedächtnis stimmt?",
+     "optionen": [
+      "Es ist schnell und flexibel, aber nicht immer zuverlässig.",
+      "Es speichert bewusste Fakten und Ereignisse.",
+      "Es arbeitet relativ langsam und wenig flexibel, dafür sehr zuverlässig.",
+      "Es heißt auch explizites Gedächtnis."
+     ],
+     "richtig": 2,
+     "erklaerung": "Das ist die Gegenüberstellung: deklarativ = schnell, flexibel, nicht immer zuverlässig; nicht deklarativ = langsam, wenig flexibel, sehr zuverlässig."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Die fünf Speichersysteme",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Die Gedächtnisforscher **Endel Tulving und Hans J. Markowitsch** unterscheiden fünf Speichersysteme. Sie sind **hierarchisch** angeordnet: Die unteren Systeme sind in der Entwicklung früh entstanden, die oberen bauen auf ihnen auf. Die Übersicht beginnt mit der obersten Ebene."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "episodisches (autobiografisches) Gedächtnis",
+       "text": "alle persönlichen Erlebnisse und Erfahrungen; emotionale Erlebnisse bleiben am nachhaltigsten (Abschlussfahrt, Streit mit der besten Freundin, erster Tag im Praktikum)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "semantisches Gedächtnis (Wissenssystem)",
+       "text": "das gesamte Faktenwissen eines Menschen (1 Kilometer hat 1 000 Meter)",
+       "farbe": "blau"
+      },
+      {
+       "label": "perzeptuelles Gedächtnis",
+       "text": "Wiedererkennen von bereits Bekanntem – man merkt: „Das kenne ich“ (nach zwei Sekunden Intro erkennst du einen Song)",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Priming",
+       "text": "gespeicherte Sinneswahrnehmungen, die unbewusste Erinnerungen und Gefühle auslösen (Sonnencreme-Geruch versetzt dich in Urlaubsstimmung; quietschende Reifen lösen Unruhe aus)",
+       "farbe": "gelb"
+      },
+      {
+       "label": "prozedurales Gedächtnis",
+       "text": "alle Bewegungs- und Handlungsabläufe, die ein Mensch erlernt hat (Fahrrad fahren, Schuhe binden, Zehn-Finger-Schreiben – auch nach Jahren ohne Übung)",
+       "farbe": "rot"
+      }
+     ],
+     "beschriftung": "Die fünf Speichersysteme (oberste Ebene zuerst)"
+    },
+    {
+     "typ": "merke",
+     "label": "Einteilung",
+     "text": "Dem **deklarativen** Gedächtnis werden das episodische und das semantische Gedächtnis zugeordnet, dem **nicht deklarativen** das Priming und das prozedurale Gedächtnis. Das **perzeptuelle** Gedächtnis steht dazwischen."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ordne die Systeme dem passenden Bereich zu.",
+     "kategorien": [
+      {
+       "name": "deklarativ",
+       "items": [
+        "episodisches Gedächtnis",
+        "semantisches Gedächtnis"
+       ]
+      },
+      {
+       "name": "nicht deklarativ",
+       "items": [
+        "Priming",
+        "prozedurales Gedächtnis"
+       ]
+      },
+      {
+       "name": "dazwischen",
+       "items": [
+        "perzeptuelles Gedächtnis"
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "Zwei Besonderheiten sind wichtig: Das **episodische Gedächtnis** ist stark von Gefühlen beeinflusst und deshalb störanfällig. Erinnerungen sind keine Videoaufnahmen, sondern werden bei jedem Abruf **neu zusammengesetzt** – so entstehen auch falsche Erinnerungen, von denen man fest überzeugt ist. Beim **Priming** spielen vor allem Gerüche eine große Rolle: Sie lösen besonders schnell und stark Erinnerungen aus."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welches Speichersystem ist gemeint?",
+     "paare": [
+      [
+       "Du weißt, dass 1 Kilometer 1 000 Meter hat.",
+       "semantisches Gedächtnis"
+      ],
+      [
+       "Du denkst an die Abschlussfahrt zurück.",
+       "episodisches Gedächtnis"
+      ],
+      [
+       "Ein Gesicht im Bus kommt dir bekannt vor.",
+       "perzeptuelles Gedächtnis"
+      ],
+      [
+       "Der Geruch von Sonnencreme versetzt dich in Urlaubsstimmung.",
+       "Priming"
+      ],
+      [
+       "Du kannst nach Jahren noch Fahrrad fahren.",
+       "prozedurales Gedächtnis"
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum sind Erinnerungen im episodischen Gedächtnis störanfällig?",
+     "optionen": [
+      "Weil sie nur in Worten gespeichert sind",
+      "Weil sie stark von Gefühlen beeinflusst und bei jedem Abruf neu zusammengesetzt werden",
+      "Weil sie nur im Kurzzeitgedächtnis liegen",
+      "Weil sie unbewusst ablaufen"
+     ],
+     "richtig": 1,
+     "erklaerung": "Erinnerungen sind keine Videoaufnahmen – so können auch falsche Erinnerungen entstehen."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Die Systeme arbeiten zusammen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Im Alltag arbeiten die Systeme fast immer **gleichzeitig**. Beispiel Fahrstunde:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "semantisch",
+       "text": "Faktenwissen – du weißt: rechts vor links.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "prozedural",
+       "text": "Bewegungsablauf – kuppeln, schalten, blinken laufen mit der Zeit automatisch.",
+       "farbe": "blau"
+      },
+      {
+       "label": "episodisch",
+       "text": "persönliches Erlebnis – du denkst an die Beinahe-Vollbremsung von letzter Woche.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Priming",
+       "text": "unbewusste Reaktion – ein Martinshorn, und dein Puls geht sofort hoch.",
+       "farbe": "gelb"
+      },
+      {
+       "label": "perzeptuell",
+       "text": "Wiedererkennen – die Kreuzung kennst du schon von der letzten Stunde.",
+       "farbe": "rot"
+      }
+     ],
+     "beschriftung": "Alle Systeme in einer Situation"
+    },
+    {
+     "typ": "text",
+     "text": "Dass es wirklich **getrennte Systeme** sind, zeigt sich bei Menschen mit Gedächtnisstörungen, etwa nach einer Hirnverletzung: Manche wissen nicht mehr, was sie gestern erlebt haben (episodisch), können aber weiterhin Auto fahren oder Klavier spielen (prozedural). Ein System kann also ausfallen, während andere funktionieren."
+    },
+    {
+     "typ": "mc",
+     "frage": "Frau G. (88) mit Demenz erkennt ihre Tochter nicht mehr, deckt aber den Tisch fehlerfrei und flink. Was zeigt das?",
+     "optionen": [
+      "Das Langzeitgedächtnis besteht aus getrennten Systemen, von denen eines ausfallen kann, während ein anderes funktioniert.",
+      "Das Kurzzeitgedächtnis ist intakt.",
+      "Alle Gedächtnissysteme sind gleichzeitig gestört.",
+      "Das Ultrakurzzeitgedächtnis arbeitet zu langsam."
+     ],
+     "richtig": 0,
+     "erklaerung": "Prozedurales Wissen (Tisch decken) bleibt, während das episodische Erinnern an die Tochter ausfällt."
+    },
+    {
+     "typ": "merke",
+     "label": "Für die Praxis",
+     "text": "In der Kita lernen Kinder viel über das **prozedurale** Gedächtnis: Händewaschen oder Jacke anziehen klappt durch Vormachen und häufiges Üben, nicht durch lange Erklärungen. Positive gemeinsame Erlebnisse wie Feste bleiben im **episodischen** Gedächtnis. Weil dieses störanfällig ist, sollten Fachkräfte Kinder nach Erlebnissen **offen** fragen („Was ist passiert?“) statt mit Suggestivfragen („Hat er dich geschubst?“) – sonst können sich Erinnerungen verändern."
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Systeme erkennen",
+   "bloecke": [
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne dem Beispiel das Speichersystem zu.",
+     "paare": [
+      [
+       "Frau H. (84, Demenz) kann ihre Bluse nicht mehr allein aussuchen, knöpft sie aber flink zu.",
+       "prozedurales Gedächtnis"
+      ],
+      [
+       "Der Duft von frisch gebackenem Kuchen löst bei Herrn K. plötzlich ein warmes Gefühl aus, ohne dass er weiß, warum.",
+       "Priming"
+      ],
+      [
+       "Eine Praktikantin erinnert sich an ihren ersten Tag im Praktikum.",
+       "episodisches Gedächtnis"
+      ],
+      [
+       "Du weißt, dass das Arbeitsgedächtnis etwa sieben Elemente fasst.",
+       "semantisches Gedächtnis"
+      ]
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Erkläre in einem Beispiel aus der Kita, warum man Kindern das Händewaschen eher vormacht als lange erklärt, und nenne das beteiligte Speichersystem.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Händewaschen ist ein Handlungsablauf – er wird im **prozeduralen Gedächtnis** gespeichert. Dieses lernt durch Vormachen und häufiges Üben; Handlungsabläufe lassen sich nur schwer in Worte fassen und sind nicht unmittelbar bewusst zugänglich."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Definition passt zu „deklaratives Gedächtnis“?",
+     "optionen": [
+      "Der Speicher für unbewusste Prozesse.",
+      "Der bewusste Speicher für Fakten und Ereignisse.",
+      "Die Ordnung und Gliederung einer Informationsmenge.",
+      "Das Wiedererkennen von bereits Bekanntem."
+     ],
+     "richtig": 1,
+     "erklaerung": "Das nicht deklarative Gedächtnis ist der Speicher für unbewusste Prozesse."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne dem System den Inhalt zu.",
+     "paare": [
+      [
+       "episodisches Gedächtnis",
+       "alle persönlichen Erlebnisse und Erfahrungen"
+      ],
+      [
+       "semantisches Gedächtnis",
+       "das gesamte Faktenwissen eines Menschen"
+      ],
+      [
+       "prozedurales Gedächtnis",
+       "alle erlernten Bewegungs- und Handlungsabläufe"
+      ],
+      [
+       "Priming",
+       "gespeicherte Sinneswahrnehmungen, die unbewusst Erinnerungen und Gefühle auslösen"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Das perzeptuelle Gedächtnis gehört eindeutig zum deklarativen Gedächtnis.",
+       "richtig": false,
+       "erklaerung": "Es steht dazwischen."
+      },
+      {
+       "text": "Gerüche lösen beim Priming besonders schnell und stark Erinnerungen aus.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Das nicht deklarative Gedächtnis heißt auch implizites oder reflexives Gedächtnis.",
+       "richtig": true,
+       "erklaerung": ""
+      },
+      {
+       "text": "Die Speichersysteme sind nach Tulving und Markowitsch hierarchisch angeordnet.",
+       "richtig": true,
+       "erklaerung": ""
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Ein Pfleger weiß, dass vor jedem Patientenkontakt die Hände desinfiziert werden müssen. Welches System?",
+     "optionen": [
+      "semantisches Gedächtnis",
+      "episodisches Gedächtnis",
+      "prozedurales Gedächtnis",
+      "Priming"
+     ],
+     "richtig": 0,
+     "erklaerung": "Faktenwissen = semantisches Gedächtnis."
+    },
+    {
+     "typ": "mc",
+     "frage": "Quietschende Reifen – und dein Puls rast, ohne dass du bewusst an den Unfall denkst. Welches System?",
+     "optionen": [
+      "Priming",
+      "perzeptuelles Gedächtnis",
+      "episodisches Gedächtnis",
+      "semantisches Gedächtnis"
+     ],
+     "richtig": 0,
+     "erklaerung": "Eine Sinneswahrnehmung löst unbewusst Erinnerung und Gefühl aus: Priming."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "label": "Auf den Punkt gebracht",
+     "text": "Das Langzeitgedächtnis besteht aus mehreren, **hierarchisch** angeordneten Speichersystemen. Zum **deklarativen** (expliziten) Gedächtnis gehören das **episodische** und das **semantische** Gedächtnis, zum **nicht deklarativen** (impliziten) Gedächtnis das **Priming** und das **prozedurale** Gedächtnis. Das **perzeptuelle** Gedächtnis liegt dazwischen. Im Alltag arbeiten alle Systeme zusammen."
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Wissen, deklaratives und nicht deklaratives Gedächtnis definieren.\n- Ich kann die fünf Speichersysteme nennen und einteilen.\n- Ich kann Beispiele den Speichersystemen zuordnen.\n- Ich kann erklären, wie die Systeme im Alltag zusammenarbeiten."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Wenn du weißt, wie das Gedächtnis arbeitet, kannst du dein Lernen gezielt steuern. Im nächsten Kurs lernst du **Strategien zum Wissenserwerb** kennen."
+    }
+   ]
+  }
+ ]
+}
