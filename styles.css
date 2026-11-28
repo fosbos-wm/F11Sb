@@ -429,3 +429,12 @@ details.lxw-lb .lxw-chip:has(input:checked) span{color:#fff}
 .lsx-sek .lsn-h{display:none}.lsx-sek .lsn-lbd{border-left:6px solid var(--c,#3A8FD4)}
 
 .lsx-amp{margin-top:22px;padding-top:12px;border-top:1px solid #cfe2f3}
+
+/* Fuer die Schulaufgabe lernen */
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pr-chip{border:1px solid #dbe6ef;border-left:5px solid var(--c);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;color:#17324b;cursor:pointer}
+.pr-chip.an{background:color-mix(in srgb,var(--c) 12%,#fff);box-shadow:0 0 0 2px var(--c)}
+.pr-liste{display:flex;flex-direction:column;gap:8px}
+.pr-z{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #dbe6ef;border-radius:12px;padding:10px 12px}
+.pr-t{display:flex;gap:10px;align-items:center;min-width:0;flex:1 1 280px}.pr-t b{display:block;font-size:15px;color:#17324b}.pr-t small{color:#4f677b;font-size:13px}
+.pr-b{display:flex;gap:8px;flex-wrap:wrap}.pr-hint{color:#4f677b;font-size:13px;margin:10px 2px}
