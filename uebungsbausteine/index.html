@@ -4,7 +4,7 @@
 <body>
 <div class="wrap">
  <div class="top"><div class="brand"><span class="led on"></span><div>Vertiefungs- / Übungsbausteine<small>Interaktive Übungen zum Lernbereich</small></div></div></div>
- <div class="row" style="margin-bottom:14px"><label>Team (für die Rangliste)<select id="team"></select></label><span class="muted small">Tippe auf eine Übung, sie startet sofort.</span></div>
+ <div class="row" style="margin-bottom:14px"><span class="muted small">Tippe auf eine Übung, sie startet sofort.</span></div>
  <div class="grid" id="grid" aria-live="polite"></div>
  <p class="muted small" style="margin-top:20px">Keine Anmeldung, keine Namen, keine Daten an einen Server.</p>
 </div>
@@ -24,13 +24,10 @@ function finde(n,key,pf=[]){if(n.key===key)return {n,pf};for(const c of n.childr
 const uebungen=n=>n+" "+(n===1?"Übung":"Übungen");
 
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
-$("team").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">Team ${i+1}</option>`).join("");
-let t=+ls.get("ts-team")||+q.get("t")||1;$("team").value=Math.min(30,Math.max(1,t));
-$("team").addEventListener("change",()=>{ls.set("ts-team",$("team").value);draw()});
 let kat=[];
 const sel=(q.get("auswahl")||"").split(",").map(cleanId).filter(Boolean);
 function link(s){
-  const u=new URLSearchParams({s:s.id,t:$("team").value});
+  const u=new URLSearchParams({s:s.id});
   (s.parameter||[]).forEach(p=>{const v=q.get(p.name);if(v&&/^[A-Za-z0-9]{1,6}$/.test(v))u.set(p.name,v)});
   if(sel.length)u.set("auswahl",sel.join(","));
   return "station.html?"+u;
