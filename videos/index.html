@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaktives Lernvideo</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div class="page">
+ <div class="frame" id="frame"><div class="stage" id="stage"></div>
+  <div class="startov" id="startov"><div class="st1" id="st1">Lernvideo</div><div class="st2" id="st2">Wird geladen …</div><div class="st3" id="st3"></div><button class="startbtn" id="startbtn">▶ Video starten</button></div></div>
+ <div class="ctrl">
+  <div class="prog" id="prog"></div>
+  <div class="btns">
+   <button class="cb2" id="bPrev" title="Zurück (←)">⏮ Zurück</button>
+   <button class="cb2 main" id="bPlay" title="Wiedergabe/Pause (Leertaste)">⏸ Pause</button>
+   <button class="cb2" id="bNext" title="Weiter (→)">Weiter ⏭</button>
+   <span class="sp"><select class="sel2" id="chapsel" title="Kapitel wählen"></select>
+   <select class="sel2" id="speed" title="Tempo"><option value="1.5">Tempo: langsam</option><option value="1" selected>Tempo: normal</option><option value="0.7">Tempo: schnell</option></select></span>
+  </div>
+  <div class="tip">Leertaste: Pause · Pfeiltasten: zurück/weiter · Bei den gelben Abschnitten hält das Video an und stellt eine Aufgabe.</div>
+ </div>
+</div>
+<script src="player.js"></script>
+<script>
+(function(){
+  var id=(new URLSearchParams(location.search).get("id")||"").replace(/[^a-z0-9_-]/gi,"");
+  if(!id){document.getElementById("st2").textContent="Kein Video gewählt.";return}
+  var s=document.createElement("script");
+  s.src="data/"+id+".js";
+  s.onload=function(){window.VideoPlayer.init(window.VIDEO)};
+  s.onerror=function(){document.getElementById("st2").textContent="Dieses Video wurde nicht gefunden.";document.getElementById("startbtn").style.display="none"};
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

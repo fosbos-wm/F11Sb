@@ -1216,6 +1216,231 @@
    "url": "lb4-kprim/kprim_lb4-5_medien.html",
    "ord": 300,
    "bib": true
+  },
+  {
+   "id": "vid-pp01",
+   "wocheId": "pp01",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Gegenstand der Psychologie: Erleben und Verhalten",
+   "hinweis": "ca. 9 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp01",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp02",
+   "wocheId": "pp02",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Wissenschaftliche und alltagspsychologische Aussagen",
+   "hinweis": "ca. 7 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp02",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp03",
+   "wocheId": "pp03",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Das Experiment als wissenschaftliche Methode",
+   "hinweis": "ca. 9 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp03",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp04a",
+   "wocheId": "pp04",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Erziehung als soziale Beziehung",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp04a",
+   "ord": 11
+  },
+  {
+   "id": "vid-pp04b",
+   "wocheId": "pp04",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Erziehung als Austausch von Informationen",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp04b",
+   "ord": 12
+  },
+  {
+   "id": "vid-pp04c",
+   "wocheId": "pp04",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Erziehung als beabsichtigte Lernhilfe",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp04c",
+   "ord": 13
+  },
+  {
+   "id": "vid-pp04d",
+   "wocheId": "pp04",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Erziehung als soziales Handeln",
+   "hinweis": "ca. 7 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp04d",
+   "ord": 14
+  },
+  {
+   "id": "vid-pp05",
+   "wocheId": "pp05",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Erziehungsstile nach Baumrind",
+   "hinweis": "ca. 9 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp05",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp06",
+   "wocheId": "pp06",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Pädagogische Mündigkeit nach Roth",
+   "hinweis": "ca. 10 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp06",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp07",
+   "wocheId": "pp07",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Bildungs- und Erziehungsbereiche des BayBEP",
+   "hinweis": "ca. 18 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp07",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp09",
+   "wocheId": "pp09",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Wahrnehmung: Begriff, Prozess und Einflussfaktoren",
+   "hinweis": "ca. 10 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp09",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp10",
+   "wocheId": "pp10",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Emotion: Begriff, Komponenten und Emotionsregulation",
+   "hinweis": "ca. 7 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp10",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp11",
+   "wocheId": "pp11",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Motivation und Attributionstheorie nach Weiner",
+   "hinweis": "ca. 11 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp11",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp12",
+   "wocheId": "pp12",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Strategien zum Wissenserwerb",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp12",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp13",
+   "wocheId": "pp13",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Klassisches Konditionieren nach Pawlow",
+   "hinweis": "ca. 12 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp13",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp14",
+   "wocheId": "pp14",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Operantes Konditionieren nach Thorndike und Skinner",
+   "hinweis": "ca. 12 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp14",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp15",
+   "wocheId": "pp15",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Sozial-kognitive Theorie nach Bandura",
+   "hinweis": "ca. 11 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp15",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp16",
+   "wocheId": "pp16",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Medien als Einflussfaktor für Lernprozesse",
+   "hinweis": "ca. 8 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp16",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp1a1",
+   "wocheId": "pp1a1",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Gegenstand der Pädagogik: Erziehungspraxis, Erziehungswissenschaft und die fünf Gegenstandsbereiche",
+   "hinweis": "ca. 9 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp1a1",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp1a2",
+   "wocheId": "pp1a2",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Ziele und Handlungen der Erziehung",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp1a2",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp1a3",
+   "wocheId": "pp1a3",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Beziehung zwischen Erziehenden und Zu-Erziehenden",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp1a3",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp1a4",
+   "wocheId": "pp1a4",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Einrichtungen der Erziehung",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp1a4",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp2a1",
+   "wocheId": "pp2a1",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Speichersysteme des Langzeitgedächtnisses nach Markowitsch",
+   "hinweis": "ca. 6 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp2a1",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp2p2",
+   "wocheId": "pp2p2",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Gedächtnis: Mehrspeicher-Modell und Kontrollprozesse",
+   "hinweis": "ca. 10 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp2p2",
+   "ord": 10
+  },
+  {
+   "id": "vid-pp4p1",
+   "wocheId": "pp4p1",
+   "kategorie": "video",
+   "titel": "Interaktives Lernvideo: Merkmale des Begriffs Lernen",
+   "hinweis": "ca. 10 Min. + Aufgaben",
+   "url": "videos/index.html?id=pp4p1",
+   "ord": 10
   }
  ]
 }

@@ -31,3 +31,13 @@ LB 1: pp01 Gegenstand der Psychologie · pp02 Wissenschaftliche und alltagspsych
 LB 2: pp09 Wahrnehmung · pp2p2 Gedächtnis · pp2a1 Speichersysteme des Langzeitgedächtnisses · pp12 Strategien zum Wissenserwerb · pp10 Emotion · pp11 Motivation und Attributionstheorie
 LB 3: pp04 Merkmale von Erziehung · pp05 Erziehungsstile nach Baumrind · pp06 Mündigkeit nach Roth · pp07 Bildungs- und Erziehungsbereiche des BayBEP
 LB 4: pp4p1 Merkmale des Begriffs Lernen · pp13 Klassisches Konditionieren · pp14 Operantes Konditionieren · pp15 Sozial-kognitive Theorie nach Bandura · pp16 Medien als Einflussfaktor für Lernprozesse
+
+
+## Interaktive Lernvideos (Kategorie „Sehen“)
+
+Für alle Themen der Lernbereiche 1 bis 4 gibt es ein interaktives Lernvideo (stumm, mit Pausen und Aufgaben). Sie erscheinen im Thema unter „Zum Sehen“.
+
+- Ordner `videos/`: `index.html` (Abspieler), `player.js`, `player.css`, `fonts/` (Schrift) und `data/<Thema>.js` (ein Video pro Thema).
+- Eintrag in `material.json`: `"kategorie": "video"`, `"url": "videos/index.html?id=<Thema>"`.
+- Neues Video: Datei `videos/data/<id>.js` anlegen und einen Eintrag in `material.json` ergänzen. Ohne Eintrag erscheint nichts in der App.
+- Lernstand: Am Ende meldet das Video „richtig im ersten Versuch von Aufgaben gesamt“ an die App (nur wenn alle Aufgaben bearbeitet sind, einmal pro Durchgang, nicht bei Lehrkräften). Die App speichert es wie eine Übung in `ubErgebnisse` (Stations-ID `vid-<Thema>`). Es erscheint in der Ampel, der Heatmap und in der Tabelle „Übungen zu diesem Thema“ der Lernstands-Ansicht. Voraussetzung: das Video steht als Material-Eintrag im Thema.
