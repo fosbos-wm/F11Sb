@@ -481,3 +481,4 @@ details.lxw-lb .lxw-chip:has(input:checked) span{color:#fff}
 .lxg-sel{font-size:14px;color:#17324b;min-height:20px}
 
 .zs-tab{display:grid;gap:6px;max-height:55vh;overflow:auto}.zs-z{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center}.zs-z span{font-weight:700;color:#17324b}.zs-z input{width:100%;box-sizing:border-box;border:1px solid #d6e2ea;border-radius:8px;padding:8px 10px;font:inherit}
+.zs-u{border-left:5px solid #d92c34;padding-left:6px}.zs-a{border-left:5px solid #f1b928;padding-left:6px}
