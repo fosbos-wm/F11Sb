@@ -1,0 +1,444 @@
+{
+ "titel": "Einrichtungen der Erziehung",
+ "modulart": "selbstlern",
+ "lb": 1,
+ "nr": "2",
+ "einleitung": "Geschätzte Dauer: 30 Minuten.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Dein Auftrag",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "In welchen Einrichtungen wachsen junge Menschen auf, und was macht jede davon besonders?"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Einrichtungen der Erziehung** (z. B. Familie, Krippe, Kindergarten, Hort, Schule, Jugendarbeit, Heim) benennen und nach Zielgruppe ordnen.\n- Du kannst **Aufgaben und Ziele** einer Einrichtung beschreiben, z. B. deiner Praktikumseinrichtung.\n- Du kannst **familienergänzende** und **familienersetzende** Einrichtungen unterscheiden."
+    },
+    {
+     "typ": "situation",
+     "text": "Du startest dein Praktikum im Kindergarten. Eine Freundin fragt: „Ist das nicht einfach so etwas wie Schule für Kleine?“ Dein Bruder (15) geht ins Jugendzentrum und sagt: „Das hat mit Schule gar nichts zu tun.“ Du merkst: Einrichtungen sind nicht alle gleich.",
+     "label": "Lernsituation"
+    },
+    {
+     "typ": "frei",
+     "frage": "Wodurch unterscheiden sich Kindergarten, Schule und Jugendzentrum deiner Meinung nach? Schreibe zwei bis drei Sätze.",
+     "hinweis": "Notiere zuerst deine eigene Idee. Du darfst falsch liegen.",
+     "muster": "Im Kindergarten stehen Spielen und frühe Entwicklung im Mittelpunkt. Die Schule hat die Aufgabe, Bildung zu vermitteln, und besuchen muss man sie. Im Jugendzentrum geht es um Freizeit und Mitbestimmung, und man kommt freiwillig."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Erziehung findet in Einrichtungen statt",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Erziehung passiert in bestimmten Einrichtungen und nicht nur in der Familie. Dazu gehören zum Beispiel Kindertagesstätten, Schulen, Wohngruppen oder Heime, Jugendzentren, Sportvereine und Angebote der Erwachsenenbildung."
+    },
+    {
+     "typ": "merke",
+     "text": "**Einrichtungen der Erziehung** sind Orte und Organisationen, in denen Erziehung (und Bildung) stattfindet, zum Beispiel Kita, Schule, Wohngruppe, Jugendzentrum, Sportverein oder Erwachsenenbildung.",
+     "label": "Merke"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welcher Einrichtung ordnest du den Schwerpunkt zu?",
+     "paare": [
+      [
+       "Kindertagesstätte",
+       "frühe Entwicklung steht im Mittelpunkt"
+      ],
+      [
+       "Schule",
+       "verbindet Bildung mit Erziehung"
+      ],
+      [
+       "Jugendzentrum",
+       "schafft Räume für Mitbestimmung und Freizeit"
+      ],
+      [
+       "Wohngruppe oder Heim",
+       "Kinder und Jugendliche leben dort"
+      ],
+      [
+       "Sportverein",
+       "Bewegung und Gemeinschaft in der Freizeit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Warum nicht alles in der Familie geschieht",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Die **Familie** gilt als **erste und grundlegende Erziehungsinstanz**: Hier lernen Kinder zuerst Sprache, Regeln und Zusammenleben. Trotzdem kann die Familie nicht alles allein leisten."
+    },
+    {
+     "typ": "text",
+     "text": "Ein Grund ist die veränderte Gesellschaft: Oft sind beide Eltern berufstätig, oder ein Kind wächst bei einem Elternteil auf. Nach dem Erziehungswissenschaftler **Klaus Mollenhauer** kann die Familie, vor allem in der Stadt, Kindern oft nicht mehr genug freien, sicheren Spielraum, Gleichaltrige und vielfältige Spiel- und Sozialerfahrungen bieten. Einrichtungen **ergänzen** hier die Familie oder **übernehmen** Aufgaben, wenn eine Familie sie nicht erfüllen kann."
+    },
+    {
+     "typ": "merke",
+     "text": "Einrichtungen der Erziehung haben einen **eigenen Bildungs- und Erziehungsauftrag**. Sie sind keine bloße „Aufbewahrung“. Das gilt auch für Kindertageseinrichtungen.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Prüfe die Aussagen:",
+     "aussagen": [
+      {
+       "text": "Die Familie gilt als erste und grundlegende Erziehungsinstanz.",
+       "richtig": true,
+       "erklaerung": "Hier beginnen Sprache, Regeln und Zusammenleben."
+      },
+      {
+       "text": "Weil es Kitas gibt, spielt die Familie für die Erziehung keine Rolle mehr.",
+       "richtig": false,
+       "erklaerung": "Die Familie bleibt grundlegend. Die Kita ergänzt sie."
+      },
+      {
+       "text": "Kindertageseinrichtungen haben einen eigenen Bildungs- und Erziehungsauftrag.",
+       "richtig": true,
+       "erklaerung": "Sie sind mehr als bloße Betreuung."
+      },
+      {
+       "text": "Einrichtungen der Erziehung gibt es nur für kleine Kinder.",
+       "richtig": false,
+       "erklaerung": "Es gibt sie auch für Jugendliche, Menschen mit Behinderung und Erwachsene."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Aufgaben, Regeln und Zielgruppen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Jede Einrichtung hat eigene Aufgaben, Regeln und Zielgruppen. In der Kita steht frühe Entwicklung im Mittelpunkt, die Schule verbindet Bildung mit Erziehung, und die Jugendarbeit schafft Räume für Mitbestimmung und Freizeit."
+    },
+    {
+     "typ": "text",
+     "text": "So ordnest du eine Einrichtung mit **drei Fragen** ein:"
+    },
+    {
+     "typ": "text",
+     "text": "- **Wer?** Welche **Zielgruppe** (Alter, Lebenssituation) besucht die Einrichtung?\n- **Was?** Welche **Aufgaben und Ziele** hat sie (z. B. Betreuung, Bildung, Freizeit, Wohnen)?\n- **Wie?** Welche **Regeln** gelten, z. B. **freiwillig** oder **Pflicht**?"
+    },
+    {
+     "typ": "text",
+     "text": "Beispiel: Ein **Kindergarten** ist für Kinder etwa von drei bis sechs Jahren, ergänzt die Erziehung der Familie, und der Besuch ist freiwillig. Die **Schule** hat die Schulpflicht und verbindet Bildung mit Erziehung. Ein **Jugendzentrum** richtet sich an Jugendliche und lebt von Freiwilligkeit und Mitbestimmung."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Freiwillig oder Pflicht?",
+     "kategorien": [
+      {
+       "name": "freiwilliger Besuch",
+       "items": [
+        "Kindergarten",
+        "Jugendzentrum",
+        "Sportverein"
+       ]
+      },
+      {
+       "name": "Pflicht",
+       "items": [
+        "allgemeine Schulpflicht"
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Einrichtung hat vor allem die Aufgabe, Räume für Mitbestimmung und Freizeit zu schaffen?",
+     "optionen": [
+      "Das Heim",
+      "Die Krippe",
+      "Die Jugendarbeit (z. B. Jugendzentrum)",
+      "Die Schule"
+     ],
+     "richtig": 2,
+     "erklaerung": "Die Jugendarbeit schafft Räume für Mitbestimmung und Freizeit."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Familienergänzend oder familienersetzend?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Einrichtungen stehen in unterschiedlichem Verhältnis zur Familie:"
+    },
+    {
+     "typ": "text",
+     "text": "- **Familienergänzend:** Die Einrichtung ersetzt die Familie nicht, sondern **ergänzt und unterstützt** die Erziehung zu Hause. Das Kind lebt weiter in der Familie. Beispiele: Krippe, Kindergarten, Hort.\n- **Familienersetzend:** Die Einrichtung **übernimmt** die Erziehung und das Wohnen, weil das Kind nicht (dauerhaft) in der Familie leben kann. Beispiele: Heim oder Wohngruppe der Kinder- und Jugendhilfe."
+    },
+    {
+     "typ": "merke",
+     "text": "Entscheidend ist, **wo das Kind lebt und wer den Alltag trägt**: Kommt das Kind abends nach Hause, ist die Einrichtung familienergänzend. Lebt es dauerhaft dort, ist sie familienersetzend.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "text",
+     "text": "**Denkfalle:** Ein Heim ist **nicht** familienergänzend. Die Kinder gehen abends nicht nach Hause, sondern wohnen dort dauerhaft. Anders als im Heim übernachten Kinder in der Kita nicht dauerhaft."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ergänzend oder ersetzend?",
+     "kategorien": [
+      {
+       "name": "familienergänzend",
+       "items": [
+        "Krippe",
+        "Kindergarten",
+        "Hort"
+       ]
+      },
+      {
+       "name": "familienersetzend",
+       "items": [
+        "Heim der Kinder- und Jugendhilfe",
+        "Wohngruppe"
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Prüfe die Aussagen:",
+     "aussagen": [
+      {
+       "text": "Ein Kindergarten ersetzt die Familie nicht, sondern ergänzt und unterstützt die Erziehung zu Hause.",
+       "richtig": true,
+       "erklaerung": "Deshalb nennt man ihn familienergänzend."
+      },
+      {
+       "text": "Ein Heim der Kinder- und Jugendhilfe ist familienergänzend, weil die Kinder abends immer nach Hause gehen.",
+       "richtig": false,
+       "erklaerung": "Im Heim wohnen die Kinder dauerhaft. Es ist familienersetzend."
+      },
+      {
+       "text": "Familienersetzende Einrichtungen übernehmen auch das Wohnen und den Alltag.",
+       "richtig": true,
+       "erklaerung": "Das unterscheidet sie von Kita und Hort."
+      },
+      {
+       "text": "Die Schule hat ausschließlich einen Bildungs- und keinen Erziehungsauftrag.",
+       "richtig": false,
+       "erklaerung": "Die Schule verbindet Bildung mit Erziehung."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Wirkung und Zusammenarbeit der Einrichtungen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Die Pädagogik untersucht, wie diese Einrichtungen auf Kinder, Schülerinnen und Schüler, Jugendliche, Menschen mit Behinderung oder Erwachsene einwirken und wie sie gut zusammenarbeiten können."
+    },
+    {
+     "typ": "text",
+     "text": "**Zusammenarbeit** kann zum Beispiel so aussehen: Kindergarten und Grundschule sprechen sich beim **Übergang** ab, damit der Schulstart gelingt. Eine Schule und ein Jugendzentrum bieten gemeinsam Nachmittagsangebote an. Einrichtungen und Eltern tauschen sich über Entwicklung und Erziehungsziele aus."
+    },
+    {
+     "typ": "merke",
+     "text": "Einrichtungen wirken **nebeneinander und miteinander**. Gute Erziehung gelingt besser, wenn sie sich abstimmen, statt gegeneinander zu arbeiten.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum ist es sinnvoll, dass Kindergarten und Grundschule beim Übergang zusammenarbeiten?",
+     "optionen": [
+      "Damit die Eltern nichts mehr tun müssen",
+      "Damit alle Kinder gleich lernen",
+      "Damit der Wechsel für das Kind gut gelingt und Erziehung abgestimmt wirkt",
+      "Damit der Kindergarten zur Schule wird"
+     ],
+     "richtig": 2,
+     "erklaerung": "Abgestimmte Zusammenarbeit erleichtert den Übergang und stützt die Entwicklung."
+    }
+   ]
+  },
+  {
+   "kicker": "Transfer",
+   "titel": "Fall und Praktikumseinrichtung",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "text": "Drei junge Menschen suchen eine passende Einrichtung: **Nele (4)** soll tagsüber betreut werden, weil beide Eltern arbeiten. **Tim (15)** möchte am Nachmittag Leute treffen und etwas mitgestalten. **Aylin (9)** kann wegen schwerer Probleme in der Familie dort nicht mehr leben.",
+     "label": "Fall"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welche Einrichtung passt am besten?",
+     "paare": [
+      [
+       "Nele (4)",
+       "Kindergarten (familienergänzend)"
+      ],
+      [
+       "Tim (15)",
+       "Jugendzentrum (Freizeit und Mitbestimmung)"
+      ],
+      [
+       "Aylin (9)",
+       "Wohngruppe oder Heim (familienersetzend)"
+      ]
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Stelle deine **Praktikumseinrichtung** als Einrichtung der Erziehung vor: Zielgruppe, Aufgaben, Ziele, familienergänzend oder familienersetzend. Grenze sie von einer weiteren Einrichtung ab.",
+     "hinweis": "Nutze die drei Fragen: Wer? Was? Wie?",
+     "muster": "Mein Praktikum ist in einer Kita. Zielgruppe sind Kinder von etwa drei bis sechs Jahren. Aufgabe ist Betreuung, Bildung und Erziehung, z. B. durch Spielen und Projekte. Die Kita ist familienergänzend, weil die Kinder abends nach Hause gehen, und der Besuch ist freiwillig. Von der Schule unterscheidet sie sich dadurch, dass es keine Schulpflicht gibt und das Spielen im Mittelpunkt steht."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage über Einrichtungen der Erziehung stimmt?",
+     "optionen": [
+      "Einrichtungen der Erziehung gibt es nur für Schulkinder.",
+      "Erziehung findet ausschließlich in der Familie statt.",
+      "Jede Einrichtung hat dieselben Aufgaben.",
+      "Erziehung findet nicht nur in der Familie, sondern auch in Einrichtungen statt."
+     ],
+     "richtig": 3,
+     "erklaerung": "Es gibt viele Einrichtungen, und jede hat eigene Aufgaben, Regeln und Zielgruppen."
+    },
+    {
+     "typ": "mc",
+     "frage": "Was heißt „familienergänzend“?",
+     "optionen": [
+      "Die Einrichtung übernimmt Wohnen und Erziehung dauerhaft.",
+      "Die Einrichtung unterstützt die Erziehung zu Hause, ersetzt die Familie aber nicht.",
+      "Nur Familienmitglieder dürfen sie besuchen.",
+      "Die Einrichtung gehört zur Familie."
+     ],
+     "richtig": 1,
+     "erklaerung": "Das Kind lebt weiter in der Familie. Die Einrichtung ergänzt und unterstützt."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "In der Kita steht frühe Entwicklung im Mittelpunkt.",
+       "richtig": true,
+       "erklaerung": "So steht es im Infotext."
+      },
+      {
+       "text": "Ein Heim ist familienergänzend.",
+       "richtig": false,
+       "erklaerung": "Es ist familienersetzend."
+      },
+      {
+       "text": "Die Jugendarbeit schafft Räume für Mitbestimmung und Freizeit.",
+       "richtig": true,
+       "erklaerung": "Das ist ihr Schwerpunkt."
+      },
+      {
+       "text": "Der Kindergartenbesuch ist, wie der Schulbesuch, gesetzlich Pflicht.",
+       "richtig": false,
+       "erklaerung": "Der Kindergarten ist freiwillig. Für die Schule gilt die Schulpflicht."
+      }
+     ]
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Kita",
+       "familienergänzend, frühe Entwicklung"
+      ],
+      [
+       "Schule",
+       "verbindet Bildung mit Erziehung"
+      ],
+      [
+       "Jugendzentrum",
+       "Mitbestimmung und Freizeit"
+      ],
+      [
+       "Heim",
+       "familienersetzend"
+      ]
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze.",
+     "text": "Erziehung geschieht nicht nur in der {{Familie}}, sondern auch in {{Einrichtungen}}. Ein Kindergarten ist {{familienergänzend}}, ein Heim ist {{familienersetzend}}.",
+     "woerter": [
+      "Familie",
+      "Einrichtungen",
+      "familienergänzend",
+      "familienersetzend",
+      "kostenlos",
+      "Pflicht"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Prüfung",
+   "titel": "Prüfungsfrage",
+   "bloecke": [
+    {
+     "typ": "frei",
+     "frage": "Stellen Sie Ihre Praktikumseinrichtung als Einrichtung der Erziehung vor. Beschreiben Sie Zielgruppe, Aufgaben und Ziele und grenzen Sie sie von einer weiteren Einrichtung der Erziehung ab.",
+     "hinweis": "Schreibe in ganzen Sätzen. Nutze dein eigenes Praktikum.",
+     "muster": "Meine Praktikumseinrichtung ist ein Kindergarten. Zielgruppe sind Kinder von etwa drei bis sechs Jahren. Aufgaben sind Betreuung, Bildung und Erziehung. Ziele sind zum Beispiel Selbstständigkeit und soziales Miteinander. Der Kindergarten ergänzt die Familie und ist freiwillig. Eine Schule dagegen hat die Schulpflicht und verbindet Bildung mit Erziehung, und die Kinder sind älter. Ein Heim ersetzt im Gegensatz zum Kindergarten die Familie, weil die Kinder dort dauerhaft wohnen."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "Erziehung passiert in **Einrichtungen** (Kita, Schule, Wohngruppe oder Heim, Jugendzentrum, Sportverein, Erwachsenenbildung) und nicht nur in der Familie. Jede Einrichtung hat eigene **Aufgaben, Regeln und Zielgruppen**. Einrichtungen sind **familienergänzend** (z. B. Kita) oder **familienersetzend** (z. B. Heim). Die Pädagogik untersucht, wie sie auf Menschen wirken und wie sie **zusammenarbeiten**.",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Einrichtungen der Erziehung nennen und nach Zielgruppe ordnen.\n- Ich kann Aufgaben und Ziele meiner Praktikumseinrichtung beschreiben.\n- Ich kann familienergänzende und familienersetzende Einrichtungen unterscheiden."
+    },
+    {
+     "typ": "fussnote",
+     "text": "Quelle: Lehrtext 02 „Gegenstand der Pädagogik“, Gegenstandsbereich 5 (LB 1), und Lehrtext 07 „Der Kindergarten“."
+    }
+   ]
+  }
+ ]
+}
