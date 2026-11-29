@@ -1133,6 +1133,14 @@ service cloud.firestore {
       allow create, update, delete: if isTeacher();
     }
     // Verpflichtende Termine (Stunde, Übung, Gespräch): Lehrkräfte schreiben, alle lesen.
+    match /blockFeedback/{id} {
+      allow read: if isApproved() && (resource.data.uid == request.auth.uid || isTeacher());
+      allow create: if isApproved() && request.resource.data.uid == request.auth.uid;
+      allow update: if isApproved() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if isTeacher();
+    }
+
     match /pflichttermine/{id} {
       allow read: if isApproved();
       allow create, update, delete: if isTeacher();
