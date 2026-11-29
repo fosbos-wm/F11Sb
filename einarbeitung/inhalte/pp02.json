@@ -67,12 +67,22 @@
     },
     {
      "typ": "merke",
+     "text": "„Dieses aufgrund persönlicher Erfahrungen gewonnene Wissen bezeichnen wir als Alltagstheorie, oft auch Privattheorie genannt, im Gegensatz zur wissenschaftlichen Theorie, die sich auf wissenschaftliche Methoden stützt.“",
+     "label": "Merke"
+    },
+    {
+     "typ": "merke",
      "label": "Beispiel",
      "text": "Frau Rudolfs bemerkt im Urlaub, dass Franzosen gemütlicher wirken als Deutsche. Das ist eine Alltagstheorie, denn sie stammt aus persönlicher Erfahrung. Dann folgert sie: Franzosen sind generell gemütlicher und größere Genießer als Deutsche. Das ist eine **unzulässige Verallgemeinerung**: Nicht alle Franzosen sind so, und nicht alle Deutschen sind das Gegenteil."
     },
     {
+     "typ": "merke",
+     "text": "Die Alltagstheorie ist in der Regel subjektiv, nicht überprüfbar und auch nicht systematisch gewonnen. Es handelt sich auch meist um unzulässige Verallgemeinerungen.",
+     "label": "Definition: Alltagstheorie"
+    },
+    {
      "typ": "text",
-     "text": "Die Alltagstheorie ist in der Regel **subjektiv**, **nicht überprüfbar** und **nicht systematisch gewonnen**. Meist enthält sie unzulässige Verallgemeinerungen. Auch bekannte Sprichwörter gehören dazu. Sie klingen überzeugend, stimmen aber nicht immer mit der Wirklichkeit überein und können sogar in die Irre führen."
+     "text": "Auch bekannte Sprichwörter gehören dazu. Sie klingen überzeugend, stimmen aber nicht immer mit der Wirklichkeit überein und können sogar in die Irre führen."
     },
     {
      "typ": "zitat",
@@ -189,6 +199,41 @@
      "typ": "zitat",
      "text": "„Der gesunde Menschenverstand sagt uns, dass die Erde platt ist.“",
      "quelle": "(zugeschrieben: Albert Einstein; die Urheberschaft ist nicht gesichert)"
+    }
+   ]
+  },
+  {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Die vier Merkmale genauer – und was oft verwechselt wird",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Die vier Merkmale klingen ähnlich. Hier steht, was jedes **wirklich** bedeutet und woran du es von den anderen unterscheidest."
+    },
+    {
+     "typ": "text",
+     "text": "- **allgemeingültig** fragt: *Für wen gilt die Aussage?* Sie muss auf alle genannten Personen oder Gruppen zutreffen. Die Aussage „Manche Kinder lieben Süßes“ sagt kaum etwas, „Alle autoritär erzogenen Menschen werden schüchtern“ ist stark, aber auch sehr riskant.\n- **überprüfbar** fragt: *Kann ein anderer nachprüfen, wie du zu der Aussage gekommen bist?* Es geht um den Weg zur Erkenntnis. Er muss nachvollziehbar und wiederholbar sein.\n- **objektiv** fragt: *Kommt jeder Forscher zum selben Ergebnis?* Die Person des Forschers darf das Ergebnis nicht färben.\n- **systematisch gewonnen** fragt: *Wurde nach Plan und klaren Regeln vorgegangen?* Zufällige Eindrücke zählen nicht."
+    },
+    {
+     "typ": "merke",
+     "text": "**Überprüfbar** betrifft den Weg (Kann man ihn wiederholen?), **objektiv** betrifft das Ergebnis (Kommen alle zum gleichen?). Beides hängt zusammen, ist aber nicht dasselbe.",
+     "label": "Oft verwechselt"
+    },
+    {
+     "typ": "text",
+     "text": "Ganz absolute Aussagen über Menschen sind kaum möglich, denn Menschen sind verschieden. Deshalb sprechen Forscher von **Wahrscheinlichkeitsaussagen:** Die Aussage gilt sehr oft, einzelne Ausnahmen bleiben möglich. Eine Ausnahme widerlegt die Aussage also nicht sofort. Sie zeigt nur, dass es um Wahrscheinlichkeit geht."
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Erzieherin sagt: „Ich habe es bei Max gesehen, also gilt es für alle Kinder.“ Welches Merkmal fehlt vor allem?",
+     "optionen": [
+      "Es fehlt kein Merkmal.",
+      "Nur überprüfbar, sonst alles erfüllt",
+      "allgemeingültig und systematisch gewonnen",
+      "Nur objektiv, sonst alles erfüllt"
+     ],
+     "richtig": 2,
+     "erklaerung": "Ein einzelner Eindruck ist keine systematische Untersuchung. Und von einem Kind darf man nicht auf alle Kinder schließen (unzulässige Verallgemeinerung)."
     }
    ]
   },

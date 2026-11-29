@@ -10,6 +10,14 @@
      "typ": "situation",
      "label": "Lernsituation",
      "text": "In Ihrer Klasse wird darüber diskutiert, was Pädagogik und Psychologie sein könnten. Sie möchten nun wissen, was Pädagogik und Psychologie wirklich sind und womit sie sich beschäftigen."
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Verhalten** und **Erleben** unterscheiden und die Psychologie definieren.\n- Du kannst erklären, warum man Verhalten durch **Fremdbeobachtung** und Erleben durch **Selbstbeobachtung** untersucht.\n- Du kannst **Handeln** von bloßem Verhalten abgrenzen.\n- Du kannst erklären, wie **Verhalten und Erleben** zusammenhängen."
     }
    ]
   },
@@ -168,6 +176,41 @@
    ]
   },
   {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Verhalten oder Erleben – so entscheidest du",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Viele Menschen verwechseln beide Begriffe, weil sie im Alltag zusammen auftreten. Es gibt eine einfache **Prüffrage:** *Könnte eine Person, die danebensteht, genau das beobachten, ohne die andere Person zu fragen?*"
+    },
+    {
+     "typ": "text",
+     "text": "- **Ja, sie könnte es beobachten** → Verhalten (z. B. Sprechen, Weinen, Würfeln, Stirnrunzeln).\n- **Nein, nur die Person selbst nimmt es wahr** → Erleben (z. B. Traurigkeit, ein Gedanke, eine Erinnerung, ein Traum)."
+    },
+    {
+     "typ": "text",
+     "text": "Ein häufiger Denkfehler: Wenn jemand sagt „Ich bin nervös“, dann ist das **Sprechen** ein Verhalten. Das **Gefühl der Nervosität** dahinter bleibt Erleben. Man hört den Satz, aber man spürt die Nervosität nicht selbst. Wir schließen nur aus dem Verhalten auf das Erleben."
+    },
+    {
+     "typ": "merke",
+     "text": "Aus **Verhalten** kann man auf **Erleben** schließen, aber das Erleben selbst kann nur die Person an sich wahrnehmen. Das ist der Grund, warum Verhalten durch Fremdbeobachtung und Erleben durch Selbstbeobachtung untersucht wird.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Ein Kind sagt: „Ich habe Angst vor dem Hund.“ Welche Aussage ist richtig?",
+     "optionen": [
+      "Weder Verhalten noch Erleben, denn Angst ist keine Psychologie.",
+      "Der ganze Vorgang ist Erleben, weil es um Angst geht.",
+      "Das Sagen des Satzes ist Verhalten, die Angst selbst ist Erleben.",
+      "Der ganze Vorgang ist Verhalten, weil man den Satz hört."
+     ],
+     "richtig": 2,
+     "erklaerung": "Das Sprechen kann jeder von außen beobachten (Verhalten). Die Angst nimmt nur das Kind selbst wahr (Erleben)."
+    }
+   ]
+  },
+  {
    "titel": "Innere Prozesse",
    "bloecke": [
     {
@@ -176,8 +219,8 @@
     },
     {
      "typ": "merke",
-     "label": "Merke",
-     "text": "**Psychologie ist die Wissenschaft vom Verhalten und Erleben.**"
+     "text": "**Psychologie ist die Wissenschaft vom Verhalten und Erleben des Menschen.**",
+     "label": "Definition: Psychologie"
     }
    ]
   },
@@ -293,6 +336,127 @@
      "muster": "(1) Ein Kind weint und klammert sich an die Erzieherin. Aus diesem Verhalten schließt man häufig auf Trennungsangst (Erleben). Das Verhalten ist ein Anzeichen für einen Vorgang im Menschen, der Schluss bleibt aber eine Vermutung. (2) Wer sich sehr freut (Erleben), springt in die Luft oder jubelt (Verhalten). Das Erleben äußert sich im Verhalten, beides geschieht zugleich."
     }
    ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Was ist Gegenstand der Psychologie?",
+     "optionen": [
+      "Die Seele als eigener Körperteil",
+      "Das Verhalten und Erleben des Menschen",
+      "Nur das Verhalten, das man von außen sieht",
+      "Die Erziehung von Kindern"
+     ],
+     "richtig": 1,
+     "erklaerung": "Psychologie ist die Wissenschaft vom Verhalten und Erleben des Menschen. Der Begriff „Seele“ lässt sich wissenschaftlich nicht fassen."
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum bezieht sich „Erleben“ in der Psychologie nur auf den Menschen?",
+     "optionen": [
+      "Weil man das innere Erleben von Tieren nicht wissenschaftlich erforschen kann",
+      "Weil Tiere nicht lernen können",
+      "Weil Tiere kein Verhalten zeigen",
+      "Weil Erleben immer Sprache braucht"
+     ],
+     "richtig": 0,
+     "erklaerung": "Tierisches Erleben kann man nicht durch Beobachtung erschließen. Das wäre Glauben oder Spekulieren und keine wissenschaftliche Methode."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Verhalten wird durch Fremdbeobachtung untersucht.",
+       "richtig": true,
+       "erklaerung": "Verhalten ist von außen beobachtbar."
+      },
+      {
+       "text": "Erleben und Verhalten laufen zeitlich nacheinander ab.",
+       "richtig": false,
+       "erklaerung": "Sie laufen gleichzeitig ab. Es sind zwei Seiten desselben psychischen Geschehens."
+      },
+      {
+       "text": "Handeln ist jede Aktivität, mit der bewusst und überlegt eine Absicht verfolgt wird.",
+       "richtig": true,
+       "erklaerung": "Handeln ist zielgerichtet, Verhalten allgemein ist weiter gefasst."
+      },
+      {
+       "text": "Wenn jemand lächelt, wissen wir sicher, dass er sich freut.",
+       "richtig": false,
+       "erklaerung": "Verhalten ist nur ein Anzeichen für Erleben. Das Erleben selbst bleibt für Außenstehende verborgen."
+      }
+     ]
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Verhalten",
+       "von außen beobachtbare Äußerungen eines Lebewesens"
+      ],
+      [
+       "Erleben",
+       "Vorgänge, die der Mensch nur an sich selbst wahrnimmt"
+      ],
+      [
+       "Handeln",
+       "bewusste und überlegte Aktivität mit einer Absicht"
+      ],
+      [
+       "Selbstbeobachtung",
+       "Methode, mit der man Erleben untersucht"
+      ]
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze.",
+     "text": "Psychologie ist die Wissenschaft vom {{Verhalten}} und {{Erleben}} des Menschen. Verhalten ist durch {{Fremdbeobachtung}} zugänglich, Erleben nur durch {{Selbstbeobachtung}}.",
+     "woerter": [
+      "Verhalten",
+      "Erleben",
+      "Fremdbeobachtung",
+      "Selbstbeobachtung",
+      "Erziehung",
+      "Experiment"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "**Psychologie** ist die Wissenschaft vom **Verhalten und Erleben des Menschen**. **Verhalten** ist von außen beobachtbar (Fremdbeobachtung), **Erleben** nimmt nur der Mensch selbst wahr (Selbstbeobachtung). **Handeln** ist bewusstes, zielgerichtetes Tun. Verhalten und Erleben stehen in **Wechselwirkung** und laufen gleichzeitig ab.",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Verhalten und Erleben an Beispielen unterscheiden.\n- Ich kann die Psychologie definieren.\n- Ich kann Handeln von Verhalten abgrenzen.\n- Ich kann erklären, wie Verhalten und Erleben zusammenhängen."
+    },
+    {
+     "typ": "fussnote",
+     "text": "Quelle: Lehrtext 01 „Der Gegenstand der Psychologie“ (LB 1)."
+    }
+   ]
   }
- ]
+ ],
+ "einleitung": "Geschätzte Dauer: 45 Minuten.",
+ "modulart": "selbstlern",
+ "lb": 1
 }

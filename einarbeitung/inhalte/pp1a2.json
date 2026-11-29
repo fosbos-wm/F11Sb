@@ -1,0 +1,408 @@
+{
+ "titel": "Ziele und Handlungen der Erziehung",
+ "modulart": "selbstlern",
+ "lb": 1,
+ "nr": "2",
+ "einleitung": "Geschätzte Dauer: 30 Minuten.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Dein Auftrag",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Warum tun Erziehende, was sie tun? Hinter jeder erzieherischen Handlung steckt ein Ziel."
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst erklären, was **Erziehungsziele** sind und wovon sie abhängen.\n- Du kannst **Erziehungshandlungen** (z. B. Lob, Regeln, Gespräche, Konsequenzen, Projekte) einem Ziel zuordnen.\n- Du kannst an einem Beispiel begründen, ob eine Maßnahme zum **Ziel, zur Person und zur Situation** passt."
+    },
+    {
+     "typ": "situation",
+     "text": "Im Hort bittet Erzieherin Frau Keller zwei Kinder, ihr Spielzeug aufzuräumen. Jonas räumt los, und sie lobt ihn: „Toll, dass du das allein geschafft hast!“ Mia bleibt sitzen. Frau Keller setzt sich zu ihr und sagt: „Ich helfe dir beim Anfangen, den Rest schaffst du.“",
+     "label": "Lernsituation"
+    },
+    {
+     "typ": "frei",
+     "frage": "Was will Frau Keller mit ihrem Handeln bei den Kindern erreichen? Schreibe zwei bis drei Sätze.",
+     "hinweis": "Notiere zuerst deine eigene Idee. Du darfst falsch liegen.",
+     "muster": "Frau Keller will, dass die Kinder selbstständig werden und Verantwortung für ihre Sachen übernehmen. Das Lob soll Jonas bestärken. Bei Mia unterstützt sie nur beim Anfangen, damit sie es danach selbst schafft."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Erziehung verfolgt immer Ziele",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Erziehung verfolgt immer Ziele, auch wenn sie nicht ausdrücklich ausgesprochen werden. Ziele können zum Beispiel Selbstständigkeit, Verantwortungsbewusstsein, Teamfähigkeit oder ein respektvoller Umgang mit anderen sein. Pädagogik macht solche Ziele sichtbar und fragt, ob sie gut begründet und gerecht sind."
+    },
+    {
+     "typ": "merke",
+     "text": "Ein **Erziehungsziel** beschreibt, was ein junger Mensch durch Erziehung einmal können oder sein soll. Auch unausgesprochene Ziele bestimmen das Handeln von Erziehenden.",
+     "label": "Merke"
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Mutter sagt: „Ich verfolge kein Ziel, ich mache es einfach so.“ Was trifft zu?",
+     "optionen": [
+      "Ziele gibt es nur in Schulen.",
+      "Dann ist ihr Handeln keine Erziehung.",
+      "Dann gilt für sie das Ziel automatisch nicht.",
+      "Auch ihr Handeln folgt einem Ziel, nur ist es ihr nicht ausdrücklich bewusst."
+     ],
+     "richtig": 3,
+     "erklaerung": "Erziehung verfolgt immer Ziele, auch wenn sie nicht ausdrücklich ausgesprochen werden."
+    }
+   ]
+  },
+  {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Woher Ziele kommen – und warum man sie hinterfragt",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Erziehungsziele fallen nicht vom Himmel. Sie hängen zum Beispiel ab von:"
+    },
+    {
+     "typ": "text",
+     "text": "- **der Gesellschaft** und ihren Werten und Normen (z. B. Respekt, Ehrlichkeit, Teilhabe),\n- **der Einrichtung** (Eine Kita setzt andere Schwerpunkte als ein Jugendzentrum oder eine Schule),\n- **den Erziehenden selbst** und ihren Vorstellungen davon, was ein Kind können soll."
+    },
+    {
+     "typ": "text",
+     "text": "Weil Ziele so unterschiedlich sein können, stellt die Pädagogik zwei Prüffragen: **Ist das Ziel gut begründet?** und **Ist es gerecht?** Ein Ziel wie „Die Kinder sind immer leise“ wäre zum Beispiel schwer zu begründen und für lebhafte Kinder kaum gerecht. Ein Ziel wie „Die Kinder lernen, anderen zuzuhören“ lässt sich besser begründen."
+    },
+    {
+     "typ": "merke",
+     "text": "Ein Ziel ist **gut begründet**, wenn man sagen kann, wozu es dem jungen Menschen nützt. Es ist **gerecht**, wenn es seine Möglichkeiten und Rechte achtet.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Prüfe die Aussagen:",
+     "aussagen": [
+      {
+       "text": "Erziehungsziele hängen mit den Werten und Normen einer Gesellschaft zusammen.",
+       "richtig": true,
+       "erklaerung": "Sie spiegeln wider, was als wichtig und wünschenswert gilt."
+      },
+      {
+       "text": "Ein Ziel ist automatisch gut, wenn Erwachsene es für richtig halten.",
+       "richtig": false,
+       "erklaerung": "Die Pädagogik fragt, ob Ziele gut begründet und gerecht sind."
+      },
+      {
+       "text": "Verschiedene Einrichtungen können verschiedene Schwerpunkte bei den Zielen setzen.",
+       "richtig": true,
+       "erklaerung": "Eine Kita und ein Jugendzentrum haben unterschiedliche Aufgaben und Zielgruppen."
+      },
+      {
+       "text": "Ein Ziel muss immer laut ausgesprochen werden, sonst zählt es nicht.",
+       "richtig": false,
+       "erklaerung": "Ziele wirken auch, wenn sie nicht ausdrücklich ausgesprochen werden."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Aus Zielen werden Handlungen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Aus den Zielen ergeben sich konkrete Handlungen: Unterrichtsmethoden, Gespräche, Regeln, Lob, Konsequenzen oder Projekte."
+    },
+    {
+     "typ": "text",
+     "text": "So sieht das aus, wenn man vom Ziel zur Handlung denkt:"
+    },
+    {
+     "typ": "text",
+     "text": "- **Ziel Selbstständigkeit:** Das Kind darf die Jacke zuerst allein probieren. Die Erzieherin hilft nur auf Nachfrage und ermutigt.\n- **Ziel Teamfähigkeit:** Die Gruppe gestaltet gemeinsam ein Projekt und verteilt dabei Aufgaben.\n- **Ziel respektvoller Umgang:** Es gibt gemeinsame Gesprächsregeln. Die Erwachsenen halten sich selbst daran und zeigen so ein Vorbild."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welche Handlung passt zu welchem Ziel?",
+     "paare": [
+      [
+       "Selbstständigkeit",
+       "Das Kind darf die Jacke zuerst allein anziehen, die Erzieherin ermutigt."
+      ],
+      [
+       "Teamfähigkeit",
+       "Die Gruppe baut gemeinsam ein Hochbeet und verteilt Aufgaben."
+      ],
+      [
+       "Respektvoller Umgang",
+       "Gemeinsame Gesprächsregeln, die auch die Erwachsenen einhalten."
+      ],
+      [
+       "Verantwortungsbewusstsein",
+       "Jedes Kind hat einen festen Dienst und trägt die Folgen, wenn es ihn vergisst."
+      ]
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ziel oder Handlung?",
+     "kategorien": [
+      {
+       "name": "Ziel",
+       "items": [
+        "Selbstständigkeit",
+        "Verantwortungsbewusstsein",
+        "Teamfähigkeit"
+       ]
+      },
+      {
+       "name": "Handlung",
+       "items": [
+        "Lob für gelungenes Aufräumen",
+        "Eine gemeinsame Regel vereinbaren",
+        "Ein Gruppenprojekt durchführen",
+        "Ein ruhiges Gespräch führen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Passt die Maßnahme?",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "Eine Maßnahme ist nicht schon gut, weil sie bequem ist – sie sollte zum Ziel, zur Person und zur Situation passen.",
+     "label": "Merke"
+    },
+    {
+     "typ": "text",
+     "text": "Diese Merkregel besteht aus **drei Prüffragen**, die du auf jede Erziehungshandlung anwenden kannst:"
+    },
+    {
+     "typ": "text",
+     "text": "- **Passt sie zum Ziel?** Fördert sie das, was erreicht werden soll?\n- **Passt sie zur Person?** Alter, Entwicklungsstand und Bedürfnisse zählen.\n- **Passt sie zur Situation?** Was gerade los ist, entscheidet mit, was angemessen ist."
+    },
+    {
+     "typ": "text",
+     "text": "Ein Beispiel: Ziel ist Selbstständigkeit. Die Erzieherin zieht der fünfjährigen Lea jeden Morgen die Schuhe an, weil es so schneller geht. Das ist **bequem**, passt aber nicht zum Ziel. Bei einem Kleinkind, das gerade erst laufen lernt, kann dieselbe Hilfe dagegen sinnvoll sein. Die Person ist eine andere."
+    },
+    {
+     "typ": "merke",
+     "text": "**Dieselbe Handlung** kann bei einer Person oder in einer Situation richtig sein und in einer anderen nicht. Erst der Blick auf Ziel, Person und Situation zeigt, ob sie passt.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Frau Keller bietet der vierjährigen Mia Hilfe beim Aufräumen an, damit sie danach selbst weitermacht. Warum ist das eine passende Maßnahme?",
+     "optionen": [
+      "Weil sie für die Erzieherin am bequemsten ist.",
+      "Weil Kinder nie allein aufräumen können.",
+      "Sie passt zum Ziel Selbstständigkeit und zum Entwicklungsstand der Vierjährigen.",
+      "Weil Hilfe immer richtig ist."
+     ],
+     "richtig": 2,
+     "erklaerung": "Die Hilfe unterstützt nur den Anfang. Das Ziel (Selbstständigkeit), die Person (vier Jahre) und die Situation (Aufräumen) passen zusammen."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Beurteile die Maßnahmen beim Ziel „Selbstständigkeit“:",
+     "aussagen": [
+      {
+       "text": "Die Erzieherin lässt das Kind Aufgaben zuerst allein versuchen und hilft bei Bedarf.",
+       "richtig": true,
+       "erklaerung": "Das passt zum Ziel."
+      },
+      {
+       "text": "Die Erzieherin macht alles selbst, weil es schneller geht.",
+       "richtig": false,
+       "erklaerung": "Bequem, aber das Kind kann so nicht selbstständig werden."
+      },
+      {
+       "text": "Die Erzieherin entscheidet jeden Schritt für das Kind, damit nichts schiefgeht.",
+       "richtig": false,
+       "erklaerung": "Zu viel Lenkung verhindert Selbstständigkeit."
+      },
+      {
+       "text": "Die Erzieherin traut dem Kind Schritt für Schritt mehr zu.",
+       "richtig": true,
+       "erklaerung": "So wächst Selbstständigkeit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Transfer",
+   "titel": "Fall: Verantwortung im Jugendzentrum",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "text": "Im Jugendzentrum möchte Leiterin Frau Arnold, dass die Jugendlichen **Verantwortungsbewusstsein** lernen. Sie überlegt zwischen drei Maßnahmen: (A) Sie organisiert das Turnier selbst, damit nichts schiefgeht. (B) Die Jugendlichen planen das Turnier selbst, sie berät nur. (C) Sie verbietet das Turnier, weil es zu viel Arbeit macht.",
+     "label": "Fall"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne die Beurteilung zu.",
+     "paare": [
+      [
+       "Maßnahme A",
+       "bequem für die Leiterin, passt aber nicht zum Ziel"
+      ],
+      [
+       "Maßnahme B",
+       "passt zum Ziel, weil Verantwortung übertragen wird"
+      ],
+      [
+       "Maßnahme C",
+       "nimmt die Möglichkeit, Verantwortung zu üben"
+      ]
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Beurteile die drei Maßnahmen mit Blick auf Ziel, Person und Situation (vier bis fünf Sätze).",
+     "hinweis": "Nutze die drei Prüffragen.",
+     "muster": "Maßnahme B passt am besten: Das Ziel Verantwortungsbewusstsein wird gefördert, weil die Jugendlichen echte Aufgaben übernehmen, und sie sind alt genug dafür. Die Leiterin bleibt als Beraterin da, falls es Schwierigkeiten gibt. Maßnahme A ist bequem für sie und verhindert Fehler, aber auch das Lernen. Maßnahme C passt gar nicht, denn sie verhindert, dass die Jugendlichen Verantwortung üben."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage zu Erziehungszielen stimmt?",
+     "optionen": [
+      "Erziehung verfolgt immer Ziele, auch wenn sie nicht ausgesprochen werden.",
+      "Ziele gibt es nur in Schulen.",
+      "Ziele sind für die Pädagogik unwichtig.",
+      "Erziehung braucht nur dann Ziele, wenn es Probleme gibt."
+     ],
+     "richtig": 0,
+     "erklaerung": "Ziele gehören immer zur Erziehung. Pädagogik macht sie sichtbar und fragt, ob sie gut begründet und gerecht sind."
+    },
+    {
+     "typ": "mc",
+     "frage": "Wann ist eine Erziehungsmaßnahme gut?",
+     "optionen": [
+      "Wenn sie immer gleich angewendet wird",
+      "Wenn sie für die Erwachsenen am bequemsten ist",
+      "Wenn sie zum Ziel, zur Person und zur Situation passt",
+      "Wenn sie streng ist"
+     ],
+     "richtig": 2,
+     "erklaerung": "Eine Maßnahme ist nicht schon gut, weil sie bequem ist. Sie sollte zum Ziel, zur Person und zur Situation passen."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Lob, Regeln und Projekte können Erziehungshandlungen sein.",
+       "richtig": true,
+       "erklaerung": "Das sind Beispiele für konkrete Handlungen."
+      },
+      {
+       "text": "Selbstständigkeit ist eine Handlung.",
+       "richtig": false,
+       "erklaerung": "Selbstständigkeit ist ein Ziel."
+      },
+      {
+       "text": "Aus Zielen ergeben sich konkrete Handlungen.",
+       "richtig": true,
+       "erklaerung": "Das Ziel bestimmt, welche Handlungen sinnvoll sind."
+      },
+      {
+       "text": "Dieselbe Maßnahme passt immer zu jedem Kind.",
+       "richtig": false,
+       "erklaerung": "Es kommt auf Ziel, Person und Situation an."
+      }
+     ]
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Ziel",
+       "Selbstständigkeit"
+      ],
+      [
+       "Handlung",
+       "Gesprächsregeln vereinbaren"
+      ],
+      [
+       "Prüffrage 1",
+       "Passt die Maßnahme zum Ziel?"
+      ],
+      [
+       "Prüffrage 2",
+       "Passt sie zur Person und zur Situation?"
+      ]
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze.",
+     "text": "Erziehung verfolgt immer {{Ziele}}. Aus den Zielen ergeben sich konkrete {{Handlungen}}. Eine Maßnahme sollte zum Ziel, zur {{Person}} und zur {{Situation}} passen.",
+     "woerter": [
+      "Ziele",
+      "Handlungen",
+      "Person",
+      "Situation",
+      "Zufälle",
+      "Noten"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Prüfung",
+   "titel": "Prüfungsfrage",
+   "bloecke": [
+    {
+     "typ": "frei",
+     "frage": "Erläutern Sie an einem Beispiel aus Ihrem Erziehungspraktikum den Zusammenhang zwischen einem Erziehungsziel und den dazu passenden Erziehungshandlungen. Beurteilen Sie, ob die gewählten Handlungen zielführend sind.",
+     "hinweis": "Schreibe in ganzen Sätzen. Nimm ein eigenes Beispiel aus dem Praktikum.",
+     "muster": "Im Hort verfolgt die Erzieherin das Ziel Selbstständigkeit bei den Hausaufgaben. Sie führt zuerst ein kurzes Gespräch, in dem die Kinder ihre Aufgaben selbst planen, ermutigt sie und hilft nur bei Fragen. Diese Handlungen passen zum Ziel, weil die Kinder lernen, ihre Arbeit selbst zu organisieren. Sie passen auch zur Person, denn Viertklässler können das schon, und zur Situation (feste Hausaufgabenzeit). Zielführend sind sie, solange die Erzieherin nicht doch alles vorgibt, nur weil es schneller geht."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "**Erziehung verfolgt immer Ziele**, auch wenn sie nicht ausdrücklich ausgesprochen werden (z. B. Selbstständigkeit, Verantwortungsbewusstsein, Teamfähigkeit, respektvoller Umgang). Pädagogik macht Ziele sichtbar und fragt, ob sie **gut begründet und gerecht** sind. Aus den Zielen ergeben sich **Handlungen** (Methoden, Gespräche, Regeln, Lob, Konsequenzen, Projekte). Eine Maßnahme sollte zum **Ziel, zur Person und zur Situation** passen.",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann erklären, was Erziehungsziele sind und wovon sie abhängen.\n- Ich kann Handlungen einem Ziel zuordnen.\n- Ich kann begründen, ob eine Maßnahme zu Ziel, Person und Situation passt."
+    },
+    {
+     "typ": "fussnote",
+     "text": "Quelle: Lehrtext 02 „Gegenstand der Pädagogik“, Gegenstandsbereich 3 (LB 1)."
+    }
+   ]
+  }
+ ]
+}

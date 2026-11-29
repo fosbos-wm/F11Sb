@@ -87,6 +87,37 @@
    ]
   },
   {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Was ein Erziehungsziel ist",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Ein **Erziehungsziel** beschreibt, was ein Mensch durch Erziehung **einmal können, wissen oder sein** soll: Selbstständigkeit, Rücksichtnahme, Ehrlichkeit oder Schleifebinden."
+    },
+    {
+     "typ": "text",
+     "text": "Wichtig: Ein Ziel muss nicht ausgesprochen sein. Auch wer sagt „Ich mache einfach so, wie es kommt“, verfolgt eine Absicht, sonst würde er nicht eingreifen. Ein Erzieher, der **gar kein Ziel** mehr vor Augen hat, würde auch nicht mehr auf das Kind einwirken."
+    },
+    {
+     "typ": "merke",
+     "text": "**Ohne Erziehungsziel keine Erziehung.** Das Ziel erklärt, **warum** der Erzieher handelt, und es entscheidet mit, **welche** Handlung passt.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Erzieherin zeigt einem Kind geduldig jeden Tag, wie man die Jacke zumacht. Was erkennt man daran?",
+     "optionen": [
+      "Es handelt sich nicht um Erziehung, weil sie das Ziel nicht ausgesprochen hat.",
+      "Erziehung braucht nur dann ein Ziel, wenn sie scheitert.",
+      "Das Kind verfolgt das Ziel, nicht die Erzieherin.",
+      "Sie verfolgt ein Ziel (Selbstständigkeit beim Anziehen), auch wenn sie es nicht ausspricht."
+     ],
+     "richtig": 3,
+     "erklaerung": "Das beabsichtigte Handeln zeigt das Ziel, auch wenn es nicht ausdrücklich genannt wird."
+    }
+   ]
+  },
+  {
    "kicker": "Erarbeitung · Schritt 2",
    "titel": "Erziehung ist wertorientiert",
    "bloecke": [
@@ -200,6 +231,55 @@
      ],
      "richtig": 2,
      "erklaerung": "Nur hier gibt es einen Erzieher, ein bewusstes Ziel und eine angestrebte dauerhafte Veränderung."
+    }
+   ]
+  },
+  {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Beabsichtigt oder unbeabsichtigt – ein Prüfraster",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "In der Einstiegssituation lernt das Kind beide Male etwas. Trotzdem ist nur **eine** Situation Erziehung als beabsichtigte Lernhilfe. Mit drei Fragen gelingt die Unterscheidung:"
+    },
+    {
+     "typ": "text",
+     "text": "- **1. Gibt es einen Erzieher, der absichtlich handelt?** (Der Vater übt gezielt Schleifebinden.)\n- **2. Gibt es ein Erziehungsziel?** (Das Kind soll es bis zur Einschulung können.)\n- **3. Soll das Verhalten des Kindes dauerhaft verändert werden?** (Ja: Es soll die Schleife künftig selbst binden.)"
+    },
+    {
+     "typ": "text",
+     "text": "Beim zufällig gehörten Schimpfwort fehlt die **Absicht**: Der Vater wollte nichts beibringen. Das Kind lernt trotzdem durch Beobachtung. Das ist **unbeabsichtigtes Lernen** und keine Erziehung im engeren Sinn."
+    },
+    {
+     "typ": "merke",
+     "text": "Nicht entscheidend ist, **ob das Kind etwas lernt**, sondern ob jemand das Lernen **absichtlich herbeiführt, auslöst oder unterstützt**.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Prüfen Sie mit dem Raster:",
+     "aussagen": [
+      {
+       "text": "Eine Erzieherin übt mit einem Kind gezielt das Zählen bis 10, damit es in der Schule gut starten kann.",
+       "richtig": true,
+       "erklaerung": "Absicht, Ziel und dauerhafte Änderung sind gegeben."
+      },
+      {
+       "text": "Ein Kind übernimmt einen Satz, den es zufällig im Fernsehen gehört hat. Das ist beabsichtigte Lernhilfe.",
+       "richtig": false,
+       "erklaerung": "Es fehlt ein Erzieher, der absichtlich handelt."
+      },
+      {
+       "text": "Ein Vater schimpft aus Wut und ein Kind merkt sich das. Das ist Erziehung, weil das Kind etwas gelernt hat.",
+       "richtig": false,
+       "erklaerung": "Gelernt hat es, doch der Vater wollte nichts beibringen."
+      },
+      {
+       "text": "Ohne Erziehungsziel würde ein Erzieher nicht mehr auf das Kind einwirken.",
+       "richtig": true,
+       "erklaerung": "Das Ziel ist der Grund für das erzieherische Handeln."
+      }
+     ]
     }
    ]
   },

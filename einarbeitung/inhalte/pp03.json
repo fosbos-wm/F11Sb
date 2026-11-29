@@ -19,7 +19,7 @@
     },
     {
      "typ": "text",
-     "text": "- Du kannst erklären, was ein **Experiment** ist, und es von einer Beobachtung abgrenzen.\n- Du kannst **Laborexperiment** und **Feldexperiment** unterscheiden und je einen Vorteil nennen.\n- Du kannst die Kriterien **Willkürlichkeit, Variierbarkeit und Wiederholbarkeit** erklären.\n- Du kannst **Kategoriensystem** und **Skala** erläutern und für ein Beispiel entwerfen."
+     "text": "- Du kannst erklären, was ein **Experiment** ist, und es von einer Beobachtung abgrenzen.\n- Du kannst **Laborexperiment** und **Feldexperiment** unterscheiden und je einen Vorteil nennen.\n- Du kannst die Kriterien **Willkürlichkeit, Variierbarkeit und Wiederholbarkeit** erklären.\n- Du kannst **Kategoriensystem** und **Skala** erläutern und für ein Beispiel entwerfen.\n- Du kannst wissenschaftliche Methoden einordnen (empirisch oder geisteswissenschaftlich) und die vier wichtigsten empirischen Methoden nennen."
     },
     {
      "typ": "situation",
@@ -49,8 +49,8 @@
     },
     {
      "typ": "merke",
-     "label": "Merke",
-     "text": "Ein Experiment ist das absichtliche und planmäßige Herbeiführen eines Vorganges, um ihn gezielt beobachten zu können."
+     "text": "Unter einem Experiment versteht man das absichtliche und planmäßige Herbeiführen eines Vorganges, um ihn gezielt beobachten zu können.",
+     "label": "Definition: Experiment"
     },
     {
      "typ": "text",
@@ -87,6 +87,41 @@
      ],
      "richtig": 0,
      "erklaerung": "Weil der Forscher den Vorgang selbst herbeiführt, kann er die Wirkung gezielt untersuchen."
+    }
+   ]
+  },
+  {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Warum nur das Experiment Ursachen findet",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Im Alltag sehen wir oft, dass zwei Dinge gemeinsam auftreten: Kinder, die viel Bewegung haben, konzentrieren sich besser. Daraus schließen wir schnell: **Die Bewegung ist die Ursache.** Das stimmt aber nicht unbedingt. Vielleicht sind diese Kinder ohnehin ausgeglichener, oder sie schlafen mehr."
+    },
+    {
+     "typ": "text",
+     "text": "Bei einer reinen **Beobachtung** nimmt der Forscher die Situation, wie sie ist. Er weiß nie sicher, welcher der vielen Einflüsse die Wirkung hat. Beim **Experiment** greift er gezielt ein:"
+    },
+    {
+     "typ": "text",
+     "text": "- Er verändert **eine** Bedingung bewusst (hier: Bewegungspausen ja oder nein).\n- Er beobachtet, ob sich dadurch **etwas ändert** (hier: die Konzentration).\n- Er kann den Vorgang wiederholen und so prüfen, ob es immer wieder so ist."
+    },
+    {
+     "typ": "merke",
+     "text": "Weil der Forscher die Bedingung **selbst herbeiführt und verändert**, kann er sicher sein, dass die Veränderung vorher da war und nicht nachher. Deshalb ist das Experiment die einzige Methode für **Ursache-Wirkung-Zusammenhänge (Kausalzusammenhänge)**.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Die Hortleiterin schaut eine Woche lang zu und stellt fest: An Tagen mit Bewegungspause arbeiten die Kinder ruhiger. Warum weiß sie damit noch nicht, ob die Pause die Ursache ist?",
+     "optionen": [
+      "Weil eine Woche immer zu kurz ist, egal wie sie vorgeht.",
+      "Weil Beobachtungen in der Wissenschaft nie erlaubt sind.",
+      "Sie hat die Bedingung nicht selbst herbeigeführt und verändert, es kann also andere Gründe geben.",
+      "Weil Kinder ihr Verhalten nicht ändern können."
+     ],
+     "richtig": 2,
+     "erklaerung": "Beobachtung zeigt nur, was zusammen auftritt. Erst wenn die Forscherin die Pausen gezielt einführt und weglässt (Experiment), kann sie Ursache und Wirkung unterscheiden."
     }
    ]
   },
@@ -172,6 +207,37 @@
    ]
   },
   {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Labor oder Feld – was ist wann besser?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Beide Arten haben ihren Preis. Es ist wie bei einem Zwischenzeugnis: Du kannst nur eines optimal machen."
+    },
+    {
+     "typ": "text",
+     "text": "- **Laborexperiment:** Alles ist kontrolliert, Störfaktoren (z. B. Lärm, andere Kinder) werden ferngehalten. Dafür ist die Situation **künstlich**. Die Kinder verhalten sich im Labor vielleicht anders als im Alltag.\n- **Feldexperiment:** Die Untersuchung findet im Alltag statt (Schule, Hort, Kita). Das Ergebnis passt **besser zum echten Verhalten**. Dafür gibt es mehr Störfaktoren, die man nicht ausschalten kann."
+    },
+    {
+     "typ": "merke",
+     "text": "**Labor:** bessere Kontrolle von Störfaktoren. **Feld:** genauere Vorhersage für echtes Alltagsverhalten. Welche Art man wählt, hängt von der Frage ab: Will ich einen Zusammenhang ganz sauber prüfen oder wissen, wie es im Alltag wirkt?",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Ein Forscher will wissen, ob ein Konzentrationstraining im normalen Schulalltag wirkt. Welche Art passt besser?",
+     "optionen": [
+      "Feldexperiment, denn es geht um Wirkung im echten Alltag.",
+      "Keines von beiden, denn Training kann man nicht untersuchen.",
+      "Eine reine Beobachtung, denn nur sie zeigt Ursachen.",
+      "Laborexperiment, denn im Labor ist der Alltag am besten abgebildet."
+     ],
+     "richtig": 0,
+     "erklaerung": "Wenn die Wirkung im Alltag zählt, ist das Feldexperiment die bessere Wahl. Der Preis sind mehr Störfaktoren."
+    }
+   ]
+  },
+  {
    "kicker": "Erarbeitung · Schritt 3",
    "titel": "Die drei Kriterien",
    "bloecke": [
@@ -181,18 +247,33 @@
     },
     {
      "typ": "merke",
-     "label": "Kriterium 1",
-     "text": "**Willkürlichkeit:** Der Forscher bestimmt Bedingungen, Situation, Ort und Zeit der Untersuchung selbst."
+     "text": "Willkürlichkeit als Kriterium des Experiments bedeutet, dass der Forscher die Bedingungen, die Situation sowie Ort und Zeit der Untersuchung selbst bestimmen kann.",
+     "label": "Definition: Willkürlichkeit"
     },
     {
      "typ": "merke",
-     "label": "Kriterium 2",
-     "text": "**Variierbarkeit:** Der Forscher kann die Bedingungen, deren Wirkung er beobachten will, verändern, z. B. den Pausenabstand (45 oder 90 Minuten) oder die Pausenlänge (15 oder 30 Minuten)."
+     "text": "Die Forscherin legt Zeitpunkt, Länge und Art der Pausen selbst fest.",
+     "label": "Beispiel"
     },
     {
      "typ": "merke",
-     "label": "Kriterium 3",
-     "text": "**Wiederholbarkeit:** Der Forscher kann den Vorgang beliebig oft durchführen. So entstehen mehr Daten, und die Ergebnisse werden überprüfbar."
+     "text": "Variierbarkeit als Kriterium des Experiments bedeutet, dass der Forscher die Bedingungen, deren Wirkung er beobachten will, verändern kann.",
+     "label": "Definition: Variierbarkeit"
+    },
+    {
+     "typ": "merke",
+     "text": "Er kann den Pausenabstand ändern (alle 45 oder 90 Minuten), die Pausenlänge (15 oder 30 Minuten) oder die Aktivität der Schüler in der Pause variieren.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "merke",
+     "text": "Wiederholbarkeit als Kriterium des Experiments bedeutet, dass der Forscher seinen absichtlich herbeigeführten Vorgang beliebig oft durchführen kann.",
+     "label": "Definition: Wiederholbarkeit"
+    },
+    {
+     "typ": "merke",
+     "text": "Er führt das Pausen-Experiment in mehreren Klassen und an mehreren Tagen durch. So entstehen mehr Daten, und die Ergebnisse werden überprüfbar.",
+     "label": "Beispiel"
     },
     {
      "typ": "zuordnung",
@@ -286,6 +367,50 @@
      "frage": "Ein Forscher will die Konzentration beim Lesen untersuchen. Nenne zwei Beobachtungsmerkmale (Kategorien) und eine Skala.",
      "hinweis": "Schreibe in ganzen Sätzen.",
      "muster": "Mögliche Kategorien: Blick bleibt auf dem Text, Kind wendet sich ab oder spricht dazwischen. Skala: Wie oft pro Viertelstunde? Oder: sehr häufig, häufig, selten, sehr selten, gar nicht."
+    }
+   ]
+  },
+  {
+   "kicker": "Einordnung",
+   "titel": "Erklärt: Wo steht das Experiment unter den wissenschaftlichen Methoden?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Das Experiment ist nur eine von mehreren **wissenschaftlichen Methoden**. Wissenschaftliche Methoden sind **geplante Vorgehensweisen, mit denen man Wissen gewinnt.**"
+    },
+    {
+     "typ": "text",
+     "text": "Man unterscheidet zwei große Gruppen:"
+    },
+    {
+     "typ": "text",
+     "text": "- **Empirische (erfahrungswissenschaftliche) Methoden** beobachten und beschreiben die Wirklichkeit.\n- **Geisteswissenschaftliche Methoden** wollen Wert- und Sinnzusammenhänge verstehen."
+    },
+    {
+     "typ": "merke",
+     "text": "Die wichtigsten empirischen Methoden sind **Beobachtung, Experiment, Test** und **Befragung bzw. Interview**. Das Experiment ist die empirische Methode für Ursache-Wirkung-Fragen.",
+     "label": "Merke"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ordne zu.",
+     "kategorien": [
+      {
+       "name": "empirisch (beschreibt die Wirklichkeit)",
+       "items": [
+        "Beobachtung",
+        "Experiment",
+        "Test",
+        "Befragung bzw. Interview"
+       ]
+      },
+      {
+       "name": "geisteswissenschaftlich (versteht Sinn und Werte)",
+       "items": [
+        "Wert- und Sinnzusammenhänge verstehen"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -431,7 +556,7 @@
     {
      "typ": "merke",
      "label": "Auf den Punkt gebracht",
-     "text": "Ein **Experiment** ist das absichtliche, planmäßige Herbeiführen eines Vorgangs, um ihn gezielt zu beobachten. Es ist die einzige Methode für **Ursache-Wirkung-Zusammenhänge**. Man unterscheidet **Labor-** (kontrollierte Bedingungen) und **Feldexperiment** (natürliche Umgebung). Kriterien sind **Willkürlichkeit, Variierbarkeit und Wiederholbarkeit**. Vorher legt man **Kategoriensystem** und **Skala** fest."
+     "text": "Ein **Experiment** ist das absichtliche, planmäßige Herbeiführen eines Vorgangs, um ihn gezielt zu beobachten. Es ist die einzige Methode für **Ursache-Wirkung-Zusammenhänge**. Man unterscheidet **Labor-** (kontrollierte Bedingungen) und **Feldexperiment** (natürliche Umgebung). Kriterien sind **Willkürlichkeit, Variierbarkeit und Wiederholbarkeit**. Vorher legt man **Kategoriensystem** und **Skala** fest. Das Experiment gehört zu den **empirischen Methoden** (neben Beobachtung, Test und Befragung bzw. Interview)."
     },
     {
      "typ": "text",
@@ -439,7 +564,7 @@
     },
     {
      "typ": "text",
-     "text": "- Ich kann Beobachtung und Experiment unterscheiden.\n- Ich kann Labor- und Feldexperiment mit je einem Vorteil nennen.\n- Ich kann die drei Kriterien erklären.\n- Ich kann Kategoriensystem und Skala für ein Beispiel entwerfen."
+     "text": "- Ich kann Beobachtung und Experiment unterscheiden.\n- Ich kann Labor- und Feldexperiment mit je einem Vorteil nennen.\n- Ich kann die drei Kriterien erklären.\n- Ich kann Kategoriensystem und Skala für ein Beispiel entwerfen.\n- Ich kann das Experiment unter den wissenschaftlichen Methoden einordnen."
     },
     {
      "typ": "fussnote",

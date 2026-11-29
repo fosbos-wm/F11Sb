@@ -16,6 +16,14 @@
     {
      "typ": "text",
      "text": "Zu Beginn zählt deine eigene Vorstellung. Du darfst falsch liegen. Am Ende des Kurses schaust du noch einmal auf deine erste Einschätzung zurück."
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Erziehungspraxis** und **Erziehungswissenschaft** unterscheiden.\n- Du kannst die **fünf Gegenstandsbereiche** der Pädagogik nennen und erklären.\n- Du kannst Pädagogik und Psychologie voneinander abgrenzen."
     }
    ]
   },
@@ -489,6 +497,89 @@
    ]
   },
   {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Was ist die Pädagogik?",
+     "optionen": [
+      "Die Wissenschaft vom Verhalten und Erleben",
+      "Der Oberbegriff für Erziehungspraxis und Erziehungswissenschaft",
+      "Nur die Wissenschaft von Erziehung",
+      "Nur das Handeln von Eltern"
+     ],
+     "richtig": 1,
+     "erklaerung": "Pädagogik ist der Oberbegriff für Erziehungspraxis und Erziehungswissenschaft."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Zu den fünf Gegenstandsbereichen gehören die Einrichtungen der Erziehung.",
+       "richtig": true,
+       "erklaerung": "Bereich 5 sind die Einrichtungen der Erziehung."
+      },
+      {
+       "text": "Erziehung geschieht nur in Familien.",
+       "richtig": false,
+       "erklaerung": "Auch in Kita, Schule, Wohngruppen, Jugendzentren und Vereinen."
+      },
+      {
+       "text": "Erziehung ist eine Einbahnstraße von Erwachsenen zu Kindern.",
+       "richtig": false,
+       "erklaerung": "Erwachsene beeinflussen junge Menschen, reagieren aber auch auf deren Verhalten, Wünsche und Widerstand."
+      },
+      {
+       "text": "Erziehung verfolgt immer Ziele, auch wenn sie nicht ausgesprochen werden.",
+       "richtig": true,
+       "erklaerung": "Ziele sind ein eigener Gegenstandsbereich."
+      }
+     ]
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Erziehungspraxis",
+       "tatsächliches erzieherisches Handeln mit Absicht"
+      ],
+      [
+       "Erziehungswissenschaft",
+       "untersucht, wie Erziehung abläuft und wirkt"
+      ],
+      [
+       "Psychologie",
+       "fragt nach Erleben und Verhalten und seinen Gründen"
+      ],
+      [
+       "Einrichtungen der Erziehung",
+       "z. B. Kita, Schule, Jugendzentrum"
+      ]
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze.",
+     "text": "Die Pädagogik beschäftigt sich mit der {{Erziehungswirklichkeit}}. Dafür gibt es {{fünf}} Gegenstandsbereiche. Erziehung ist keine {{Einbahnstraße}}.",
+     "woerter": [
+      "Erziehungswirklichkeit",
+      "fünf",
+      "Einbahnstraße",
+      "drei",
+      "Sackgasse",
+      "Psyche"
+     ]
+    }
+   ]
+  },
+  {
    "titel": "Prüfungsfrage",
    "bloecke": [
     {
@@ -496,6 +587,29 @@
      "frage": "Grenzen Sie die Erziehungswissenschaft von der Erziehungspraxis ab und erläutern Sie an einem Beispiel aus Ihrem Praktikum, wie sich beide Bereiche gegenseitig beeinflussen. Ordnen Sie Ihr Beispiel einem der fünf Gegenstandsbereiche der Pädagogik zu.",
      "hinweis": "Schreibe in ganzen Sätzen. Nimm ein eigenes Beispiel aus dem Praktikum.",
      "muster": "Die Erziehungspraxis ist das tatsächliche erzieherische Handeln mit einer erzieherischen Absicht, zum Beispiel in der Kita. Die Erziehungswissenschaft untersucht, wie Erziehung abläuft und wirkt, und begründet Theorien. Beide beeinflussen sich: Eine Theorie über Vertrauen in der Beziehung kann eine Fachkraft anleiten, Kindern behutsam zu begegnen. Umgekehrt zeigen Erfahrungen aus der Praxis, welche Fragen die Wissenschaft untersuchen sollte. Beispiel: Eine Erzieherin setzt sich zu einem Kind, das beim Basteln nicht mehr mitmacht, und fragt nach. Das gehört zum Bereich „Beziehung zwischen Erzieher und zu Erziehendem“, weil Vertrauen und ein respektvoller Umgang den Kontakt prägen. Außerdem verfolgt sie ein Ziel (Teilhabe), das zu den „Zielen und Handlungen der Erziehung“ zählt."
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "**Pädagogik** ist der Oberbegriff für **Erziehungspraxis** (erzieherisches Handeln mit Absicht) und **Erziehungswissenschaft** (untersucht, wie Erziehung abläuft und wirkt). Sie beschäftigt sich mit der **Erziehungswirklichkeit** in **fünf Gegenstandsbereichen:** Vorstellungen, Beziehung, Ziele und Handlungen, Voraussetzungen und Bedingungen, Einrichtungen.",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Erziehungspraxis und Erziehungswissenschaft unterscheiden.\n- Ich kann die fünf Gegenstandsbereiche nennen und an Beispielen erklären.\n- Ich kann Pädagogik und Psychologie abgrenzen."
+    },
+    {
+     "typ": "fussnote",
+     "text": "Quelle: Lehrtext 02 „Gegenstand der Pädagogik“ (LB 1)."
     }
    ]
   }

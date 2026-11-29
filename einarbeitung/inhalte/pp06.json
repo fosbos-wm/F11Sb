@@ -92,6 +92,37 @@
    ]
   },
   {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Mündigkeit – juristisch und pädagogisch",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Das Wort **Mündigkeit** kennen Sie aus dem Recht: Wer mündig ist, darf seine Interessen selbst vertreten, verbindliche Rechtsgeschäfte abschließen und politische Bürgerrechte ausüben. Das ist ein **Zustand**, den man mit einem bestimmten Alter erreicht."
+    },
+    {
+     "typ": "text",
+     "text": "Die **Pädagogik** erweitert den Begriff. Sie fragt nicht nur: *Darf* jemand das? Sondern: *Kann* jemand das? Ist er **bereit und fähig**, sein Leben, das Leben mit anderen und die Sachwelt zu bewältigen? Dafür braucht man **Kompetenzen**."
+    },
+    {
+     "typ": "merke",
+     "text": "Juristisch ist Mündigkeit eine **Berechtigung**. Pädagogisch ist sie ein **Leitziel**: Kompetenz in einem dreifachen Sinn (Selbst-, Sozial- und Sachkompetenz). Ein Mensch kann also rechtlich mündig sein und pädagogisch noch in einzelnen Bereichen lernen müssen.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Was unterscheidet die pädagogische von der juristischen Mündigkeit?",
+     "optionen": [
+      "Die pädagogische Mündigkeit fragt nach Bereitschaft und Fähigkeit (Kompetenz), die juristische nach der Berechtigung.",
+      "Die juristische Mündigkeit ist ein lebenslanger Prozess.",
+      "Es gibt keinen Unterschied.",
+      "Die pädagogische Mündigkeit gilt nur für Kinder."
+     ],
+     "richtig": 0,
+     "erklaerung": "Juristisch geht es um das Recht, pädagogisch um die Kompetenz, die man erwerben und ein Leben lang weiterentwickeln muss."
+    }
+   ]
+  },
+  {
    "kicker": "Erarbeitung · Schritt 2",
    "titel": "Die drei Kompetenzbereiche",
    "bloecke": [
@@ -122,19 +153,46 @@
      "beschriftung": "Schaubild: Kompetenz in einem dreifachen Sinn"
     },
     {
-     "typ": "merke",
-     "label": "Selbstkompetenz",
-     "text": "**Selbstkompetenz** ist die Fähigkeit, mit sich und dem eigenen Leben umgehen zu können: das eigene Leben gestalten, sich selbst bestimmen und Verantwortung für das eigene Handeln übernehmen.\nBeispiel: Eine Jugendliche plant ihre Lernzeiten selbst, hält sie ein und trägt die Folgen, wenn sie zu spät beginnt."
+     "typ": "text",
+     "text": "**Selbstkompetenz (Ich-Fähigkeit)** ist die Fähigkeit, mit sich und dem eigenen Leben umgehen zu können. Dazu gehört, das eigene Leben zu gestalten, mit sich selbst zurechtzukommen, sich selbst zu bestimmen und für das eigene Handeln Verantwortung zu übernehmen."
     },
     {
      "typ": "merke",
-     "label": "Sozialkompetenz",
-     "text": "**Sozialkompetenz** ist die Fähigkeit, mit anderen Menschen umzugehen: Kooperation, Kommunikation und Konfliktlösung.\nBeispiel: In einer Projektgruppe verteilt ein Schüler die Aufgaben fair, hört zu und spricht einen Streit offen an."
+     "text": "Selbstkompetenz heißt: das eigene Leben gestalten, sich selbst bestimmen und Verantwortung für das eigene Handeln übernehmen.",
+     "label": "Definition: Selbstkompetenz"
     },
     {
      "typ": "merke",
-     "label": "Sachkompetenz",
-     "text": "**Sachkompetenz** beschreibt die Fähigkeiten im Umgang mit der dinglichen Welt in Beruf, Politik und Umwelt. Nach Hastenteufel gehört dazu, die Welt so zu nutzen, dass sie der Menschheit dient, ohne ihre Gesetzmäßigkeiten zu zerstören.\nBeispiel: Eine Auszubildende arbeitet sich in neue Software und betriebliche Abläufe ein."
+     "text": "Eine Jugendliche merkt, dass sie vor Prüfungen immer in Stress gerät. Sie plant ihre Lernzeiten selbst, hält sie ein und trägt auch die Folgen, wenn sie einmal zu spät beginnt.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "text",
+     "text": "**Sozialkompetenz (Du-Fähigkeit)** ist die Fähigkeit, mit anderen Menschen umzugehen. Sie hilft, das soziale Leben in Organisationen wie Familie, Schule oder Betrieb und in Beziehungen wie dem Freundeskreis zu bewältigen. Dazu zählen vor allem Kooperation, Kommunikation und Konfliktlösung sowie die Bereitschaft, sich aktiv mit gesellschaftlichen Entwicklungen und ihren Hintergründen auseinanderzusetzen."
+    },
+    {
+     "typ": "merke",
+     "text": "Sozialkompetenz heißt: mit anderen zusammenarbeiten, verständlich kommunizieren und Konflikte lösen.",
+     "label": "Definition: Sozialkompetenz"
+    },
+    {
+     "typ": "merke",
+     "text": "In einer Projektgruppe verteilt ein Schüler die Aufgaben fair, hört den anderen zu und spricht einen Streit offen an, statt ihn zu übergehen.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "text",
+     "text": "**Sachkompetenz (Welt-Fähigkeit)** beschreibt die Fähigkeiten im Umgang mit der dinglichen Welt. Dazu gehören die Fähigkeiten, die für die Bewältigung der Sachwelt in Beruf, Politik und Umwelt nötig sind. Nach Paul Hastenteufel verlangt Mündigkeit auch, die dingliche Welt verantwortlich und gemeinsam so zu nutzen, dass sie der Menschheit dient, ohne ihre eigenen Gesetzmäßigkeiten zu zerstören."
+    },
+    {
+     "typ": "merke",
+     "text": "Sachkompetenz heißt: Beruf, Politik und Umwelt mit Wissen und Können verantwortlich bewältigen.",
+     "label": "Definition: Sachkompetenz"
+    },
+    {
+     "typ": "merke",
+     "text": "Eine Auszubildende lernt eine neue Software kennen, arbeitet sich in betriebliche Abläufe ein und achtet auf einen sparsamen Umgang mit Material.",
+     "label": "Beispiel"
     },
     {
      "typ": "sortieren",
@@ -175,6 +233,45 @@
       "Sie"
      ],
      "erklaerung": ""
+    }
+   ]
+  },
+  {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Ich, Du, Welt – so ordnen Sie sicher zu",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Die drei Kompetenzbereiche unterscheiden sich in der Frage: **Womit oder mit wem habe ich es zu tun?**"
+    },
+    {
+     "typ": "text",
+     "text": "- **Ich-Fähigkeit (Selbstkompetenz):** Es geht um mich selbst, mein Leben, meine Entscheidungen, meine Verantwortung.\n- **Du-Fähigkeit (Sozialkompetenz):** Es geht um **andere Menschen**: zusammenarbeiten, sich verständigen, Konflikte lösen.\n- **Welt-Fähigkeit (Sachkompetenz):** Es geht um die **Sachwelt**: Beruf, Politik, Umwelt, Technik, Material."
+    },
+    {
+     "typ": "text",
+     "text": "**Mischfälle** kommen oft vor. Entscheidend ist, was im Beispiel im Vordergrund steht:"
+    },
+    {
+     "typ": "text",
+     "text": "- Eine Schülerin plant ihre Lernzeiten und hält sich daran → **Ich** (sie gestaltet ihr eigenes Leben).\n- Eine Gruppe verteilt Aufgaben und klärt einen Streit → **Du** (Zusammenarbeit und Konflikt).\n- Ein Azubi arbeitet sich in eine neue Software ein → **Welt** (Umgang mit der Sachwelt im Beruf)."
+    },
+    {
+     "typ": "merke",
+     "text": "Fragen Sie sich bei jedem Beispiel: **Geht es um mich, um andere oder um die Sache?** Bei mehreren Antworten zählt, was im Beispiel überwiegt.",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "mc",
+     "frage": "Ein Auszubildender bittet bei einem Problem ruhig und verständlich um Hilfe und löst es gemeinsam mit seiner Kollegin. Welcher Bereich steht im Vordergrund?",
+     "optionen": [
+      "Keiner, denn Probleme sind kein Thema der Mündigkeit",
+      "Selbstkompetenz (Ich-Fähigkeit)",
+      "Sozialkompetenz (Du-Fähigkeit)",
+      "Sachkompetenz (Welt-Fähigkeit)"
+     ],
+     "richtig": 2,
+     "erklaerung": "Es geht vor allem um Kommunikation und Zusammenarbeit mit einem anderen Menschen, also um die Du-Fähigkeit."
     }
    ]
   },
@@ -233,6 +330,51 @@
      ],
      "richtig": 0,
      "erklaerung": "Wer mündig bleiben will, lernt ein Leben lang weiter."
+    }
+   ]
+  },
+  {
+   "kicker": "Vertiefung",
+   "titel": "Erklärt: Qualifikation und Schlüsselqualifikation – der Unterschied",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Eine **Qualifikation** gehört zu einer bestimmten, meist beruflichen Tätigkeit. Sie ist Voraussetzung dafür und wird oft durch **Nachweise oder Zeugnisse** belegt (z. B. Abschluss als Erzieherin, Führerschein)."
+    },
+    {
+     "typ": "text",
+     "text": "**Schlüsselqualifikationen** sind Kenntnisse, Fähigkeiten und Fertigkeiten, die in **vielen Situationen** gebraucht werden, zum Beispiel Teamfähigkeit, Ausdauer oder Computerkenntnisse. Sie lassen sich den drei Kompetenzbereichen zuordnen. So wird das abstrakte Leitziel „Mündigkeit“ greifbar."
+    },
+    {
+     "typ": "merke",
+     "text": "Qualifikation = auf **eine Tätigkeit** bezogen, oft durch Zeugnis belegt. Schlüsselqualifikation = **in vielen Situationen** nützlich. Beispiele: Teamfähigkeit (Du), Ausdauer (Ich), Computerkenntnisse (Welt).",
+     "label": "Erklärt"
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Prüfen Sie die Aussagen:",
+     "aussagen": [
+      {
+       "text": "Teamfähigkeit ist eine Schlüsselqualifikation.",
+       "richtig": true,
+       "erklaerung": "Sie wird in vielen Situationen gebraucht."
+      },
+      {
+       "text": "Computerkenntnisse ordnet man vor allem der Sachkompetenz zu.",
+       "richtig": true,
+       "erklaerung": "Es geht um den Umgang mit der Sachwelt."
+      },
+      {
+       "text": "Eine Qualifikation wird immer durch Zeugnisse belegt, sonst ist sie keine.",
+       "richtig": false,
+       "erklaerung": "Sie wird „oft“ durch Nachweise belegt, aber nicht immer."
+      },
+      {
+       "text": "Ausdauer ist eine Schlüsselqualifikation, die nur in einem einzigen Beruf gebraucht wird.",
+       "richtig": false,
+       "erklaerung": "Ausdauer ist in vielen Situationen nützlich. Genau das macht sie zur Schlüsselqualifikation."
+      }
+     ]
     }
    ]
   },
