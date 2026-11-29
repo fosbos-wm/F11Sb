@@ -5081,8 +5081,8 @@ async function renderUnterrichtsfaecherAlt(){await kwLaden().catch(()=>{});const
   <label>Hinweis (optional)<textarea id="waText" rows="2" placeholder="Nur wenn n\xF6tig, sonst reichen die Themen."></textarea></label>
   <div class="kw-aktionen"><button class="primary" data-wa="save">Ver\xF6ffentlichen</button></div>
   <div class="lxw-liste"><h4>Reihenfolge (Rang) \u2013 per Drag &amp; Drop</h4>${lxRangHtml()}</div><div class="lxw-liste"><h4>Aktuelle Auftr\xE4ge</h4>${o.map(u=>`<div class="lxw-z"><div><b>${esc(u.fach||"")}</b> \xB7 bis ${esc(lxTagKurz(u.bis))}<small>${esc(u.text||"")}${(u.themen||[]).map(p=>`<span class="lxw-th1">${esc(d(p))}: <b>${a(p)} von ${(r.schueler||[]).length}</b> geschafft</span>`).join("")}</small></div><button class="secondary" data-wa="del" data-id="${esc(u.id)}">L\xF6schen</button></div>`).join("")||'<div class="kw-leer">Noch kein Arbeitsauftrag.</div>'}</div></section>
- <section class="lxw-k lxw-g"><h3>Termin einplanen</h3>
-  <p class="lxw-hint">Erscheint den Sch\xFCler:innen auf der Startseite, je nach Auswahl als verpflichtend oder optional.</p>
+ <section class="lxw-k lxw-g"><h3>Gemeinsame Unterrichtszeit</h3>
+  <p class="lxw-hint">Zu diesem Termin plant die Lehrkraft eine gemeinsame Stunde, z. B. Instruktion, Gruppen\xFCbung oder Rollenspiel. Der Termin erscheint den Sch\xFCler:innen auf der Startseite; sie blocken die Zeit in ihrer Wochenplanung (je nach Auswahl verpflichtend oder optional).</p>
   <div class="lxw-row"><label>Datum<input type="date" id="ptDatum" value="${lxFreitag(lxPlus(3))}"></label><label>bis Datum (optional, z. B. Projekt)<input type="date" id="ptDatumBis"></label>
   </div><div class="lxw-row"><label>Uhrzeit von<input type="time" id="ptZeit"></label><label>bis (optional)<input type="time" id="ptZeitBis"></label></div>
   <label>Fach<select id="ptFach">${l}</select></label>
