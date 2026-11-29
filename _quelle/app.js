@@ -23330,8 +23330,12 @@ async function renderLiveL(){
 async function lxLiveStart(){
  if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}
  clearInterval(window.__lxLiveIv);
+ const tok=window.__lxLiveTok=(window.__lxLiveTok||0)+1;
  let docs=[],roster=[];
  try{roster=(await lxKlasseLaden()).schueler}catch(e){}
+ /* Die Seite wird erst nach dem Laden eingesetzt: auf das Anzeigefeld warten (max. 15 s), statt stillschweigend abzubrechen */
+ for(let w=0;w<150&&!$("lxLiveBox");w++)await new Promise(r=>setTimeout(r,100));
+ if(tok!==window.__lxLiveTok)return;
  const zeichne=()=>{const b=$("lxLiveBox");if(!b){if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}clearInterval(window.__lxLiveIv);return}b.innerHTML=lxLiveHTML(docs,roster)};
  if(!$("lxLiveBox"))return;
  window.__lxLiveUn=onSnapshot(collection(db,"lernLive"),s=>{docs=s.docs.map(d=>({id:d.id,...d.data()}));zeichne()},err=>{const b=$("lxLiveBox");if(b)b.innerHTML=`<div class="kw-leer">Die Live-Daten konnten nicht geladen werden. Wurden die neuen Firestore-Regeln veröffentlicht?</div>`;console.warn(err)});
