@@ -479,3 +479,5 @@ details.lxw-lb .lxw-chip:has(input:checked) span{color:#fff}
 .lxg-t{display:block;min-height:12px;border-left:4px solid var(--fc);background:var(--fb);color:var(--ft);border-radius:4px;padding:1px 4px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lxg-k{position:absolute;top:1px;right:3px;font-size:10px;font-weight:800;color:#475b6b;background:#ffffffd9;border-radius:4px;padding:0 3px;font-style:normal}.lxg-k i{font-style:normal}.lxg-o .lxg-k{position:static;display:inline-block}.lxg-me{color:#075a9d;text-decoration:underline}
 .lxg-sel{font-size:14px;color:#17324b;min-height:20px}
+
+.zs-tab{display:grid;gap:6px;max-height:55vh;overflow:auto}.zs-z{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center}.zs-z span{font-weight:700;color:#17324b}.zs-z input{width:100%;box-sizing:border-box;border:1px solid #d6e2ea;border-radius:8px;padding:8px 10px;font:inherit}
