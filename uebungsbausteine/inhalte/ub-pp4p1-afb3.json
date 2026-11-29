@@ -1,0 +1,183 @@
+{
+ "titel": "Fallarbeit: Veränderungen im Hort",
+ "anleitung": "Drei Teile: entscheiden, beurteilen und selbst formulieren.",
+ "fall": "Praktikantin Elif beobachtet in der Kita und im Hort vier Veränderungen: Lisa (6) kann nach drei Wochen täglichem Üben ihre Schuhe selbst binden. Tom (13 Monate) läuft seit ein paar Tagen frei durch den Raum. Mia (5) ist nach einer unruhigen Nacht gereizt und unkonzentriert. Bei einem lauten Knall zuckt Ben (4) zusammen.",
+ "schritte": [
+  {
+   "t": "Lernen oder nicht?",
+   "q": "Lisa kann nach drei Wochen Üben ihre Schuhe binden. Wie ist das einzuordnen?",
+   "o": [
+    [
+     "Reifung, weil Kinder irgendwann alles können.",
+     0,
+     "Ohne Übung hätte Lisa es nicht gelernt. Reifung ist von Übung unabhängig."
+    ],
+    [
+     "Lernen: Verhalten wurde durch Erfahrung und Übung aufgebaut und bleibt relativ dauerhaft.",
+     1,
+     "Alle Merkmale des Lernens treffen zu."
+    ],
+    [
+     "Vorübergehender Zustand, weil es nur eine Phase ist.",
+     0,
+     "Es bleibt relativ dauerhaft, es ist also kein kurzer Zustand."
+    ],
+    [
+     "Kein Lernen, weil man es nicht beobachten kann.",
+     0,
+     "Beobachten kann man das Ergebnis, den Lernprozess nicht. Trotzdem ist es Lernen."
+    ]
+   ]
+  },
+  {
+   "t": "Lernen oder nicht?",
+   "q": "Tom (13 Monate) beginnt frei zu laufen. Warum ist das nach dem Infotext in der Regel kein Lernen?",
+   "o": [
+    [
+     "Es ist Reifung: Die Veränderung beruht vor allem auf Wachstum und Anlagen und ist organisch bedingt.",
+     1,
+     "Fast alle Kinder beginnen etwa mit einem Jahr zu laufen, weil der Körper so weit ist."
+    ],
+    [
+     "Weil Tom dabei nichts erlebt.",
+     0,
+     "Es geht nicht um das Erleben, sondern um die organische Bedingtheit."
+    ],
+    [
+     "Weil Laufen ein Reflex ist.",
+     0,
+     "Reflexe sind angeborene Reaktionen, Laufen entwickelt sich erst."
+    ],
+    [
+     "Weil die Veränderung nur kurz dauert.",
+     0,
+     "Sie ist dauerhaft. Sie ist aber durch Reifung bedingt."
+    ]
+   ]
+  },
+  {
+   "t": "Lernen oder nicht?",
+   "q": "Mia ist nach einer unruhigen Nacht gereizt und unkonzentriert. Was liegt vor?",
+   "o": [
+    [
+     "Lernen, weil sich ihr Verhalten verändert hat.",
+     0,
+     "Die Veränderung ist nicht dauerhaft."
+    ],
+    [
+     "Reifung, weil sie älter wird.",
+     0,
+     "Eine Nacht ist kein Wachstum."
+    ],
+    [
+     "Ein vorübergehender Zustand (Ermüdung): Er verändert das Verhalten nur kurz.",
+     1,
+     "Mia hat nichts verlernt. Sie kann es im Moment nur nicht zeigen."
+    ],
+    [
+     "Eine angeborene Reaktion.",
+     0,
+     "Gereiztheit durch Müdigkeit ist kein Reflex."
+    ]
+   ]
+  },
+  {
+   "t": "Lernen oder nicht?",
+   "q": "Bei einem lauten Knall zuckt Ben zusammen. Wie ist das einzuordnen?",
+   "o": [
+    [
+     "Als Lernen am Erfolg.",
+     0,
+     "Es hat keine erlernten Konsequenzen."
+    ],
+    [
+     "Als Reifung der Muskeln.",
+     0,
+     "Ein Reflex ist ab Geburt vorhanden."
+    ],
+    [
+     "Als Gewohnheit durch Übung.",
+     0,
+     "Man übt das Zusammenzucken nicht."
+    ],
+    [
+     "Als angeborene Reaktion (Reflex): Sie ist von Geburt an vorhanden und muss nicht erworben werden.",
+     1,
+     "Reflexe sind kein Lernen."
+    ]
+   ]
+  },
+  {
+   "t": "Beurteilen",
+   "q": "Eine Kollegin sagt: „Max hat im Morgenkreis nichts gelernt, man sieht ihm ja nichts an.“ Wie beurteilst du das?",
+   "o": [
+    [
+     "Sie hat recht: Was man nicht sieht, wurde nicht gelernt.",
+     0,
+     "Der Lernprozess ist nie direkt sichtbar."
+    ],
+    [
+     "Das stimmt so nicht: Lernen ist nicht direkt beobachtbar. Man erkennt es am Ergebnis und schließt aus Ursache und Ergebnis auf den Lernprozess; deshalb beobachtet und dokumentiert man über längere Zeit.",
+     1,
+     "Genau deshalb lohnt sich ein Portfolio."
+    ],
+    [
+     "Sie hat recht: Lernen zeigt sich sofort und immer.",
+     0,
+     "Ein müdes Kind kann Gelerntes im Moment nur nicht zeigen."
+    ],
+    [
+     "Sie hat unrecht: Max hat sicher gelernt, man muss nichts beobachten.",
+     0,
+     "Ob und was er gelernt hat, zeigt erst sein Verhalten über längere Zeit."
+    ]
+   ]
+  }
+ ],
+ "auszug": {
+  "aufgabe": "Aus deinem Praktikumsbericht: Welche Aussagen sind fachlich falsch? Markiere drei.",
+  "zeilen": [
+   [
+    "Lernen ist der Aufbau oder die Änderung von Verhalten und Erleben, die relativ dauerhaft ist.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Was nur zufällig einmal klappt, gilt schon als gelernt.",
+    1,
+    "Erst wenn es relativ dauerhaft gelingt, ist es gelernt."
+   ],
+   [
+    "Reifung beruht auf Wachstum und Anlagen.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Ein müdes Kind hat verlernt, was es einmal gelernt hat.",
+    1,
+    "Es kann es im Moment nur nicht zeigen: Ermüdung ist ein vorübergehender Zustand."
+   ],
+   [
+    "Der Lernprozess selbst lässt sich direkt beobachten.",
+    1,
+    "Beobachtbar sind nur Ursache und Ergebnis."
+   ],
+   [
+    "Lernen braucht Reife als Voraussetzung.",
+    0,
+    "Das ist richtig."
+   ]
+  ]
+ },
+ "werkstatt": {
+  "titel": "Erklären",
+  "aufgabe": "Eine Mutter fragt: „Mein Sohn (18 Monate) ist noch nicht trocken. Muss ich nur mehr üben?“ Formuliere zwei bis drei Sätze, in denen du Reife und Lernen verbindest.",
+  "muster": "„Sauberwerden braucht beides: Ihr Sohn muss körperlich so weit sein, das ist die Reife. Erst dann kann er es durch Erfahrung und Übung lernen. Wer zu früh etwas verlangt, wofür das Kind noch nicht bereit ist, erzeugt Frust statt Lernerfolg.“",
+  "kriterien": [
+   "Ich nenne Reife als Voraussetzung des Lernens.",
+   "Ich erkläre, dass Übung allein zu früh nichts bringt.",
+   "Ich nenne den Frust als Folge des zu frühen Verlangens.",
+   "Ich formuliere verständlich für eine Mutter."
+  ]
+ }
+}

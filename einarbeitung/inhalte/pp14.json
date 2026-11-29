@@ -1,0 +1,732 @@
+{
+ "titel": "Operantes Konditionieren nach Thorndike und Skinner",
+ "modulart": "selbstlern",
+ "lb": 4,
+ "nr": "24",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Warum schaust du aufs Handy, obwohl es gar nicht vibriert hat?"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst klassisches und operantes Konditionieren **unterscheiden**.\n- Du kannst die **Lerngesetze nach Thorndike** (Bereitschaft, Versuch und Irrtum, Effektgesetz, Frequenzgesetz) erklären.\n- Du kannst **Lernen durch Verstärkung nach Skinner** mit positiver und negativer Verstärkung erklären – und von Strafe abgrenzen.\n- Du kannst **Verstärker** nach positiv/negativ und primär/sekundär einordnen und die **Relativität von Verstärkern** erklären.\n- Du kannst Verstärkung in Alltag, Erziehung und Pflege erkennen und sinnvoll einsetzen."
+    },
+    {
+     "typ": "situation",
+     "text": "Ein Post bekommt 80 Likes, und du postest bald wieder. Die Snap-Flamme mit deiner besten Freundin steht bei 312 Tagen, also schickst du auch heute Abend noch schnell ein Foto. Und wer einmal nach dem Schreien an der Supermarktkasse ein Überraschungsei bekommen hat, schreit beim nächsten Einkauf gleich wieder.\n**Überlege:** Was haben die drei Beispiele gemeinsam?",
+     "label": "Einstieg: Likes, Streaks und das Überraschungsei"
+    },
+    {
+     "typ": "frei",
+     "frage": "Schreibe eine Vermutung auf: Was bestimmt in diesen Beispielen, ob jemand sein Verhalten wiederholt?",
+     "hinweis": "1–2 Sätze, vermute erst, bevor du weiterliest.",
+     "muster": "Mögliche Gedanken: Das, was **nach** dem Verhalten passiert (Likes, ein Überraschungsei, die Fortsetzung der Flamme), entscheidet, ob man es wieder tut. Genau darum geht es beim operanten Konditionieren: Unser Verhalten wird stark von seinen **Konsequenzen** gesteuert."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Vom Reiz zur Konsequenz",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Beim klassischen Konditionieren (Kurs davor) werden **Reize verknüpft, die einem Verhalten vorausgehen**. Das operante Konditionieren fragt dagegen, wie sich die **Konsequenzen** eines Verhaltens **auf dieses Verhalten auswirken**. Das Wort „operant“ kommt vom lateinischen **operari** (arbeiten, sich bemühen): Der Lernende **wirkt aktiv auf seine Umwelt ein** und erlebt die Folgen."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Klassisches und operantes Konditionieren im Vergleich",
+     "zeilen": [
+      {
+       "label": "Was ist entscheidend?",
+       "text": "klassisch: Reize **vor** dem Verhalten  |  operant: Konsequenzen **nach** dem Verhalten",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Rolle des Lernenden",
+       "text": "klassisch: eher passiv, reagiert auf Reize  |  operant: aktiv, probiert Verhalten aus",
+       "farbe": "blau"
+      },
+      {
+       "label": "Was wird vor allem gelernt?",
+       "text": "klassisch: Gefühle und Reaktionen (z. B. Angst)  |  operant: Verhaltensweisen (z. B. Melden, Schreien, Posten)",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Klassisch oder operant?",
+     "kategorien": [
+      {
+       "name": "Klassisches Konditionieren",
+       "items": [
+        "Noah weint schon beim Anblick des weißen Kittels.",
+        "Beim Jingle der Werbung bekommt Lea gute Laune."
+       ]
+      },
+      {
+       "name": "Operantes Konditionieren",
+       "items": [
+        "Sina postet öfter Selfies, seit sie dafür viele Likes bekommt.",
+        "Leo schreit im Wartezimmer, weil er dann das Handy bekommt."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Was unterscheidet das operante vom klassischen Konditionieren am deutlichsten?",
+     "optionen": [
+      "Beim operanten Konditionieren entscheiden die Konsequenzen nach dem Verhalten, beim klassischen die Reize davor.",
+      "Beim operanten Konditionieren spielt Lernen keine Rolle.",
+      "Das operante Konditionieren gilt nur für Tiere.",
+      "Beim klassischen Konditionieren handelt der Lernende aktiv."
+     ],
+     "richtig": 0,
+     "erklaerung": "Klassisch: Reize vor dem Verhalten werden verknüpft. Operant: Die Folgen des aktiv gezeigten Verhaltens bestimmen, ob es wieder auftritt."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Thorndike: Lernen am Erfolg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Der amerikanische Psychologe **Edward L. Thorndike** (1874–1949) sperrte hungrige Katzen in einen **Problemkäfig**. Nur ein bestimmter Hebel öffnete die Tür zum Futter. Die Katzen probierten zunächst **wahllos** alles Mögliche aus. Irgendwann drückten sie **zufällig** den richtigen Hebel. Bei jedem weiteren Durchgang fanden sie ihn **schneller**, bis sie ihn schließlich sofort betätigten. Erfolgloses Verhalten verschwand."
+    },
+    {
+     "typ": "merke",
+     "text": "Mit Lernen am Erfolg werden alle Lernprozesse bezeichnet, in deren Verlauf ein zufällig erfolgreiches Verhalten beibehalten wird, während erfolglose Verhaltensweisen allmählich abnehmen und schließlich gar nicht mehr gezeigt werden.",
+     "label": "Definition: Lernen am Erfolg"
+    },
+    {
+     "typ": "text",
+     "text": "**Die Lerngesetze nach Thorndike.** Aus seinen Versuchen leitete Thorndike vier Gesetzmäßigkeiten ab. Ein Alltagsbeispiel: **Leo (4)** will im Wartezimmer unbedingt Mamas Handy haben, um Videos zu schauen."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Die vier Lerngesetze – am Beispiel Leo",
+     "zeilen": [
+      {
+       "label": "Gesetz der Bereitschaft",
+       "text": "Gelernt wird nur, wenn eine Bereitschaft besteht, also ein Bedürfnis: Man will einen angenehmen Zustand herstellen oder einen unangenehmen beenden. → Leo ist langweilig, und er will Videos schauen.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Prinzip von Versuch und Irrtum",
+       "text": "Man probiert verschiedene Verhaltensweisen aus, um zum Ziel zu kommen. → Leo fragt, bittet, quengelt, weint – und schreit schließlich laut.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Effektgesetz",
+       "text": "Auf Dauer werden nur Verhaltensweisen beibehalten, die befriedigende Konsequenzen haben; erfolglose werden abgelegt. → Beim Schreien gibt Mama ihm das Handy, weil alle im Wartezimmer schauen. Bitten und Quengeln hatten keinen Erfolg.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Frequenzgesetz",
+       "text": "Erfolgreiches Verhalten wird erst durch Wiederholung gelernt; ohne Übung wird es wieder abgebaut. → Weil das Schreien beim nächsten und übernächsten Mal wieder klappt, schreit Leo bald sofort.",
+       "farbe": "gelb"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Aus einer Fülle von praktizierten Verhaltensweisen werden auf Dauer nur solche wieder gezeigt, die für den Organismus befriedigende Konsequenzen nach sich ziehen; diejenigen Verhaltensweisen, die keine befriedigenden Konsequenzen zur Folge haben, werden nicht wieder gezeigt.",
+     "label": "Definition: Effektgesetz"
+    },
+    {
+     "typ": "merke",
+     "text": "Effekt- und Frequenzgesetz gehören zusammen: **Weder Erfolg ohne Übung noch Übung ohne Erfolg** führen zu einem dauerhaften Lernergebnis. Die Konsequenzen eines Verhaltens bestimmen, wie wahrscheinlich es in Zukunft wieder auftritt.",
+     "label": "Merke"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welches Lerngesetz zeigt sich im Beispiel?",
+     "paare": [
+      [
+       "Bereitschaft",
+       "Elif will unbedingt die Prüfung bestehen und lernt deshalb."
+      ],
+      [
+       "Versuch und Irrtum",
+       "Ben probiert verschiedene Griffe am Türschloss, bis es aufgeht."
+      ],
+      [
+       "Effektgesetz",
+       "Lea behält die Lernmethode bei, die ihr gute Noten bringt, die anderen gibt sie auf."
+      ],
+      [
+       "Frequenzgesetz",
+       "Tim übt den Handstand jeden Tag, bis er sicher klappt; ohne Üben wird er wieder schlechter."
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage zum Lernen am Erfolg stimmt?",
+     "optionen": [
+      "Ein zufällig erfolgreiches Verhalten wird beibehalten, erfolglose Verhaltensweisen nehmen allmählich ab.",
+      "Erfolglose Verhaltensweisen werden besonders oft wiederholt.",
+      "Es kommt nur auf die Wiederholung an, nicht auf den Erfolg.",
+      "Das Verhalten wird sofort und ohne Üben dauerhaft gelernt."
+     ],
+     "richtig": 0,
+     "erklaerung": "So lautet die Definition: Zufälliger Erfolg wird beibehalten, Erfolgloses verschwindet. Dafür braucht es Erfolg und Wiederholung."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Skinner: Lernen durch Verstärkung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "**Burrhus F. Skinner** (1904–1990) entwickelte Thorndikes Ideen weiter. In der nach ihm benannten **Skinner-Box** konnte eine Ratte einen Hebel drücken. Je nach Versuchsanordnung hatte das unterschiedliche Folgen: **Ratte 1** bekam Futter, **Ratte 2** schaltete einen unangenehmen Strom am Käfigboden ab. Beide drückten den Hebel immer häufiger. Skinner nannte diesen Prozess **Verstärkung**."
+    },
+    {
+     "typ": "merke",
+     "text": "Lernen durch Verstärkung (Verstärkungslernen) ist der Prozess, in dessen Verlauf Verhaltensweisen aufgrund ihrer Konsequenzen vermehrt gezeigt werden.",
+     "label": "Definition: Lernen durch Verstärkung"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Positive und negative Verstärkung",
+     "zeilen": [
+      {
+       "label": "Positive Verstärkung",
+       "text": "Ein **angenehmer** Zustand wird herbeigeführt oder aufrechterhalten. Skinner-Box: Ratte 1 bekommt Futter. Alltag: Auf ein Gym-Selfie folgen viele Likes und Kommentare – Sina postet häufiger. Kita und Pflege: Frau M. (79) wird gelobt, als sie sich allein anzieht – sie versucht es am nächsten Tag wieder.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Negative Verstärkung",
+       "text": "Ein **unangenehmer** Zustand wird verringert, vermieden oder beendet. Skinner-Box: Ratte 2 schaltet den Strom ab. Alltag: Mit Noise-Cancelling-Kopfhörern verschwindet der Lärm in der S-Bahn – Tim setzt sie jeden Morgen auf. Kita und Pflege: Wenn Mila beim Schimpfen weint, hören die Eltern auf – Mila weint künftig öfter.",
+       "farbe": "rot"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "**Negative Verstärkung ist keine Strafe!** Auch sie macht ein Verhalten **häufiger** – „negativ“ heißt nur, dass etwas Unangenehmes **wegfällt**. Weil Menschen Erwartungen bilden, genügt dabei schon die **Aussicht**, etwas Unangenehmes zu vermeiden: Wer mit einer Ausrede dem drohenden Hausarrest entgeht, lernt, Ausreden zu erfinden.",
+     "label": "Achtung"
+    },
+    {
+     "typ": "merke",
+     "text": "Positive Verstärkung ist der Prozess, der dazu führt, dass ein Verhalten häufiger gezeigt wird, weil durch dieses angenehme Konsequenzen herbeigeführt oder aufrechterhalten werden können. Negative Verstärkung ist der Prozess, der dazu führt, dass ein Verhalten häufiger gezeigt wird, weil durch dieses unangenehme Konsequenzen verringert, vermieden oder beendet werden können.",
+     "label": "Definition: Positive und negative Verstärkung"
+    },
+    {
+     "typ": "text",
+     "text": "**Eselsbrücke:** „Positiv“ und „negativ“ meinen hier **nicht gut und schlecht**, sondern **hinzufügen und wegnehmen**. Bei der positiven Verstärkung kommt etwas Angenehmes **dazu**, bei der negativen Verstärkung fällt etwas Unangenehmes **weg**. Verstärkung bedeutet in beiden Fällen: Das Verhalten wird **häufiger**."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Positive oder negative Verstärkung?",
+     "kategorien": [
+      {
+       "name": "Positive Verstärkung",
+       "items": [
+        "Ben bekommt Lob für das Aufräumen und räumt jetzt öfter auf.",
+        "Frau M. wird gelobt, als sie sich allein anzieht, und versucht es wieder."
+       ]
+      },
+      {
+       "name": "Negative Verstärkung",
+       "items": [
+        "Tim setzt Noise-Cancelling-Kopfhörer auf, damit der Lärm verschwindet – und tut das jeden Morgen.",
+        "Mila weint beim Schimpfen; die Eltern hören auf – Mila weint künftig öfter."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Schülerin entgeht durch eine Ausrede dem drohenden Hausarrest und denkt sich künftig öfter Ausreden aus. Was liegt vor?",
+     "optionen": [
+      "Negative Verstärkung: Die Ausrede beendet bzw. vermeidet etwas Unangenehmes und wird deshalb häufiger.",
+      "Positive Verstärkung, weil Hausarrest angenehm ist.",
+      "Bestrafung, weil die Ausrede etwas Unangenehmes ist.",
+      "Klassisches Konditionieren, weil ein Reiz gekoppelt wird."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die Ausrede vermeidet etwas Unangenehmes (den Hausarrest) – und wird dadurch häufiger gezeigt. Das ist negative Verstärkung, keine Strafe."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Der Überblick: Welche Folgen kann ein Verhalten haben?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Die Beziehung zwischen Verhalten und Konsequenz heißt **Kontingenz**. Je nachdem, ob ein **angenehmer** oder **unangenehmer** Reiz **dargeboten** oder **weggenommen** wird, ergeben sich **vier Möglichkeiten**:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Die vier Möglichkeiten (Kontingenz)",
+     "zeilen": [
+      {
+       "label": "Angenehmer Reiz wird dargeboten",
+       "text": "**Positive Verstärkung** (Belohnung 1. Art) → Verhalten nimmt **zu**. Beispiel: Lob für das Aufräumen.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Angenehmer Reiz wird weggenommen",
+       "text": "**Bestrafung 2. Art** → Verhalten nimmt **ab**. Beispiel: Handyverbot nach dem Zuspätkommen.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Unangenehmer Reiz wird dargeboten",
+       "text": "**Bestrafung 1. Art** → Verhalten nimmt **ab**. Beispiel: Strafarbeit nach dem Abschreiben.",
+       "farbe": "rot"
+      },
+      {
+       "label": "Unangenehmer Reiz wird weggenommen",
+       "text": "**Negative Verstärkung** (Belohnung 2. Art) → Verhalten nimmt **zu**. Beispiel: Wer sein Zimmer aufräumt, muss nicht beim Putzen helfen.",
+       "farbe": "blau"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Stelle dir zwei Fragen: (1) Wird etwas **dargeboten** oder **weggenommen**? (2) Ist es **angenehm** oder **unangenehm**? Und dann: Nimmt das Verhalten **zu** (Verstärkung) oder **ab** (Bestrafung)? So ordnest du jedes Beispiel sicher ein.",
+     "label": "Merke"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ordne jedes Beispiel einer der vier Möglichkeiten zu.",
+     "kategorien": [
+      {
+       "name": "Positive Verstärkung",
+       "items": [
+        "Auf ein Foto folgen viele Likes – das Posten nimmt zu."
+       ]
+      },
+      {
+       "name": "Negative Verstärkung",
+       "items": [
+        "Wer den Müll rausbringt, muss nicht abspülen – er bringt ihn öfter raus."
+       ]
+      },
+      {
+       "name": "Bestrafung 1. Art",
+       "items": [
+        "Nach dem Abschreiben gibt es eine Strafarbeit – das Abschreiben nimmt ab."
+       ]
+      },
+      {
+       "name": "Bestrafung 2. Art",
+       "items": [
+        "Nach dem Zuspätkommen wird das Handy weggenommen – das Zuspätkommen nimmt ab."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Die Eltern nehmen Paul nach einem Streit das Lieblingsspiel weg. Welche Konsequenz liegt vor?",
+     "optionen": [
+      "Bestrafung 2. Art: Ein angenehmer Reiz wird weggenommen.",
+      "Negative Verstärkung",
+      "Positive Verstärkung",
+      "Bestrafung 1. Art: Ein unangenehmer Reiz wird dargeboten."
+     ],
+     "richtig": 0,
+     "erklaerung": "Das Spiel (angenehm) wird weggenommen, das Verhalten soll abnehmen: Bestrafung 2. Art."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 5",
+   "titel": "Arten von Verstärkern",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Konsequenzen, die ein Verhalten häufiger machen, heißen **Verstärker**. Bekommt ein Schüler für seine Beiträge Anerkennung und meldet sich deshalb öfter, ist die Anerkennung ein Verstärker."
+    },
+    {
+     "typ": "merke",
+     "text": "Als Verstärker bezeichnet man jede Verhaltenskonsequenz, welche die Auftretenswahrscheinlichkeit eines Verhaltens erhöht.",
+     "label": "Definition: Verstärker"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Vier Arten von Verstärkern",
+     "zeilen": [
+      {
+       "label": "Positiver Verstärker",
+       "text": "wird dargeboten und führt einen angenehmen Zustand herbei. Beispiele: Likes, Lob, ein Lächeln, eine Sonderrunde im Lieblingsspiel.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Negativer Verstärker",
+       "text": "wird entfernt oder vermieden und beseitigt einen unangenehmen Zustand. Beispiele: Lärm, Schmerzen, eine drohende Strafe, die wegfallen.",
+       "farbe": "rot"
+      },
+      {
+       "label": "Primärer Verstärker",
+       "text": "befriedigt ein biologisches, nicht erlerntes Bedürfnis – verstärkt „von Natur aus“. Beispiele: Essen, Trinken, Wärme, Körperkontakt, Zuwendung.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Sekundärer Verstärker",
+       "text": "hat „von Natur aus“ keinen Wert; seine Wirkung wird im Laufe des Lebens gelernt. Beispiele: Geld, Noten, Likes, Punkte und Abzeichen in Apps, Sticker in der Kita.",
+       "farbe": "blau"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Positive Verstärker nennt man all jene Verhaltenskonsequenzen, welche die Auftretenswahrscheinlichkeit eines Verhaltens erhöhen, weil durch ihre Darbietung ein angenehmer Zustand herbeigeführt oder aufrechterhalten werden kann. Negative Verstärker sind alle Verhaltenskonsequenzen, welche die Auftretenswahrscheinlichkeit eines Verhaltens erhöhen, weil durch ihre Entfernung bzw. Vermeidung ein unangenehmer Zustand beseitigt, vermieden oder vermindert werden kann.",
+     "label": "Definition: Positive und negative Verstärker"
+    },
+    {
+     "typ": "merke",
+     "text": "Primäre Verstärker sind Reize, die biologische Bedürfnisse befriedigen, sekundäre Verstärker sind Reize, die erlernte Bedürfnisse befriedigen – und beide erhöhen die Auftretenswahrscheinlichkeit eines Verhaltens.",
+     "label": "Definition: Primäre und sekundäre Verstärker"
+    },
+    {
+     "typ": "text",
+     "text": "Sekundäre Verstärker sind in Erziehung und Therapie besonders wichtig. Beim **Münzverstärkungssystem (token economy)** sammeln Kinder für erwünschtes Verhalten Punkte oder Sticker, die sie später gegen etwas eintauschen, das ihnen wichtig ist. Viele Apps funktionieren nach demselben Prinzip – mit Streaks, Abzeichen und Ranglisten."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Primär oder sekundär?",
+     "kategorien": [
+      {
+       "name": "Primärer Verstärker",
+       "items": [
+        "Eine warme Mahlzeit",
+        "Körperkontakt und Zuwendung"
+       ]
+      },
+      {
+       "name": "Sekundärer Verstärker",
+       "items": [
+        "Ein Sticker in der Kita",
+        "Eine gute Note",
+        "Punkte und Abzeichen in einer Lern-App"
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum sind Sticker in der Kita sekundäre Verstärker?",
+     "optionen": [
+      "Weil ihre verstärkende Wirkung erst im Laufe des Lebens gelernt wird.",
+      "Weil sie ein biologisches Bedürfnis befriedigen.",
+      "Weil sie Strafen darstellen.",
+      "Weil sie nur bei Tieren wirken."
+     ],
+     "richtig": 0,
+     "erklaerung": "Ein Sticker hat von Natur aus keinen Wert. Kinder lernen, dass er etwas bedeutet und gegen Angenehmes eingetauscht werden kann."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 6",
+   "titel": "Die Relativität von Verstärkern",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Ob eine Konsequenz verstärkt, hängt immer vom **Menschen und seinen Bedürfnissen** ab. Ben und Paul bekommen für das Abräumen des Tisches beide ein Eis. Ben freut sich und hilft wieder – Paul mag kein Eis, für ihn ist es keine Belohnung."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Wovon die Wirkung abhängt",
+     "zeilen": [
+      {
+       "label": "den Bedürfnissen",
+       "text": "Ein Gutschein fürs Fitnessstudio motiviert Jana, die gern trainiert – Luis lässt er völlig kalt.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "der Person, die verstärkt",
+       "text": "Lob von der Lieblingstrainerin spornt an; dasselbe Lob von jemandem, den man nicht mag, bedeutet wenig.",
+       "farbe": "blau"
+      },
+      {
+       "label": "der Situation und Umgebung",
+       "text": "Ein Lob vor der ganzen Klasse kann peinlich sein, wenn man dann als „Streber“ gilt – es wirkt dann eher wie eine Strafe.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "dem, was der Mensch gerade braucht",
+       "text": "Für ein Kind, das sonst wenig Beachtung bekommt, kann sogar Schimpfen ein Verstärker sein, weil es endlich Aufmerksamkeit erhält.",
+       "farbe": "gelb"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Unter der Relativität von Verstärkern versteht man die Tatsache, dass Verhaltenskonsequenzen für ein Lebewesen nur dann verstärkend wirken, wenn sie seinen Bedürfnissen entsprechen.",
+     "label": "Definition: Relativität von Verstärkern"
+    },
+    {
+     "typ": "merke",
+     "text": "Das **Premack-Prinzip** knüpft daran an: Ein Verhalten, das jemand gern und häufig zeigt (z. B. Computerspielen), kann als Verstärker für ein Verhalten wirken, das er seltener zeigt (z. B. Hausaufgaben machen). Das ist die bekannte „Oma-Regel“: „Erst die Hausaufgaben, dann darfst du spielen.“ Ob das wirkt, hängt wieder davon ab, was für den Menschen wirklich angenehm ist.",
+     "label": "Zusatz: Premack-Prinzip"
+    },
+    {
+     "typ": "mc",
+     "frage": "Frau Weber lobt jeden Morgen vor der ganzen Klasse den fleißigen Jonas. Jonas arbeitet danach weniger mit. Wie ist das erklärbar?",
+     "optionen": [
+      "Für Jonas wirkt das Lob vor der Klasse nicht als Verstärker (Relativität), weil er als „Streber“ gelten könnte.",
+      "Lob verstärkt immer, also ist das Verhalten unerklärlich.",
+      "Jonas ist einfach zu faul.",
+      "Das Lob war eine Bestrafung 1. Art, weil es dargeboten wurde."
+     ],
+     "richtig": 0,
+     "erklaerung": "Ob etwas verstärkt, hängt von Mensch, Situation und Umgebung ab. Ein Lob vor der Klasse kann peinlich sein und dann eher wie eine Strafe wirken."
+    },
+    {
+     "typ": "frei",
+     "frage": "Nenne ein Beispiel, bei dem dieselbe Konsequenz für zwei Personen unterschiedlich wirkt, und erkläre es mit dem Begriff Relativität von Verstärkern.",
+     "hinweis": "2–3 Sätze.",
+     "muster": "Beispiel: Ein Eis als Belohnung fürs Tischabräumen. Ben freut sich und hilft wieder, Paul mag kein Eis – für ihn ist es kein Verstärker. Verhaltenskonsequenzen verstärken nur dann, wenn sie den Bedürfnissen der Person entsprechen (Relativität von Verstärkern).",
+     "kriterien": [
+      "Beispiel mit zwei Personen",
+      "Begriff Relativität verwendet",
+      "Bezug zu Bedürfnissen"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 7",
+   "titel": "Folgen für die Praxis",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Wer erwünschtes Verhalten fördern will, sollte es **sofort und gezielt verstärken** – und zwar mit etwas, das für dieses Kind oder diesen Menschen **wirklich angenehm** ist. Gleichzeitig lohnt der Blick auf **unerwünschtes Verhalten**: Wird es vielleicht ungewollt verstärkt, weil es Aufmerksamkeit bringt? Im Pflegepraktikum heißt das: Wer älteren Menschen alles abnimmt, nimmt ihnen auch den Erfolg. Lob für jeden selbstständigen Schritt stärkt die Selbstständigkeit."
+    },
+    {
+     "typ": "text",
+     "text": "- **Sofort verstärken:** Je schneller die Konsequenz folgt, desto klarer ist der Zusammenhang zum Verhalten.\n- **Gezielt verstärken:** Das erwünschte Verhalten benennen („Danke, dass du die Bausteine weggeräumt hast.“).\n- **Passend verstärken:** Auf Bedürfnisse achten – Relativität von Verstärkern.\n- **Ungewollte Verstärkung prüfen:** Bekommt ein Kind für Schreien am Ende doch, was es will? Dann lernt es: Schreien lohnt sich (Effektgesetz)."
+    },
+    {
+     "typ": "frei",
+     "frage": "Im Kindergarten schreit Leo (4) jedes Mal laut, wenn er ein Spielzeug möchte. Die Erzieherin gibt es ihm, damit Ruhe ist. Erkläre mit den Begriffen des operanten Konditionierens, warum Leo immer wieder schreit, und nenne eine Handlungsmöglichkeit für die Erzieherin.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Erklärung:** Das Schreien führt zum Erfolg (Spielzeug) – positive Verstärkung bzw. Effektgesetz; durch Wiederholung (Frequenzgesetz) schreit Leo bald sofort. Für die Erzieherin ist die Ruhe zugleich eine negative Verstärkung: Ihr Verhalten (Nachgeben) wird häufiger, weil der Lärm endet.\n- **Möglichkeit:** Das Schreien nicht mehr belohnen, dagegen sofort verstärken, wenn Leo höflich fragt oder wartet (z. B. Lob, das Spielzeug), und ihm alternative Verhaltensweisen zeigen.",
+     "kriterien": [
+      "Effektgesetz bzw. Verstärkung erkannt",
+      "Verstärker bestimmt",
+      "Passende Handlung abgeleitet"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Fälle bestimmen",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "text": "Im Hort bekommt Mia für jede erledigte Hausaufgabe einen Stempel; nach zehn Stempeln darf sie sich im Hortladen etwas aussuchen. Mias Bruder Tom muss dagegen wegen seiner Hausaufgaben nicht in die Lernzeit, wenn er sie schon zuhause erledigt hat.",
+     "label": "Fall: Stempel im Hort"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Bestimme die Verstärkungsart.",
+     "kategorien": [
+      {
+       "name": "Positive Verstärkung",
+       "items": [
+        "Mia bekommt einen Stempel für die Hausaufgabe."
+       ]
+      },
+      {
+       "name": "Negative Verstärkung",
+       "items": [
+        "Tom erledigt die Hausaufgaben zuhause, um nicht in die Lernzeit zu müssen."
+       ]
+      },
+      {
+       "name": "Sekundärer Verstärker",
+       "items": [
+        "Der Stempel – er hat nur durch den Tausch im Hortladen einen Wert."
+       ]
+      },
+      {
+       "name": "Primärer Verstärker",
+       "items": [
+        "Wenn Mia vom Hortbetreuer in den Arm genommen wird (Körperkontakt, Zuwendung)."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Beschreibe das Stempelsystem als Münzverstärkungssystem (token economy) und erkläre, wovon es abhängt, ob es bei allen Kindern wirkt.",
+     "hinweis": "3–4 Sätze.",
+     "muster": "Mia sammelt für erwünschtes Verhalten (Hausaufgaben) Stempel, die sie später gegen etwas eintauschen kann, das ihr wichtig ist – das ist ein Münzverstärkungssystem (token economy). Ob es wirkt, hängt von der **Relativität von Verstärkern** ab: Der Tausch muss den Bedürfnissen des Kindes entsprechen; wer sich nichts aus dem Hortladen macht, lässt sich damit nicht verstärken.",
+     "kriterien": [
+      "Token economy erklärt",
+      "sekundärer Verstärker genannt",
+      "Relativität begründet"
+     ]
+    },
+    {
+     "typ": "situation",
+     "text": "Frau B. (81) im Pflegeheim schimpft beim Waschen laut. Die Pflegerin hört sofort auf und kommt später wieder, wenn Frau B. sich beruhigt hat. Frau B. schimpft beim Waschen in den nächsten Tagen noch öfter.",
+     "label": "Fall: Schimpfen beim Waschen"
+    },
+    {
+     "typ": "mc",
+     "frage": "Wie lässt sich das häufigere Schimpfen mit operantem Konditionieren erklären?",
+     "optionen": [
+      "Negative Verstärkung: Das Schimpfen beendet die unangenehme Situation und wird deshalb häufiger.",
+      "Bestrafung 1. Art: Das Waschen ist für Frau B. eine Strafe.",
+      "Klassisches Konditionieren: Das Waschen ist der UCS.",
+      "Positive Verstärkung: Das Waschen ist für Frau B. angenehm."
+     ],
+     "richtig": 0,
+     "erklaerung": "Das Schimpfen beendet etwas Unangenehmes (das Waschen). Dadurch steigt die Wahrscheinlichkeit, dass es wieder auftritt – negative Verstärkung."
+    },
+    {
+     "typ": "frei",
+     "frage": "Wie könnte die Pflegerin das Waschen so gestalten, dass das Schimpfen nicht verstärkt wird? Nenne zwei Ideen.",
+     "hinweis": "2–3 Sätze.",
+     "muster": "Ideen: Das Waschen mit angenehmen Reizen verbinden (Wärme, Musik, ruhige Stimme), Teilschritte anbieten und ruhiges Mitmachen sofort loben, nicht mit dem Waschen aufhören, wenn geschimpft wird, sondern erst, wenn Frau B. ruhig ist."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Was ist beim operanten Konditionieren für das Lernen entscheidend?",
+     "optionen": [
+      "Die Konsequenzen, die einem Verhalten folgen.",
+      "Reize, die einem Verhalten vorausgehen.",
+      "Das Beobachten anderer Menschen.",
+      "Die körperliche Reifung."
+     ],
+     "richtig": 0,
+     "erklaerung": "Operantes Konditionieren fragt nach den Folgen des Verhaltens."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Thorndike: Gesetz der Bereitschaft",
+       "Gelernt wird nur, wenn ein Bedürfnis besteht."
+      ],
+      [
+       "Thorndike: Frequenzgesetz",
+       "Erfolgreiches Verhalten wird erst durch Wiederholung gelernt."
+      ],
+      [
+       "Skinner: positive Verstärkung",
+       "Ein angenehmer Zustand wird herbeigeführt oder aufrechterhalten."
+      ],
+      [
+       "Skinner: negative Verstärkung",
+       "Ein unangenehmer Zustand wird verringert, vermieden oder beendet."
+      ],
+      [
+       "Bestrafung 2. Art",
+       "Ein angenehmer Reiz wird weggenommen; das Verhalten nimmt ab."
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Negative Verstärkung ist dasselbe wie Strafe.",
+       "richtig": false,
+       "erklaerung": "Auch negative Verstärkung macht ein Verhalten häufiger; „negativ“ heißt nur, dass etwas Unangenehmes wegfällt."
+      },
+      {
+       "text": "Sekundäre Verstärker wie Geld und Noten wirken erst durch Lernen.",
+       "richtig": true,
+       "erklaerung": "Ihre Wirkung wird im Laufe des Lebens erlernt."
+      },
+      {
+       "text": "Dasselbe Lob wirkt bei jedem Menschen gleich stark verstärkend.",
+       "richtig": false,
+       "erklaerung": "Relativität von Verstärkern: Es hängt von Bedürfnissen, Person und Situation ab."
+      },
+      {
+       "text": "Das Effektgesetz besagt: Nur Verhalten mit befriedigenden Konsequenzen wird auf Dauer wieder gezeigt.",
+       "richtig": true,
+       "erklaerung": "So lautet das Effektgesetz."
+      }
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Lernen durch Verstärkung ist der Prozess, in dessen Verlauf Verhaltensweisen aufgrund ihrer {{Konsequenzen}} {{vermehrt}} gezeigt werden. Positive Verstärker führen einen {{angenehmen}} Zustand herbei, negative Verstärker beseitigen einen {{unangenehmen}} Zustand.",
+     "woerter": [
+      "Konsequenzen",
+      "vermehrt",
+      "angenehmen",
+      "unangenehmen",
+      "Reize",
+      "seltener",
+      "neutralen",
+      "vorausgehenden"
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Erkläre am Beispiel „Sina postet häufiger Selfies, seit sie dafür viele Likes bekommt“, wie operantes Konditionieren funktioniert. Nenne die Verstärkungsart und die Art des Verstärkers.",
+     "hinweis": "4–6 Sätze.",
+     "muster": "Sinas Verhalten (Selfie posten) hat eine angenehme Konsequenz (Likes und Kommentare). Dadurch wird das Verhalten häufiger gezeigt: Lernen durch Verstärkung. Es handelt sich um **positive Verstärkung**, weil ein angenehmer Zustand herbeigeführt wird. Likes sind ein **positiver** und **sekundärer** Verstärker (die Wirkung wird gelernt). Nach dem Effektgesetz bleibt das Verhalten, weil es befriedigende Konsequenzen hat; durch Wiederholung (Frequenzgesetz) wird es gefestigt.",
+     "kriterien": [
+      "Konsequenz erkannt",
+      "positive Verstärkung benannt",
+      "sekundärer Verstärker genannt",
+      "Effekt- bzw. Frequenzgesetz angewandt"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "Beim operanten Konditionieren bestimmen die **Konsequenzen** eines Verhaltens, wie oft es künftig gezeigt wird. Thorndike beschrieb das **Lernen am Erfolg** mit vier Lerngesetzen (Bereitschaft, Versuch und Irrtum, Effektgesetz, Frequenzgesetz). Skinner beschrieb das **Lernen durch Verstärkung**: Positive und negative Verstärkung machen ein Verhalten häufiger. Verstärker können positiv oder negativ und primär oder sekundär sein. Ob sie wirken, hängt von den Bedürfnissen des Menschen ab (**Relativität von Verstärkern**).",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann klassisches und operantes Konditionieren unterscheiden.\n- Ich kann die vier Lerngesetze nach Thorndike erklären.\n- Ich kann positive und negative Verstärkung erklären und von Strafe abgrenzen.\n- Ich kann Verstärker nach positiv/negativ und primär/sekundär einordnen.\n- Ich kann die Relativität von Verstärkern erklären und im Alltag anwenden."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Man muss nicht alles selbst erleben, um zu lernen. Man kann auch **zuschauen**, wie andere Folgen erleben – und daraus lernen. Das ist das Thema der **sozial-kognitiven Theorie von Bandura** im nächsten Kurs."
+    }
+   ]
+  }
+ ],
+ "voranlegen": true
+}

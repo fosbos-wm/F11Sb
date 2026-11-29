@@ -1718,5 +1718,335 @@
   "themen": [
    "pp07"
   ]
+ },
+ {
+  "id": "ub-pp4p1-afb1",
+  "titel": "Zuordnung (AFB I): Lernbegriff",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Begriffe in ihrer Bedeutung verstehen und zuordnen.",
+  "datei": "zuordnung.html?set=ub-pp4p1-afb1",
+  "ergebnis": true,
+  "parameter": [
+   {
+    "name": "spiel",
+    "label": "Mischung (Nummer)",
+    "typ": "zahl",
+    "min": 1,
+    "max": 99,
+    "standard": 1
+   }
+  ],
+  "thema": "Merkmale des Begriffs Lernen",
+  "pfad": [
+   "LB 4",
+   "Merkmale des Begriffs Lernen",
+   "Zuordnung",
+   "leicht"
+  ],
+  "themen": [
+   "pp4p1"
+  ]
+ },
+ {
+  "id": "ub-pp4p1-afb2",
+  "titel": "Lückentext (AFB II): Lernbegriff",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Zusammenhänge im Text mit dem Wortspeicher erschließen.",
+  "datei": "luecken.html?set=ub-pp4p1-afb2",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Merkmale des Begriffs Lernen",
+  "pfad": [
+   "LB 4",
+   "Merkmale des Begriffs Lernen",
+   "Lückentext (Vertiefung)",
+   "mittel"
+  ],
+  "themen": [
+   "pp4p1"
+  ]
+ },
+ {
+  "id": "ub-pp4p1-afb3",
+  "titel": "Fallarbeit (AFB III): Lernbegriff",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Fall durchdenken: entscheiden, Aussagen beurteilen und selbst formulieren.",
+  "datei": "fall.html?set=ub-pp4p1-afb3",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Merkmale des Begriffs Lernen",
+  "pfad": [
+   "LB 4",
+   "Merkmale des Begriffs Lernen",
+   "Fallarbeit",
+   "vertieft"
+  ],
+  "themen": [
+   "pp4p1"
+  ]
+ },
+ {
+  "id": "ub-pp13-afb1",
+  "titel": "Zuordnung (AFB I): Klassisches Konditionieren",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Begriffe in ihrer Bedeutung verstehen und zuordnen.",
+  "datei": "zuordnung.html?set=ub-pp13-afb1",
+  "ergebnis": true,
+  "parameter": [
+   {
+    "name": "spiel",
+    "label": "Mischung (Nummer)",
+    "typ": "zahl",
+    "min": 1,
+    "max": 99,
+    "standard": 1
+   }
+  ],
+  "thema": "Klassisches Konditionieren nach Pawlow",
+  "pfad": [
+   "LB 4",
+   "Klassisches Konditionieren nach Pawlow",
+   "Zuordnung",
+   "leicht"
+  ],
+  "themen": [
+   "pp13"
+  ]
+ },
+ {
+  "id": "ub-pp13-afb2",
+  "titel": "Lückentext (AFB II): Klassisches Konditionieren",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Zusammenhänge im Text mit dem Wortspeicher erschließen.",
+  "datei": "luecken.html?set=ub-pp13-afb2",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Klassisches Konditionieren nach Pawlow",
+  "pfad": [
+   "LB 4",
+   "Klassisches Konditionieren nach Pawlow",
+   "Lückentext (Vertiefung)",
+   "mittel"
+  ],
+  "themen": [
+   "pp13"
+  ]
+ },
+ {
+  "id": "ub-pp13-afb3",
+  "titel": "Fallarbeit (AFB III): Klassisches Konditionieren",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Fall durchdenken: entscheiden, Aussagen beurteilen und selbst formulieren.",
+  "datei": "fall.html?set=ub-pp13-afb3",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Klassisches Konditionieren nach Pawlow",
+  "pfad": [
+   "LB 4",
+   "Klassisches Konditionieren nach Pawlow",
+   "Fallarbeit",
+   "vertieft"
+  ],
+  "themen": [
+   "pp13"
+  ]
+ },
+ {
+  "id": "ub-pp14-afb1",
+  "titel": "Zuordnung (AFB I): Operantes Konditionieren",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Begriffe in ihrer Bedeutung verstehen und zuordnen.",
+  "datei": "zuordnung.html?set=ub-pp14-afb1",
+  "ergebnis": true,
+  "parameter": [
+   {
+    "name": "spiel",
+    "label": "Mischung (Nummer)",
+    "typ": "zahl",
+    "min": 1,
+    "max": 99,
+    "standard": 1
+   }
+  ],
+  "thema": "Operantes Konditionieren nach Thorndike und Skinner",
+  "pfad": [
+   "LB 4",
+   "Operantes Konditionieren nach Thorndike und Skinner",
+   "Zuordnung",
+   "leicht"
+  ],
+  "themen": [
+   "pp14"
+  ]
+ },
+ {
+  "id": "ub-pp14-afb2",
+  "titel": "Lückentext (AFB II): Operantes Konditionieren",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Zusammenhänge im Text mit dem Wortspeicher erschließen.",
+  "datei": "luecken.html?set=ub-pp14-afb2",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Operantes Konditionieren nach Thorndike und Skinner",
+  "pfad": [
+   "LB 4",
+   "Operantes Konditionieren nach Thorndike und Skinner",
+   "Lückentext (Vertiefung)",
+   "mittel"
+  ],
+  "themen": [
+   "pp14"
+  ]
+ },
+ {
+  "id": "ub-pp14-afb3",
+  "titel": "Fallarbeit (AFB III): Operantes Konditionieren",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Fall durchdenken: entscheiden, Aussagen beurteilen und selbst formulieren.",
+  "datei": "fall.html?set=ub-pp14-afb3",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Operantes Konditionieren nach Thorndike und Skinner",
+  "pfad": [
+   "LB 4",
+   "Operantes Konditionieren nach Thorndike und Skinner",
+   "Fallarbeit",
+   "vertieft"
+  ],
+  "themen": [
+   "pp14"
+  ]
+ },
+ {
+  "id": "ub-pp15-afb1",
+  "titel": "Zuordnung (AFB I): Bandura",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Begriffe in ihrer Bedeutung verstehen und zuordnen.",
+  "datei": "zuordnung.html?set=ub-pp15-afb1",
+  "ergebnis": true,
+  "parameter": [
+   {
+    "name": "spiel",
+    "label": "Mischung (Nummer)",
+    "typ": "zahl",
+    "min": 1,
+    "max": 99,
+    "standard": 1
+   }
+  ],
+  "thema": "Sozial-kognitive Theorie nach Bandura",
+  "pfad": [
+   "LB 4",
+   "Sozial-kognitive Theorie nach Bandura",
+   "Zuordnung",
+   "leicht"
+  ],
+  "themen": [
+   "pp15"
+  ]
+ },
+ {
+  "id": "ub-pp15-afb2",
+  "titel": "Lückentext (AFB II): Bandura",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Zusammenhänge im Text mit dem Wortspeicher erschließen.",
+  "datei": "luecken.html?set=ub-pp15-afb2",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Sozial-kognitive Theorie nach Bandura",
+  "pfad": [
+   "LB 4",
+   "Sozial-kognitive Theorie nach Bandura",
+   "Lückentext (Vertiefung)",
+   "mittel"
+  ],
+  "themen": [
+   "pp15"
+  ]
+ },
+ {
+  "id": "ub-pp15-afb3",
+  "titel": "Fallarbeit (AFB III): Bandura",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Fall durchdenken: entscheiden, Aussagen beurteilen und selbst formulieren.",
+  "datei": "fall.html?set=ub-pp15-afb3",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Sozial-kognitive Theorie nach Bandura",
+  "pfad": [
+   "LB 4",
+   "Sozial-kognitive Theorie nach Bandura",
+   "Fallarbeit",
+   "vertieft"
+  ],
+  "themen": [
+   "pp15"
+  ]
+ },
+ {
+  "id": "ub-pp16-afb1",
+  "titel": "Zuordnung (AFB I): Medien",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Begriffe in ihrer Bedeutung verstehen und zuordnen.",
+  "datei": "zuordnung.html?set=ub-pp16-afb1",
+  "ergebnis": true,
+  "parameter": [
+   {
+    "name": "spiel",
+    "label": "Mischung (Nummer)",
+    "typ": "zahl",
+    "min": 1,
+    "max": 99,
+    "standard": 1
+   }
+  ],
+  "thema": "Medien als Einflussfaktor für Lernprozesse",
+  "pfad": [
+   "LB 4",
+   "Medien als Einflussfaktor für Lernprozesse",
+   "Zuordnung",
+   "leicht"
+  ],
+  "themen": [
+   "pp16"
+  ]
+ },
+ {
+  "id": "ub-pp16-afb2",
+  "titel": "Lückentext (AFB II): Medien",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Zusammenhänge im Text mit dem Wortspeicher erschließen.",
+  "datei": "luecken.html?set=ub-pp16-afb2",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Medien als Einflussfaktor für Lernprozesse",
+  "pfad": [
+   "LB 4",
+   "Medien als Einflussfaktor für Lernprozesse",
+   "Lückentext (Vertiefung)",
+   "mittel"
+  ],
+  "themen": [
+   "pp16"
+  ]
+ },
+ {
+  "id": "ub-pp16-afb3",
+  "titel": "Fallarbeit (AFB III): Medien",
+  "fach": "Pädagogik/Psychologie",
+  "beschreibung": "Fall durchdenken: entscheiden, Aussagen beurteilen und selbst formulieren.",
+  "datei": "fall.html?set=ub-pp16-afb3",
+  "ergebnis": true,
+  "parameter": [],
+  "thema": "Medien als Einflussfaktor für Lernprozesse",
+  "pfad": [
+   "LB 4",
+   "Medien als Einflussfaktor für Lernprozesse",
+   "Fallarbeit",
+   "vertieft"
+  ],
+  "themen": [
+   "pp16"
+  ]
  }
 ]

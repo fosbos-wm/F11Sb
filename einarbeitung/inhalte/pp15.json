@@ -1,0 +1,864 @@
+{
+ "titel": "Sozial-kognitive Theorie nach Bandura",
+ "modulart": "selbstlern",
+ "lb": 4,
+ "nr": "25",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Warum kannst du einen Trend-Tanz, obwohl ihn dir nie jemand erklärt hat?"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Modelllernen** und die sozial-kognitive Theorie von Bandura erklären und reale von symbolischen Modellen unterscheiden.\n- Du kannst die **zwei Phasen** und **vier Teilprozesse** des Modelllernens nennen und an einem Beispiel zeigen.\n- Du kannst die **Bedingungen der Aufmerksamkeit** (Modell, Beobachter, Beziehung, Situation) erläutern.\n- Du kannst **Gedächtnisprozesse** (Symbolisierung) und **motorische Reproduktionsprozesse** erklären.\n- Du kannst **Motivationsprozesse** mit Erwartungshaltungen und den vier Formen der Bekräftigung erklären.\n- Du kannst Aneignung und Ausführung unterscheiden und das Modelllernen in der Praxis nutzen."
+    },
+    {
+     "typ": "situation",
+     "text": "Du hast das Video drei-, viermal gesehen – und plötzlich sitzen die Schritte. Deine kleine Schwester hält ihr Spielzeughandy genauso ans Ohr wie eure Mutter. Und im Kita-Praktikum benutzen die Kinder nach einer Woche deine Lieblingsausdrücke.\n**Überlege:** Wie kommt das Verhalten von der einen Person zur anderen – ohne dass jemand es erklärt?",
+     "label": "Einstieg: Lernen ohne Anleitung"
+    },
+    {
+     "typ": "frei",
+     "frage": "Schreibe eine Vermutung auf: Was muss alles passieren, damit du einen Tanz aus einem Video wirklich kannst?",
+     "hinweis": "2–3 Sätze, vermute erst, bevor du weiterliest.",
+     "muster": "Mögliche Gedanken: Man muss das Video **beachten** (aufmerksam hinschauen), sich die Schritte **merken**, sie selbst **ausprobieren und üben** und dann auch **wollen** (Motivation). Das sind genau die vier Teilprozesse des Modelllernens, die du im Kurs kennenlernst."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Lernen durch Beobachtung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Der kanadisch-amerikanische Psychologe **Albert Bandura** (1925–2021) lehrte jahrzehntelang an der Stanford University. Er zeigte, dass Menschen nicht nur durch eigene Erfahrungen mit Reizen und Konsequenzen lernen, sondern auch dadurch, dass sie **andere Menschen beobachten**. Diese nennt man **Modelle**, den Vorgang **Lernen am Modell** oder **Modelllernen**."
+    },
+    {
+     "typ": "text",
+     "text": "Weil dabei **Denkvorgänge (Kognitionen)** eine große Rolle spielen und das Lernen in **sozialen Situationen** stattfindet, heißt seine Theorie **sozial-kognitive Theorie**."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Arten von Modellen",
+     "zeilen": [
+      {
+       "label": "Reales Modell",
+       "text": "Eine Person wird **direkt** beobachtet. Beispiel: Die Praktikantin schaut zu, wie die Erzieherin einen Streit zwischen zwei Kindern schlichtet.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Symbolisches Modell",
+       "text": "Das Verhalten wird **über Medien** vermittelt: Videos, Filme, Serien, Games, Bücher. Beispiel: Ein Kochvideo auf Instagram, eine Figur aus einer Netflix-Serie, ein YouTuber, der einen Skatetrick zeigt.",
+       "farbe": "blau"
+      }
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Reales oder symbolisches Modell?",
+     "kategorien": [
+      {
+       "name": "Reales Modell",
+       "items": [
+        "Lisa schaut ihrer Mutter beim Backen zu.",
+        "Die Praktikantin beobachtet die Erzieherin beim Schlichten."
+       ]
+      },
+      {
+       "name": "Symbolisches Modell",
+       "items": [
+        "Tom sieht sich ein Tutorial zum Kickflip an.",
+        "Ein Kind kopiert eine Figur aus einer Kinderserie."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum heißt Banduras Theorie „sozial-kognitiv“?",
+     "optionen": [
+      "Weil Denkvorgänge (Kognitionen) eine große Rolle spielen und das Lernen in sozialen Situationen stattfindet.",
+      "Weil nur Gruppen lernen können.",
+      "Weil Lernen dabei unbewusst und ohne Denken abläuft.",
+      "Weil nur Erwachsene als Modelle dienen."
+     ],
+     "richtig": 0,
+     "erklaerung": "Bandura betont, dass beim Beobachten Gedächtnis, Erwartungen und Bewertungen mitwirken (kognitiv), und dass Lernen in der Auseinandersetzung mit anderen Menschen geschieht (sozial)."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Phasen und Teilprozesse des Modelllernens",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Bandura unterteilt das Lernen am Modell in **zwei Phasen** mit jeweils **zwei Teilprozessen**. In der **Aneignungsphase** wird ein Verhalten aufgenommen und gespeichert, in der **Ausführungsphase** wird es gezeigt."
+    },
+    {
+     "typ": "text",
+     "text": "**Ein Beispiel:** Elif sieht im Praktikum, wie die Erzieherin Frau Weber die Kinder mit einem Aufräumlied zum Aufräumen bringt."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Die vier Teilprozesse am Beispiel Elif",
+     "zeilen": [
+      {
+       "label": "Aneignung · Aufmerksamkeitsprozesse",
+       "text": "Aus dem Verhalten des Modells werden die wichtigen Bestandteile ausgewählt und genau beobachtet. → Elif achtet darauf, wann Frau Weber das Lied anstimmt und wie sie dabei klatscht.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Aneignung · Gedächtnisprozesse",
+       "text": "Das Beobachtete wird in bildlichen oder sprachlichen Symbolen gespeichert. → Elif merkt sich Melodie und Text und hat das Bild von Frau Weber im Kopf.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Ausführung · motorische Reproduktionsprozesse",
+       "text": "Das Gespeicherte wird in eigenes Handeln umgesetzt, geübt und korrigiert. → Elif probiert das Lied am nächsten Tag selbst – beim ersten Mal stockt sie noch.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Ausführung · Motivationsprozesse",
+       "text": "Ob das Verhalten gezeigt wird, hängt von Erwartungen und Bekräftigungen ab. → Elif erwartet, dass es klappt – und die Kinder räumen tatsächlich mit.",
+       "farbe": "gelb"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Ein beobachtetes Verhalten wird **nicht nachgemacht**, wenn man es **nicht beachtet** hat (Aufmerksamkeit), es **nicht behalten** hat (Gedächtnis), es **körperlich nicht ausführen** kann (Reproduktion) oder **keinen Anreiz** dazu sieht (Motivation).",
+     "label": "Merke"
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Bringe die Teilprozesse in die richtige Reihenfolge.",
+     "hinweis": "Von der Beobachtung zur Ausführung",
+     "absaetze": [
+      "Aufmerksamkeitsprozesse: wichtige Bestandteile des Modellverhaltens beachten",
+      "Gedächtnisprozesse: das Beobachtete in Bildern und Worten speichern",
+      "Motorische Reproduktionsprozesse: das Verhalten selbst umsetzen, üben und korrigieren",
+      "Motivationsprozesse: entscheiden, ob das Verhalten tatsächlich gezeigt wird"
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Welcher Teilprozess ist gemeint?",
+     "kategorien": [
+      {
+       "name": "Aufmerksamkeitsprozesse",
+       "items": [
+        "Mia achtet genau darauf, wie die Erzieherin das Kind tröstet."
+       ]
+      },
+      {
+       "name": "Gedächtnisprozesse",
+       "items": [
+        "Ben hat den Ablauf des Tanzes als Bilderfolge im Kopf."
+       ]
+      },
+      {
+       "name": "Motorische Reproduktionsprozesse",
+       "items": [
+        "Lea übt den Zopf an der Puppe, bis er gelingt."
+       ]
+      },
+      {
+       "name": "Motivationsprozesse",
+       "items": [
+        "Tim probiert die Lern-App aus, weil sein Freund damit bessere Noten hat."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "In welcher Phase wird ein Verhalten aufgenommen und gespeichert?",
+     "optionen": [
+      "In der Aneignungsphase",
+      "In der Ausführungsphase",
+      "Erst bei der Bekräftigung",
+      "Nur beim Üben"
+     ],
+     "richtig": 0,
+     "erklaerung": "Aneignung = Aufmerksamkeit + Gedächtnis. Ausführung = motorische Reproduktion + Motivation."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Aufmerksamkeitsprozesse: Wem schauen wir zu?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Aufmerksamkeitsprozesse entscheiden darüber, **was aus der Fülle der Einflüsse überhaupt beobachtet wird**. Ob ein Modell viel oder wenig Aufmerksamkeit bekommt, hängt von **vier Bedingungen** der Aufmerksamkeit ab:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Die vier Bedingungen der Aufmerksamkeit",
+     "zeilen": [
+      {
+       "label": "Persönlichkeitsmerkmale des Modells",
+       "text": "Die Aufmerksamkeit steigt, wenn das Modell **soziale Macht** hat (belohnen und bestrafen kann), **Ansehen** genießt, **sympathisch und attraktiv** ist oder **Bedürfnisse des Beobachters befriedigt**. Beispiel: Eltern sind für kleine Kinder starke Modelle; erfolgreiche Sportler und beliebte Influencer werden genau beobachtet.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Persönlichkeitsmerkmale des Beobachters",
+       "text": "Die Aufmerksamkeit steigt, wenn der Beobachter z. B. **wenig Selbstvertrauen** hat; außerdem lenken **Interessen, Bedürfnisse, Erfahrungen, Gefühle und Stimmungen** die Aufmerksamkeit. Beispiel: Wer neu in der Praktikumsstelle und unsicher ist, schaut sich genau ab, wie die anderen es machen. Wer gern kocht, bleibt bei Food-Reels hängen.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Beziehung zwischen Modell und Beobachter",
+       "text": "Die Aufmerksamkeit steigt, wenn eine **positive emotionale Beziehung** besteht, der Beobachter **abhängig vom Modell** ist und es **häufig beobachten** kann. Beispiel: Kinder orientieren sich an ihrer Bezugserzieherin; jüngere Geschwister kopieren die älteren.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Situationsbedingungen",
+       "text": "Die Aufmerksamkeit steigt, wenn der Beobachter **mittelmäßig erregt** ist (nicht gelangweilt, nicht in Angst), das Verhalten **auffällt** und er sich einen **Vorteil** davon verspricht. Beispiel: Im Erste-Hilfe-Kurs lernt man die stabile Seitenlage leichter als in einem echten Notfall, in dem einen die Angst lähmt.",
+       "farbe": "gelb"
+      }
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Welche Bedingung der Aufmerksamkeit wirkt hier?",
+     "kategorien": [
+      {
+       "name": "Modell",
+       "items": [
+        "Die beliebte Influencerin hat viele Follower und wirkt sympathisch."
+       ]
+      },
+      {
+       "name": "Beobachter",
+       "items": [
+        "Der unsichere Praktikant schaut genau, wie die Kollegin vorgeht."
+       ]
+      },
+      {
+       "name": "Beziehung",
+       "items": [
+        "Das Kind kopiert seine Bezugserzieherin, die es täglich sieht und mag."
+       ]
+      },
+      {
+       "name": "Situation",
+       "items": [
+        "Im ruhigen Kurs ist man weder gelangweilt noch ängstlich und lernt die Handgriffe leichter."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum ist der Erste-Hilfe-Kurs ein besseres Lernumfeld als ein echter Notfall?",
+     "optionen": [
+      "Weil man im Kurs mittelmäßig erregt ist, im Notfall dagegen Angst die Aufmerksamkeit lähmt.",
+      "Weil im Notfall niemand ein Modell ist.",
+      "Weil man im Kurs belohnt wird.",
+      "Weil Aufmerksamkeit keine Rolle spielt."
+     ],
+     "richtig": 0,
+     "erklaerung": "Zur Bedingung „Situation“ gehört, dass der Beobachter mittelmäßig erregt ist – nicht gelangweilt, nicht in Angst."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Welche Aussagen zu den Bedingungen der Aufmerksamkeit treffen zu?",
+     "aussagen": [
+      {
+       "text": "Modelle mit Ansehen und sozialer Macht werden eher beachtet.",
+       "richtig": true,
+       "erklaerung": "Merkmale des Modells beeinflussen die Aufmerksamkeit."
+      },
+      {
+       "text": "Eine positive emotionale Beziehung zum Modell erhöht die Aufmerksamkeit.",
+       "richtig": true,
+       "erklaerung": "Das gilt auch, wenn man das Modell häufig beobachten kann."
+      },
+      {
+       "text": "Wer sehr gelangweilt ist, achtet besonders gut auf das Modell.",
+       "richtig": false,
+       "erklaerung": "Günstig ist mittelmäßige Erregung."
+      },
+      {
+       "text": "Die Persönlichkeit des Beobachters spielt keine Rolle.",
+       "richtig": false,
+       "erklaerung": "Interessen, Bedürfnisse, Gefühle und Selbstvertrauen lenken die Aufmerksamkeit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Gedächtnisprozesse und motorische Reproduktion",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "**Gedächtnisprozesse.** Damit Beobachtetes später gezeigt werden kann, muss es **gespeichert** werden. Das geschieht in Form von **inneren Bildern** und **sprachlichen Symbolen** („erst die Bremse lösen, dann …“). Bandura spricht von **symbolischer Repräsentation**: Das Beobachtete ist als Vorstellung im Gehirn vorhanden. Gerade weil Menschen so gut symbolisieren können, lernen sie einen Großteil ihres Verhaltens durch Beobachtung."
+    },
+    {
+     "typ": "merke",
+     "text": "Symbolisierung meint das bildliche bzw. sprachliche Gegenwärtigmachen von Ereignissen in der Vorstellung.",
+     "label": "Definition: Symbolisierung"
+    },
+    {
+     "typ": "text",
+     "text": "**Motorische Reproduktionsprozesse.** Beobachten allein reicht nicht. Das Gespeicherte muss in **eigene Bewegungen und Handlungen** umgesetzt werden. Das klappt selten beim ersten Mal: Man muss **üben, korrigieren und wiederholen** und vergleicht dabei sein Ergebnis immer wieder mit der gespeicherten Vorstellung. Außerdem braucht man die nötigen **körperlichen Fähigkeiten**. Wer zehn Tutorials zum Kickflip gesehen hat, kann ihn deshalb noch lange nicht – und im Pflegepraktikum gelingt das Blutdruckmessen nach dem Zuschauen erst nach einigen Versuchen sicher."
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Symbolisierung meint das {{bildliche}} bzw. {{sprachliche}} Gegenwärtigmachen von {{Ereignissen}} in der {{Vorstellung}}.",
+     "woerter": [
+      "bildliche",
+      "sprachliche",
+      "Ereignissen",
+      "Vorstellung",
+      "körperliche",
+      "Handlung",
+      "Belohnung",
+      "Realität"
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Tom hat zehn Tutorials zum Kickflip gesehen, schafft ihn aber nicht. Welcher Teilprozess fehlt am ehesten?",
+     "optionen": [
+      "Die motorische Reproduktion: Er muss üben, korrigieren und die körperlichen Fähigkeiten aufbauen.",
+      "Die Aufmerksamkeit, weil er die Videos nicht angesehen hat.",
+      "Die Bekräftigung durch Bestrafung.",
+      "Die Reizgeneralisierung."
+     ],
+     "richtig": 0,
+     "erklaerung": "Wissen und Vorstellung sind da (Gedächtnis), aber die Umsetzung gelingt erst durch Üben und passende körperliche Fähigkeiten."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Welche Aussagen treffen zu?",
+     "aussagen": [
+      {
+       "text": "Beobachtetes wird in bildlichen und sprachlichen Symbolen gespeichert.",
+       "richtig": true,
+       "erklaerung": "Das nennt Bandura symbolische Repräsentation."
+      },
+      {
+       "text": "Wer ein Verhalten nur beobachtet hat, kann es sofort perfekt ausführen.",
+       "richtig": false,
+       "erklaerung": "Meist braucht es Üben und Korrigieren."
+      },
+      {
+       "text": "Beim Reproduzieren vergleicht man das eigene Ergebnis mit der gespeicherten Vorstellung.",
+       "richtig": true,
+       "erklaerung": "So wird die Ausführung schrittweise verbessert."
+      },
+      {
+       "text": "Körperliche Fähigkeiten spielen für das Nachahmen keine Rolle.",
+       "richtig": false,
+       "erklaerung": "Sie sind eine notwendige Voraussetzung."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 5",
+   "titel": "Motivationsprozesse: Erwartungen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Ob ein Mensch ein gelerntes Verhalten **tatsächlich zeigt**, entscheidet sich in den Motivationsprozessen. Dabei spielen **Erwartungshaltungen** und **Formen der Bekräftigung** zusammen. Zuerst die drei Erwartungen:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Erwartungshaltungen",
+     "zeilen": [
+      {
+       "label": "Ergebniserwartung",
+       "text": "Man verspricht sich vom Nachahmen **angenehme Folgen** oder glaubt, Unangenehmes vermeiden zu können. Beispiel: Ein Freund hat mit einer Lern-App seine Note verbessert – also probiert Tim die App auch aus.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Kompetenzerwartung",
+       "text": "Man **traut sich zu**, das Verhalten ausführen zu können. Beispiel: Lea findet den Tanz im Video super, tanzt ihn auf der Party aber nicht vor, weil sie es sich nicht zutraut.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Aussicht auf Selbstbekräftigung",
+       "text": "Man erwartet, **mit sich selbst zufrieden** zu sein, weil das Verhalten den eigenen Maßstäben entspricht. Beispiel: Jonas findet Schummeln in der Prüfung unfair. Auch wenn er sieht, dass andere damit durchkommen, schummelt er nicht – er wäre mit sich unzufrieden.",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Ergebniserwartungen werden jene Konsequenzen genannt, die sich eine Person vom Nachahmen einer Verhaltensweise verspricht.",
+     "label": "Definition: Ergebniserwartung"
+    },
+    {
+     "typ": "merke",
+     "text": "Unter Kompetenzerwartung versteht man die von einem Beobachter vorgenommene subjektive Einschätzung seiner eigenen Fähigkeiten, die er zum Nachahmen eines Verhaltens benötigt.",
+     "label": "Definition: Kompetenzerwartung"
+    },
+    {
+     "typ": "merke",
+     "text": "Aussicht auf Selbstbekräftigung bedeutet in der sozial-kognitiven Theorie die Erwartung einer günstigen Selbstbewertung bei Zeigen eines nachzuahmenden Verhaltens, die zu Zufriedenheit, Wohlbefinden und Selbstbelohnung führt.",
+     "label": "Definition: Aussicht auf Selbstbekräftigung"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne dem Beispiel die Erwartung zu.",
+     "paare": [
+      [
+       "Ergebniserwartung",
+       "„Wenn ich die Lern-App nutze, verbessere ich meine Note – wie mein Freund.“"
+      ],
+      [
+       "Kompetenzerwartung",
+       "„Den Tanz finde ich super, aber vor allen kann ich ihn nicht.“"
+      ],
+      [
+       "Aussicht auf Selbstbekräftigung",
+       "„Schummeln wäre unfair – dann wäre ich mit mir unzufrieden.“"
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Lea findet den Tanz super, tanzt ihn aber nicht vor, weil sie sich das nicht zutraut. Was fehlt?",
+     "optionen": [
+      "Die Kompetenzerwartung",
+      "Die Ergebniserwartung",
+      "Das Gedächtnis",
+      "Die Aufmerksamkeit"
+     ],
+     "richtig": 0,
+     "erklaerung": "Die subjektive Einschätzung der eigenen Fähigkeiten ist zu niedrig – das ist die Kompetenzerwartung."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 6",
+   "titel": "Motivationsprozesse: Formen der Bekräftigung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Bei Bandura heißt Verstärkung meist **Bekräftigung**. Er unterscheidet **vier Formen**:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Die vier Formen der Bekräftigung",
+     "zeilen": [
+      {
+       "label": "Externe Bekräftigung",
+       "text": "Man erfährt **selbst** angenehme Folgen oder vermeidet unangenehme. Beispiel: Ein neues Kita-Kind räumt wie die anderen auf und wird von der Erzieherin gelobt.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Stellvertretende Bekräftigung",
+       "text": "Man **beobachtet**, dass das Modell für sein Verhalten belohnt wird. Beispiel: Mia sieht, dass ihr Bruder für die Hilfe beim Abwasch gelobt wird – sie hilft beim nächsten Mal auch.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Direkte Selbstbekräftigung",
+       "text": "Man **belohnt sich selbst**, weil man eigene Maßstäbe erreicht hat. Beispiel: Nach drei Wochen konsequenten Lernens gönnt sich Petra neue Kopfhörer.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Stellvertretende Selbstbekräftigung",
+       "text": "Man **beobachtet**, wie sich ein anderer selbst belohnt. Beispiel: Petras Bruder erlebt, wie stolz sie auf ihre Kopfhörer ist – und nimmt sich vor, auch so konsequent zu lernen.",
+       "farbe": "gelb"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Die vier Formen unterscheiden sich in zwei Fragen: **Wer erlebt** die Folge – ich selbst (extern, direkte Selbstbekräftigung) oder ein beobachtetes Modell (stellvertretend)? **Wer belohnt** – andere (extern, stellvertretend) oder man sich selbst (Selbstbekräftigung)?",
+     "label": "Merke"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Welche Form der Bekräftigung ist es?",
+     "kategorien": [
+      {
+       "name": "Externe Bekräftigung",
+       "items": [
+        "Das Kita-Kind räumt auf und wird von der Erzieherin gelobt."
+       ]
+      },
+      {
+       "name": "Stellvertretende Bekräftigung",
+       "items": [
+        "Mia sieht, wie ihr Bruder fürs Abwaschen gelobt wird."
+       ]
+      },
+      {
+       "name": "Direkte Selbstbekräftigung",
+       "items": [
+        "Petra gönnt sich nach drei Wochen Lernen neue Kopfhörer."
+       ]
+      },
+      {
+       "name": "Stellvertretende Selbstbekräftigung",
+       "items": [
+        "Petras Bruder sieht, wie stolz sie auf ihre Belohnung ist."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "**Aneignung und Ausführung sind zweierlei.** Bekräftigungen fördern das Modelllernen, sind aber **keine notwendige Bedingung**. Entscheidend ist nicht die Belohnung selbst, sondern ihre **Erwartung**. Das zeigt ein bekanntes Experiment Banduras (1965): Kinder sahen einen Film, in dem ein Erwachsener eine große Plastikpuppe schlug und beschimpfte. Wurde das Modell dafür **bestraft**, ahmten die Kinder es danach seltener nach, als wenn es **belohnt** wurde. Als man aber **allen Kindern eine Belohnung versprach**, zeigten auch sie das aggressive Verhalten. Sie hatten es also **gelernt – nur nicht gezeigt**."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Banduras Experiment (1965)",
+     "zeilen": [
+      {
+       "label": "Beobachtung",
+       "text": "Kinder sehen: Ein Erwachsener schlägt und beschimpft eine Plastikpuppe. Das Modell wird belohnt, bestraft oder nichts folgt.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Verhalten danach",
+       "text": "Bei bestraftem Modell ahmen die Kinder seltener nach als bei belohntem (stellvertretende Bekräftigung).",
+       "farbe": "blau"
+      },
+      {
+       "label": "Belohnung versprochen",
+       "text": "Alle Kinder zeigen das aggressive Verhalten. Sie hatten es in der Aneignungsphase gelernt – nur in der Ausführungsphase (Motivation) noch nicht gezeigt.",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Was zeigt Banduras Experiment mit der Plastikpuppe?",
+     "optionen": [
+      "Aneignung und Ausführung sind zweierlei: Kinder können Verhalten gelernt haben, ohne es zu zeigen.",
+      "Kinder lernen nur, wenn sie selbst belohnt werden.",
+      "Aggressives Verhalten ist angeboren.",
+      "Bestrafung löscht das Gelernte vollständig."
+     ],
+     "richtig": 0,
+     "erklaerung": "Mit dem Belohnungsversprechen zeigten alle Kinder das Verhalten – es war zuvor schon gelernt, nur nicht ausgeführt worden."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Welche Aussagen zur Bekräftigung treffen zu?",
+     "aussagen": [
+      {
+       "text": "Entscheidend ist nicht die Belohnung selbst, sondern ihre Erwartung.",
+       "richtig": true,
+       "erklaerung": "Das zeigt das Experiment von 1965."
+      },
+      {
+       "text": "Bekräftigungen sind eine notwendige Bedingung für Modelllernen.",
+       "richtig": false,
+       "erklaerung": "Sie fördern es, sind aber nicht notwendig."
+      },
+      {
+       "text": "Bei stellvertretender Bekräftigung beobachtet man, dass das Modell belohnt wird.",
+       "richtig": true,
+       "erklaerung": "Man erlebt die Folge nicht selbst."
+      },
+      {
+       "text": "Direkte Selbstbekräftigung bedeutet: Das Modell belohnt den Beobachter.",
+       "richtig": false,
+       "erklaerung": "Man belohnt sich selbst, weil man eigene Maßstäbe erreicht hat."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 7",
+   "titel": "Folgen für die Praxis",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Im Praktikum bist du **selbst ein Modell** – ob du willst oder nicht. Kinder beobachten genau, wie du sprichst, wie du mit Konflikten umgehst und ob du in der Pause am Handy hängst."
+    },
+    {
+     "typ": "text",
+     "text": "**Wer ein Verhalten beibringen will, sollte …**"
+    },
+    {
+     "typ": "text",
+     "text": "- es selbst **überzeugt vormachen**,\n- schwierige Handlungen in **Teilschritte zerlegen**,\n- **Gelegenheit zum Üben** geben und\n- **Erfolgserlebnisse ermöglichen**. Das stärkt die **Kompetenzerwartung** – also das Zutrauen der Kinder, es selbst zu schaffen."
+    },
+    {
+     "typ": "frei",
+     "frage": "Die Erzieherin Frau Weber will, dass die Kinder nach dem Mittagessen ihr Geschirr selbst wegräumen. Welche vier Schritte würdest du nach Bandura planen? Ordne sie den Teilprozessen zu.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Aufmerksamkeit:** Frau Weber räumt selbst sichtbar und mit Freude ab und weckt so Aufmerksamkeit (sympathisches Modell).\n- **Gedächtnis:** Sie spricht dabei laut mit („erst den Teller, dann die Tasse“) – so entsteht ein sprachliches Bild.\n- **Motorische Reproduktion:** Die Kinder dürfen es üben; schwierige Schritte (Teller tragen) werden in Teilschritte zerlegt.\n- **Motivation:** Lob, Erfolgserlebnisse und Vorbilder (ältere Kinder) stärken die Kompetenzerwartung; das Kind erlebt Zufriedenheit (Selbstbekräftigung).",
+     "kriterien": [
+      "Alle vier Teilprozesse berücksichtigt",
+      "Teilschritte und Üben",
+      "Kompetenzerwartung gestärkt"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Alles zusammen am Fall",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "text": "Jonas (16) sieht im Praktikum im Hort, wie die Betreuerin Frau Aydin einen Streit zwischen zwei Kindern ruhig löst: Sie geht in die Hocke, lässt beide erzählen und fragt, was jeder braucht. Die Kinder bedanken sich bei ihr. Am nächsten Tag löst Jonas einen Streit genauso. Er bekommt von der Gruppenleitung ein Lob.",
+     "label": "Fall: Jonas im Hort"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ordne die Aussagen den Teilprozessen zu.",
+     "kategorien": [
+      {
+       "name": "Aufmerksamkeitsprozesse",
+       "items": [
+        "Jonas beobachtet genau, wie Frau Aydin vorgeht."
+       ]
+      },
+      {
+       "name": "Gedächtnisprozesse",
+       "items": [
+        "Jonas hat die Schritte (hinhocken, erzählen lassen, nach Bedürfnissen fragen) im Kopf."
+       ]
+      },
+      {
+       "name": "Motorische Reproduktionsprozesse",
+       "items": [
+        "Jonas setzt das Vorgehen am nächsten Tag selbst um."
+       ]
+      },
+      {
+       "name": "Motivationsprozesse",
+       "items": [
+        "Jonas rechnet mit Erfolg (Ergebniserwartung); das Lob der Gruppenleitung bekräftigt ihn."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Form der Bekräftigung erlebt Jonas durch das Lob der Gruppenleitung?",
+     "optionen": [
+      "Externe Bekräftigung",
+      "Stellvertretende Bekräftigung",
+      "Direkte Selbstbekräftigung",
+      "Stellvertretende Selbstbekräftigung"
+     ],
+     "richtig": 0,
+     "erklaerung": "Jonas erfährt selbst angenehme Folgen: Lob für sein eigenes Verhalten. Stellvertretend wäre es, wenn er nur beobachtet hätte, dass Frau Aydin gelobt wird."
+    },
+    {
+     "typ": "frei",
+     "frage": "Welche Bedingungen der Aufmerksamkeit erklären, dass Jonas Frau Aydin so genau beobachtet? Nenne zwei und begründe.",
+     "hinweis": "2–4 Sätze.",
+     "muster": "Mögliche Antwort: **Merkmale des Modells** – Frau Aydin hat Ansehen und Erfahrung, die Kinder bedanken sich bei ihr. **Merkmale des Beobachters** – Jonas ist im Praktikum noch unsicher und achtet deshalb genau darauf, wie andere vorgehen. Auch möglich: **Beziehung** (er sieht sie täglich) oder **Situation** (konkret und auffällig, Vorteil: eigener Erfolg).",
+     "kriterien": [
+      "zwei Bedingungen benannt",
+      "am Fall begründet"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Prüfungsvorbereitung",
+   "titel": "Prüfung: Nennen – Erklären – Verdeutlichen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Dieses Thema ist als Aufgabe für Kurzarbeit, Schulaufgabe und Abschlussprüfung geeignet. Ein typischer Auftrag: **„Erläutern Sie an einem Beispiel aus Ihrem Praktikum die Phasen und Teilprozesse des Modelllernens nach Bandura. Gehen Sie dabei besonders auf die Bedingungen der Aufmerksamkeit und die Formen der Bekräftigung ein.“**"
+    },
+    {
+     "typ": "text",
+     "text": "Ein guter Prüfungstext folgt dem Dreischritt **Nennen, Erklären, Verdeutlichen (Transfer)**. Am Beispiel der Aufmerksamkeitsprozesse:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Nennen",
+       "farbe": "pfirsich",
+       "text": "Zu den Aufmerksamkeitsprozessen gehören vier Bedingungen: Merkmale des Modells, Merkmale des Beobachters, die Beziehung zwischen beiden und die Situationsbedingungen."
+      },
+      {
+       "label": "Erklären",
+       "farbe": "blau",
+       "text": "Merkmale des Modells wie Ansehen, soziale Macht und Attraktivität erhöhen die Aufmerksamkeit des Beobachters, weil das Modell Bedürfnisse befriedigen oder Vorteile versprechen kann."
+      },
+      {
+       "label": "Verdeutlichen (Transfer)",
+       "farbe": "gruen",
+       "text": "Im Hort beobachtet Jonas Frau Aydin besonders genau, weil sie bei den Kindern angesehen ist und er als Praktikant unsicher ist und sich an ihr orientiert."
+      }
+     ],
+     "legende": [
+      {
+       "name": "Nennen",
+       "farbe": "pfirsich"
+      },
+      {
+       "name": "Erklären",
+       "farbe": "blau"
+      },
+      {
+       "name": "Verdeutlichen (Transfer)",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Verwende die Fachbegriffe **richtig und vollständig** (Aneignung/Ausführung; Aufmerksamkeit, Gedächtnis, motorische Reproduktion, Motivation) und **belege jeden Begriff mit einem Hinweis aus dem Fall** – das ist der Transfer.",
+     "label": "Prüfungstipp"
+    },
+    {
+     "typ": "frei",
+     "frage": "Erläutere an einem Beispiel aus dem Praktikum (oder dem Fall von Jonas) die Formen der Bekräftigung.",
+     "hinweis": "4–6 Sätze, Dreischritt beachten.",
+     "muster": "**Nennen:** Bandura unterscheidet externe Bekräftigung, stellvertretende Bekräftigung, direkte Selbstbekräftigung und stellvertretende Selbstbekräftigung. **Erklären:** Bei der externen Bekräftigung erfährt man selbst angenehme Folgen; stellvertretend ist es, wenn man beobachtet, dass das Modell belohnt wird; bei der Selbstbekräftigung belohnt man sich selbst für das Erreichen eigener Maßstäbe, stellvertretend: man sieht, wie sich ein anderer selbst belohnt. **Verdeutlichen:** Jonas wird von der Gruppenleitung gelobt (extern); ein anderer Praktikant sieht das Lob (stellvertretend); Jonas gönnt sich nach der ersten Woche mit Streitschlichtung einen freien Nachmittag (direkte Selbstbekräftigung).",
+     "kriterien": [
+      "vier Formen genannt",
+      "jede kurz erklärt",
+      "am Praxisbeispiel verdeutlicht"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Was ist bei der sozial-kognitiven Theorie für das Lernen entscheidend?",
+     "optionen": [
+      "Das Beobachten anderer Menschen (Lernen am Modell).",
+      "Reize, die einem Verhalten vorausgehen.",
+      "Die Konsequenzen, die einem Verhalten folgen.",
+      "Die Reifung des Körpers."
+     ],
+     "richtig": 0,
+     "erklaerung": "Bandura zeigte: Menschen lernen durch Beobachtung von Modellen."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Aneignungsphase",
+       "Aufmerksamkeits- und Gedächtnisprozesse"
+      ],
+      [
+       "Ausführungsphase",
+       "Motorische Reproduktions- und Motivationsprozesse"
+      ],
+      [
+       "Symbolisierung",
+       "Bildliches bzw. sprachliches Gegenwärtigmachen von Ereignissen in der Vorstellung"
+      ],
+      [
+       "Ergebniserwartung",
+       "Konsequenzen, die man sich vom Nachahmen verspricht"
+      ],
+      [
+       "Kompetenzerwartung",
+       "Subjektive Einschätzung der eigenen Fähigkeiten zum Nachahmen"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Ein beobachtetes Verhalten wird nicht nachgemacht, wenn man keinen Anreiz dazu sieht.",
+       "richtig": true,
+       "erklaerung": "Das gehört zu den Motivationsprozessen."
+      },
+      {
+       "text": "Stellvertretende Bekräftigung bedeutet, dass man selbst belohnt wird.",
+       "richtig": false,
+       "erklaerung": "Man beobachtet, dass das Modell belohnt wird."
+      },
+      {
+       "text": "Symbolische Modelle sind z. B. Personen in Videos und Games.",
+       "richtig": true,
+       "erklaerung": "Das Verhalten wird über Medien vermittelt."
+      },
+      {
+       "text": "Aneignung und Ausführung eines Verhaltens fallen immer zusammen.",
+       "richtig": false,
+       "erklaerung": "Man kann etwas gelernt haben, ohne es zu zeigen."
+      }
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze.",
+     "text": "Bandura unterteilt das Modelllernen in zwei Phasen: In der {{Aneignungsphase}} werden Aufmerksamkeits- und {{Gedächtnisprozesse}} wirksam, in der {{Ausführungsphase}} motorische {{Reproduktionsprozesse}} und Motivationsprozesse.",
+     "woerter": [
+      "Aneignungsphase",
+      "Gedächtnisprozesse",
+      "Ausführungsphase",
+      "Reproduktionsprozesse",
+      "Reaktionsphase",
+      "Konsequenzen",
+      "Reizprozesse",
+      "Wahrnehmungsphase"
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Erkläre am Beispiel „Elif lernt von Frau Weber das Aufräumlied“ die vier Teilprozesse des Modelllernens.",
+     "hinweis": "5–8 Sätze.",
+     "muster": "**Aufmerksamkeitsprozesse:** Elif achtet darauf, wann Frau Weber das Lied anstimmt und wie sie klatscht. **Gedächtnisprozesse:** Sie speichert Melodie, Text und das Bild von Frau Weber in Symbolen. **Motorische Reproduktionsprozesse:** Am nächsten Tag probiert sie das Lied selbst, anfangs stockt sie noch, sie übt und korrigiert. **Motivationsprozesse:** Sie erwartet, dass es klappt (Ergebnis- und Kompetenzerwartung), und die Kinder räumen tatsächlich mit (Bekräftigung).",
+     "kriterien": [
+      "vier Teilprozesse genannt",
+      "am Beispiel erklärt",
+      "Phasen richtig zugeordnet"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "Nach der sozial-kognitiven Theorie von Bandura lernen Menschen durch die **Beobachtung von Modellen**. In der **Aneignungsphase** wirken **Aufmerksamkeitsprozesse** (abhängig von Modell, Beobachter, Beziehung und Situation) und **Gedächtnisprozesse** (Symbolisierung). In der **Ausführungsphase** wirken **motorische Reproduktionsprozesse** (umsetzen, üben) und **Motivationsprozesse**: Erwartungshaltungen (Ergebnis-, Kompetenzerwartung, Aussicht auf Selbstbekräftigung) und Formen der Bekräftigung (extern, stellvertretend, direkte und stellvertretende Selbstbekräftigung).",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Modelllernen erklären und reale von symbolischen Modellen unterscheiden.\n- Ich kann die zwei Phasen und vier Teilprozesse am Beispiel zeigen.\n- Ich kann die Bedingungen der Aufmerksamkeit erläutern.\n- Ich kann Symbolisierung, motorische Reproduktion und Motivationsprozesse erklären.\n- Ich kann die vier Formen der Bekräftigung unterscheiden und Aneignung von Ausführung abgrenzen."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Täglich begegnen uns in Medien Dutzende Modelle – Influencer, Serienfiguren, Spieler. Wie sie Lernprozesse beeinflussen, klären wir im nächsten Kurs: **Medien als Einflussfaktor**."
+    }
+   ]
+  }
+ ],
+ "voranlegen": true
+}

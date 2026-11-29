@@ -8371,5 +8371,1212 @@
    }
   ],
   "kw": "pp11"
+ },
+ {
+  "id": "f11-lb4-lernbegriff",
+  "thema": "Merkmale des Begriffs Lernen",
+  "unter": "LB 4 · Lernen · Merkmale, Abgrenzung zu Reifung und Zuständen",
+  "modul": [
+   "LB4 · Nr. 22 · Merkmale des Begriffs Lernen",
+   "Merkmale des Begriffs Lernen"
+  ],
+  "items": [
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -700,
+    "w": 2000,
+    "h": 70,
+    "fs": 44,
+    "text": "Lernen: Woran erkennt man es?"
+   },
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -632,
+    "w": 2000,
+    "h": 36,
+    "fs": 20,
+    "text": "LB 4 · Lernen als multidimensionalen und steuerbaren Prozess verstehen"
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -580,
+    "w": 2000,
+    "h": 170,
+    "c": "blau",
+    "text": "① WAS WIRD GELERNT? · mehr als Vokabeln"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -525,
+    "w": 376,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "WISSEN\nDie Hauptstadt von Kanada ist Ottawa."
+   },
+   {
+    "type": "note",
+    "x": -584,
+    "y": -525,
+    "w": 376,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "FERTIGKEITEN\nElif bringt einen Rollstuhl sicher über die Bordsteinkante."
+   },
+   {
+    "type": "note",
+    "x": -188,
+    "y": -525,
+    "w": 376,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "GEWOHNHEITEN\nNach dem Aufwachen greift Jonas zuerst zum Handy."
+   },
+   {
+    "type": "note",
+    "x": 208,
+    "y": -525,
+    "w": 376,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "EINSTELLUNGEN UND GEFÜHLE\nLea hat seit dem Hundebiss Angst vor Hunden."
+   },
+   {
+    "type": "note",
+    "x": 604,
+    "y": -525,
+    "w": 376,
+    "h": 93,
+    "c": "lila",
+    "fs": 17,
+    "text": "SOZIALES VERHALTEN\nMax meldet sich im Morgenkreis, bevor er spricht."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -394,
+    "w": 2000,
+    "h": 192,
+    "c": "gruen",
+    "text": "② FÜNF MERKMALE DES LERNENS"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "gelb",
+    "fs": 17,
+    "text": "1 · VERHALTENSAUFBAU ODER -ÄNDERUNG\nNeues Verhalten oder Erleben entsteht, oder ein bestehendes verändert sich."
+   },
+   {
+    "type": "note",
+    "x": -584,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "rosa",
+    "fs": 17,
+    "text": "2 · RELATIV DAUERHAFT\nDie Veränderung überdauert den Augenblick. Was nur zufällig einmal klappt, ist nicht gelernt."
+   },
+   {
+    "type": "note",
+    "x": -188,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "blau",
+    "fs": 17,
+    "text": "3 · DURCH ERFAHRUNG UND ÜBUNG\nAuseinandersetzung mit der Umwelt: Erleben, Ausprobieren, Wiederholen."
+   },
+   {
+    "type": "note",
+    "x": 208,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "gruen",
+    "fs": 17,
+    "text": "4 · KEINE REIFUNG\nNicht organisch bedingt, nicht durch Wachstum oder körperliche Entwicklung gesteuert."
+   },
+   {
+    "type": "note",
+    "x": 604,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "lila",
+    "fs": 17,
+    "text": "5 · NICHT DIREKT BEOBACHTBAR\nDer Lernprozess läuft im Inneren ab. Sichtbar sind nur Ursache und Ergebnis."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -186,
+    "w": 2000,
+    "h": 192,
+    "c": "orange",
+    "text": "③ LERNEN ODER NICHT? · entwicklungsbedingte und sonstige Veränderungen"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -131,
+    "w": 475,
+    "h": 115,
+    "c": "gelb",
+    "fs": 17,
+    "text": "REIFUNG\nOrganisch bedingt, beruht auf Wachstum und Anlagen, unabhängig von Übung (Laufen mit einem Jahr, Pubertät)."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": -131,
+    "w": 475,
+    "h": 115,
+    "c": "rosa",
+    "fs": 17,
+    "text": "ANGEBORENE REAKTIONEN\nReflexe sind von Geburt an da: Zusammenzucken bei lautem Knall, Lidschluss."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -131,
+    "w": 475,
+    "h": 115,
+    "c": "blau",
+    "fs": 17,
+    "text": "VORÜBERGEHENDE ZUSTÄNDE\nErmüdung, Stress, Krankheit, Rausch, Medikamente verändern Verhalten nur kurz."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": -131,
+    "w": 475,
+    "h": 115,
+    "c": "gruen",
+    "fs": 17,
+    "text": "REIFE UND LERNEN\nLernen braucht Reife als Voraussetzung. Aber erst Übung führt zum Fahrradfahren."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": 22,
+    "w": 2000,
+    "h": 170,
+    "c": "lila",
+    "text": "④ DEFINITION · Ursache → Lernprozess → Ergebnis"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 77,
+    "w": 970,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "DEFINITION: LERNEN\nLernen ist ein nicht beobachtbarer Prozess, der durch Erfahrung und Übung zustande kommt und durch den Verhalten sowie Erleben relativ dauerhaft erworben oder verändert und gespeichert werden."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": 77,
+    "w": 970,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "LERNTHEORIEN\nSinnvoll aufeinander bezogene Annahmen über jene nicht beobachtbaren Prozesse im Menschen, die auf Erfahrung und Übung beruhen. Dazu: klassisches und operantes Konditionieren, Bandura."
+   }
+  ],
+  "kw": "pp4p1"
+ },
+ {
+  "id": "f11-lb4-klassisches-konditionieren",
+  "thema": "Klassisches Konditionieren nach Pawlow",
+  "unter": "LB 4 · Lernen · UCS, UCR, NS, CS, CR, Generalisierung",
+  "modul": [
+   "LB4 · Nr. 23 · Klassisches Konditionieren nach Pawlow",
+   "Klassisches Konditionieren nach Pawlow"
+  ],
+  "items": [
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -700,
+    "w": 2000,
+    "h": 70,
+    "fs": 44,
+    "text": "Klassisches Konditionieren: Reize werden verknüpft"
+   },
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -632,
+    "w": 2000,
+    "h": 36,
+    "fs": 20,
+    "text": "LB 4 · Pawlow · Signallernen"
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -580,
+    "w": 2000,
+    "h": 170,
+    "c": "blau",
+    "text": "① DREI PHASEN · Pawlows Hund"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -525,
+    "w": 640,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "1 · VOR DER KONDITIONIERUNG\nFutter (UCS) → Speichelfluss (UCR)\nGlockenton (NS) → keine spezifische Reaktion"
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": -525,
+    "w": 640,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "2 · WÄHREND DER KONDITIONIERUNG\nGlockenton (NS) + Futter (UCS) → Speichelfluss (UCR), mehrmals wiederholt"
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": -525,
+    "w": 640,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "3 · NACH DER KONDITIONIERUNG\nGlockenton (CS) → Speichelfluss (CR)"
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -394,
+    "w": 2000,
+    "h": 192,
+    "c": "gruen",
+    "text": "② DIE FÜNF BEGRIFFE"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "gelb",
+    "fs": 17,
+    "text": "UNBEDINGTER REIZ (UCS)\nLöst ohne vorangegangenes Lernen eine angeborene Reaktion aus."
+   },
+   {
+    "type": "note",
+    "x": -584,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "rosa",
+    "fs": 17,
+    "text": "UNBEDINGTE REAKTION (UCR)\nAngeborene Reaktion, die durch den UCS ausgelöst wird."
+   },
+   {
+    "type": "note",
+    "x": -188,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "blau",
+    "fs": 17,
+    "text": "NEUTRALER REIZ (NS)\nFührt zu keiner spezifischen Reaktion."
+   },
+   {
+    "type": "note",
+    "x": 208,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "gruen",
+    "fs": 17,
+    "text": "BEDINGTER REIZ (CS)\nUrsprünglich neutraler Reiz, der aufgrund mehrmaliger Koppelung mit einem UCS eine gelernte oder bedingte Reaktion bewirkt."
+   },
+   {
+    "type": "note",
+    "x": 604,
+    "y": -339,
+    "w": 376,
+    "h": 115,
+    "c": "lila",
+    "fs": 17,
+    "text": "BEDINGTE REAKTION (CR)\nErlernte Reaktion, die durch den CS ausgelöst wird."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -186,
+    "w": 2000,
+    "h": 192,
+    "c": "orange",
+    "text": "③ WANN KLAPPT DIE KOPPLUNG?"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -131,
+    "w": 640,
+    "h": 115,
+    "c": "gelb",
+    "fs": 17,
+    "text": "GESETZ DER KONTIGUITÄT\nNS und UCS müssen mehrmals, zeitlich kurz nacheinander und räumlich beieinander auftreten."
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": -131,
+    "w": 640,
+    "h": 115,
+    "c": "rosa",
+    "fs": 17,
+    "text": "SIGNALLERNEN\nDer ursprünglich neutrale Reiz kündigt an, dass gleich der unbedingte Reiz folgt."
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": -131,
+    "w": 640,
+    "h": 115,
+    "c": "blau",
+    "fs": 17,
+    "text": "DEFINITION: KLASSISCHES KONDITIONIEREN\nProzess der (wiederholten) Koppelung eines neutralen Reizes mit einem unbedingten Reiz. Der ursprünglich neutrale Reiz wird zu einem bedingten Reiz, der eine bedingte Reaktion auslöst."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": 22,
+    "w": 2000,
+    "h": 170,
+    "c": "lila",
+    "text": "④ ERWEITERUNGEN"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 77,
+    "w": 970,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "REIZGENERALISIERUNG\nEin dem CS ähnlicher Reiz löst ebenfalls die CR aus. Albert (11 Monate): Angst vor Ratte, Kaninchen, Pelzmantel, Maske."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": 77,
+    "w": 970,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "KONDITIONIERUNG HÖHERER ORDNUNG\nNeuer NS wird mit einem bereits bedingten Reiz (CS₁) gekoppelt: Kittel → Wartezimmer → Satz „Morgen gehen wir zur Ärztin“."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": 208,
+    "w": 2000,
+    "h": 170,
+    "c": "tuerkis",
+    "text": "⑤ ALLTAG UND ERZIEHUNG"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 263,
+    "w": 475,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "GEFÜHLE UND EINSTELLUNGEN\nLieder, Gerüche und Orte lösen gelernte Gefühle aus."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": 263,
+    "w": 475,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "WERBUNG UND MEDIEN\nProdukte werden mit Stars, Musik und Urlaubsbildern gekoppelt."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": 263,
+    "w": 475,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "POSITIVE GEFÜHLE AUFBAUEN\nBezugserzieherin verbindet Anwesenheit mit angenehmen Erlebnissen."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": 263,
+    "w": 475,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "NEGATIVE GEFÜHLE VERMEIDEN\nBloßstellen und Drohen machen die Person selbst zum Angstauslöser."
+   }
+  ],
+  "kw": "pp13"
+ },
+ {
+  "id": "f11-lb4-operantes-konditionieren",
+  "thema": "Operantes Konditionieren nach Thorndike und Skinner",
+  "unter": "LB 4 · Lernen · Lerngesetze, Verstärkung, Verstärker",
+  "modul": [
+   "LB4 · Nr. 24 · Operantes Konditionieren nach Thorndike und Skinner",
+   "Operantes Konditionieren nach Thorndike und Skinner"
+  ],
+  "items": [
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -700,
+    "w": 2000,
+    "h": 70,
+    "fs": 44,
+    "text": "Operantes Konditionieren: Die Konsequenz entscheidet"
+   },
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -632,
+    "w": 2000,
+    "h": 36,
+    "fs": 20,
+    "text": "LB 4 · Thorndike · Skinner"
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -580,
+    "w": 2000,
+    "h": 147,
+    "c": "blau",
+    "text": "① VOM REIZ ZUR KONSEQUENZ"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -525,
+    "w": 970,
+    "h": 70,
+    "c": "gelb",
+    "fs": 17,
+    "text": "KLASSISCH\nReize vor dem Verhalten. Lernende reagieren eher passiv. Gelernt werden Gefühle und Reaktionen."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -525,
+    "w": 970,
+    "h": 70,
+    "c": "rosa",
+    "fs": 17,
+    "text": "OPERANT\nKonsequenzen nach dem Verhalten. Lernende probieren aktiv aus. Gelernt werden Verhaltensweisen."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -417,
+    "w": 2000,
+    "h": 170,
+    "c": "gruen",
+    "text": "② THORNDIKE · LERNEN AM ERFOLG"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "GESETZ DER BEREITSCHAFT\nGelernt wird nur bei einem Bedürfnis: angenehmen Zustand herstellen oder unangenehmen beenden."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "VERSUCH UND IRRTUM\nMan probiert verschiedene Verhaltensweisen aus, um zum Ziel zu kommen."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "EFFEKTGESETZ\nAuf Dauer werden nur Verhaltensweisen beibehalten, die befriedigende Konsequenzen haben."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "FREQUENZGESETZ\nErfolgreiches Verhalten wird erst durch Wiederholung gelernt, ohne Übung wieder abgebaut."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -231,
+    "w": 2000,
+    "h": 147,
+    "c": "orange",
+    "text": "③ SKINNER · LERNEN DURCH VERSTÄRKUNG"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -176,
+    "w": 970,
+    "h": 70,
+    "c": "gelb",
+    "fs": 17,
+    "text": "POSITIVE VERSTÄRKUNG\nAngenehmer Zustand wird herbeigeführt oder aufrechterhalten. Verhalten nimmt zu. Beispiel: Lob."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -176,
+    "w": 970,
+    "h": 70,
+    "c": "rosa",
+    "fs": 17,
+    "text": "NEGATIVE VERSTÄRKUNG\nUnangenehmer Zustand wird verringert, vermieden oder beendet. Verhalten nimmt zu. Keine Strafe!"
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -68,
+    "w": 2000,
+    "h": 170,
+    "c": "lila",
+    "text": "④ KONTINGENZ · Vier Möglichkeiten"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -13,
+    "w": 475,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "ANGENEHMER REIZ DARGEBOTEN\nPositive Verstärkung (Belohnung 1. Art): Verhalten nimmt zu. Beispiel: Lob für das Aufräumen."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": -13,
+    "w": 475,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "ANGENEHMER REIZ WEGGENOMMEN\nBestrafung 2. Art: Verhalten nimmt ab. Beispiel: Handyverbot nach dem Zuspätkommen."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -13,
+    "w": 475,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "UNANGENEHMER REIZ DARGEBOTEN\nBestrafung 1. Art: Verhalten nimmt ab. Beispiel: Strafarbeit nach dem Abschreiben."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": -13,
+    "w": 475,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "UNANGENEHMER REIZ WEGGENOMMEN\nNegative Verstärkung (Belohnung 2. Art): Verhalten nimmt zu. Beispiel: Aufräumen, dafür kein Putzen."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": 118,
+    "w": 2000,
+    "h": 170,
+    "c": "tuerkis",
+    "text": "⑤ VERSTÄRKER UND IHRE RELATIVITÄT"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 173,
+    "w": 640,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "POSITIV / NEGATIV\nPositiver Verstärker wird dargeboten, negativer entfernt oder vermieden."
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": 173,
+    "w": 640,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "PRIMÄR / SEKUNDÄR\nPrimär: biologisches Bedürfnis (Essen, Wärme). Sekundär: gelernt (Geld, Noten, Likes, Sticker)."
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": 173,
+    "w": 640,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "RELATIVITÄT\nVerhaltenskonsequenzen verstärken nur, wenn sie den Bedürfnissen entsprechen."
+   }
+  ],
+  "kw": "pp14"
+ },
+ {
+  "id": "f11-lb4-bandura",
+  "thema": "Sozial-kognitive Theorie nach Bandura",
+  "unter": "LB 4 · Lernen · Modelllernen, Teilprozesse, Erwartungen, Bekräftigung",
+  "modul": [
+   "LB4 · Nr. 25 · Sozial-kognitive Theorie nach Bandura",
+   "Sozial-kognitive Theorie nach Bandura"
+  ],
+  "items": [
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -700,
+    "w": 2000,
+    "h": 70,
+    "fs": 44,
+    "text": "Bandura: Lernen am Modell"
+   },
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -632,
+    "w": 2000,
+    "h": 36,
+    "fs": 20,
+    "text": "LB 4 · Aneignung und Ausführung sind zweierlei"
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -580,
+    "w": 2000,
+    "h": 147,
+    "c": "blau",
+    "text": "① MODELLE"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -525,
+    "w": 970,
+    "h": 70,
+    "c": "gelb",
+    "fs": 17,
+    "text": "REALES MODELL\nEine Person wird direkt beobachtet (Erzieherin schlichtet Streit)."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -525,
+    "w": 970,
+    "h": 70,
+    "c": "rosa",
+    "fs": 17,
+    "text": "SYMBOLISCHES MODELL\nVerhalten wird über Medien vermittelt: Video, Film, Serie, Game, Buch."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -417,
+    "w": 2000,
+    "h": 170,
+    "c": "gruen",
+    "text": "② ZWEI PHASEN · VIER TEILPROZESSE"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "PHASE 1 · AUFMERKSAMKEITSPROZESSE\nWichtige Bestandteile werden ausgewählt und genau beobachtet."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "PHASE 1 · GEDÄCHTNISPROZESSE\nDas Beobachtete wird in Bildern oder Sprache gespeichert (Symbolisierung)."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "PHASE 2 · MOTORISCHE REPRODUKTION\nUmsetzen, üben, korrigieren."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": -362,
+    "w": 475,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "PHASE 2 · MOTIVATIONSPROZESSE\nErwartungen und Bekräftigungen entscheiden, ob gezeigt wird."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -231,
+    "w": 2000,
+    "h": 170,
+    "c": "orange",
+    "text": "③ BEDINGUNGEN DER AUFMERKSAMKEIT"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -176,
+    "w": 475,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "MODELL\nSoziale Macht, Ansehen, Sympathie, Attraktivität."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": -176,
+    "w": 475,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "BEOBACHTER\nWenig Selbstvertrauen, Interessen, Bedürfnisse, Stimmungen."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -176,
+    "w": 475,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "BEZIEHUNG\nPositive emotionale Beziehung, Abhängigkeit, häufiges Beobachten."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": -176,
+    "w": 475,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "SITUATION\nMittelmäßig erregt, Verhalten fällt auf, Vorteil in Aussicht."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -45,
+    "w": 2000,
+    "h": 170,
+    "c": "lila",
+    "text": "④ ERWARTUNGSHALTUNGEN"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 10,
+    "w": 640,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "ERGEBNISERWARTUNG\nKonsequenzen, die man sich vom Nachahmen verspricht."
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": 10,
+    "w": 640,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "KOMPETENZERWARTUNG\nSubjektive Einschätzung der eigenen Fähigkeiten zum Nachahmen."
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": 10,
+    "w": 640,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "AUSSICHT AUF SELBSTBEKRÄFTIGUNG\nErwartung einer günstigen Selbstbewertung: Zufriedenheit, Selbstbelohnung."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": 141,
+    "w": 2000,
+    "h": 170,
+    "c": "tuerkis",
+    "text": "⑤ FORMEN DER BEKRÄFTIGUNG"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 196,
+    "w": 475,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "EXTERN\nMan erfährt selbst angenehme Folgen."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": 196,
+    "w": 475,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "STELLVERTRETEND\nMan beobachtet, dass das Modell belohnt wird."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": 196,
+    "w": 475,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "DIREKTE SELBSTBEKRÄFTIGUNG\nMan belohnt sich selbst nach Erreichen eigener Maßstäbe."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": 196,
+    "w": 475,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "STELLVERTRETENDE SELBSTBEKRÄFTIGUNG\nMan beobachtet, wie sich ein anderer selbst belohnt."
+   }
+  ],
+  "kw": "pp15"
+ },
+ {
+  "id": "f11-lb4-medien",
+  "thema": "Medien als Einflussfaktor für Lernprozesse",
+  "unter": "LB 4 · Lernen · Medienmodelle, Nachahmen, Medienerziehung",
+  "modul": [
+   "LB4 · Nr. 26 · Medien als Einflussfaktor für Lernprozesse",
+   "Medien als Einflussfaktor für Lernprozesse"
+  ],
+  "items": [
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -700,
+    "w": 2000,
+    "h": 70,
+    "fs": 44,
+    "text": "Medien: Symbolische Modelle und Medienerziehung"
+   },
+   {
+    "type": "text",
+    "x": -1000,
+    "y": -632,
+    "w": 2000,
+    "h": 36,
+    "fs": 20,
+    "text": "LB 4 · auf Basis der sozial-kognitiven Theorie"
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -580,
+    "w": 2000,
+    "h": 170,
+    "c": "blau",
+    "text": "① WARUM MEDIENMODELLE SO WIRKSAM SIND"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -525,
+    "w": 475,
+    "h": 93,
+    "c": "gelb",
+    "fs": 17,
+    "text": "MERKMALE DES MODELLS\nErfolgreich, attraktiv, angesehen. Bilder sind oft gefiltert und ausgewählt."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": -525,
+    "w": 475,
+    "h": 93,
+    "c": "rosa",
+    "fs": 17,
+    "text": "BEZIEHUNG\nTägliche Videos erzeugen eine einseitige emotionale Beziehung."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -525,
+    "w": 475,
+    "h": 93,
+    "c": "blau",
+    "fs": 17,
+    "text": "MERKMALE DES BEOBACHTERS\nWer unsicher ist oder Anerkennung sucht, ist besonders empfänglich."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": -525,
+    "w": 475,
+    "h": 93,
+    "c": "gruen",
+    "fs": 17,
+    "text": "SITUATION\nEntspannt und allein, ohne dass jemand nachfragt oder einordnet."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -394,
+    "w": 2000,
+    "h": 237,
+    "c": "gruen",
+    "text": "② WANN WIRD NACHGEAHMT?"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -339,
+    "w": 640,
+    "h": 70,
+    "c": "gelb",
+    "fs": 17,
+    "text": "MODELL UND REZIPIENT\nWer ist das Modell, wer schaut zu?"
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": -339,
+    "w": 640,
+    "h": 70,
+    "c": "rosa",
+    "fs": 17,
+    "text": "ART DER BEZIEHUNG\nNähe und Dauer der Beziehung."
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": -339,
+    "w": 640,
+    "h": 70,
+    "c": "blau",
+    "fs": 17,
+    "text": "SITUATION\nAllein, ohne Einordnung?"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -249,
+    "w": 640,
+    "h": 70,
+    "c": "gruen",
+    "fs": 17,
+    "text": "BEKRÄFTIGUNGEN\nLikes und Aufrufe (stellvertretend), erhoffte Likes (Ergebniserwartung)."
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": -249,
+    "w": 640,
+    "h": 70,
+    "c": "lila",
+    "fs": 17,
+    "text": "ERGEBNIS- UND KOMPETENZERWARTUNG\n„Das sieht leicht aus, das kann ich auch.“"
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": -249,
+    "w": 640,
+    "h": 70,
+    "c": "orange",
+    "fs": 17,
+    "text": "SELBSTREGULIERUNG\nFehlen eigene Maßstäbe, bremst nichts."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": -141,
+    "w": 2000,
+    "h": 192,
+    "c": "orange",
+    "text": "③ GEWALT UND SPRACHE · ANDERE LERNTHEORIEN"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": -86,
+    "w": 475,
+    "h": 115,
+    "c": "gelb",
+    "fs": 17,
+    "text": "GEWALT IN MEDIEN\nJe häufiger, desto wahrscheinlicher aggressive Verhaltensweisen. Problematischer als Nachmachen: Abstumpfung und veränderte Einstellungen."
+   },
+   {
+    "type": "note",
+    "x": -485,
+    "y": -86,
+    "w": 475,
+    "h": 115,
+    "c": "rosa",
+    "fs": 17,
+    "text": "KLASSISCHES KONDITIONIEREN\nProdukte werden mit Reizen gekoppelt, die positive Gefühle auslösen."
+   },
+   {
+    "type": "note",
+    "x": 10,
+    "y": -86,
+    "w": 475,
+    "h": 115,
+    "c": "blau",
+    "fs": 17,
+    "text": "OPERANTES KONDITIONIEREN\nLikes, Streaks und Belohnungen verstärken Verhalten in Apps und Games."
+   },
+   {
+    "type": "note",
+    "x": 505,
+    "y": -86,
+    "w": 475,
+    "h": 115,
+    "c": "gruen",
+    "fs": 17,
+    "text": "SOZIAL-KOGNITIVE THEORIE\nVerhalten wird an Medienmodellen beobachtet und übernommen."
+   },
+   {
+    "type": "frame",
+    "x": -1000,
+    "y": 67,
+    "w": 2000,
+    "h": 237,
+    "c": "tuerkis",
+    "text": "④ MEDIENERZIEHUNG · Aufgaben der Erziehenden"
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 122,
+    "w": 640,
+    "h": 70,
+    "c": "gelb",
+    "fs": 17,
+    "text": "SELBST VORBILD SEIN\nErziehende sind reale Modelle, auch im Umgang mit Medien."
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": 122,
+    "w": 640,
+    "h": 70,
+    "c": "rosa",
+    "fs": 17,
+    "text": "MEDIENUMWELT GESTALTEN\nMedien auswählen, Altersfreigaben, Nutzungszeiten."
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": 122,
+    "w": 640,
+    "h": 70,
+    "c": "blau",
+    "fs": 17,
+    "text": "POSITIVE MEDIENMODELLE NUTZEN\nModelle einsetzen, die erwünschtes Verhalten zeigen."
+   },
+   {
+    "type": "note",
+    "x": -980,
+    "y": 212,
+    "w": 640,
+    "h": 70,
+    "c": "gruen",
+    "fs": 17,
+    "text": "BEIM VERARBEITEN HELFEN\nStarke Gefühle aufgreifen: malen, spielen, erzählen."
+   },
+   {
+    "type": "note",
+    "x": -320,
+    "y": 212,
+    "w": 640,
+    "h": 70,
+    "c": "lila",
+    "fs": 17,
+    "text": "ÜBER MODELLE SPRECHEN\nGemeinsam bewerten und hinterfragen."
+   },
+   {
+    "type": "note",
+    "x": 340,
+    "y": 212,
+    "w": 640,
+    "h": 70,
+    "c": "orange",
+    "fs": 17,
+    "text": "ZU KRITISCHEN NUTZERN ERZIEHEN\nWerbung und Beeinflussung durchschauen."
+   }
+  ],
+  "kw": "pp16"
  }
 ]

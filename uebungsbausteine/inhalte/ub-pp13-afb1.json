@@ -1,0 +1,46 @@
+{
+ "titel": "LB 4 · Klassisches Konditionieren nach Pawlow · Zuordnung (AFB I)",
+ "anleitung": "Ordne jedem Begriff die passende Erklärung zu. Ziehe einen Begriff auf seine Erklärung oder tippe beide nacheinander an.",
+ "paare": [
+  [
+   "Unbedingter Reiz (UCS)",
+   "Reiz, der ohne vorangegangenes Lernen eine angeborene Reaktion auslöst."
+  ],
+  [
+   "Unbedingte Reaktion (UCR)",
+   "Angeborene Reaktion, die durch den UCS ausgelöst wird."
+  ],
+  [
+   "Neutraler Reiz (NS)",
+   "Reiz, der zu keiner spezifischen Reaktion führt."
+  ],
+  [
+   "Bedingter Reiz (CS)",
+   "Ursprünglich neutraler Reiz, der aufgrund mehrmaliger Koppelung mit einem UCS eine gelernte Reaktion bewirkt."
+  ],
+  [
+   "Bedingte Reaktion (CR)",
+   "Erlernte Reaktion, die durch den CS ausgelöst wird."
+  ],
+  [
+   "Klassisches Konditionieren",
+   "Prozess der wiederholten Koppelung eines neutralen Reizes mit einem unbedingten Reiz."
+  ],
+  [
+   "Signallernen",
+   "Der ursprünglich neutrale Reiz kündigt an, dass gleich der unbedingte Reiz folgt."
+  ],
+  [
+   "Gesetz der Kontiguität",
+   "Neutraler und unbedingter Reiz müssen mehrmals, zeitlich kurz nacheinander und räumlich beieinander auftreten."
+  ],
+  [
+   "Reizgeneralisierung",
+   "Ein Reiz, der dem bedingten Reiz ähnlich ist, löst ebenfalls die bedingte Reaktion aus."
+  ],
+  [
+   "Konditionierung höherer Ordnung",
+   "Ein neuer neutraler Reiz wird mit einem bereits bedingten Reiz gekoppelt."
+  ]
+ ]
+}

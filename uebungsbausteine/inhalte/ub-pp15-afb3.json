@@ -1,0 +1,209 @@
+{
+ "titel": "Fallarbeit: Ben und die Schleife",
+ "anleitung": "Drei Teile: entscheiden, beurteilen und selbst formulieren.",
+ "fall": "In der Kita sieht der fünfjährige Ben genau zu, wie die ältere Lena für das Binden ihrer Schuhe von der Erzieherin gelobt wird. Ben kann danach in Worten wiedergeben, wie die Schleife gebunden wird („Hase läuft ums Haus“). Er sagt aber: „Das kann ich nicht.“ Erst nach mehreren Tagen versucht er es selbst, anfangs klappt es nicht. Eine Kollegin meint: „Wenn Ben es nicht nachmacht, hat er nichts gelernt.“",
+ "schritte": [
+  {
+   "t": "Bekräftigung",
+   "q": "Ben beobachtet, dass Lena gelobt wird. Welche Form der Bekräftigung ist das für Ben?",
+   "o": [
+    [
+     "Stellvertretende Bekräftigung: Man beobachtet, dass das Modell belohnt wird.",
+     1,
+     "Ben wird selbst nicht gelobt."
+    ],
+    [
+     "Externe Bekräftigung",
+     0,
+     "Ben selbst erfährt kein Lob."
+    ],
+    [
+     "Direkte Selbstbekräftigung",
+     0,
+     "Ben belohnt sich nicht selbst."
+    ],
+    [
+     "Stellvertretende Selbstbekräftigung",
+     0,
+     "Hier belohnt sich das Modell nicht selbst, sondern wird von der Erzieherin gelobt."
+    ]
+   ]
+  },
+  {
+   "t": "Teilprozess",
+   "q": "Ben kann in Worten wiedergeben, wie die Schleife gebunden wird. Welcher Teilprozess ist das?",
+   "o": [
+    [
+     "Aufmerksamkeitsprozess",
+     0,
+     "Dort wird ausgewählt und genau beobachtet, nicht gespeichert."
+    ],
+    [
+     "Gedächtnisprozess: Das Beobachtete ist als sprachliches Symbol gespeichert (Symbolisierung).",
+     1,
+     "Das gehört zur Aneignungsphase."
+    ],
+    [
+     "Motorischer Reproduktionsprozess",
+     0,
+     "Dort wird das Gespeicherte in eigenes Handeln umgesetzt."
+    ],
+    [
+     "Motivationsprozess",
+     0,
+     "Dort geht es um Erwartungen und Bekräftigungen."
+    ]
+   ]
+  },
+  {
+   "t": "Erwartung",
+   "q": "Ben sagt: „Das kann ich nicht.“ Welche Erwartung ist hier gering?",
+   "o": [
+    [
+     "Die Ergebniserwartung",
+     0,
+     "Er erwartet sogar Lob. Es fehlt am Zutrauen."
+    ],
+    [
+     "Die Selbstbekräftigung",
+     0,
+     "Hier geht es um Selbstbewertung, nicht um das Zutrauen."
+    ],
+    [
+     "Die Kompetenzerwartung: Er traut sich das Verhalten nicht zu.",
+     1,
+     "Er hat die Handlung gespeichert, traut sich die Ausführung aber nicht zu."
+    ],
+    [
+     "Die Symbolisierung",
+     0,
+     "Die Symbolisierung gelingt ja."
+    ]
+   ]
+  },
+  {
+   "t": "Teilprozess",
+   "q": "Beim ersten Versuch klappt es nicht, nach einigen Tagen Üben besser. Welcher Teilprozess wirkt?",
+   "o": [
+    [
+     "Die motorischen Reproduktionsprozesse: Das Gespeicherte wird umgesetzt, geübt, korrigiert.",
+     1,
+     "Man vergleicht das Ergebnis mit der gespeicherten Vorstellung."
+    ],
+    [
+     "Aufmerksamkeitsprozesse",
+     0,
+     "Diese betreffen das genaue Beobachten."
+    ],
+    [
+     "Gedächtnisprozesse",
+     0,
+     "Das Gedächtnis hat Bens Beobachtung schon gespeichert."
+    ],
+    [
+     "Aneignung durch Reifung",
+     0,
+     "Reifung ist kein Teilprozess des Modelllernens."
+    ]
+   ]
+  },
+  {
+   "t": "Aufmerksamkeit",
+   "q": "Ben achtet besonders auf Lena, weil sie die Beliebteste in der Gruppe ist. Welche Bedingung der Aufmerksamkeit ist das?",
+   "o": [
+    [
+     "Situationsbedingungen",
+     0,
+     "Es geht um die Person des Modells, nicht um die Situation."
+    ],
+    [
+     "Persönlichkeitsmerkmale des Modells: Ansehen, Sympathie, Attraktivität.",
+     1,
+     "Bei beliebten Modellen steigt die Aufmerksamkeit."
+    ],
+    [
+     "Persönlichkeitsmerkmale des Beobachters",
+     0,
+     "Es geht um Lena, nicht um Bens Eigenschaften."
+    ],
+    [
+     "Gedächtnisprozesse",
+     0,
+     "Das ist ein Teilprozess, keine Bedingung der Aufmerksamkeit."
+    ]
+   ]
+  },
+  {
+   "t": "Beurteilen",
+   "q": "Die Kollegin meint: „Wenn Ben es nicht nachmacht, hat er nichts gelernt.“ Wie beurteilst du das?",
+   "o": [
+    [
+     "Das ist richtig: Gelernt ist nur, was gezeigt wird.",
+     0,
+     "Gelerntes muss nicht gezeigt werden."
+    ],
+    [
+     "Das ist richtig, weil Bekräftigung die Voraussetzung für Lernen ist.",
+     0,
+     "Bekräftigung fördert das Modelllernen, ist aber keine notwendige Bedingung."
+    ],
+    [
+     "Das ist falsch, weil Ben es nicht beobachtet hat.",
+     0,
+     "Er hat genau beobachtet und gespeichert."
+    ],
+    [
+     "Das ist falsch: Aneignung und Ausführung sind zweierlei. Wie Banduras Experiment zeigt, kann man etwas gelernt haben und es nicht zeigen, z. B. wegen fehlender Kompetenzerwartung oder Anreize.",
+     1,
+     "Ben braucht Teilschritte, Übung und Erfolgserlebnisse."
+    ]
+   ]
+  }
+ ],
+ "auszug": {
+  "aufgabe": "Aus einem Fortbildungsskript: Welche Aussagen sind fachlich falsch? Markiere drei.",
+  "zeilen": [
+   [
+    "Nach Bandura lernen Menschen nur durch eigene Erfahrung.",
+    1,
+    "Sie lernen auch durch die Beobachtung von Modellen."
+   ],
+   [
+    "Die Aufmerksamkeit steigt bei sympathischen und attraktiven Modellen.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Das Gedächtnis speichert Beobachtetes in bildlichen oder sprachlichen Symbolen.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Bekräftigung ist eine notwendige Bedingung für Modelllernen.",
+    1,
+    "Bekräftigungen fördern das Lernen, sind aber nicht notwendig."
+   ],
+   [
+    "Die motorische Reproduktion gelingt meist beim ersten Mal.",
+    1,
+    "Man muss üben, korrigieren und wiederholen."
+   ],
+   [
+    "Ein mittelmäßig erregter Beobachter ist aufmerksamer als ein ängstlicher.",
+    0,
+    "Das ist richtig: nicht gelangweilt, nicht in Angst."
+   ]
+  ]
+ },
+ "werkstatt": {
+  "titel": "Selbst formulieren",
+  "aufgabe": "Du möchtest einer Kindergruppe im Praktikum das Händewaschen beibringen. Beschreibe, wie du Aufmerksamkeit, Speicherung, Üben und Motivation unterstützt.",
+  "muster": "Ich wasche mir vor den Kindern überzeugt die Hände und erkläre die Schritte laut (Aufmerksamkeit, Gedächtnis). Dann üben die Kinder in kleinen Schritten mit Seifenlied und Hilfe (motorische Reproduktion). Ich lobe jeden Fortschritt und lasse ältere Kinder als Modell auftreten (Motivation: Bekräftigung, Kompetenzerwartung).",
+  "kriterien": [
+   "Ich zeige selbst überzeugt das Vorbild.",
+   "Ich zerlege die Handlung in Teilschritte.",
+   "Ich gebe Gelegenheit zum Üben.",
+   "Ich ermögliche Erfolgserlebnisse und Bekräftigung."
+  ]
+ }
+}

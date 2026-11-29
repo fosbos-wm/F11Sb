@@ -1,0 +1,209 @@
+{
+ "titel": "Fallarbeit: Verstärkung in Kita und Hort",
+ "anleitung": "Drei Teile: entscheiden, beurteilen und selbst formulieren.",
+ "fall": "Im Hort beobachtest du fünf Situationen: Mila (6) räumt auf, die Erzieherin lobt sie, und Mila räumt seitdem häufiger auf. Wenn Mila beim Schimpfen weint, hören die Eltern auf; Mila weint seitdem öfter. Tim bekommt nach dem Zuspätkommen Handyverbot. Ben bekommt für das Tischabräumen ein Eis, Paul mag kein Eis. Jonas stört im Morgenkreis, die Erzieherin schimpft jedes Mal laut, und das Stören wird häufiger.",
+ "schritte": [
+  {
+   "t": "Verstärkung bestimmen",
+   "q": "Mila wird für das Aufräumen gelobt und räumt häufiger auf. Was liegt vor?",
+   "o": [
+    [
+     "Negative Verstärkung",
+     0,
+     "Es wird nichts Unangenehmes beendet."
+    ],
+    [
+     "Positive Verstärkung: Ein angenehmer Zustand wird herbeigeführt, das Verhalten nimmt zu.",
+     1,
+     "Lob ist hier ein positiver Verstärker."
+    ],
+    [
+     "Bestrafung 1. Art",
+     0,
+     "Das Verhalten nimmt zu, nicht ab."
+    ],
+    [
+     "Bestrafung 2. Art",
+     0,
+     "Es wird nichts Angenehmes weggenommen."
+    ]
+   ]
+  },
+  {
+   "t": "Verstärkung bestimmen",
+   "q": "Wenn Mila beim Schimpfen weint, hören die Eltern auf, und Mila weint öfter. Was liegt vor?",
+   "o": [
+    [
+     "Positive Verstärkung",
+     0,
+     "Es wird nichts Angenehmes dargeboten."
+    ],
+    [
+     "Bestrafung 1. Art",
+     0,
+     "Das Weinen nimmt zu, es wird also nicht bestraft."
+    ],
+    [
+     "Negative Verstärkung: Das Weinen beendet etwas Unangenehmes (das Schimpfen) und wird deshalb häufiger.",
+     1,
+     "„Negativ“ heißt nur, dass etwas Unangenehmes wegfällt. Es ist keine Strafe."
+    ],
+    [
+     "Gesetz der Bereitschaft",
+     0,
+     "Dieses Gesetz nennt eine Lernvoraussetzung, nicht die Art der Verstärkung."
+    ]
+   ]
+  },
+  {
+   "t": "Kontingenz",
+   "q": "Tim bekommt nach dem Zuspätkommen Handyverbot, und er kommt seltener zu spät. Wie heißt das?",
+   "o": [
+    [
+     "Bestrafung 2. Art: Ein angenehmer Reiz wird weggenommen, das Verhalten nimmt ab.",
+     1,
+     "Im Vierfelderschema: angenehmer Reiz wird weggenommen."
+    ],
+    [
+     "Negative Verstärkung",
+     0,
+     "Das Verhalten nimmt ab, nicht zu."
+    ],
+    [
+     "Positive Verstärkung",
+     0,
+     "Es wird nichts Angenehmes dargeboten."
+    ],
+    [
+     "Bestrafung 1. Art",
+     0,
+     "Bei Bestrafung 1. Art wird ein unangenehmer Reiz dargeboten."
+    ]
+   ]
+  },
+  {
+   "t": "Relativität",
+   "q": "Ben bekommt für das Abräumen ein Eis und hilft wieder, Paul mag kein Eis. Was zeigt das?",
+   "o": [
+    [
+     "Das Effektgesetz gilt nicht.",
+     0,
+     "Es gilt: Verhalten bleibt, wenn die Konsequenz befriedigt. Für Paul befriedigt sie nicht."
+    ],
+    [
+     "Eis ist ein sekundärer Verstärker.",
+     0,
+     "Eis befriedigt ein biologisches Bedürfnis, ist also eher primär."
+    ],
+    [
+     "Paul hat nichts gelernt.",
+     0,
+     "Die Aufgabe prüft nicht Lernen, sondern die Wirkung der Konsequenz."
+    ],
+    [
+     "Die Relativität von Verstärkern: Eine Konsequenz verstärkt nur, wenn sie den Bedürfnissen entspricht.",
+     1,
+     "Für Paul ist das Eis keine Belohnung."
+    ]
+   ]
+  },
+  {
+   "t": "Verstärker erkennen",
+   "q": "Die Erzieherin gibt für jedes Aufräumen einen Sticker, den die Kinder später gegen eine Vorlesestunde eintauschen. Was sind die Sticker?",
+   "o": [
+    [
+     "Primäre Verstärker",
+     0,
+     "Primäre Verstärker befriedigen biologische Bedürfnisse."
+    ],
+    [
+     "Sekundäre Verstärker: Ihre Wirkung wird gelernt (Münzverstärkungssystem, token economy).",
+     1,
+     "Sticker haben von Natur aus keinen Wert."
+    ],
+    [
+     "Negative Verstärker",
+     0,
+     "Es wird kein Unangenehmes beendet."
+    ],
+    [
+     "Bestrafungen",
+     0,
+     "Sie sollen Verhalten fördern, nicht verringern."
+    ]
+   ]
+  },
+  {
+   "t": "Beurteilen",
+   "q": "Jonas stört im Morgenkreis. Jedes Mal schimpft die Erzieherin laut, und das Stören wird häufiger. Wie erklärst du das?",
+   "o": [
+    [
+     "Schimpfen ist immer eine Strafe, also muss das Stören abnehmen.",
+     0,
+     "Eine Konsequenz ist nicht an sich Strafe, sondern nach ihrer Wirkung auf das Verhalten."
+    ],
+    [
+     "Jonas hat Reifungsprobleme.",
+     0,
+     "Es ist eine Frage der Konsequenzen, nicht der Reifung."
+    ],
+    [
+     "Die Aufmerksamkeit wirkt für Jonas als Verstärker, obwohl geschimpft wird. Wirkung hängt von Bedürfnissen ab: Wer wenig Beachtung bekommt, für den kann auch Schimpfen verstärken. Besser: erwünschtes Verhalten sofort beachten und verstärken.",
+     1,
+     "So wird unerwünschtes Verhalten ungewollt verstärkt."
+    ],
+    [
+     "Das ist klassisches Konditionieren, weil ein Reiz vorausgeht.",
+     0,
+     "Entscheidend ist die Konsequenz nach dem Verhalten, das ist operant."
+    ]
+   ]
+  }
+ ],
+ "auszug": {
+  "aufgabe": "Aus einem Fortbildungsskript: Welche Aussagen sind fachlich falsch? Markiere drei.",
+  "zeilen": [
+   [
+    "Beim operanten Konditionieren sind vor allem die Reize vor dem Verhalten entscheidend.",
+    1,
+    "Entscheidend sind die Konsequenzen nach dem Verhalten."
+   ],
+   [
+    "Negative Verstärkung macht ein Verhalten häufiger.",
+    0,
+    "Das ist richtig, weil etwas Unangenehmes wegfällt."
+   ],
+   [
+    "Negative Verstärkung ist dasselbe wie Strafe.",
+    1,
+    "Strafe macht ein Verhalten seltener, negative Verstärkung häufiger."
+   ],
+   [
+    "Sekundäre Verstärker befriedigen erlernte Bedürfnisse.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Ein Verstärker wirkt bei allen Menschen gleich.",
+    1,
+    "Die Wirkung hängt von den Bedürfnissen ab (Relativität)."
+   ],
+   [
+    "Effekt- und Frequenzgesetz gehören zusammen.",
+    0,
+    "Das ist richtig: weder Erfolg ohne Übung noch Übung ohne Erfolg führt zu dauerhaftem Lernen."
+   ]
+  ]
+ },
+ "werkstatt": {
+  "titel": "Selbst formulieren",
+  "aufgabe": "Du möchtest, dass ein Kind in deiner Praktikumsgruppe selbstständig aufräumt. Plane eine Verstärkung: Welcher Verstärker, wann, und warum passt er zu diesem Kind? Nenne ein Risiko.",
+  "muster": "Sobald Lena ihr Spielzeug allein einsammelt, lobe ich sie sofort und lasse sie das Aufräumlied aussuchen (positive, sekundäre Verstärkung). Lena freut sich über Aufmerksamkeit der Gruppe, das passt zu ihren Bedürfnissen. Risiko: Wenn ich nur noch bei Störungen reagiere, wird ungewollt unerwünschtes Verhalten verstärkt.",
+  "kriterien": [
+   "Ich nenne einen passenden Verstärker.",
+   "Ich verstärke sofort und gezielt.",
+   "Ich begründe mit den Bedürfnissen des Kindes (Relativität).",
+   "Ich nenne ein sinnvolles Risiko."
+  ]
+ }
+}

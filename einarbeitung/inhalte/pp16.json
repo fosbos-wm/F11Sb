@@ -1,0 +1,699 @@
+{
+ "titel": "Medien als Einflussfaktor für Lernprozesse",
+ "modulart": "selbstlern",
+ "lb": 4,
+ "nr": "26",
+ "einleitung": "Geschätzte Dauer: 50 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Lernst du von Influencern mehr, als du denkst?"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst erklären, warum **Medien symbolische Modelle** liefern und warum sie so viel Aufmerksamkeit bekommen.\n- Du kannst mit der sozial-kognitiven Theorie erklären, **wann Medienverhalten nachgeahmt** wird (sechs Bedingungen).\n- Du kannst die Wirkung von **Gewalt und Sprache in Medien** beschreiben.\n- Du kannst Medienwirkungen auch mit **klassischem und operantem Konditionieren** erklären.\n- Du kannst **Folgerungen für die Medienerziehung** ableiten und an Beispielen begründen."
+    },
+    {
+     "typ": "situation",
+     "text": "Morgens ein Outfit-Reel, mittags ein Erklärvideo für Mathe, abends zwei Folgen einer Serie und eine Runde Online-Game. Täglich begegnen uns in Medien Dutzende Menschen, die uns etwas vormachen – wie man aussieht, redet, streitet, isst oder Probleme löst.\n**Überlege:** Was davon übernimmst du – und warum gerade das?",
+     "label": "Einstieg: Ein Tag voller Modelle"
+    },
+    {
+     "typ": "frei",
+     "frage": "Schreibe eine Vermutung auf: Warum übernehmen wir so viel von Menschen aus Medien?",
+     "hinweis": "2–3 Sätze, vermute erst, bevor du weiterliest.",
+     "muster": "Mögliche Gedanken: Medienpersonen wirken oft erfolgreich, attraktiv und sympathisch; man sieht sie täglich und hat das Gefühl, sie zu kennen; man schaut oft allein und entspannt, und Likes zeigen, dass das Verhalten belohnt wird. Das passt zu den Bedingungen der Aufmerksamkeit und der Bekräftigung bei Bandura."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Medien liefern symbolische Modelle",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Personen in Videos, Serien, Games oder Büchern sind **symbolische Modelle** (siehe Kurs Bandura). Für sie gelten dieselben **Bedingungen der Aufmerksamkeit** wie für reale Modelle – und Medienmodelle erfüllen sie oft **besonders gut**. Bandura stellte fest, dass Modelle auf dem Bildschirm die Aufmerksamkeit so stark fesseln, dass Zuschauer **vieles lernen, ohne dafür einen besonderen Anreiz zu brauchen**."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Warum Medienmodelle so wirksam sind",
+     "zeilen": [
+      {
+       "label": "Merkmale des Modells",
+       "text": "Medienmodelle wirken **erfolgreich, attraktiv und angesehen** – Bilder sind oft gefiltert und ausgewählt. Beispiel: Ein Fitness-Influencer mit perfektem Körper und Millionen Followern.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Beziehung",
+       "text": "Durch tägliche Videos entsteht eine **einseitige emotionale Beziehung**: Man hat das Gefühl, die Person zu kennen. Beispiel: „Meine“ Lieblings-YouTuberin, deren Alltag man seit Jahren verfolgt.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Merkmale des Beobachters",
+       "text": "Wer **unsicher** ist oder sich nach **Anerkennung** sehnt, ist besonders empfänglich. Beispiel: Ein 13-Jähriger, der sich zu dünn findet, schaut Trainingsvideos besonders genau an.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Situation",
+       "text": "Medien nutzt man oft **entspannt und allein**, ohne dass jemand nachfragt oder einordnet. Beispiel: Abends im Bett endlos durch Reels scrollen.",
+       "farbe": "gelb"
+      }
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Welche Bedingung der Aufmerksamkeit ist gemeint?",
+     "kategorien": [
+      {
+       "name": "Merkmale des Modells",
+       "items": [
+        "Die Influencerin hat Millionen Follower und wirkt erfolgreich."
+       ]
+      },
+      {
+       "name": "Beziehung",
+       "items": [
+        "Nele schaut seit Jahren täglich die Videos ihrer Lieblings-YouTuberin."
+       ]
+      },
+      {
+       "name": "Merkmale des Beobachters",
+       "items": [
+        "Ein unsicherer Jugendlicher sucht Anerkennung und schaut genau hin."
+       ]
+      },
+      {
+       "name": "Situation",
+       "items": [
+        "Abends allein im Bett durch Reels scrollen, ohne dass jemand fragt."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum haben Medienmodelle oft eine besonders große Wirkung?",
+     "optionen": [
+      "Weil sie die Bedingungen der Aufmerksamkeit oft besonders gut erfüllen: attraktiv, täglich sichtbar, einseitige Beziehung, entspannte Situation.",
+      "Weil Medien immer die Wahrheit zeigen.",
+      "Weil man Medienmodelle nicht beachten kann.",
+      "Weil Medien nur auf Erwachsene wirken."
+     ],
+     "richtig": 0,
+     "erklaerung": "Bandura: Bildschirmmodelle fesseln die Aufmerksamkeit so stark, dass man viel lernt, auch ohne besonderen Anreiz."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Wann wird ein Medienverhalten nachgeahmt?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Darstellungen in Medien werden immer wieder nachgeahmt. Welches Verhalten in welchem Ausmaß übernommen wird, lässt sich aber **nicht sicher vorhersagen**. Nach der sozial-kognitiven Theorie hängt die Bereitschaft zum Nachahmen von **mehreren Bedingungen** ab. Am Beispiel einer **riskanten Mutprobe-Challenge**:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Sechs Bedingungen – Beispiel Mutprobe-Challenge",
+     "zeilen": [
+      {
+       "label": "Merkmale von Modell und Rezipient",
+       "text": "Die Challenge wird von beliebten Creatorn gezeigt; ein Jugendlicher sucht gerade Anerkennung in seiner Gruppe.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Art der Beziehung",
+       "text": "Er folgt den Creatorn seit Langem und fühlt sich ihnen nah.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Situation der Mediennutzung",
+       "text": "Er schaut die Videos allein, niemand ordnet sie ein.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Bekräftigungen",
+       "text": "Die Videos haben Millionen Aufrufe und Likes (stellvertretende Bekräftigung); er erwartet selbst Likes (Ergebniserwartung).",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Ergebnis- und Kompetenzerwartung",
+       "text": "„Das sieht leicht aus, das kann ich auch.“",
+       "farbe": "rot"
+      },
+      {
+       "label": "Selbstregulierung",
+       "text": "Fehlen eigene Maßstäbe („Das ist mir zu gefährlich“), bremst ihn nichts.",
+       "farbe": "pfirsich"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "Sind viele dieser Bedingungen „ungünstig“, **steigt die Bereitschaft zum Nachahmen**. Umgekehrt **schützen** ein stabiles Selbstwertgefühl, eigene Werte und Menschen, mit denen man über das Gesehene spricht."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne den Hinweis der passenden Bedingung zu.",
+     "paare": [
+      [
+       "Bekräftigungen",
+       "Die Videos haben Millionen Likes."
+      ],
+      [
+       "Ergebniserwartung",
+       "Er erwartet selbst viele Likes für die Mutprobe."
+      ],
+      [
+       "Kompetenzerwartung",
+       "„Das sieht leicht aus, das kann ich auch.“"
+      ],
+      [
+       "Selbstregulierung",
+       "Eigene Maßstäbe: „Das ist mir zu gefährlich.“"
+      ],
+      [
+       "Situation der Mediennutzung",
+       "Er schaut allein, niemand ordnet das Gesehene ein."
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welcher Faktor schützt am ehesten davor, eine riskante Challenge nachzuahmen?",
+     "optionen": [
+      "Eigene Werte, ein stabiles Selbstwertgefühl und Menschen, mit denen man über das Gesehene spricht.",
+      "Möglichst viele Likes auf das Video.",
+      "Allein und unbeaufsichtigt zu schauen.",
+      "Ein Modell, das sehr beliebt ist."
+     ],
+     "richtig": 0,
+     "erklaerung": "Selbstregulierung (eigene Maßstäbe), Selbstwert und Gespräch mit anderen bremsen das Nachahmen."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Welche Aussagen treffen zu?",
+     "aussagen": [
+      {
+       "text": "Welches Medienverhalten nachgeahmt wird, lässt sich nicht sicher vorhersagen.",
+       "richtig": true,
+       "erklaerung": "Es hängt von mehreren Bedingungen ab."
+      },
+      {
+       "text": "Millionen Likes können als stellvertretende Bekräftigung wirken.",
+       "richtig": true,
+       "erklaerung": "Man beobachtet, dass das Modell belohnt wird."
+      },
+      {
+       "text": "Wer allein und ohne Austausch schaut, ist besser geschützt.",
+       "richtig": false,
+       "erklaerung": "Gespräche über das Gesehene schützen."
+      },
+      {
+       "text": "Eigene Maßstäbe spielen beim Nachahmen keine Rolle.",
+       "richtig": false,
+       "erklaerung": "Fehlende eigene Maßstäbe (Selbstregulierung) erhöhen die Bereitschaft zum Nachahmen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Gewalt und Sprache in Medien",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Viele Medienwissenschaftler gehen davon aus, dass **Gewalt in Medien nicht ohne Wirkung** auf die Rezipienten (Leser, Hörer, Zuschauer, Spieler) bleibt. Untersuchungen zeigen einen **Zusammenhang**: Je häufiger jemand Gewalt in Medien betrachtet, desto wahrscheinlicher werden aggressive Verhaltensweisen."
+    },
+    {
+     "typ": "text",
+     "text": "Weniger zu befürchten ist, dass Gewalt **direkt nachgemacht** wird. Problematischer ist, dass sich bei häufigem Konsum **Einstellungen langsam verändern**: Man **stumpft ab** und hält Gewalt eher für ein normales Mittel, um Probleme zu lösen. Ähnliches gilt für die **Sprache**: Wer ständig abwertende Kommentare und Beleidigungen liest, empfindet sie irgendwann als normal."
+    },
+    {
+     "typ": "merke",
+     "text": "Medienmodelle können aber **genauso erwünschtes Verhalten** vermitteln: Erklärvideos, Kinderserien, in denen Figuren Streit fair lösen, oder Erste-Hilfe-Videos, die zeigen, wie man im Notfall reagiert.",
+     "label": "Auch positiv"
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Welche Aussagen zu Gewalt und Sprache in Medien treffen zu?",
+     "aussagen": [
+      {
+       "text": "Je häufiger jemand Gewalt in Medien betrachtet, desto wahrscheinlicher werden aggressive Verhaltensweisen.",
+       "richtig": true,
+       "erklaerung": "Untersuchungen zeigen diesen Zusammenhang."
+      },
+      {
+       "text": "Das größte Problem ist, dass Gewalt immer direkt eins zu eins nachgemacht wird.",
+       "richtig": false,
+       "erklaerung": "Weniger zu befürchten ist die direkte Nachahmung; problematischer sind veränderte Einstellungen."
+      },
+      {
+       "text": "Häufiger Konsum kann abstumpfen: Gewalt erscheint als normales Mittel.",
+       "richtig": true,
+       "erklaerung": "Einstellungen verändern sich langsam."
+      },
+      {
+       "text": "Medien können nur schlechtes Verhalten vermitteln.",
+       "richtig": false,
+       "erklaerung": "Auch erwünschtes Verhalten wird vermittelt, z. B. in Erklärvideos."
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Was ist laut Text bei häufigem Gewaltkonsum besonders problematisch?",
+     "optionen": [
+      "Dass sich Einstellungen verändern und man abstumpft.",
+      "Dass man nach dem Film sofort alles nachmacht.",
+      "Dass Gewalt in Medien nie vorkommt.",
+      "Dass man gar nichts lernt."
+     ],
+     "richtig": 0,
+     "erklaerung": "Nicht die direkte Nachahmung, sondern die langsame Veränderung der Einstellungen ist das größere Risiko."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Auch andere Lerntheorien erklären Medienwirkungen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Medienwirkungen lassen sich nicht nur mit Bandura erklären. **Jede der drei Lerntheorien** aus diesem Lernbereich liefert einen Blick darauf:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Drei Lerntheorien – drei Blicke auf Medien",
+     "zeilen": [
+      {
+       "label": "Klassisches Konditionieren",
+       "text": "Produkte werden mit **Reizen gekoppelt, die positive Gefühle auslösen**. Beispiel: Ein Energydrink erscheint immer mit Extremsport, Musik und Partystimmung.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Operantes Konditionieren",
+       "text": "Verhalten in Apps und Games wird **durch Konsequenzen verstärkt**. Beispiel: Likes, Streaks und Belohnungen im Spiel sorgen dafür, dass man immer wieder zurückkommt.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Sozial-kognitive Theorie",
+       "text": "Verhalten wird **an Medienmodellen beobachtet und übernommen**. Beispiel: Jugendliche übernehmen Sprache, Kleidung und Essgewohnheiten von Influencern.",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Welche Lerntheorie erklärt das Beispiel am besten?",
+     "kategorien": [
+      {
+       "name": "Klassisches Konditionieren",
+       "items": [
+        "Ein Parfum wird immer mit romantischer Musik und Urlaubsbildern gezeigt – das Produkt wirkt sympathisch."
+       ]
+      },
+      {
+       "name": "Operantes Konditionieren",
+       "items": [
+        "Eine Lern-App belohnt jeden Tag mit Streak-Punkten – die Nutzerin öffnet sie täglich."
+       ]
+      },
+      {
+       "name": "Sozial-kognitive Theorie",
+       "items": [
+        "Ein Kind kopiert die Aussprache und Gesten einer Cartoonfigur."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Spiele-App belohnt tägliches Einloggen mit Punkten und Abzeichen. Was erklärt das Dranbleiben?",
+     "optionen": [
+      "Operantes Konditionieren: Punkte und Abzeichen sind (sekundäre) positive Verstärker.",
+      "Klassisches Konditionieren, weil das Spiel ein UCS ist.",
+      "Reifung.",
+      "Bestrafung 1. Art."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die Konsequenz (Punkte, Abzeichen, Streaks) macht das Verhalten (Einloggen) häufiger – Verstärkung."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 5",
+   "titel": "Folgerungen für die Medienerziehung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Kinder und Jugendliche ganz von Medien fernzuhalten, ist **weder möglich noch sinnvoll**. Aus der sozial-kognitiven Theorie ergeben sich aber klare Aufgaben für Erziehende:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Fünf Aufgaben der Medienerziehung",
+     "zeilen": [
+      {
+       "label": "Selbst Vorbild sein",
+       "text": "Erziehende sind **reale Modelle** – auch im Umgang mit Medien. Wer beim Essen ständig aufs Handy schaut, kann von Kindern schlecht verlangen, es wegzulegen.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Die Medienumwelt gestalten",
+       "text": "Medien **bewusst auswählen** und **Nutzungszeiten festlegen**. Eltern beachten Altersfreigaben und suchen Serien gemeinsam mit dem Kind aus.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Positive Medienmodelle nutzen",
+       "text": "Gezielt Modelle einsetzen, die **erwünschtes Verhalten** zeigen. In der Kita wird ein Bilderbuch gelesen, in dem ein Kind sicher über die Straße geht.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Beim Verarbeiten helfen",
+       "text": "Medien lösen oft **starke Gefühle** aus (Angst, Mitleid, Trauer), die Kinder nicht allein verarbeiten können. Nach einem gruseligen Film malt das Kind die Szene und erzählt davon; die Erzieherin hört zu.",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Über Modelle sprechen",
+       "text": "Medienmodelle gemeinsam **bewerten und hinterfragen**. „Ist das echt so – oder ist das Foto gefiltert? Was hat die Influencerin davon, dass sie das Produkt zeigt?“",
+       "farbe": "rot"
+      },
+      {
+       "label": "Zu kritischen Nutzern erziehen",
+       "text": "Kinder und Jugendliche sollen **Beeinflussung und Werbung durchschauen**. Jugendliche lernen, Werbung an der Kennzeichnung „Anzeige“ oder „bezahlte Partnerschaft“ zu erkennen.",
+       "farbe": "pfirsich"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Medienerziehung beginnt schon im Kindergarten – der BayBEP zählt die Bildung mit Medien und über Medien zu den Bildungsbereichen. Im Praktikum heißt das: auf das eigene Medienverhalten achten, mit den Kindern über Gesehenes sprechen, Angebote zum Verarbeiten machen (malen, spielen, erzählen) und Eltern bei Fragen zu Medien unterstützen.",
+     "label": "Für die Praxis"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welche Aufgabe der Medienerziehung ist gemeint?",
+     "paare": [
+      [
+       "selbst Vorbild sein",
+       "Die Erzieherin legt in der Pause ihr Handy weg, wenn sie die Kinder dazu anhält."
+      ],
+      [
+       "die Medienumwelt gestalten",
+       "Eltern beachten Altersfreigaben und legen Nutzungszeiten fest."
+      ],
+      [
+       "positive Medienmodelle nutzen",
+       "In der Kita wird ein Bilderbuch gelesen, in dem ein Kind fair mit Streit umgeht."
+      ],
+      [
+       "beim Verarbeiten helfen",
+       "Nach einem gruseligen Film darf das Kind die Szene malen und erzählen."
+      ],
+      [
+       "über Modelle sprechen",
+       "Gemeinsam fragen: „Ist das Foto gefiltert?“"
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum ist „Medien komplett verbieten“ keine gute Medienerziehung?",
+     "optionen": [
+      "Weil es weder möglich noch sinnvoll ist; wichtiger ist, Medien zu gestalten, Vorbild zu sein und über Gesehenes zu sprechen.",
+      "Weil Medien nie schaden.",
+      "Weil Kinder ohne Medien nicht lernen können.",
+      "Weil Verbote immer verstärken."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die Aufgaben der Medienerziehung zielen darauf ab, einen reflektierten Umgang zu ermöglichen."
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Alles zusammen am Fall",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "text": "Lara (12) schaut abends allein auf dem Handy ein Video, in dem ein bekannter Creator mit Millionen Followern eine gefährliche Challenge zeigt: aus zwei Metern Höhe auf eine Matratze springen. Das Video hat 2 Millionen Likes. Lara sucht in ihrer Klasse gerade Anerkennung und denkt: „Das sieht leicht aus.“",
+     "label": "Fall: Lara und die Challenge"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ordne die Hinweise der passenden Bedingung zu.",
+     "kategorien": [
+      {
+       "name": "Merkmale von Modell und Rezipient",
+       "items": [
+        "Bekannter Creator mit Millionen Followern; Lara sucht Anerkennung."
+       ]
+      },
+      {
+       "name": "Situation der Mediennutzung",
+       "items": [
+        "Lara schaut abends allein, niemand ordnet das Gesehene ein."
+       ]
+      },
+      {
+       "name": "Bekräftigung",
+       "items": [
+        "2 Millionen Likes (stellvertretende Bekräftigung)."
+       ]
+      },
+      {
+       "name": "Ergebnis- und Kompetenzerwartung",
+       "items": [
+        "„Das sieht leicht aus“ – sie traut es sich zu."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Welche zwei pädagogischen Konsequenzen würdest du als Praktikantin im Hort ziehen? Begründe sie mit der sozial-kognitiven Theorie.",
+     "hinweis": "3–5 Sätze.",
+     "muster": "Mögliche Antwort: (1) **Über Modelle sprechen:** Mit Lara und der Gruppe das Video anschauen, nach der Absicht des Creators fragen (Aufmerksamkeit, Likes als Anreiz) und über Risiken sprechen; so wird das Modell hinterfragt und Selbstregulierung gestärkt. (2) **Positive Medienmodelle nutzen und Vorbild sein:** Alternative Videos mit sicherem Verhalten (z. B. Sportvideos mit Sicherheitstipps) zeigen und selbst achtsam mit Risiken umgehen. Auch möglich: Kompetenzerwartung stärken durch echte Erfolgserlebnisse im Hort.",
+     "kriterien": [
+      "zwei Konsequenzen genannt",
+      "mit Bandura begründet"
+     ]
+    },
+    {
+     "typ": "situation",
+     "text": "Ein Kind (6) kopiert nach einer Serie den Satz: „Du bist so dumm!“ und beschimpft damit andere. Die Erzieherin erlebt, dass andere Kinder lachen.",
+     "label": "Fall: Sprache aus der Serie"
+    },
+    {
+     "typ": "mc",
+     "frage": "Wie lässt sich das Verhalten des Kindes mit der sozial-kognitiven Theorie am besten erklären?",
+     "optionen": [
+      "Es hat das Verhalten am symbolischen Modell beobachtet und führt es aus, weil das Lachen als Bekräftigung wirkt.",
+      "Es hat das Verhalten durch klassisches Konditionieren gelernt, weil der Satz der UCS ist.",
+      "Es handelt aus Reifung.",
+      "Es zeigt eine angeborene Reaktion."
+     ],
+     "richtig": 0,
+     "erklaerung": "Serienfiguren sind symbolische Modelle; das Lachen der anderen ist eine externe Bekräftigung, die das Verhalten häufiger macht."
+    }
+   ]
+  },
+  {
+   "kicker": "Prüfungsvorbereitung",
+   "titel": "Prüfung: Nennen – Erklären – Verdeutlichen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Dieses Thema ist als Aufgabe für Kurzarbeit, Schulaufgabe und Abschlussprüfung geeignet. Ein typischer Auftrag: **„Erläutern Sie auf Basis der sozial-kognitiven Theorie nach Bandura, wie Kinder und Jugendliche durch Medien (z. B. Influencer:innen in Social Media) Verhaltensweisen lernen können. Leiten Sie daraus zwei pädagogische Konsequenzen ab.“**"
+    },
+    {
+     "typ": "text",
+     "text": "Ein guter Prüfungstext folgt dem Dreischritt **Nennen, Erklären, Verdeutlichen (Transfer)**. Am Beispiel der Aufmerksamkeitsprozesse:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Nennen",
+       "farbe": "pfirsich",
+       "text": "Influencer:innen sind symbolische Modelle; ihre Wirkung beruht zunächst auf den Aufmerksamkeitsprozessen."
+      },
+      {
+       "label": "Erklären",
+       "farbe": "blau",
+       "text": "Nach Bandura erhöhen Ansehen, Attraktivität und eine positive emotionale Beziehung die Aufmerksamkeit; Medienmodelle erfüllen diese Bedingungen oft besonders gut, und Likes wirken als stellvertretende Bekräftigung."
+      },
+      {
+       "label": "Verdeutlichen (Transfer)",
+       "farbe": "gruen",
+       "text": "Ein Jugendlicher, der sich unsicher fühlt, verfolgt täglich die Videos eines Fitness-Influencers mit Millionen Followern. Er übernimmt dessen Ernährungsgewohnheiten, weil er sich davon Anerkennung verspricht (Ergebniserwartung)."
+      }
+     ],
+     "legende": [
+      {
+       "name": "Nennen",
+       "farbe": "pfirsich"
+      },
+      {
+       "name": "Erklären",
+       "farbe": "blau"
+      },
+      {
+       "name": "Verdeutlichen (Transfer)",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Zwei **pädagogische Konsequenzen** gehören immer dazu – sie sollten zur Theorie passen, konkret sein und begründet werden. Beispiele: selbst Vorbild sein, Medienumwelt gestalten, über Modelle sprechen, zu kritischen Nutzern erziehen.",
+     "label": "Prüfungstipp"
+    },
+    {
+     "typ": "frei",
+     "frage": "Erläutere in 6–8 Sätzen, wie Jugendliche durch Influencer:innen Verhalten lernen, und leite zwei Konsequenzen ab.",
+     "hinweis": "Dreischritt beachten.",
+     "muster": "**Nennen:** Influencer:innen sind symbolische Modelle. Nach Bandura wirken Aufmerksamkeits-, Gedächtnis-, motorische Reproduktions- und Motivationsprozesse zusammen. **Erklären:** Aufmerksamkeit entsteht durch Ansehen, Attraktivität, tägliche Videos (einseitige Beziehung) und entspannte Nutzung. Das Verhalten wird gespeichert und nachgeahmt, wenn Likes als stellvertretende Bekräftigung wirken und die Ergebnis- und Kompetenzerwartung hoch sind. **Verdeutlichen:** Ein unsicherer Jugendlicher übernimmt die Ernährungs- und Trainingsgewohnheiten eines Fitness-Influencers, weil er sich davon Anerkennung verspricht. **Konsequenzen:** Erziehende sollen (1) über die Modelle sprechen (z. B. gefilterte Bilder, Werbeabsicht) und (2) selbst Vorbild sein bzw. positive Modelle anbieten und so die Medienkompetenz stärken.",
+     "kriterien": [
+      "Bandura-Begriffe richtig",
+      "Transfer am Beispiel",
+      "zwei Konsequenzen",
+      "Begründung"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum sind Personen in Videos, Serien und Games für Bandura „symbolische Modelle“?",
+     "optionen": [
+      "Weil ihr Verhalten über Medien vermittelt wird und nicht direkt beobachtet wird.",
+      "Weil sie nur als Symbole auf Plakaten erscheinen.",
+      "Weil sie immer erfunden sind.",
+      "Weil sie keine Wirkung haben."
+     ],
+     "richtig": 0,
+     "erklaerung": "Symbolische Modelle zeigen ihr Verhalten über Medien (Videos, Filme, Serien, Games, Bücher)."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Likes und Streaks in einer App",
+       "operantes Konditionieren"
+      ],
+      [
+       "Produkt wird mit Sport und Musik gekoppelt",
+       "klassisches Konditionieren"
+      ],
+      [
+       "Jugendliche übernehmen Sprache von Influencern",
+       "sozial-kognitive Theorie"
+      ],
+      [
+       "Nach Film malen und erzählen lassen",
+       "beim Verarbeiten helfen"
+      ],
+      [
+       "„Ist das Foto gefiltert?“",
+       "über Modelle sprechen"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Medien sollten Kindern grundsätzlich ganz vorenthalten werden.",
+       "richtig": false,
+       "erklaerung": "Das ist weder möglich noch sinnvoll."
+      },
+      {
+       "text": "Erziehende sind auch im Umgang mit Medien reale Modelle.",
+       "richtig": true,
+       "erklaerung": "Wer selbst ständig aufs Handy schaut, ist kein glaubwürdiges Vorbild."
+      },
+      {
+       "text": "Häufiger Gewaltkonsum kann Einstellungen verändern und abstumpfen.",
+       "richtig": true,
+       "erklaerung": "So lautet die zentrale Aussage zu Gewalt in Medien."
+      },
+      {
+       "text": "Die Bereitschaft zum Nachahmen hängt nur vom Modell ab.",
+       "richtig": false,
+       "erklaerung": "Auch Rezipient, Beziehung, Situation, Bekräftigungen, Erwartungen und Selbstregulierung wirken mit."
+      }
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze.",
+     "text": "Medien liefern {{symbolische}} Modelle, die besonders viel {{Aufmerksamkeit}} bekommen. Erziehende sollen Vorbild sein, die {{Medienumwelt}} gestalten, beim {{Verarbeiten}} helfen und Kinder zu {{kritischen}} Nutzern erziehen.",
+     "woerter": [
+      "symbolische",
+      "Aufmerksamkeit",
+      "Medienumwelt",
+      "Verarbeiten",
+      "kritischen",
+      "reale",
+      "Reifung",
+      "Belohnung"
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Erkläre am Beispiel der Mutprobe-Challenge, wann ein Jugendlicher Medienverhalten eher nachahmt.",
+     "hinweis": "4–6 Sätze.",
+     "muster": "Die Bereitschaft steigt, wenn das Modell beliebt ist und der Jugendliche Anerkennung sucht, wenn er die Creatoren seit Langem verfolgt (Beziehung), allein schaut, viele Likes als stellvertretende Bekräftigung sieht, sich Erfolg verspricht und sich die Tat zutraut (Ergebnis- und Kompetenzerwartung) und wenn eigene Maßstäbe fehlen (Selbstregulierung).",
+     "kriterien": [
+      "mehrere Bedingungen genannt",
+      "mit Beispiel verdeutlicht"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "Medien liefern **symbolische Modelle**, die besonders viel Aufmerksamkeit bekommen (Erfolg, Attraktivität, einseitige Beziehung). Ob ein Verhalten nachgeahmt wird, hängt nach der sozial-kognitiven Theorie von Modell und Rezipient, Beziehung, Situation, Bekräftigungen, Erwartungen und Selbstregulierung ab. Häufiger Konsum von Gewalt kann Einstellungen verändern und **abstumpfen**. Erziehende sollen **Vorbild sein, die Medienumwelt gestalten, beim Verarbeiten helfen und Kinder zu kritischen Nutzern erziehen**.",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann erklären, warum Medien symbolische Modelle liefern.\n- Ich kann die Bedingungen für das Nachahmen von Medienverhalten nennen und anwenden.\n- Ich kann Medienwirkungen auch mit klassischem und operantem Konditionieren erklären.\n- Ich kann Folgerungen für die Medienerziehung ableiten und begründen."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Du hast jetzt drei Lerntheorien und ihre Anwendung auf Medien kennengelernt. Prüfe dein Wissen im Check-out und mit den Übungen – und achte im Praktikum darauf, **welche Verhaltensweisen Kinder von wem übernehmen**."
+    }
+   ]
+  }
+ ],
+ "voranlegen": true
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔵 Ebene 2 – BLAU – Theorie · Reihenfolge-Puzzle – LB4 Lernen</title>
+<style>
+:root{
+  --rot:#d23c3c; --rot-d:#a82626; --rot-l:#fbe4e2;
+  --blau:#1f6fb8; --blau-d:#14508a; --blau-l:#dcebf8;
+  --gruen:#2c8a52; --gruen-d:#1d6a3c; --gruen-l:#dcf1e3;
+  --ok:#2c8a52; --ok-l:#dcf1e3; --no:#c4362c; --no-l:#fbe2df;
+  --ink:#1f2a33; --mut:#5d6b77; --bg:#f5f6f8; --line:#e0e4e9;
+  --lv:#33414d; --lv-d:#1f2a33; --lv-l:#eef1f4;
+}
+body.rot{--lv:var(--rot);--lv-d:var(--rot-d);--lv-l:var(--rot-l)}
+body.blau{--lv:var(--blau);--lv-d:var(--blau-d);--lv-l:var(--blau-l)}
+body.gruen{--lv:var(--gruen);--lv-d:var(--gruen-d);--lv-l:var(--gruen-l)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:var(--lv);color:#fff;padding:16px 18px 14px}
+header .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;opacity:.95;font-size:.95rem}
+.home-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+.lvnav{display:flex;gap:6px;padding:10px 14px 0;background:#fff;flex-wrap:wrap}
+.lvnav button{flex:1;min-width:110px;border:0;border-radius:10px 10px 0 0;padding:9px 8px;font-weight:700;font-size:.9rem;cursor:pointer;color:#fff;opacity:.55}
+.lvnav button.on{opacity:1}
+.lvnav .r{background:var(--rot)}.lvnav .b{background:var(--blau)}.lvnav .g{background:var(--gruen)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:3px solid var(--lv);position:sticky;top:0;z-index:5}
+.sub button{border:2px solid var(--lv);background:#fff;color:var(--lv-d);border-radius:999px;padding:7px 12px;font-size:.9rem;font-weight:600;cursor:pointer}
+.sub button.on{background:var(--lv);color:#fff}
+main{max-width:800px;margin:0 auto;padding:16px 14px 70px}
+.intro{color:var(--mut);margin:0 0 12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.84rem;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:var(--lv);background:var(--lv);color:#fff}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:1rem;font-weight:600;cursor:pointer;background:var(--lv);color:#fff}
+.btn.ok{background:var(--ok)}.btn.no{background:var(--no)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.out{background:#fff;border:2px solid var(--lv);color:var(--lv-d)}
+.btn:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.bar>i{display:block;height:100%;background:var(--lv);transition:width .3s}
+.small{font-size:.84rem;color:var(--mut)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--lv-l);color:var(--lv-d)}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;display:none}
+.fb.ok{display:block;background:var(--ok-l);border-left:5px solid var(--ok)}
+.fb.no{display:block;background:var(--no-l);border-left:5px solid var(--no)}
+.done{text-align:center;padding:24px 10px}
+.done .big{font-size:2.3rem;font-weight:800;color:var(--lv)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 .btn{padding:14px 8px;font-size:.95rem}
+
+/* Startseite */
+.stairs{display:grid;gap:12px;margin-top:6px}
+.tile{display:flex;gap:14px;align-items:stretch;background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;width:100%}
+.tile .num{width:74px;flex:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.8rem}
+.tile .num small{font-size:.68rem;font-weight:700;opacity:.9}
+.tile .txt{padding:14px 14px 14px 0}
+.tile h3{margin:0 0 3px;font-size:1.1rem}
+.tile p{margin:0;font-size:.9rem;color:var(--mut)}
+.tile.r .num{background:var(--rot)}.tile.b .num{background:var(--blau)}.tile.g .num{background:var(--gruen)}
+.tile.r h3{color:var(--rot-d)}.tile.b h3{color:var(--blau-d)}.tile.g h3{color:var(--gruen-d)}
+.tile.b{margin-left:18px}.tile.g{margin-left:36px}
+.legend{margin-top:18px;font-size:.9rem;color:var(--mut)}
+
+/* Karteikarten */
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip-in{position:relative;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+.flip.turned .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.front{background:#fff;border:3px solid var(--lv)}
+.front .q{font-size:1.22rem;font-weight:700;text-align:center}
+.back{background:var(--lv-l);border:3px solid var(--lv);transform:rotateY(180deg);font-size:1.03rem}
+.face .tag{align-self:center}
+.hint{text-align:center;font-size:.84rem;color:var(--mut)}
+
+.stmt{font-size:1.15rem;font-weight:600;text-align:center;padding:22px 14px;border:2px dashed var(--line);border-radius:14px;margin:10px 0;background:#fff}
+.case{background:#fff;border-left:6px solid var(--lv);border-radius:10px;padding:14px 16px;margin:10px 0;font-size:1.05rem}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;font-size:.98rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--lv)}
+.opt.ok{border-color:var(--ok);background:var(--ok-l)}.opt.no{border-color:var(--no);background:var(--no-l)}
+.opt:disabled{cursor:default}
+.step{font-weight:700;color:var(--lv-d);margin:14px 0 6px}
+
+.gap-s{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:1.03rem;line-height:2.1}
+.gap-s select{font:inherit;font-size:.95rem;padding:2px 6px;border-radius:8px;border:2px solid var(--lv);background:#fff;max-width:100%}
+.gap-s select.ok{border-color:var(--ok);background:var(--ok-l)}.gap-s select.no{border-color:var(--no);background:var(--no-l)}
+.gap-s .src{display:block;font-size:.78rem;color:var(--mut);line-height:1.3;margin-top:3px}
+
+/* Matrix */
+.mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:12px 0}
+.mx .ax{font-size:.8rem;font-weight:700;color:var(--lv-d);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mx .cell{min-height:120px;border:2px dashed var(--lv);border-radius:12px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:5px;cursor:pointer}
+.mx .cell.flash{background:var(--no-l);border-color:var(--no)}
+.mx .cell .in{background:var(--lv-l);border-radius:8px;padding:4px 8px;font-size:.85rem}
+.mx .cell .in.st{background:var(--lv);color:#fff;font-weight:700;text-align:center}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pool button{border:2px solid var(--lv);background:#fff;border-radius:10px;padding:7px 10px;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.pool button.sel{background:var(--lv);color:#fff}
+.pool button.st{font-weight:800}
+
+/* Regler */
+.sl{margin:12px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600}
+.sl input{width:100%;accent-color:var(--lv)}
+
+/* Fehlerdetektiv */
+.eh p{margin:0 0 8px;padding:8px 10px;border-radius:8px;border:2px solid transparent;cursor:pointer;background:#fff}
+.eh p.mark{border-color:var(--lv);background:var(--lv-l)}
+.eh p.hit{border-color:var(--ok);background:var(--ok-l)}
+.eh p.miss{border-color:var(--no);background:var(--no-l)}
+.eh p.wrong{border-color:#e0a800;background:#fff6d6}
+.eh .corr{display:block;font-size:.88rem;margin-top:4px;color:var(--ink)}
+
+/* Auftragskarten */
+.task{background:#fff;border:1px solid var(--line);border-top:6px solid var(--lv);border-radius:14px;padding:16px;margin-bottom:14px}
+.task h3{margin:0 0 6px;color:var(--lv-d)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.meta span{background:var(--lv-l);color:var(--lv-d);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600}
+.task ol{margin:6px 0 10px;padding-left:22px}.task li{margin-bottom:4px}
+.task .goal{background:var(--lv-l);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.task .prod{font-size:.93rem;margin-top:8px}
+
+/* Check-out */
+.checkout{margin-top:28px;background:#fff;border:2px solid var(--lv);border-radius:14px;padding:14px 16px}
+.checkout h3{margin:0 0 8px;color:var(--lv-d);font-size:1rem}
+.checkout label{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;cursor:pointer}
+.checkout input{accent-color:var(--lv);margin-top:4px}
+@media (max-width:540px){.grid2{grid-template-columns:1fr}.tile.b{margin-left:9px}.tile.g{margin-left:18px}.mx .cell{min-height:100px}}
+
+header{padding-top:12px}
+.lvbadge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--lv-d);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.niv{display:inline-block;margin-left:6px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6);color:#fff;font-weight:700;font-size:.74rem;border-radius:999px;padding:4px 10px}
+header h1{font-size:1.45rem;margin:8px 0 2px}
+body{border-left:8px solid var(--lv)}
+.pnav{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pnav h3{margin:0 0 8px;font-size:.95rem;color:var(--lv-d)}
+.pnav a{display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;border:2px solid var(--lv);color:var(--lv-d);text-decoration:none;font-weight:600;font-size:.9rem}
+.pnav a.on{background:var(--lv);color:#fff}
+.pnav .home{display:block;margin-top:8px;border:0;padding:0;color:var(--mut);font-weight:500}
+body.embed .pnav{display:none}
+.dl{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:var(--lv);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px 15px}
+/* Memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.mc{position:relative;min-height:118px;border:0;border-radius:12px;padding:0;cursor:pointer;background:transparent;perspective:900px;font:inherit}
+.mc .mf,.mc .mb{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s}
+.mc .mf{background:var(--lv);color:#fff;font-size:2rem;font-weight:800;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 2px);background-size:14px 14px}
+.mc .mb{background:#fff;border:2px solid var(--lv);transform:rotateY(180deg);font-size:.8rem;line-height:1.3;color:var(--ink);overflow-wrap:anywhere;hyphens:auto}
+.mc .mb.term{font-size:1rem;font-weight:800;color:var(--lv-d);background:var(--lv-l)}
+.mc.up .mf{transform:rotateY(180deg)} .mc.up .mb{transform:rotateY(0)}
+.mc.hit .mb{border-color:var(--ok);background:var(--ok-l)} .mc.miss .mb{border-color:var(--no);background:var(--no-l)}
+/* Rätsel */
+.hintrow{display:flex;gap:10px;align-items:flex-start;background:var(--lv-l);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:1.02rem}
+.hintrow b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lv);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+/* Verwechslung */
+.vs{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.vs .vsb{flex:1;min-width:140px;text-align:center;font-weight:700;font-size:1.02rem;padding:16px 10px}
+.vsx{align-self:center;font-size:.8rem;color:var(--mut);font-weight:700}
+/* Reihenfolge */
+.seq{display:grid;gap:8px;margin:10px 0}
+.sq{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink)}
+.sq .sn{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed var(--lv);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--lv-d)}
+.sq.on{border-color:var(--lv);background:var(--lv-l)} .sq.on .sn{background:var(--lv);color:#fff;border-style:solid}
+.sq em{display:block;font-style:normal;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--lv-d);margin-top:3px}
+.sq.good{border-color:var(--ok);background:var(--ok-l)} .sq.bad{border-color:var(--no);background:var(--no-l)}
+/* Sortier-Labor */
+.cols{display:grid;gap:6px;margin:12px 0}
+.cols .ch{font-size:.8rem;font-weight:800;color:#fff;background:var(--lv);border-radius:10px;padding:6px 4px;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.cols .ch small{display:block;font-weight:500;opacity:.92;font-size:.7rem}
+.cols .cell{min-height:130px;border:2px dashed var(--lv);border-radius:12px;background:#fff;padding:5px;display:flex;flex-direction:column;gap:5px;cursor:pointer;margin-top:5px}
+.cols .cell.flash{background:var(--no-l);border-color:var(--no)}
+.cols .cell .in{background:var(--lv-l);border-radius:8px;padding:4px 6px;font-size:.76rem;overflow-wrap:anywhere;hyphens:auto}
+.pool button{text-align:left;max-width:100%}
+/* Weiner */
+.wt{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;margin:12px 0}
+.wt .wh{font-weight:800;color:var(--lv-d);text-align:center;font-size:.85rem;align-self:end;padding:4px}
+.wt .wh.v{align-self:center;writing-mode:horizontal-tb}
+.wc{min-height:78px;border:2px solid var(--lv);background:#fff;border-radius:12px;font:inherit;font-weight:700;color:var(--lv-d);cursor:pointer}
+.wc:hover:not(:disabled){background:var(--lv-l)} .wc.ok{border-color:var(--ok);background:var(--ok-l);color:var(--ink)} .wc.no{border-color:var(--no);background:var(--no-l);color:var(--ink)}
+.tg-ok{background:var(--ok-l);color:var(--ok)} .tg-no{background:var(--no-l);color:var(--no)}
+.wt{grid-template-columns:118px 1fr 1fr}.wt .wh{font-size:.8rem}
+@media (max-width:540px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.mc{min-height:130px}.cols .cell .in{font-size:.7rem}.cols .ch{font-size:.7rem}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const PAGE = {"lv": "theorie", "file": "e2-blau_reihenfolge-puzzle.html", "title": "Reihenfolge-Puzzle", "siblings": [["e2-blau_reihenfolge-puzzle.html", "Reihenfolge-Puzzle"], ["e2-blau_sortier-labor.html", "Sortier-Labor"], ["e2-blau_kontingenz-tafel.html", "Kontingenz-Tafel"], ["e2-blau_fall-diagnose.html", "Fall-Diagnose"], ["e2-blau_fehler-detektiv.html", "Fehler-Detektiv"]], "home": "../index.html", "niveau": "mittel", "sub": "Konditionierung, Werbung, Lerngesetze, Modelllernen", "fmt": "seq"};
+const D = {"levels": {"begriffe": {"color": "rot", "nr": 1, "name": "Begriffe klären", "afb": "AFB I · Wissen", "texts": "alle Definitionen aus LB4-1 bis LB4-5", "teaser": "Rund 35 Fachbegriffe sicher erklären und auseinanderhalten – vom Lernbegriff über UCS und CR bis zur Kompetenzerwartung.", "checkout": ["die Merkmale des Begriffs Lernen nennen und Lernen von Reifung abgrenzen", "die Begriffe des klassischen Konditionierens (UCS, UCR, NS, CS, CR) definieren", "Thorndikes Lerngesetze und die Arten von Verstärkern erklären", "die Teilprozesse, Erwartungshaltungen und Formen der Bekräftigung nach Bandura definieren", "ähnliche Begriffe sicher unterscheiden (z. B. negative Verstärkung/Bestrafung, primärer/sekundärer Verstärker, Ergebnis-/Kompetenzerwartung)"]}, "theorie": {"color": "blau", "nr": 2, "name": "Theorie verstehen", "afb": "AFB II · Verstehen & Anwenden", "texts": "Merkmale des Lernens, Konditionierungsprozess, Konditionierung höherer Ordnung, Lerngesetze, Kontingenzschema, Phasen und Teilprozesse nach Bandura, Medien", "teaser": "Lerntheorien durchschauen: Abläufe ordnen, Beispiele zuordnen, Konsequenzen einordnen, Fälle diagnostizieren und Fehler finden.", "checkout": ["den Ablauf einer klassischen Konditionierung mit allen Reizen und Reaktionen beschreiben", "Beispiele den Lerngesetzen Thorndikes und den Feldern des Kontingenzschemas zuordnen", "positive und negative Verstärkung von Bestrafung unterscheiden", "die Phasen und Teilprozesse des Modelllernens an Beispielen nachweisen", "Medienwirkungen mit einer Lerntheorie erklären"]}, "anwendung": {"color": "gruen", "nr": 3, "name": "Anwenden in der Praxis", "afb": "AFB III · Übertragen & Beurteilen", "texts": "alle Infotexte LB4 – im Schulhaus, im Alltag, in Kita und Pflege", "teaser": "Selbst ausprobieren: ein echtes Konditionierungs-Experiment, ein Verstärkungsspiel, Detektivarbeit im Schulhaus, ein Modell-Duell und ein Medien-Check.", "checkout": ["eine klassische Konditionierung selbst durchführen, protokollieren und fachlich erklären", "erleben und begründen, wie Verstärkung Verhalten formt und warum Verstärker relativ sind", "Lernprozesse im Schulalltag beobachten und lerntheoretisch einordnen", "die Bedingungen des Modelllernens in einem Vergleich prüfen", "Medienangebote mit Bandura analysieren und pädagogische Folgerungen ableiten"]}}, "memory": [{"title": "Runde 1 · Lernen & Pawlow", "pairs": [["Lernen", "Nicht beobachtbarer Prozess, durch den Verhalten und Erleben aufgrund von Erfahrung und Übung relativ dauerhaft erworben oder verändert werden."], ["Reifung", "Organisch bedingte Veränderung, die vor allem auf Wachstum und angelegten Anlagen beruht – unabhängig von Übung."], ["Lerntheorien", "Aufeinander bezogene Annahmen über die nicht beobachtbaren Vorgänge, durch die Verhalten und Erleben gelernt werden."], ["unbedingter Reiz (UCS)", "Löst ganz ohne vorheriges Lernen eine angeborene Reaktion aus."], ["neutraler Reiz (NS)", "Führt (noch) zu keiner spezifischen Reaktion."], ["bedingte Reaktion (CR)", "Erlernte Reaktion, die durch einen ursprünglich neutralen Reiz ausgelöst wird."]]}, {"title": "Runde 2 · Konditionieren", "pairs": [["klassisches Konditionieren", "Ein neutraler Reiz wird mehrmals mit einem unbedingten Reiz gekoppelt und löst danach selbst eine Reaktion aus."], ["Reizgeneralisierung", "Ein Reiz, der dem bedingten Reiz ähnelt, löst ebenfalls die bedingte Reaktion aus."], ["Konditionierung höherer Ordnung", "Ein neutraler Reiz wird nicht mit einem unbedingten, sondern mit einem bereits bedingten Reiz gekoppelt."], ["Lernen am Erfolg", "Zufällig erfolgreiches Verhalten wird beibehalten, erfolgloses nimmt ab und verschwindet."], ["Effektgesetz", "Auf Dauer wird nur Verhalten wieder gezeigt, das befriedigende Konsequenzen hat."], ["Frequenzgesetz", "Erfolgreiches Verhalten wird erst durch Wiederholung gelernt und ohne Übung wieder abgebaut."]]}, {"title": "Runde 3 · Verstärkung & Bandura", "pairs": [["Verstärker", "Jede Verhaltenskonsequenz, die die Auftretenswahrscheinlichkeit eines Verhaltens erhöht."], ["negative Verstärkung", "Ein Verhalten wird häufiger, weil es Unangenehmes verringert, vermeidet oder beendet."], ["sekundärer Verstärker", "Reiz ohne natürlichen Wert, dessen Wirkung im Laufe des Lebens gelernt wurde."], ["Relativität von Verstärkern", "Eine Konsequenz wirkt nur verstärkend, wenn sie den Bedürfnissen des Lebewesens entspricht."], ["Symbolisierung", "Ereignisse werden bildlich oder sprachlich in der Vorstellung gegenwärtig gemacht."], ["Kompetenzerwartung", "Subjektive Einschätzung, ob man selbst fähig ist, ein beobachtetes Verhalten nachzumachen."]]}], "riddles": [{"hints": ["Ich bin eine Veränderung von Verhalten.", "Ich brauche keine Übung – trotzdem komme ich bei fast allen Kindern zur gleichen Zeit.", "Laufen lernen mit einem Jahr und der Stimmbruch haben viel mit mir zu tun."], "opts": ["Reifung", "Lernen", "Reizgeneralisierung", "Frequenzgesetz"], "e": "Reifung ist organisch bedingt und beruht auf Wachstum und Anlagen – sie ist kein Lernen, aber oft dessen Voraussetzung. (LB4-1)"}, {"hints": ["Ich bin ein Reiz.", "Anfangs war ich völlig bedeutungslos.", "Nach mehreren Kopplungen löse ich selbst Speichelfluss aus – ich bin Pawlows Glocke nach dem Lernen."], "opts": ["bedingter Reiz (CS)", "neutraler Reiz (NS)", "unbedingter Reiz (UCS)", "Verstärker"], "e": "Der ursprünglich neutrale Reiz wird durch die Kopplung mit dem UCS zum bedingten Reiz (CS). (LB4-2)"}, {"hints": ["Ich bin eine Reaktion.", "Mich muss niemand lernen.", "Wenn eine Spritze sticht, bin ich der Schmerz und die Angst."], "opts": ["unbedingte Reaktion (UCR)", "bedingte Reaktion (CR)", "Reflex höherer Ordnung", "negative Verstärkung"], "e": "Die unbedingte Reaktion ist angeboren und wird vom UCS ausgelöst. (LB4-2)"}, {"hints": ["Ich bin ein Gesetz.", "Pawlow hat mich entdeckt.", "Ich verlange: mehrmals, zeitlich kurz nacheinander und räumlich beieinander."], "opts": ["Gesetz der Kontiguität", "Effektgesetz", "Frequenzgesetz", "Gesetz der Bereitschaft"], "e": "Nach dem Gesetz der Kontiguität klappt die Kopplung von NS und UCS nur, wenn beide mehrmals, zeitlich kurz nacheinander und räumlich beieinander auftreten. (LB4-2)"}, {"hints": ["Ich bin ein Lerngesetz von Thorndike.", "Ohne mich lernt niemand – weder Katze noch Mensch.", "Ich setze ein Bedürfnis voraus."], "opts": ["Gesetz der Bereitschaft", "Prinzip von Versuch und Irrtum", "Effektgesetz", "Gesetz der Kontiguität"], "e": "Gelernt wird nur, wenn eine Bereitschaft, also ein Bedürfnis besteht. (LB4-3)"}, {"hints": ["Ich mache Verhalten häufiger.", "Ich bin aber keine Belohnung im üblichen Sinn – bei mir fällt etwas weg.", "Kopfhörer auf, und der Lärm in der S-Bahn ist weg: Das bin ich."], "opts": ["negative Verstärkung", "Bestrafung 2. Art", "positive Verstärkung", "Bestrafung 1. Art"], "e": "Negative Verstärkung: Ein unangenehmer Zustand wird beseitigt – das Verhalten wird häufiger. (LB4-3)"}, {"hints": ["Ich bin eine Verhaltenskonsequenz.", "Mich gibt es „von Natur aus“.", "Hunger, Durst, Wärme – ich befriedige sie."], "opts": ["primärer Verstärker", "sekundärer Verstärker", "unbedingte Reaktion", "Selbstbekräftigung"], "e": "Primäre Verstärker befriedigen biologische, nicht erlernte Bedürfnisse. (LB4-3)"}, {"hints": ["Ich bin ein Begriff aus der Verstärkungslehre.", "Ich erkläre, warum dasselbe Lob den einen anspornt und den anderen kaltlässt.", "Paul mag kein Eis – deshalb wirkt es bei ihm nicht."], "opts": ["Relativität von Verstärkern", "Reizgeneralisierung", "Kontingenz", "Kompetenzerwartung"], "e": "Konsequenzen wirken nur verstärkend, wenn sie den Bedürfnissen entsprechen. (LB4-3)"}, {"hints": ["Ich bin ein Teilprozess des Modelllernens.", "Ich gehöre zur Ausführungsphase.", "Wer zehn Kickflip-Tutorials gesehen hat, braucht mich, damit der Trick auch klappt."], "opts": ["motorischer Reproduktionsprozess", "Gedächtnisprozess", "Motivationsprozess", "Aufmerksamkeitsprozess"], "e": "In den motorischen Reproduktionsprozessen wird das Gespeicherte in eigenes Handeln umgesetzt, geübt und korrigiert. (LB4-4)"}, {"hints": ["Ich bin eine Erwartungshaltung.", "Ich frage nicht „Was bringt es?“, sondern „Kann ich das?“.", "Lea tanzt nicht vor, weil sie zu wenig von mir hat."], "opts": ["Kompetenzerwartung", "Ergebniserwartung", "Aussicht auf Selbstbekräftigung", "stellvertretende Bekräftigung"], "e": "Die Kompetenzerwartung ist die subjektive Einschätzung der eigenen Fähigkeiten. (LB4-4)"}, {"hints": ["Ich bin eine Form der Bekräftigung.", "Ich treffe nicht dich, sondern das Modell.", "Du siehst, dass dein Bruder für das Abwaschen gelobt wird – und hilfst beim nächsten Mal."], "opts": ["stellvertretende Bekräftigung", "externe Bekräftigung", "direkte Selbstbekräftigung", "stellvertretende Selbstbekräftigung"], "e": "Bei der stellvertretenden Bekräftigung beobachtet man, dass das Modell für sein Verhalten belohnt wird. (LB4-4)"}, {"hints": ["Ich bin eine Art von Modell.", "Mich sieht man nicht live, sondern auf dem Bildschirm oder im Buch.", "Influencer, Serienfiguren und YouTuber gehören zu mir."], "opts": ["symbolisches Modell", "reales Modell", "bedingter Reiz", "sekundärer Verstärker"], "e": "Symbolische Modelle werden über Medien vermittelt und bekommen oft besonders viel Aufmerksamkeit. (LB4-4, LB4-5)"}], "gaps": [{"s": "Lernen ist ein nicht [beobachtbarer|bewusster|messbarer|angeborener] Prozess, der durch [Erfahrung|Reifung|Vererbung|Wachstum] und Übung zustande kommt und durch den Verhalten sowie Erleben relativ [dauerhaft|kurzfristig|zufällig|bewusst] erworben oder verändert und gespeichert werden.", "src": "LB4-1"}, {"s": "Lerntheorien sind sinnvoll aufeinander bezogene [Annahmen|Beobachtungen|Gesetze|Experimente] über jene nicht beobachtbaren Prozesse im Menschen, die auf Erfahrung und [Übung|Reifung|Anlage|Belohnung] beruhen.", "src": "LB4-2"}, {"s": "Unbedingter Reiz (UCS) ist ein Reiz, der ohne vorangegangenes [Lernen|Üben|Belohnen|Beobachten] eine [angeborene|erlernte|bedingte|bewusste] Reaktion auslöst.", "src": "LB4-2"}, {"s": "Als klassisches Konditionieren bezeichnet man den Prozess der (wiederholten) Koppelung eines [neutralen|bedingten|unbedingten|angenehmen] Reizes mit einem [unbedingten|neutralen|bedingten|negativen] Reiz. Dabei wird der ursprünglich neutrale Reiz zu einem [bedingten|unbedingten|primären|sekundären] Reiz, der eine bedingte Reaktion auslöst.", "src": "LB4-2"}, {"s": "Von Reizgeneralisierung spricht man, wenn ein Reiz, der mit dem [bedingten|unbedingten|neutralen|angenehmen] Reiz [Ähnlichkeit|Kontiguität|Verbindung|Gleichzeitigkeit] hat, ebenfalls die bedingte Reaktion auslöst.", "src": "LB4-2"}, {"s": "Mit Lernen am Erfolg werden alle Lernprozesse bezeichnet, in deren Verlauf ein [zufällig|bewusst|beobachtetes|belohntes] erfolgreiches Verhalten [beibehalten|bestraft|gelöscht|generalisiert] wird, während erfolglose Verhaltensweisen allmählich [abnehmen|zunehmen|reifen|verstärkt werden].", "src": "LB4-3"}, {"s": "Negative Verstärkung ist der Prozess, der dazu führt, dass ein Verhalten [häufiger|seltener|nie mehr|zufällig] gezeigt wird, weil durch dieses [unangenehme|angenehme|neutrale|primäre] Konsequenzen verringert, vermieden oder beendet werden können.", "src": "LB4-3"}, {"s": "Unter der Relativität von Verstärkern versteht man die Tatsache, dass Verhaltenskonsequenzen für ein Lebewesen nur dann [verstärkend|bestrafend|neutral|generalisierend] wirken, wenn sie seinen [Bedürfnissen|Erwartungen|Reflexen|Modellen] entsprechen.", "src": "LB4-3"}, {"s": "Unter Kompetenzerwartung versteht man die von einem Beobachter vorgenommene [subjektive|objektive|gemessene|gelernte] Einschätzung seiner eigenen [Fähigkeiten|Ergebnisse|Gefühle|Modelle], die er zum Nachahmen eines Verhaltens benötigt.", "src": "LB4-4"}, {"s": "Ergebniserwartungen werden jene [Konsequenzen|Fähigkeiten|Reize|Modelle] genannt, die sich eine Person vom [Nachahmen|Beobachten|Bestrafen|Speichern] einer Verhaltensweise verspricht.", "src": "LB4-4"}], "confuse": [{"t": "Mit etwa zwölf Monaten macht Lina ihre ersten freien Schritte – genau wie fast alle Kinder in ihrer Krabbelgruppe.", "o": ["Reifung", "Lernen"], "e": "Organisch bedingt, bei allen Kindern etwa zur gleichen Zeit → Reifung (sie ist Voraussetzung für das spätere Üben)."}, {"t": "Nach drei Wochen Training kann Tim auf dem Waveboard durch den ganzen Pausenhof fahren.", "o": ["Lernen", "Reifung"], "e": "Erfahrung und Übung führen zu einer relativ dauerhaften Verhaltensänderung → Lernen."}, {"t": "Nach der Nachtschicht vergisst Pfleger Ali, den Medikamentenplan abzuzeichnen.", "o": ["vorübergehender Zustand", "Lernen", "Reifung"], "e": "Müdigkeit verändert das Verhalten nur kurzfristig – kein Lernen."}, {"t": "Beim Zahnarzt bohrt es schmerzhaft. Welche Rolle spielt der Schmerz durch den Bohrer?", "o": ["unbedingter Reiz (UCS)", "bedingter Reiz (CS)", "unbedingte Reaktion (UCR)"], "e": "Der Bohrer verursacht ohne Lernen Schmerz → UCS. Der Schmerz/die Angst selbst wäre die UCR."}, {"t": "Später bekommt Mia schon Herzklopfen, wenn sie das Surren des Bohrers aus dem Nebenzimmer hört. Das Herzklopfen ist …", "o": ["bedingte Reaktion (CR)", "unbedingte Reaktion (UCR)", "bedingter Reiz (CS)"], "e": "Eine erlernte Reaktion auf einen ursprünglich neutralen Reiz → CR."}, {"t": "Lea hat Angst vor dem Schäferhund, der sie gebissen hat – inzwischen aber auch vor dem kleinen Mops der Nachbarin.", "o": ["Reizgeneralisierung", "Konditionierung höherer Ordnung"], "e": "Ein ähnlicher Reiz (anderer Hund) löst die gleiche bedingte Reaktion aus → Reizgeneralisierung."}, {"t": "Noah hat Angst vor dem weißen Kittel. Weil der Kittel immer im Wartezimmer mit dem Aquarium auftaucht, weint er bald schon beim Anblick des Aquariums.", "o": ["Konditionierung höherer Ordnung", "Reizgeneralisierung"], "e": "Ein neuer NS (Aquarium) wird mit einem bereits bedingten Reiz (Kittel) gekoppelt → Konditionierung 2. Ordnung."}, {"t": "Weil Sinas Selfie 200 Likes bekommt, postet sie häufiger Selfies.", "o": ["positive Verstärkung", "negative Verstärkung"], "e": "Ein angenehmer Reiz (Likes) wird dargeboten → positive Verstärkung."}, {"t": "Weil das Piepen des Autos aufhört, sobald Jana den Gurt anlegt, schnallt sie sich künftig sofort an.", "o": ["negative Verstärkung", "Bestrafung 1. Art", "positive Verstärkung"], "e": "Ein unangenehmer Reiz (Piepen) fällt weg, das Verhalten wird häufiger → negative Verstärkung."}, {"t": "Weil Ben zu spät heimkam, bekommt er eine Woche Handyverbot – und kommt danach pünktlich.", "o": ["Bestrafung 2. Art", "negative Verstärkung", "Bestrafung 1. Art"], "e": "Ein angenehmer Reiz (Handy) wird weggenommen, das Verhalten (Zuspätkommen) nimmt ab → Bestrafung 2. Art."}, {"t": "Für jeden Tag ohne Streit bekommt Lukas (6) einen Sticker. Für zehn Sticker darf er den Ausflug aussuchen. Der Sticker ist ein …", "o": ["sekundärer Verstärker", "primärer Verstärker"], "e": "Ein Sticker hat „von Natur aus“ keinen Wert; seine Wirkung ist gelernt → sekundärer Verstärker (Münzverstärkungssystem)."}, {"t": "Leo (4) bittet, quengelt, weint und schreit im Wartezimmer, um an das Handy zu kommen.", "o": ["Prinzip von Versuch und Irrtum", "Effektgesetz", "Frequenzgesetz"], "e": "Verschiedene Verhaltensweisen werden ausprobiert, um zum Ziel zu kommen → Versuch und Irrtum."}, {"t": "Weil das Schreien schon dreimal geklappt hat, schreit Leo inzwischen sofort.", "o": ["Frequenzgesetz", "Gesetz der Bereitschaft", "Prinzip von Versuch und Irrtum"], "e": "Das erfolgreiche Verhalten wird durch Wiederholung gefestigt → Frequenzgesetz."}, {"t": "„Das sieht cool aus – aber den Rückwärtssalto traue ich mir nie zu.“", "o": ["Kompetenzerwartung", "Ergebniserwartung", "Aussicht auf Selbstbekräftigung"], "e": "Es geht um die Einschätzung der eigenen Fähigkeit → Kompetenzerwartung."}, {"t": "Nach drei Wochen ohne Energydrinks ist Jonas stolz auf sich und gönnt sich neue Sneaker.", "o": ["direkte Selbstbekräftigung", "externe Bekräftigung", "stellvertretende Selbstbekräftigung"], "e": "Er belohnt sich selbst, weil er eigene Maßstäbe erreicht hat → direkte Selbstbekräftigung."}, {"t": "Kita-Kind Ella sieht, wie Mats für das Aufräumen gelobt wird, und räumt dann auch auf.", "o": ["stellvertretende Bekräftigung", "externe Bekräftigung", "direkte Selbstbekräftigung"], "e": "Das Modell (Mats) wird bekräftigt → stellvertretende Bekräftigung."}], "sequences": [{"title": "Klassisches Konditionieren", "ctx": "Frau S. (82) hat im Krankenhaus schmerzhafte Behandlungen erlebt, die immer mit dem Geruch von Desinfektionsmittel einhergingen.", "src": "LB4-2", "steps": [["UCS → UCR", "Eine schmerzhafte Behandlung löst ohne Lernen Schmerz und Angst aus."], ["NS → keine Reaktion", "Der Geruch von Desinfektionsmittel ist anfangs bedeutungslos."], ["NS + UCS → UCR", "Bei vielen Behandlungen riecht es zugleich nach Desinfektionsmittel – Schmerz und Angst."], ["CS → CR", "Schon der Geruch allein macht Frau S. unruhig und ängstlich."], ["Reizgeneralisierung", "Im Pflegeheim wird sie auch beim Geruch anderer Reinigungsmittel unruhig."]]}, {"title": "Konditionierung höherer Ordnung in der Werbung", "ctx": "Ein neuer Energydrink soll beliebt werden.", "src": "LB4-2, LB4-5", "steps": [["NS + UCS", "Die Dose wird in Spots immer zusammen mit Partystimmung, Sommer und lachenden Freunden gezeigt."], ["CS₁ → CR₁", "Schon die Dose allein weckt ein gutes Gefühl."], ["NS + CS₁", "In der zweiten Kampagne erklingt bei jedem Bild der Dose ein kurzer Jingle."], ["CS₂ → CR₂", "Der Jingle in einer Story reicht, damit der Drink sympathisch wirkt – ohne dass die Dose zu sehen ist."]]}, {"title": "Thorndikes Lerngesetze", "ctx": "Ein Hund will auf der Terrasse zurück ins Haus.", "src": "LB4-3", "steps": [["Gesetz der Bereitschaft", "Der Hund will unbedingt hinein – drinnen sind seine Leute und sein Napf."], ["Versuch und Irrtum", "Er bellt, kratzt an der Tür, legt sich hin, springt gegen die Scheibe."], ["Effektgesetz", "Als er zufällig an der Klingelschnur zieht, öffnet jemand – nur dieses Verhalten bleibt."], ["Frequenzgesetz", "Nach vielen Wiederholungen zieht er sofort an der Schnur."]]}, {"title": "Modelllernen nach Bandura", "ctx": "Mira (16) lernt durch ein Video, wie man einen Bubble-Tea selbst macht.", "src": "LB4-4", "steps": [["Aufmerksamkeitsprozesse", "Die Creatorin ist sympathisch und erfolgreich; Mira achtet genau auf die Menge an Tapioka-Perlen."], ["Gedächtnisprozesse", "Sie merkt sich das Bild der Zubereitung und sagt sich vor: „Erst Perlen kochen, dann abschrecken.“"], ["motorische Reproduktionsprozesse", "Beim ersten Versuch zerkocht sie die Perlen, beim dritten klappt es."], ["Motivationsprozesse", "Sie erwartet Lob ihrer Freundinnen und traut es sich jetzt auch zu – sie macht ihn für die Party."]]}], "sortlab": [{"title": "Runde 1 · Lernen oder nicht?", "src": "LB4-1", "cats": ["Lernen", "Reifung", "angeborene Reaktion", "vorübergehender Zustand"], "items": [["Seit dem Praktikum kann Elif einen Rollstuhl sicher über Bordsteinkanten schieben.", 0], ["Ein Säugling greift reflexartig nach dem Finger, der seine Handfläche berührt.", 2], ["In der Pubertät wird Jonas’ Stimme tiefer.", 1], ["Nach zwei Gläsern Sekt erzählt Frau B. ungewohnt viele Witze.", 3], ["Seit dem Biss hat Lea Angst vor Hunden.", 0], ["Bei grellem Licht ziehen sich die Pupillen zusammen.", 2], ["Wegen der Grippe kann sich Ömer heute kaum konzentrieren.", 3], ["Mit etwa einem Jahr beginnt ein Kind frei zu laufen.", 1], ["Nach Monaten mit der Sprach-App versteht Paul spanische Durchsagen.", 0]], "e": ["Erfahrung und Übung, relativ dauerhaft", "organisch bedingt, unabhängig von Übung", "von Geburt an vorhanden (Reflex)", "nur kurzfristig (Müdigkeit, Krankheit, Rausch)"]}, {"title": "Runde 2 · Reize und Reaktionen", "src": "LB4-2", "cats": ["UCS", "UCR", "CS", "CR"], "items": [["Ein lauter Knall (Lena erschrickt ohne Lernen).", 0], ["Das Zusammenzucken beim Knall.", 1], ["Die Silvesterrakete, deren Knall Lena immer wieder erschreckt hat – jetzt zuckt sie schon beim Zischen der Zündschnur.", 2], ["Lenas Zusammenzucken beim bloßen Zischen.", 3], ["Saures Zitronenstück auf der Zunge.", 0], ["Speichelfluss beim Lutschen der Zitrone.", 1], ["Das Wort „Zitrone“ – nach vielen Wiederholungen läuft dir das Wasser im Mund zusammen.", 2], ["Speichelfluss beim Lesen des Wortes „Zitrone“.", 3]], "e": ["löst ohne Lernen eine Reaktion aus", "angeborene Reaktion auf den UCS", "ursprünglich neutral, jetzt gelerntes Signal", "erlernte Reaktion auf den CS"]}, {"title": "Runde 3 · Verstärkerarten", "src": "LB4-3", "cats": ["primärer Verstärker", "sekundärer Verstärker"], "items": [["ein Glas Wasser nach dem Fußballtraining", 0], ["Taschengeld fürs Rasenmähen", 1], ["eine Umarmung der Bezugserzieherin", 0], ["Punkte und Abzeichen in der Sprach-App", 1], ["ein warmes Bett nach der Wanderung", 0], ["eine Eins in der Schulaufgabe", 1], ["Likes unter einem Post", 1], ["Schokolade nach dem Abendessen", 0]], "e": ["befriedigt ein biologisches, nicht erlerntes Bedürfnis", "Wert wird im Laufe des Lebens gelernt"]}, {"title": "Runde 4 · Bedingungen der Aufmerksamkeit", "src": "LB4-4", "cats": ["Merkmale des Modells", "Merkmale des Beobachters", "Beziehung", "Situation"], "items": [["Die Trainerin ist mehrfache Deutsche Meisterin.", 0], ["Felix ist neu in der Klasse und noch unsicher.", 1], ["Kinder orientieren sich stark an ihrer vertrauten Bezugserzieherin.", 2], ["Im Erste-Hilfe-Kurs ist es ruhig, und alle sind entspannt, aber wach.", 3], ["Der Influencer ist attraktiv und hat drei Millionen Follower.", 0], ["Ella interessiert sich sehr für Mode.", 1], ["Der kleine Bruder sieht seine große Schwester jeden Tag.", 2], ["Das Verhalten fällt stark auf, und man verspricht sich einen Vorteil davon.", 3]], "e": ["Macht, Ansehen, Sympathie, Bedürfnisbefriedigung", "Selbstvertrauen, Interessen, Gefühle, Erfahrungen", "positive emotionale Beziehung, Abhängigkeit, Häufigkeit", "mittlere Erregung, Auffälligkeit, erwarteter Vorteil"]}, {"title": "Runde 5 · Formen der Bekräftigung", "src": "LB4-4", "cats": ["extern", "stellvertretend", "direkte Selbstbekräftigung", "stellvertretende Selbstbekräftigung"], "items": [["Tom wird von der Praxisanleiterin gelobt, nachdem er die Bewohnerin wie gezeigt lagert.", 0], ["Anna sieht, wie ihr Kollege für seine gute Dokumentation gelobt wird.", 1], ["Nach dem bestandenen Führerschein lädt sich Kim selbst ins Kino ein.", 2], ["Ben erlebt, wie seine Schwester sich nach dem Halbmarathon stolz ein Eis gönnt.", 3], ["Mats bekommt für das Teilen ein Lächeln der Erzieherin.", 0], ["Der YouTuber bekommt für seinen Prank Millionen Klicks – und die Zuschauer sehen die Zahlen.", 1], ["Leonie ist zufrieden mit sich, weil sie trotz Gruppendruck ehrlich war.", 2]], "e": ["man erfährt selbst die Folgen", "das Modell wird belohnt", "man belohnt sich selbst", "man sieht, wie sich das Modell selbst belohnt"]}], "kont": [{"t": "Lisa (5) räumt ohne Aufforderung die Bauecke auf. Die Erzieherin sagt: „Wow, das hast du ganz allein geschafft!“", "f": "PV", "q": "Was ist nach Skinner zu erwarten?", "o": ["Lisa räumt künftig häufiger auf.", "Lisa räumt künftig seltener auf.", "Das Lob wirkt bei allen Kindern gleich stark."], "e": "Ein angenehmer Reiz wird dargeboten → positive Verstärkung, Verhalten nimmt zu (sofern Lob für Lisa angenehm ist – Relativität!)."}, {"t": "Sobald Herr K. (78) seine Hörgeräte einsetzt, hört das anstrengende Rauschen im Speisesaal auf.", "f": "NV", "q": "Welche Folge ist zu erwarten?", "o": ["Er setzt die Hörgeräte häufiger ein.", "Er setzt sie seltener ein, weil das Rauschen bestraft.", "Er lernt nichts, weil ihn niemand lobt."], "e": "Ein unangenehmer Zustand fällt weg → negative Verstärkung, das Verhalten wird häufiger."}, {"t": "Weil Finn im Bus laut Musik ohne Kopfhörer abspielt, muss er beim nächsten Klassenausflug vorne neben der Lehrkraft sitzen – statt hinten bei seinen Freunden.", "f": "B2", "q": "Wie heißt diese Konsequenz aus Sicht der Erziehung, und was soll sie bewirken?", "o": ["Bestrafung 2. Art – das Verhalten soll seltener werden", "negative Verstärkung – das Verhalten soll häufiger werden", "Bestrafung 1. Art – ein unangenehmer Reiz wird hinzugefügt"], "e": "Etwas Angenehmes (Platz bei den Freunden) wird weggenommen → Bestrafung 2. Art."}, {"t": "Mila fasst an die heiße Herdplatte und verbrennt sich die Finger.", "f": "B1", "q": "Was passiert mit dem Verhalten „an die Herdplatte fassen“?", "o": ["Es wird seltener.", "Es wird häufiger.", "Es bleibt gleich, weil niemand erzogen hat."], "e": "Ein unangenehmer Reiz folgt auf das Verhalten → Bestrafung 1. Art, das Verhalten nimmt ab."}, {"t": "Beim Videospiel bekommt Can für jeden geschafften Level eine seltene Ausrüstung.", "f": "PV", "q": "Welche Art von Verstärker ist die Ausrüstung?", "o": ["ein positiver, sekundärer Verstärker", "ein negativer, primärer Verstärker", "ein unbedingter Reiz"], "e": "Sie wird dargeboten und ist angenehm (positiv); ihr Wert ist gelernt (sekundär)."}, {"t": "Jedes Mal, wenn Mia beim Schimpfen anfängt zu weinen, hören ihre Eltern auf zu schimpfen.", "f": "NV", "q": "Was lernt Mia dabei?", "o": ["Weinen beendet Unangenehmes – sie weint künftig öfter.", "Weinen wird bestraft – sie weint künftig seltener.", "Sie lernt nichts, weil die Eltern nichts Angenehmes geben."], "e": "Das Schimpfen (unangenehm) endet → negative Verstärkung des Weinens. Ein Beispiel für ungewollte Verstärkung."}, {"t": "Weil Ali bei der Klausur abgeschrieben hat, muss er die Klausur nachschreiben und eine Zusatzaufgabe erledigen.", "f": "B1", "q": "Wie ist die Konsequenz einzuordnen?", "o": ["Bestrafung 1. Art – Darbietung eines unangenehmen Reizes", "Bestrafung 2. Art – Entzug eines angenehmen Reizes", "negative Verstärkung – Wegfall eines unangenehmen Reizes"], "e": "Ein unangenehmer Reiz (Zusatzaufgabe) wird hinzugefügt → Bestrafung 1. Art."}, {"t": "Weil Jonas seine Hausaufgaben fertig hat, muss er am Nachmittag nicht beim Putzen helfen.", "f": "NV", "q": "Wie nennt man diese Konsequenz aus Sicht der Erziehung?", "o": ["Belohnung 2. Art (negative Verstärkung)", "Bestrafung 2. Art", "Belohnung 1. Art (positive Verstärkung)"], "e": "Etwas Unangenehmes entfällt → negative Verstärkung = Belohnung 2. Art."}, {"t": "Nach einem Streit im Gruppenraum darf Ben (6) heute nicht mit zum Eisessen.", "f": "B2", "q": "Was ist der entscheidende Unterschied zu negativer Verstärkung?", "o": ["Hier wird Angenehmes entzogen, und das Verhalten soll abnehmen.", "Es gibt keinen – beides ist negativ.", "Hier wird Unangenehmes entfernt, das Verhalten soll zunehmen."], "e": "Negative Verstärkung macht Verhalten häufiger; Bestrafung 2. Art soll es seltener machen."}, {"t": "Frau T. (85) bekommt Besuch von ihrem Enkel immer dann, wenn sie bei der Physiotherapie mitgemacht hat.", "f": "PV", "q": "Wovon hängt ab, ob der Besuch wirklich verstärkt?", "o": ["ob der Besuch Frau T.s Bedürfnissen entspricht (Relativität)", "nur davon, wie lange der Besuch dauert", "davon, ob der Enkel ein primärer Verstärker ist"], "e": "Positive Verstärkung wirkt nur, wenn die Konsequenz für die Person angenehm ist → Relativität von Verstärkern."}], "diag": [{"t": "Leon (4) weint in der ersten Kita-Woche jeden Morgen beim Abschied. Nach sechs Wochen geht er fröhlich in die Gruppe.", "q1": "Liegt hier Lernen vor?", "o1": ["Ja – eine relativ dauerhafte Veränderung durch Erfahrung", "Nein – das ist Reifung", "Nein – das ist ein vorübergehender Zustand", "Nein – Lernen braucht immer bewusstes Üben"], "q2": "Woraus schließen wir auf den Lernprozess?", "o2": ["Aus dem Vergleich des Verhaltens vorher und nachher – der Prozess selbst ist nicht beobachtbar.", "Aus Leons Gehirnströmen, die man sehen kann.", "Aus seinem Alter – mit vier lernt man so etwas automatisch."], "e": "Lernen ist nicht direkt beobachtbar; wir schließen aus Ursache und Ergebnis (LB4-1)."}, {"t": "Jedes Mal, wenn Lehrerin W. mit ihrem Schlüsselbund klimpert, folgt eine unangekündigte Ex. Inzwischen wird die Klasse schon beim Klimpern nervös.", "q1": "Welche Rolle hat das Schlüsselklimpern jetzt?", "o1": ["bedingter Reiz (CS)", "unbedingter Reiz (UCS)", "positiver Verstärker", "unbedingte Reaktion (UCR)"], "q2": "Was müsste die Lehrerin tun, damit das Klimpern seine Wirkung behält?", "o2": ["Es gelegentlich wieder mit der Ex koppeln.", "Das Klimpern lauter machen.", "Die Schüler für ihre Nervosität loben."], "e": "Das Klimpern ist durch Kopplung mit der Ex zum CS geworden. Ohne weitere Kopplung würde die CR mit der Zeit nachlassen (LB4-2)."}, {"t": "Frau K. (79) ist im Altenheim jedes Mal entspannt, wenn Pflegerin Sabine ins Zimmer kommt. Sabine singt beim Waschen immer leise Volkslieder.", "q1": "Welche Lerntheorie erklärt Frau K.s Entspannung am besten?", "o1": ["klassisches Konditionieren", "operantes Konditionieren", "Lernen am Modell", "Reifung"], "q2": "Welche Begründung trifft genau zu?", "o2": ["Sabine (NS) wurde oft mit angenehmen Liedern (UCS) gekoppelt und löst nun selbst Wohlbefinden aus.", "Frau K. wurde für ihre Entspannung belohnt.", "Frau K. hat Sabine beim Singen beobachtet und ahmt sie nach."], "e": "Eine Person kann durch Kopplung mit angenehmen Reizen selbst zum Signal für Sicherheit werden (LB4-2, Für die Praxis)."}, {"t": "Kim (8) stört im Hort ständig beim Hausaufgabenmachen. Jedes Mal schimpft die Erzieherin laut. Das Stören nimmt eher zu.", "q1": "Welche Erklärung liefert das operante Konditionieren?", "o1": ["Das Schimpfen wirkt als Verstärker, weil es Kim Aufmerksamkeit bringt.", "Das Schimpfen ist eine Bestrafung 1. Art und muss wirken.", "Kim ist noch nicht reif genug.", "Es handelt sich um Reizgeneralisierung."], "q2": "Welcher Begriff beschreibt diesen Effekt?", "o2": ["Relativität von Verstärkern", "Gesetz der Kontiguität", "Konditionierung höherer Ordnung"], "e": "Ob eine Konsequenz bestraft oder verstärkt, hängt von den Bedürfnissen ab: Für ein Kind mit wenig Beachtung ist Schimpfen Zuwendung (LB4-3)."}, {"t": "Im Pflegepraktikum sieht Elif, wie eine Kollegin einen demenzkranken Bewohner ruhig und mit Blickkontakt anspricht. Elif findet es gut – traut sich aber noch nicht, es selbst zu versuchen.", "q1": "In welchem Teilprozess hakt es bei Elif?", "o1": ["Motivationsprozesse", "Aufmerksamkeitsprozesse", "Gedächtnisprozesse", "motorische Reproduktionsprozesse"], "q2": "Welche Erwartungshaltung ist zu niedrig?", "o2": ["die Kompetenzerwartung", "die Ergebniserwartung", "die stellvertretende Bekräftigung"], "e": "Elif hat das Verhalten beachtet und gespeichert; ihr fehlt das Zutrauen in die eigenen Fähigkeiten (LB4-4)."}, {"t": "Kinder sahen in Banduras Experiment, wie ein Erwachsener eine Puppe schlug und dafür bestraft wurde. Sie ahmten ihn kaum nach. Als man ihnen eine Belohnung versprach, zeigten sie das Verhalten sofort.", "q1": "Was zeigt das Experiment?", "o1": ["Aneignung und Ausführung sind getrennt – die Kinder hatten das Verhalten gelernt.", "Die Kinder lernten das Verhalten erst, als man die Belohnung versprach.", "Modelllernen funktioniert nur mit externer Bekräftigung.", "Die Kinder reiften in dieser Zeit."], "q2": "Welche Rolle spielen Bekräftigungen nach Bandura?", "o2": ["Sie fördern das Modelllernen, sind aber keine notwendige Bedingung; entscheidend ist ihre Erwartung.", "Sie sind notwendig, sonst wird nichts gelernt.", "Sie spielen keine Rolle."], "e": "Die Bestrafung des Modells hemmte nur die Ausführung (Motivationsprozesse), nicht die Aneignung (LB4-4)."}, {"t": "Ein 14-Jähriger probiert eine gefährliche „Ohnmachts-Challenge“ aus, die er bei mehreren beliebten Creatorn mit Millionen Klicks gesehen hat.", "q1": "Welche Form der Bekräftigung spielte vor allem eine Rolle?", "o1": ["stellvertretende Bekräftigung", "direkte Selbstbekräftigung", "externe Bekräftigung", "negative Verstärkung"], "q2": "Welche pädagogische Folgerung ergibt sich aus Bandura?", "o2": ["Mit Jugendlichen über Medienmodelle sprechen und deren Folgen kritisch einordnen.", "Jugendliche komplett von Medien fernhalten.", "Die Challenge im Unterricht nachspielen, damit sie die Gefahr spüren."], "e": "Medienmodelle mit hohem Ansehen und sichtbarer Belohnung (Klicks) werden besonders nachgeahmt; Erziehende sollen Modelle gemeinsam bewerten (LB4-5)."}, {"t": "Paula (2) sagt plötzlich ständig „Mist!“. Ihre Eltern wundern sich – bis ihnen auffällt, dass der Vater das beim Autofahren oft murmelt.", "q1": "Welche Lerntheorie erklärt Paulas Verhalten?", "o1": ["sozial-kognitive Theorie (Modelllernen)", "klassisches Konditionieren", "Lernen am Erfolg", "Reifung der Sprache"], "q2": "Warum ist gerade der Vater ein so wirksames Modell?", "o2": ["Positive emotionale Beziehung, Abhängigkeit und häufige Beobachtung steigern die Aufmerksamkeit.", "Weil er Paula für das Wort belohnt hat.", "Weil das Wort ein unbedingter Reiz ist."], "e": "Eltern haben Macht, befriedigen Bedürfnisse und werden oft beobachtet – sie sind starke Modelle (LB4-4)."}], "errors": [{"title": "Lernzettel von Kevin: „Pawlow in 1 Minute“", "src": "LB4-2", "s": [["Pawlow war ein russischer Physiologe, der eigentlich die Verdauung erforschte.", null], ["Futter ist für den Hund ein bedingter Reiz, weil er darauf speichelt.", "Futter ist ein unbedingter Reiz (UCS) – er löst ohne Lernen Speichelfluss aus."], ["Der Glockenton war vor der Konditionierung ein neutraler Reiz.", null], ["Es reicht, wenn Glocke und Futter einmal gemeinsam auftreten.", "Die Kopplung muss mehrmals erfolgen (Gesetz der Kontiguität)."], ["Hätte die Glocke im Nebenraum geläutet, hätte der Hund keinen Zusammenhang hergestellt.", null], ["Wenn der Hund auch bei einem höheren Ton speichelt, nennt man das Konditionierung höherer Ordnung.", "Das ist Reizgeneralisierung. Höhere Ordnung heißt: NS wird mit einem CS gekoppelt."], ["Klassisches Konditionieren erklärt vor allem, wie Gefühle wie Angst gelernt werden.", null], ["Beim klassischen Konditionieren sind die Konsequenzen nach dem Verhalten entscheidend.", "Entscheidend sind Reize vor dem Verhalten; Konsequenzen stehen im Mittelpunkt des operanten Konditionierens."]]}, {"title": "Erklärvideo-Skript: „Verstärkung einfach erklärt“", "src": "LB4-3", "s": [["Thorndike beobachtete Katzen in einem Problemkäfig.", null], ["Nach dem Effektgesetz werden Verhaltensweisen beibehalten, die befriedigende Konsequenzen haben.", null], ["Negative Verstärkung ist ein anderes Wort für Strafe.", "Negative Verstärkung macht Verhalten häufiger, weil Unangenehmes wegfällt – Strafe soll es seltener machen."], ["Geld ist ein primärer Verstärker, weil fast jeder es haben will.", "Geld ist ein sekundärer Verstärker – sein Wert ist gelernt."], ["Ob ein Lob wirkt, hängt von den Bedürfnissen der gelobten Person ab.", null], ["Wird einem Kind das Tablet weggenommen, spricht man von Bestrafung 1. Art.", "Entzug eines angenehmen Reizes ist Bestrafung 2. Art."], ["Die Beziehung zwischen Verhalten und Konsequenz heißt Kontingenz.", null], ["Für dauerhaftes Lernen reicht ein einziger Erfolg aus.", "Nach dem Frequenzgesetz braucht es Wiederholung: weder Erfolg ohne Übung noch Übung ohne Erfolg."]]}, {"title": "Blogpost: „Warum Influencer so wirken“", "src": "LB4-4, LB4-5", "s": [["Influencer sind für Bandura symbolische Modelle.", null], ["Nach Bandura lernt man nur, was man selbst ausprobiert und wofür man selbst belohnt wird.", "Man lernt auch durch Beobachtung; Bekräftigungen fördern das Lernen, sind aber nicht notwendig."], ["Attraktive, erfolgreiche Modelle bekommen besonders viel Aufmerksamkeit.", null], ["Wer ein Video gesehen und gespeichert hat, kann das Verhalten sofort perfekt ausführen.", "Es braucht motorische Reproduktionsprozesse: umsetzen, üben, korrigieren – und körperliche Fähigkeiten."], ["Durch tägliche Videos kann eine einseitige emotionale Beziehung entstehen.", null], ["Die Kompetenzerwartung beschreibt, welche Belohnung man sich vom Nachmachen verspricht.", "Das ist die Ergebniserwartung. Kompetenzerwartung = Einschätzung der eigenen Fähigkeiten."], ["Wer sieht, dass ein Creator für ein Video viele Likes bekommt, erlebt stellvertretende Bekräftigung.", null], ["Die beste Medienerziehung ist, Kinder ganz von Medien fernzuhalten.", "Das ist weder möglich noch sinnvoll; Erziehende sollen Vorbild sein, beim Verarbeiten helfen und zu kritischen Nutzern erziehen."]]}], "tasks": [{"icon": "🔔", "title": "Konditionierungs-Labor: Klick und Blinzeln", "slug": "konditionierungs-labor", "pdf": "E3-1_Konditionierungs-Labor.pdf", "meta": ["3er-Teams", "ca. 60 Min.", "Klassenzimmer", "LB4-1, LB4-2"], "goal": "Ihr führt selbst eine klassische Konditionierung durch: Ein harmloser Luftstoß lässt das Auge blinzeln – klappt es irgendwann schon beim Klick eines Kugelschreibers?", "steps": ["Rollen verteilen: <b>Versuchsperson</b>, <b>Versuchsleitung</b> (Luftstoß und Klick), <b>Protokoll</b>. Wer Kontaktlinsen trägt oder empfindliche Augen hat, ist nicht Versuchsperson.", "<b>Vortest:</b> 5 Klicks ohne Luftstoß – blinzelt die Versuchsperson? (Erwartung: kaum.) Danach 3 Luftstöße ohne Klick.", "<b>Kopplung:</b> 20 Durchgänge „Klick – sofort danach sanfter Luftstoß durch einen Strohhalm aufs Auge“. Unregelmäßige Pausen (3–8 Sekunden)!", "<b>Test:</b> 5 Klicks ohne Luftstoß. Dann der <b>Generalisierungstest</b> mit einem anderen Klickgeräusch. Protokolliert jedes Blinzeln.", "Erklärt euer Ergebnis mit UCS, UCR, NS, CS und CR und prüft am Schluss: War es Lernen nach allen Merkmalen aus LB4-1?"], "prod": "<b>Ergebnis:</b> Versuchsprotokoll mit Vortest, Test und Generalisierungstest und eine fachliche Erklärung mit allen Fachbegriffen."}, {"icon": "👏", "title": "Das Klatsch-Spiel: Verstärkung live", "slug": "klatsch-spiel", "pdf": "E3-2_Klatsch-Spiel_Verstaerkung.pdf", "meta": ["ganze Klasse", "ca. 45 Min.", "Klassenzimmer", "LB4-3"], "goal": "Ihr bringt einer Mitschülerin oder einem Mitschüler ein Verhalten bei, ohne ein Wort zu sagen – nur mit Konsequenzen. Dabei erlebt ihr den Unterschied zwischen positiver und negativer Verstärkung.", "steps": ["Eine Freiwillige oder ein Freiwilliger („Lernende/r“) geht vor die Tür. Die Klasse zieht verdeckt eine <b>Zielkarte</b> (z. B. „das Fenster öffnen“).", "<b>Runde 1 – positive Verstärkung:</b> Die Lernende kommt herein. Jedes Mal, wenn sie sich dem Ziel nähert, klatscht die Klasse. Sonst bleibt es still.", "<b>Runde 2 – negative Verstärkung:</b> Neue Person, neue Zielkarte. Die Klasse summt leise und durchgehend. Das Summen hört nur auf, solange sich die Person dem Ziel nähert.", "Zwei Beobachter/innen stoppen die Zeit und notieren auf dem Beobachtungsbogen, wie oft das richtige Verhalten auftrat.", "Auswertung: Lernende berichten, wie sich beide Runden angefühlt haben. Ordnet die Runden ins Kontingenzschema ein und diskutiert die Relativität von Verstärkern."], "prod": "<b>Ergebnis:</b> Beobachtungsbögen beider Runden und eine Auswertung mit Kontingenzschema und Thorndikes Lerngesetzen."}, {"icon": "🕵️", "title": "Lern-Detektive im Schulhaus", "slug": "lern-detektive", "pdf": "E3-3_Lern-Detektive_Schulhaus.pdf", "meta": ["2er-Teams", "ca. 45 Min. + Pause", "Schulhaus, Pausenhof", "LB4-2 bis LB4-4"], "goal": "Lernen passiert überall – auch im Schulhaus. Ihr spürt in der Pause echte Lernprozesse auf und ordnet sie fachlich einer Lerntheorie zu.", "steps": ["Jedes Team bekommt einen <b>Ermittlungsauftrag</b> mit fünf Fahndungsaufträgen (z. B. „Findet einen bedingten Reiz, auf den die ganze Schule reagiert“).", "Beobachtet in der Pause und zwischen den Stunden: Gong, Mensa-Schlange, Sekretariat, Pausenhof, Treppenhaus. <b>Keine Namen notieren, niemanden filmen!</b>", "Füllt für jeden Fund eine <b>Fallakte</b> aus: Was ist passiert? Welche Lerntheorie? Welche Fachbegriffe (z. B. CS/CR, Verstärker, Modell)?", "Führt zusätzlich ein kurzes <b>Interview</b> mit zwei Personen (Mitschüler/innen, Hausmeister, Lehrkraft): „Was motiviert dich, …?“ – Beleg für die Relativität von Verstärkern.", "Präsentiert euren spannendsten Fall in 2 Minuten. Die Klasse prüft, ob die Einordnung stimmt."], "prod": "<b>Ergebnis:</b> mindestens fünf Fallakten (aus allen drei Lerntheorien) und eine Kurzpräsentation."}, {"icon": "🎭", "title": "Modell-Duell: Wer bringt es besser bei?", "slug": "modell-duell", "pdf": "E3-4_Modell-Duell_Bandura.pdf", "meta": ["2 Gruppen + Beobachter", "ca. 50 Min.", "Klassenzimmer + Flur", "LB4-4"], "goal": "Zwei Modelle bringen zwei Gruppen dieselbe Klatsch-Choreografie bei – aber unter ganz unterschiedlichen Bedingungen. Ihr prüft, ob Banduras Bedingungen den Lernerfolg vorhersagen.", "steps": ["Zwei Freiwillige werden <b>Modell A</b> und <b>Modell B</b> und erhalten verdeckt ihre Modellkarte mit Choreografie und Regieanweisung (10 Minuten Vorbereitung im Flur).", "Die übrige Klasse wird in Gruppe A, Gruppe B und vier Beobachter/innen geteilt.", "Jedes Modell zeigt seiner Gruppe die Choreografie (je 5 Minuten). Danach üben die Gruppen 3 Minuten ohne Modell.", "<b>Test:</b> Die Gruppen führen die Choreografie vor. Die Beobachter/innen zählen die richtig getanzten Takte und füllen den Analysebogen zu den vier Teilprozessen aus.", "Auswertung: Welche Bedingungen der Aufmerksamkeit, welche Erwartungen und welche Bekräftigungen unterschieden sich? Übertragt die Ergebnisse auf eure Rolle im Praktikum."], "prod": "<b>Ergebnis:</b> Analysebogen mit Punktvergleich und einer Begründung mit allen vier Teilprozessen nach Bandura."}, {"icon": "📱", "title": "Medien-Check: Influencer unter der Lupe", "slug": "medien-check", "pdf": "E3-5_Medien-Check_Influencer.pdf", "meta": ["3er-Teams", "ca. 50 Min.", "Flur als Galerie", "LB4-2 bis LB4-5"], "goal": "Sechs (erfundene) Posts hängen als Galerie im Flur. Ihr analysiert sie mit einer Lerntheorie, beurteilt ihre Wirkung auf Kinder und Jugendliche und entwerft einen Elternbrief zur Medienerziehung.", "steps": ["Startet an einem Post. Nach 5 Minuten (Gong) wechselt ihr zum nächsten.", "An jedem Post: Welche <b>Lerntheorie</b> erklärt die Wirkung am besten? Belegt mit Fachbegriffen (z. B. Bedingungen der Aufmerksamkeit, stellvertretende Bekräftigung, CS/CR, Verstärker).", "Bewertet mit Klebepunkt: Wie riskant ist der Post für 12-Jährige? (grün / gelb / rot)", "Wählt im Team den Post mit dem höchsten Risiko und schreibt einen <b>Elternbrief</b> für einen Elternabend (Kita oder Unterstufe) mit drei Tipps zur Medienerziehung.", "Galerie-Abschluss: Lest die Elternbriefe der anderen und vergebt einen Stern für den überzeugendsten."], "prod": "<b>Ergebnis:</b> Analysebogen zu sechs Posts und ein Elternbrief mit drei begründeten Tipps."}]};
+/* LB4-Engines – alle Übungen laufen ohne externe Dienste */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let area;
+function bar(i,n){return `<div class="bar"><i style="width:${Math.round(i/n*100)}%"></i></div><div class="small">${i} von ${n}</div>`;}
+function intro(t){return `<p class="intro">${t}</p>`;}
+function doneBox(txt,again){return `<div class="box done"><div class="big">${txt}</div><p>${PAGE.doneMsg||"Stark! Weiter geht’s mit der nächsten Übung."}</p><button class="btn" onclick="${again}">Nochmal</button></div>`;}
+
+/* ---------- Check-out ---------- */
+function checkoutHTML(){
+ const L=D.levels[PAGE.lv]; const key="lb4-co-"+PAGE.lv;
+ let st={}; try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+ return `<div class="checkout"><h3>✅ Check-out: Ich kann …</h3>${L.checkout.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${st[i]?"checked":""} onchange="coSave(this,'${key}')"> … ${c}</label>`).join("")}</div>`;
+}
+function coSave(el,key){let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){} st[el.dataset.i]=el.checked; try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}}
+
+/* ---------- E1: Memory ---------- */
+const ENG={};
+ENG.memory=function(r=0){
+ const R=D.memory[r]; let cards=[]; R.pairs.forEach((p,i)=>{cards.push({k:i,t:p[0],term:1});cards.push({k:i,t:p[1],term:0});});
+ cards=shuffle(cards); let open=[],found=0,moves=0,lock=false;
+ area.innerHTML=intro("Decke immer zwei Karten auf: Passen <b>Begriff</b> und <b>Definition</b> zusammen, bleiben sie offen. Die Definitionen sind umschrieben – nicht wörtlich aus dem Text.")+
+  `<div class="row" style="justify-content:space-between"><span class="tag">${R.title}</span><span class="small" id="mv">Züge: 0</span></div>
+  <div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Karte ${i+1}"><span class="mf">?</span><span class="mb ${c.term?"term":""}">${c.t}</span></button>`).join("")}</div><div id="fbm" class="fb"></div>`;
+ area.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{
+  if(lock||b.classList.contains("up"))return; b.classList.add("up"); open.push(b);
+  if(open.length===2){moves++; $("#mv").textContent="Züge: "+moves; const [a,c]=open.map(x=>cards[x.dataset.i]);
+   if(a.k===c.k&&a.term!==c.term){open.forEach(x=>x.classList.add("hit"));open=[];found++;
+     if(found===R.pairs.length){const best=R.pairs.length; $("#fbm").className="fb ok"; $("#fbm").innerHTML=`<b>Alle Paare gefunden – in ${moves} Zügen</b> (Bestwert: ${best}). `+(r<D.memory.length-1?`<button class="btn" style="margin-left:8px" onclick="ENG.memory(${r+1})">Nächste Runde →</button>`:`<button class="btn" style="margin-left:8px" onclick="ENG.memory(0)">Von vorn</button>`);}
+   } else {lock=true; open.forEach(x=>x.classList.add("miss")); setTimeout(()=>{open.forEach(x=>x.classList.remove("up","miss"));open=[];lock=false;},1300);}
+  }});
+};
+
+/* ---------- E1: Wer bin ich? ---------- */
+ENG.riddle=function(){
+ const Q=shuffle(D.riddles); let i=0,pts=0;
+ function show(){
+  if(i>=Q.length){area.innerHTML=doneBox(`${pts} von ${Q.length*3} Punkten`,"ENG.riddle()");return;}
+  const q=Q[i]; let h=1; const opts=shuffle(q.opts);
+  function draw(){
+   area.innerHTML=intro("Je weniger Hinweise du brauchst, desto mehr Punkte: 3 · 2 · 1. Ein falscher Tipp kostet die Runde!")+bar(i,Q.length)+
+   `<div class="box"><div class="row" style="justify-content:space-between"><span class="tag">Wer bin ich?</span><span class="small">Punkte: ${pts}</span></div>
+   ${q.hints.slice(0,h).map((t,j)=>`<div class="hintrow"><b>${j+1}</b>${t}</div>`).join("")}
+   ${h<3?`<button class="btn ghost" id="more" style="margin:6px 0 10px">💡 Noch ein Hinweis (−1 Punkt)</button>`:""}
+   <div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
+   if($("#more")) $("#more").onclick=()=>{h++;draw();};
+   area.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===q.opts[0]; const got=ok?4-h:0; pts+=got;
+    area.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.textContent===q.opts[0])x.classList.add("ok");}); if(!ok)b.classList.add("no");
+    if($("#more"))$("#more").remove();
+    $("#fb").className="fb "+(ok?"ok":"no"); $("#fb").innerHTML=`<b>${ok?"+"+got+" Punkt"+(got>1?"e":""):"Leider nicht."}</b> ${q.e}<br><button class="btn" style="margin-top:8px" id="nx">Weiter</button>`;
+    $("#nx").onclick=()=>{i++;show();};
+   });
+  }
+  draw();
+ }
+ show();
+};
+
+/* ---------- E1: Lückentext ---------- */
+ENG.luecke=function(){
+ const rows=D.gaps.map((g,gi)=>{let k=0; return `<div class="gap-s">`+g.s.replace(/\[([^\]]+)\]/g,(m,inner)=>{const o=inner.split("|"); return `<select data-ok="${o[0]}"><option value="">…</option>${shuffle(o).map(x=>`<option>${x}</option>`).join("")}</select>`;})+`<span class="src">Definition aus ${g.src}</span></div>`;}).join("");
+ area.innerHTML=intro("Setze die Definitionen im <b>Wortlaut</b> zusammen. In jeder Lücke lauern ähnlich klingende Fachwörter.")+rows+`<button class="btn" id="chk">Prüfen</button> <button class="btn ghost" id="rs">Neu mischen</button><div class="fb" id="fb"></div>`;
+ $("#chk").onclick=()=>{let ok=0,n=0; area.querySelectorAll("select").forEach(s=>{n++; s.classList.remove("ok","no"); if(s.value===s.dataset.ok){ok++;s.classList.add("ok");} else s.classList.add("no");});
+  $("#fb").className="fb "+(ok===n?"ok":"no"); $("#fb").innerHTML=`<b>${ok} von ${n} Lücken richtig.</b> ${ok===n?"Perfekt – diese Definitionen sitzen!":"Rot markierte Lücken nochmal prüfen."}`;};
+ $("#rs").onclick=()=>ENG.luecke();
+};
+
+/* ---------- E1: Verwechslungsgefahr ---------- */
+ENG.confuse=function(){
+ const Q=shuffle(D.confuse); let i=0,ok=0;
+ function show(){
+  if(i>=Q.length){area.innerHTML=doneBox(`${ok} von ${Q.length}`,"ENG.confuse()");return;}
+  const q=Q[i];
+  area.innerHTML=intro("Welcher der zum Verwechseln ähnlichen Begriffe passt <b>genau</b>?")+bar(i,Q.length)+
+   `<div class="case">${q.t}</div><div class="vs">${shuffle(q.o).map(o=>`<button class="opt vsb">${o}</button>`).join('<span class="vsx">oder</span>')}</div><div class="fb" id="fb"></div>`;
+  area.querySelectorAll(".vsb").forEach(b=>b.onclick=()=>{const g=b.textContent===q.o[0]; if(g)ok++;
+   area.querySelectorAll(".vsb").forEach(x=>{x.disabled=true; if(x.textContent===q.o[0])x.classList.add("ok");}); if(!g)b.classList.add("no");
+   $("#fb").className="fb "+(g?"ok":"no"); $("#fb").innerHTML=`<b>${g?"Richtig!":"Verwechselt!"}</b> ${q.e}<br><button class="btn" style="margin-top:8px" id="nx">Weiter</button>`; $("#nx").onclick=()=>{i++;show();};});
+ }
+ show();
+};
+
+/* ---------- E2: Reihenfolge ---------- */
+ENG.seq=function(r=0){
+ const S=D.sequences[r]; const order=shuffle(S.steps.map((s,i)=>i)); let pick=[];
+ function draw(checked){
+  area.innerHTML=intro("Tippe die Karten in der <b>richtigen Reihenfolge</b> an. Die Fachbegriffe sind verdeckt – sie erscheinen erst nach dem Prüfen.")+
+  `<div class="row" style="justify-content:space-between"><span class="tag">${r+1}/${D.sequences.length} · ${S.title}</span><span class="small">${S.src}</span></div><div class="case">${S.ctx}</div>
+  <div class="seq">${order.map(k=>{const p=pick.indexOf(k); const cls=checked?(pick[p]===p?"":""):""; return `<button class="sq ${p>-1?"on":""} ${checked?(p===k?"good":"bad"):""}" data-k="${k}"><span class="sn">${p>-1?p+1:""}</span><span>${S.steps[k][1]}${checked?`<em>${S.steps[k][0]}</em>`:""}</span></button>`;}).join("")}</div>
+  <div class="row"><button class="btn" id="chk" ${pick.length<S.steps.length||checked?"disabled":""}>Prüfen</button><button class="btn ghost" id="rs">Zurücksetzen</button>${checked?`<button class="btn" id="nx">${r<D.sequences.length-1?"Nächster Ablauf →":"Von vorn"}</button>`:""}</div><div class="fb" id="fb"></div>`;
+  if(!checked) area.querySelectorAll(".sq").forEach(b=>b.onclick=()=>{const k=+b.dataset.k; const p=pick.indexOf(k); if(p>-1)pick.splice(p,1); else pick.push(k); draw(false);});
+  $("#rs").onclick=()=>{pick=[];draw(false);};
+  $("#chk").onclick=()=>{draw(true); const ok=pick.every((k,p)=>k===p); $("#fb").className="fb "+(ok?"ok":"no"); $("#fb").innerHTML=ok?"<b>Perfekt!</b> Alle Schritte in der richtigen Reihenfolge.":"<b>Noch nicht ganz.</b> Rot markierte Karten stehen an der falschen Stelle. Die richtige Position zeigt die Reihenfolge der Fachbegriffe: "+S.steps.map(s=>s[0]).join(" → ");};
+  if(checked) $("#nx").onclick=()=>ENG.seq(r<D.sequences.length-1?r+1:0);
+ }
+ draw(false);
+};
+
+/* ---------- E2: Sortier-Labor ---------- */
+ENG.sortlab=function(r=0){
+ const R=D.sortlab[r]; let pool=shuffle(R.items.map((it,i)=>i)), placed={}, sel=null, err=0;
+ function draw(){
+  const done=pool.length===0;
+  area.innerHTML=intro("Tippe ein Beispiel an und dann das passende Feld. Fehlgriffe werden gezählt – versuch, fehlerfrei zu bleiben!")+
+  `<div class="row" style="justify-content:space-between"><span class="tag">${R.title}</span><span class="small">${R.src} · Fehlgriffe: ${err}</span></div>
+  <div class="pool">${pool.map(k=>`<button data-k="${k}" class="${sel===k?"sel":""}">${R.items[k][0]}</button>`).join("")}</div>
+  <div class="cols" style="grid-template-columns:repeat(${R.cats.length},minmax(0,1fr))">${R.cats.map((c,ci)=>`<div><div class="ch">${c}${done?`<small>${R.e[ci]}</small>`:""}</div><div class="cell" data-c="${ci}">${(placed[ci]||[]).map(k=>`<div class="in">${R.items[k][0]}</div>`).join("")}</div></div>`).join("")}</div>
+  <div class="fb" id="fb"></div>`;
+  area.querySelectorAll(".pool button").forEach(b=>b.onclick=()=>{sel=+b.dataset.k;draw();});
+  area.querySelectorAll(".cell").forEach(c=>c.onclick=()=>{ if(sel===null)return; const ci=+c.dataset.c;
+   if(R.items[sel][1]===ci){(placed[ci]=placed[ci]||[]).push(sel); pool=pool.filter(k=>k!==sel); sel=null; draw();}
+   else{err++; c.classList.add("flash"); const s=$(".small"); if(s)s.textContent=R.src+" · Fehlgriffe: "+err; setTimeout(()=>c.classList.remove("flash"),500);} });
+  if(done){$("#fb").className="fb "+(err?"no":"ok"); $("#fb").innerHTML=`<b>${err?err+" Fehlgriff"+(err>1?"e":"")+" – schau dir die Erklärungen in den Spaltenköpfen an.":"Fehlerfrei – Labor-Profi!"}</b> `+(r<D.sortlab.length-1?`<button class="btn" style="margin-left:8px" onclick="ENG.sortlab(${r+1})">Nächste Runde →</button>`:`<button class="btn" style="margin-left:8px" onclick="ENG.sortlab(0)">Von vorn</button>`);}
+ }
+ draw();
+};
+
+/* ---------- E2: Kontingenz-Tafel ---------- */
+ENG.kont=function(){
+ const Q=shuffle(D.kont); let i=0,pts=0; const F={PV:"positive Verstärkung (Belohnung 1. Art)",B2:"Bestrafung 2. Art",B1:"Bestrafung 1. Art",NV:"negative Verstärkung (Belohnung 2. Art)"}, N={PV:"angenehmer Reiz wird dargeboten",B2:"angenehmer Reiz wird weggenommen",B1:"unangenehmer Reiz wird dargeboten",NV:"unangenehmer Reiz wird weggenommen"};
+ function show(){
+  if(i>=Q.length){area.innerHTML=doneBox(`${pts} von ${Q.length*2} Punkten`,"ENG.kont()");return;}
+  const q=Q[i];
+  area.innerHTML=intro("<b>Schritt 1:</b> In welches Feld des Kontingenzschemas gehört die Konsequenz? <b>Schritt 2:</b> Beantworte die Folgefrage. Pro Schritt 1 Punkt.")+bar(i,Q.length)+
+  `<div class="case">${q.t}</div>
+  <div class="wt"><div></div><div class="wh">Reiz wird dargeboten</div><div class="wh">Reiz wird weggenommen</div>
+   <div class="wh v">angenehmer Reiz</div><button class="wc" data-f="PV">positive Verstärkung</button><button class="wc" data-f="B2">Bestrafung 2. Art</button>
+   <div class="wh v">unangenehmer Reiz</div><button class="wc" data-f="B1">Bestrafung 1. Art</button><button class="wc" data-f="NV">negative Verstärkung</button></div>
+  <div id="s2"></div><div class="fb" id="fb"></div>`;
+  area.querySelectorAll(".wc").forEach(b=>b.onclick=()=>{const ok=b.dataset.f===q.f; if(ok)pts++;
+   area.querySelectorAll(".wc").forEach(x=>{x.disabled=true; if(x.dataset.f===q.f)x.classList.add("ok");}); if(!ok)b.classList.add("no");
+   $("#s2").innerHTML=`<div class="step">${ok?"✔":"✘"} ${F[q.f]} – ${N[q.f]}. Schritt 2: ${q.q}</div><div class="opts">${shuffle(q.o).map(o=>`<button class="opt o2">${o}</button>`).join("")}</div>`;
+   area.querySelectorAll(".o2").forEach(c=>c.onclick=()=>{const g=c.textContent===q.o[0]; if(g)pts++;
+    area.querySelectorAll(".o2").forEach(x=>{x.disabled=true;if(x.textContent===q.o[0])x.classList.add("ok");}); if(!g)c.classList.add("no");
+    $("#fb").className="fb "+(g&&ok?"ok":"no"); $("#fb").innerHTML=`<b>${g&&ok?"2 Punkte!":"Erklärung:"}</b> ${q.e}<br><button class="btn" style="margin-top:8px" id="nx">Weiter</button>`; $("#nx").onclick=()=>{i++;show();};});
+  });
+ }
+ show();
+};
+
+/* ---------- E2: Fall-Diagnose ---------- */
+ENG.diag=function(){
+ const Q=shuffle(D.diag); let i=0,pts=0;
+ function show(){
+  if(i>=Q.length){area.innerHTML=doneBox(`${pts} von ${Q.length*2} Punkten`,"ENG.diag()");return;}
+  const q=Q[i];
+  area.innerHTML=intro("Zweistufige Diagnose: erst das Phänomen bestimmen, dann die <b>genau</b> passende Begründung wählen. Die Antworten unterscheiden sich oft nur in Details.")+bar(i,Q.length)+
+  `<div class="case">${q.t}</div><div class="step">Schritt 1: ${q.q1}</div><div class="opts" id="o1">${shuffle(q.o1).map(o=>`<button class="opt">${o}</button>`).join("")}</div><div id="s2"></div><div class="fb" id="fb"></div>`;
+  area.querySelectorAll("#o1 .opt").forEach(b=>b.onclick=()=>{const ok=b.textContent===q.o1[0]; if(ok)pts++;
+   area.querySelectorAll("#o1 .opt").forEach(x=>{x.disabled=true;if(x.textContent===q.o1[0])x.classList.add("ok");}); if(!ok)b.classList.add("no");
+   $("#s2").innerHTML=`<div class="step">Schritt 2: ${q.q2}</div><div class="opts" id="o2">${shuffle(q.o2).map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
+   area.querySelectorAll("#o2 .opt").forEach(c=>c.onclick=()=>{const g=c.textContent===q.o2[0]; if(g)pts++;
+    area.querySelectorAll("#o2 .opt").forEach(x=>{x.disabled=true;if(x.textContent===q.o2[0])x.classList.add("ok");}); if(!g)c.classList.add("no");
+    $("#fb").className="fb "+(ok&&g?"ok":"no"); $("#fb").innerHTML=`<b>${ok&&g?"Volltreffer!":"Erklärung:"}</b> ${q.e}<br><button class="btn" style="margin-top:8px" id="nx">Nächster Fall</button>`; $("#nx").onclick=()=>{i++;show();};});
+  });
+ }
+ show();
+};
+
+/* ---------- E2: Fehler-Detektiv ---------- */
+ENG.fehler=function(r=0){
+ const T=D.errors[r]; const nErr=T.s.filter(s=>s[1]).length;
+ area.innerHTML=intro(`Tippe alle Sätze an, die <b>fachlich falsch</b> sind. In diesem Text stecken <b>${nErr} Fehler</b>.`)+
+  `<div class="row" style="justify-content:space-between"><span class="tag">${r+1}/${D.errors.length} · ${T.title}</span><span class="small">${T.src}</span></div>
+  <div class="eh box">${T.s.map((s,i)=>`<p data-i="${i}">${s[0]}</p>`).join("")}</div><button class="btn" id="chk">Prüfen</button><div class="fb" id="fb"></div>`;
+ area.querySelectorAll(".eh p").forEach(p=>p.onclick=()=>p.classList.toggle("mark"));
+ $("#chk").onclick=()=>{let hit=0,wrong=0; area.querySelectorAll(".eh p").forEach(p=>{const s=T.s[+p.dataset.i], m=p.classList.contains("mark"); p.onclick=null;
+   if(s[1]&&m){p.className="hit";hit++;} else if(s[1]){p.className="miss";} else if(m){p.className="wrong";wrong++;}
+   if(s[1]) p.innerHTML+=`<span class="corr">✏️ <b>Richtig wäre:</b> ${s[1]}</span>`;});
+  $("#chk").remove(); $("#fb").className="fb "+(hit===nErr&&!wrong?"ok":"no");
+  $("#fb").innerHTML=`<b>${hit} von ${nErr} Fehlern gefunden${wrong?`, ${wrong} richtige Aussage${wrong>1?"n":""} zu Unrecht markiert`:""}.</b> Grün = gefunden · Rot = übersehen · Gelb = war eigentlich richtig. `+(r<D.errors.length-1?`<button class="btn" style="margin-left:8px" onclick="ENG.fehler(${r+1})">Nächster Text →</button>`:`<button class="btn" style="margin-left:8px" onclick="ENG.fehler(0)">Von vorn</button>`);};
+};
+
+/* ---------- E3: Auftragskarte ---------- */
+ENG.task=function(){
+ const t=D.tasks[PAGE.task];
+ area.innerHTML=intro("Dieser Auftrag wird <b>ohne App</b> im Schulhaus gemacht. Die Lehrkraft hat die Druckvorlage.")+
+ `<div class="task"><h3>${t.icon} ${t.title}</h3><div class="meta">${t.meta.map(m=>`<span>${m}</span>`).join("")}</div><div class="goal">🎯 ${t.goal}</div><ol>${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="prod">${t.prod}</div>${PAGE.pdf?`<a class="dl" href="${PAGE.pdf}" download>🖨️ Druckvorlage (PDF) herunterladen</a>`:""}</div>`;
+};
+
+
+const DOT={rot:"🔴",blau:"🔵",gruen:"🟢"}, LVW={rot:"Rot",blau:"Blau",gruen:"Grün"};
+function navHTML(){ const L=D.levels[PAGE.lv];
+ return `<nav class="pnav"><h3>${DOT[L.color]} Weitere Übungen auf Ebene ${L.nr} · ${L.name}</h3>${PAGE.siblings.map(([f,l])=>`<a href="${f}" class="${f===PAGE.file?"on":""}">${l}</a>`).join("")}<a class="home" href="${PAGE.home}">← Übersicht aller Ebenen</a></nav>`; }
+function render(){ const L=D.levels[PAGE.lv];
+ document.body.className=L.color+(location.hash==="#embed"?" embed":"");
+ document.getElementById("root").innerHTML=`<header><span class="lvbadge">${DOT[L.color]} Ebene ${L.nr} · ${L.name.split(" ")[0]} · ${LVW[L.color]}</span><span class="niv">Niveau: ${PAGE.niveau}</span>
+ <h1>${PAGE.title}</h1><p>${L.afb} — ${PAGE.sub}</p></header><main><div id="area"></div>${checkoutHTML()}${navHTML()}</main>`;
+ area=document.getElementById("area"); ENG[PAGE.fmt](); }
+render();
+(function(){ if(location.protocol.indexOf("http")!==0) return;
+ document.querySelectorAll(".pnav a:not(.home), a.dl").forEach(a=>{ fetch(a.href,{method:"HEAD"}).then(r=>{ if(!r.ok) a.style.display="none"; }).catch(()=>{}); }); })();
+
+</script>
+</body>
+</html>

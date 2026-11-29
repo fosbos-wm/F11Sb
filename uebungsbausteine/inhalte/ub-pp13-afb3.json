@@ -1,0 +1,209 @@
+{
+ "titel": "Fallarbeit: Yusufs Angst vor dem weißen Kittel",
+ "anleitung": "Drei Teile: entscheiden, beurteilen und selbst formulieren.",
+ "fall": "Yusuf (4) hat bei der Impfung beim Kinderarzt starke Schmerzen. Die Ärztin trug dabei einen weißen Kittel, und im Wartezimmer lief immer dasselbe Kinderlied. Inzwischen weint Yusuf schon, wenn er die Ärztin im weißen Kittel sieht. Auch beim Zahnarzt weint er, und selbst zu Hause bekommt er Angst, wenn er das Kinderlied hört. Eine Kollegin sagt: „Der soll sich nicht so anstellen, das gibt sich schon.“",
+ "schritte": [
+  {
+   "t": "UCS erkennen",
+   "q": "Welcher Reiz ist hier der unbedingte Reiz (UCS)?",
+   "o": [
+    [
+     "Der weiße Kittel",
+     0,
+     "Der Kittel löst zu Beginn keine Angst aus, er ist zunächst ein neutraler Reiz."
+    ],
+    [
+     "Das Kinderlied",
+     0,
+     "Das Lied ist zunächst neutral."
+    ],
+    [
+     "Die Spritze mit dem Schmerz: Sie löst ohne Lernen die angeborene Reaktion (Schmerz, Angst) aus.",
+     1,
+     "Der UCS wirkt ohne vorheriges Lernen."
+    ],
+    [
+     "Das Weinen",
+     0,
+     "Das Weinen ist die Reaktion, nicht der Reiz."
+    ]
+   ]
+  },
+  {
+   "t": "NS und CS",
+   "q": "Was ist der weiße Kittel nach mehreren Arztbesuchen?",
+   "o": [
+    [
+     "Ein bedingter Reiz (CS): Er war ursprünglich neutral und löst nach mehrmaliger Koppelung mit der Spritze Angst aus.",
+     1,
+     "Der Kittel hat eine Signalfunktion bekommen."
+    ],
+    [
+     "Ein unbedingter Reiz, weil er Angst auslöst.",
+     0,
+     "Er löst Angst nur durch Lernen aus, nicht von Geburt an."
+    ],
+    [
+     "Weiterhin ein neutraler Reiz.",
+     0,
+     "Er löst jetzt eine Reaktion aus."
+    ],
+    [
+     "Eine unbedingte Reaktion.",
+     0,
+     "Der Kittel ist ein Reiz, keine Reaktion."
+    ]
+   ]
+  },
+  {
+   "t": "CR erkennen",
+   "q": "Yusuf weint beim Anblick der Ärztin im Kittel. Wie heißt das Weinen im Modell?",
+   "o": [
+    [
+     "Unbedingte Reaktion (UCR)",
+     0,
+     "Die UCR wird vom UCS ausgelöst, nicht vom CS."
+    ],
+    [
+     "Bedingte Reaktion (CR): eine erlernte Reaktion, die durch den CS ausgelöst wird.",
+     1,
+     "Nur der Kittel genügt, die Spritze fehlt."
+    ],
+    [
+     "Neutraler Reiz (NS)",
+     0,
+     "Das Weinen ist eine Reaktion."
+    ],
+    [
+     "Bedingter Reiz (CS)",
+     0,
+     "Das Weinen ist die Reaktion, nicht der Reiz."
+    ]
+   ]
+  },
+  {
+   "t": "Generalisierung",
+   "q": "Yusuf weint auch beim Zahnarzt, der ebenfalls einen weißen Kittel trägt. Wie heißt das?",
+   "o": [
+    [
+     "Konditionierung höherer Ordnung",
+     0,
+     "Hier wird kein neuer neutraler Reiz mit einem CS gekoppelt, sondern ein ähnlicher Reiz wirkt."
+    ],
+    [
+     "Lernen am Erfolg",
+     0,
+     "Das ist operantes Konditionieren, hier fehlen Konsequenzen."
+    ],
+    [
+     "Reifung",
+     0,
+     "Es ist eine gelernte Reaktion."
+    ],
+    [
+     "Reizgeneralisierung: Ein ähnlicher Reiz löst ebenfalls die bedingte Reaktion aus.",
+     1,
+     "Der Zahnarztkittel ist dem Arztkittel ähnlich."
+    ]
+   ]
+  },
+  {
+   "t": "Höhere Ordnung",
+   "q": "Yusuf bekommt schon Angst, wenn er zu Hause das Kinderlied aus dem Wartezimmer hört. Was ist hier passiert?",
+   "o": [
+    [
+     "Konditionierung höherer Ordnung: Das Lied wurde (als neuer neutraler Reiz) mit dem bereits bedingten Reiz Kittel/Ärztin gekoppelt und wird zum CS₂.",
+     1,
+     "So können ganze Ketten von Signalen entstehen."
+    ],
+    [
+     "Reizgeneralisierung, weil das Lied dem Kittel ähnlich ist.",
+     0,
+     "Lied und Kittel sind nicht ähnlich, sie traten gemeinsam auf."
+    ],
+    [
+     "Ein unbedingter Reiz, weil das Lied immer Angst macht.",
+     0,
+     "Ohne Lernen löst das Lied keine Angst aus."
+    ],
+    [
+     "Keine Konditionierung, nur Zufall.",
+     0,
+     "Die wiederholte Koppelung erklärt die Angst."
+    ]
+   ]
+  },
+  {
+   "t": "Beurteilen",
+   "q": "Wie beurteilst du den Satz „Der soll sich nicht so anstellen, das gibt sich schon“, und was kannst du tun?",
+   "o": [
+    [
+     "Er ist richtig: Gelernte Gefühle verschwinden von allein.",
+     0,
+     "Ohne neue Erfahrungen bleibt die Verknüpfung bestehen."
+    ],
+    [
+     "Er greift zu kurz: Die Angst ist gelernt, deshalb kann man sie mit angenehmen Reizen verbinden (ruhige Stimme, vertrautes Lied, Kuscheltier) und eine drohende Stimme vermeiden.",
+     1,
+     "Klassisch konditionierte Gefühle lassen sich auch klassisch beeinflussen."
+    ],
+    [
+     "Er ist richtig: Man sollte die Angst mit Schimpfen abgewöhnen.",
+     0,
+     "Schimpfen kann die Person selbst zum Angstauslöser machen."
+    ],
+    [
+     "Er ist falsch, weil Yusuf keine Reize lernen kann.",
+     0,
+     "Yusuf hat Reize durchaus gelernt, genau darum geht es."
+    ]
+   ]
+  }
+ ],
+ "auszug": {
+  "aufgabe": "Aus einem Fortbildungsskript: Welche Aussagen sind fachlich falsch? Markiere drei.",
+  "zeilen": [
+   [
+    "Beim klassischen Konditionieren folgt auf ein Verhalten eine Konsequenz.",
+    1,
+    "Das ist operantes Konditionieren. Beim klassischen geht es um Reize vor dem Verhalten."
+   ],
+   [
+    "NS und UCS müssen mehrmals, kurz nacheinander und räumlich beieinander auftreten.",
+    0,
+    "Das ist das Gesetz der Kontiguität."
+   ],
+   [
+    "Der UCS löst die Reaktion erst nach dem Lernen aus.",
+    1,
+    "Der UCS löst die Reaktion ohne vorangegangenes Lernen aus."
+   ],
+   [
+    "Bei der Reizgeneralisierung löst auch ein ähnlicher Reiz die bedingte Reaktion aus.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Bei der Konditionierung höherer Ordnung wird der NS mit einem UCS gekoppelt.",
+    1,
+    "Er wird mit einem bereits bedingten Reiz (CS) gekoppelt."
+   ],
+   [
+    "Die erlernte Reaktion auf den CS heißt bedingte Reaktion (CR).",
+    0,
+    "Das ist richtig."
+   ]
+  ]
+ },
+ "werkstatt": {
+  "titel": "Selbst formulieren",
+  "aufgabe": "Beschreibe ein Beispiel aus Werbung oder Erziehung für klassisches Konditionieren und benenne UCS, UCR, NS, CS und CR.",
+  "muster": "Ein Energydrink (NS) wird im Spot immer zusammen mit Partystimmung und Musik (UCS) gezeigt, die gute Laune auslösen (UCR). Nach vielen Wiederholungen löst schon der Drink (jetzt CS) allein gute Laune aus (CR).",
+  "kriterien": [
+   "Ich nenne alle fünf Begriffe richtig.",
+   "Ich zeige die wiederholte Koppelung von NS und UCS.",
+   "Ich erkläre, wie der neutrale Reiz zum CS wird.",
+   "Mein Beispiel ist verständlich und passt zum Thema."
+  ]
+ }
+}

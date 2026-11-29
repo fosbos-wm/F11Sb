@@ -1,0 +1,209 @@
+{
+ "titel": "Fallarbeit: Samir und die Challenge-Videos",
+ "anleitung": "Drei Teile: entscheiden, beurteilen und selbst formulieren.",
+ "fall": "Der 13-jährige Samir schaut abends allein im Bett stundenlang Videos eines Creators, dem er seit Jahren folgt. Der Creator zeigt eine riskante Mutprobe-Challenge, das Video hat Millionen Aufrufe und Likes. Samir denkt: „Das sieht leicht aus, das kann ich auch.“ Seine Mutter fragt sich, was sie tun soll. Ein Kollege rät: „Medien komplett verbieten, dann hat sich das Problem erledigt.“",
+ "schritte": [
+  {
+   "t": "Modellart",
+   "q": "Welche Art Modell ist der Creator für Samir?",
+   "o": [
+    [
+     "Ein symbolisches Modell: Das Verhalten wird über Medien vermittelt.",
+     1,
+     "Für symbolische Modelle gelten dieselben Bedingungen der Aufmerksamkeit wie für reale."
+    ],
+    [
+     "Ein reales Modell",
+     0,
+     "Samir beobachtet ihn nicht direkt."
+    ],
+    [
+     "Ein sekundärer Verstärker",
+     0,
+     "Das ist ein Begriff des operanten Konditionierens."
+    ],
+    [
+     "Ein neutraler Reiz",
+     0,
+     "Das ist ein Begriff des klassischen Konditionierens."
+    ]
+   ]
+  },
+  {
+   "t": "Bekräftigung",
+   "q": "Das Video hat Millionen Aufrufe und Likes. Welche Form der Bekräftigung ist das für Samir?",
+   "o": [
+    [
+     "Externe Bekräftigung, weil Samir die Likes selbst bekommt.",
+     0,
+     "Samir hat selbst noch nichts gepostet."
+    ],
+    [
+     "Direkte Selbstbekräftigung",
+     0,
+     "Samir belohnt sich nicht selbst."
+    ],
+    [
+     "Stellvertretende Bekräftigung: Er beobachtet, dass das Modell Anerkennung erhält.",
+     1,
+     "Das steigert die Bereitschaft zum Nachahmen."
+    ],
+    [
+     "Negative Verstärkung",
+     0,
+     "Es wird nichts Unangenehmes beendet."
+    ]
+   ]
+  },
+  {
+   "t": "Erwartung",
+   "q": "„Das sieht leicht aus, das kann ich auch.“ Welche Erwartung zeigt Samir?",
+   "o": [
+    [
+     "Ergebniserwartung",
+     0,
+     "Diese betrifft die erhofften Folgen, z. B. Likes."
+    ],
+    [
+     "Eine hohe Kompetenzerwartung: Er traut sich das Verhalten zu.",
+     1,
+     "Kompetenzerwartung heißt: Ich glaube, ich kann es."
+    ],
+    [
+     "Aussicht auf Selbstbekräftigung",
+     0,
+     "Hier geht es um die eigene Bewertung."
+    ],
+    [
+     "Gedächtnisprozess",
+     0,
+     "Das ist ein Teilprozess, keine Erwartung."
+    ]
+   ]
+  },
+  {
+   "t": "Selbstregulierung",
+   "q": "Warum bremst Samir nichts?",
+   "o": [
+    [
+     "Ihm fehlen eigene Maßstäbe („Das ist mir zu gefährlich“), die Selbstregulierung ist zu schwach. Dazu kommen die allein verbrachte Mediennutzung und niemand, der einordnet.",
+     1,
+     "Stabiles Selbstwertgefühl, eigene Werte und Gespräche schützen."
+    ],
+    [
+     "Weil der Creator kein Modell ist.",
+     0,
+     "Der Creator ist ein starkes Modell."
+    ],
+    [
+     "Weil Samir noch nicht genug Reife hat, um etwas zu lernen.",
+     0,
+     "Es geht um fehlende Maßstäbe, nicht um Reifung."
+    ],
+    [
+     "Weil Likes immer abschrecken.",
+     0,
+     "Likes wirken eher als Anreiz."
+    ]
+   ]
+  },
+  {
+   "t": "Medienerziehung",
+   "q": "Samirs Mutter möchte mit ihm über die Videos sprechen und fragt: „Ist das echt so? Was hat der Creator davon?“ Welche Aufgabe der Medienerziehung ist das?",
+   "o": [
+    [
+     "Selbst Vorbild sein",
+     0,
+     "Dabei geht es um das eigene Verhalten der Mutter."
+    ],
+    [
+     "Die Medienumwelt gestalten",
+     0,
+     "Dabei geht es um Auswahl und Nutzungszeiten."
+    ],
+    [
+     "Beim Verarbeiten helfen",
+     0,
+     "Dabei geht es um starke Gefühle nach Medien."
+    ],
+    [
+     "Über Modelle sprechen und sie hinterfragen, und damit zu kritischen Nutzern erziehen.",
+     1,
+     "Medienmodelle werden gemeinsam bewertet."
+    ]
+   ]
+  },
+  {
+   "t": "Beurteilen",
+   "q": "Der Kollege rät, Medien komplett zu verbieten. Wie beurteilst du das?",
+   "o": [
+    [
+     "Er hat recht: Ohne Medien gibt es keine Modelle.",
+     0,
+     "Es gibt auch reale Modelle, und Medien können Erwünschtes vermitteln."
+    ],
+    [
+     "Es greift zu kurz: Kinder und Jugendliche ganz von Medien fernzuhalten, ist weder möglich noch sinnvoll. Besser sind Vorbild, Auswahl und Nutzungszeiten, positive Medienmodelle, Gespräche und Hilfe beim Verarbeiten.",
+     1,
+     "Medienmodelle können auch erwünschtes Verhalten vermitteln."
+    ],
+    [
+     "Er hat recht: Medien bewirken nur Schlechtes.",
+     0,
+     "Medienmodelle können z. B. Erste-Hilfe-Wissen oder fairen Streit zeigen."
+    ],
+    [
+     "Er hat unrecht: Medien haben keinerlei Einfluss auf Lernprozesse.",
+     0,
+     "Medienmodelle bekommen viel Aufmerksamkeit und beeinflussen Verhalten."
+    ]
+   ]
+  }
+ ],
+ "auszug": {
+  "aufgabe": "Aus einem Elternabend-Skript: Welche Aussagen sind fachlich falsch? Markiere drei.",
+  "zeilen": [
+   [
+    "Personen in Videos, Serien und Games sind symbolische Modelle.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Man kann sicher vorhersagen, welches Medienverhalten nachgeahmt wird.",
+    1,
+    "Es lässt sich nicht sicher vorhersagen."
+   ],
+   [
+    "Häufiger Konsum von Gewalt kann Einstellungen verändern und abstumpfen.",
+    0,
+    "Das ist richtig."
+   ],
+   [
+    "Gewalt in Medien wird in der Regel direkt eins zu eins nachgemacht.",
+    1,
+    "Weniger zu befürchten ist das direkte Nachmachen, problematischer ist die Veränderung der Einstellungen."
+   ],
+   [
+    "Kinder sollten von Medien komplett ferngehalten werden.",
+    1,
+    "Das ist weder möglich noch sinnvoll."
+   ],
+   [
+    "Erziehende sind auch im Umgang mit Medien reale Modelle.",
+    0,
+    "Das ist richtig."
+   ]
+  ]
+ },
+ "werkstatt": {
+  "titel": "Selbst formulieren",
+  "aufgabe": "Plane für deine Praktikumseinrichtung eine Maßnahme der Medienerziehung. Nenne die Aufgabe, was du konkret tust und warum es wirkt.",
+  "muster": "Aufgabe: über Modelle sprechen. Im Hort schauen wir gemeinsam einen kurzen Influencer-Clip an und fragen: „Ist das echt so oder gefiltert? Was hat die Person davon, dass sie das Produkt zeigt?“ So lernen die Kinder, Werbung und Beeinflussung zu durchschauen und werden zu kritischen Nutzern.",
+  "kriterien": [
+   "Ich nenne eine Aufgabe der Medienerziehung.",
+   "Meine Maßnahme ist konkret und passt zum Alter.",
+   "Ich begründe die Wirkung mit der sozial-kognitiven Theorie.",
+   "Ich verbiete nicht pauschal, sondern begleite."
+  ]
+ }
+}

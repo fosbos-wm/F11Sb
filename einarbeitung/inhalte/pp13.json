@@ -1,0 +1,809 @@
+{
+ "titel": "Klassisches Konditionieren nach Pawlow",
+ "modulart": "selbstlern",
+ "lb": 4,
+ "nr": "23",
+ "einleitung": "Geschätzte Dauer: 60 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Warum bekommst du schlechte Laune, wenn im Film ein Handywecker klingelt?"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Lerntheorien** definieren und die drei wichtigsten unterscheiden.\n- Du kannst den **Konditionierungsprozess** nach Pawlow in drei Phasen beschreiben.\n- Du kannst die Begriffe **UCS, UCR, NS, CS und CR** erklären und an Beispielen bestimmen.\n- Du kannst **Reizgeneralisierung** und **Konditionierung höherer Ordnung** erklären.\n- Du kannst klassisches Konditionieren in Alltag, Werbung, Erziehung und Pflege erkennen und nutzen."
+    },
+    {
+     "typ": "situation",
+     "text": "Es ist Sonntagnachmittag, du liegst entspannt auf dem Sofa – und in einer Serie klingelt ein Handy mit genau deinem Weckton. Sofort ist da dieses Montagmorgen-Gefühl. Dabei hat der Ton selbst dir nie etwas getan.\n**Überlege:** Wie kann ein harmloser Ton so starke Gefühle auslösen?",
+     "label": "Einstieg: Der Weckton"
+    },
+    {
+     "typ": "frei",
+     "frage": "Schreibe eine Vermutung auf: Wie ist der Weckton zum Auslöser für das Gefühl geworden?",
+     "hinweis": "1–2 Sätze, vermute erst, bevor du weiterliest.",
+     "muster": "Mögliche Gedanken: Der Ton wurde immer wieder zusammen mit etwas Unangenehmem erlebt (Aufstehen, Schule oder Arbeit). So hat sich der Ton mit dem Gefühl verknüpft. Genau das beschreibt das klassische Konditionieren – du lernst es im Kurs genau kennen."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Lerntheorien: Lernen erklärbar machen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Weil man Lernprozesse nicht direkt beobachten kann (siehe Kurs „Merkmale des Begriffs Lernen“), haben Psychologen **Modelle** entwickelt, die erklären, wie Lernen ablaufen könnte. Diese Modelle heißen **Lerntheorien**."
+    },
+    {
+     "typ": "merke",
+     "text": "Lerntheorien sind sinnvoll aufeinander bezogene Annahmen über jene nicht beobachtbaren Prozesse im Menschen, die auf Erfahrung und Übung beruhen und durch die Verhalten und Erleben relativ dauerhaft erworben oder verändert wird.",
+     "label": "Definition: Lerntheorien"
+    },
+    {
+     "typ": "text",
+     "text": "In diesem Lernbereich lernst du drei Lerntheorien kennen. Jede stellt eine andere Frage, **was für das Lernen entscheidend ist**:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Klassisches Konditionieren (Pawlow)",
+       "text": "Reize, die einem Verhalten **vorausgehen**, werden miteinander verknüpft. (dieser Kurs)",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Operantes Konditionieren (Thorndike, Skinner)",
+       "text": "Die **Konsequenzen**, die einem Verhalten folgen, steuern das Lernen. (nächster Kurs)",
+       "farbe": "blau"
+      },
+      {
+       "label": "Sozial-kognitive Theorie (Bandura)",
+       "text": "Das **Beobachten anderer Menschen** (Lernen am Modell). (übernächster Kurs)",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Welche Lerntheorie passt zu welcher Aussage?",
+     "paare": [
+      [
+       "Klassisches Konditionieren",
+       "Reize, die einem Verhalten vorausgehen, werden verknüpft."
+      ],
+      [
+       "Operantes Konditionieren",
+       "Die Folgen eines Verhaltens bestimmen, ob es wieder gezeigt wird."
+      ],
+      [
+       "Sozial-kognitive Theorie",
+       "Man lernt, indem man andere Menschen beobachtet."
+      ]
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Lerntheorien sind sinnvoll aufeinander bezogene {{Annahmen}} über jene nicht {{beobachtbaren}} Prozesse im Menschen, die auf {{Erfahrung}} und Übung beruhen und durch die Verhalten und Erleben relativ {{dauerhaft}} erworben oder verändert wird.",
+     "woerter": [
+      "Annahmen",
+      "beobachtbaren",
+      "Erfahrung",
+      "dauerhaft",
+      "Beweise",
+      "sichtbaren",
+      "Reifung",
+      "kurzzeitig"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Pawlows Entdeckung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Der russische Physiologe **Iwan P. Pawlow** (1849–1936) erforschte eigentlich die **Verdauung** und erhielt dafür 1904 den Nobelpreis. Dabei fiel ihm etwas auf: Seine Versuchshunde speichelten nicht erst, wenn sie Futter bekamen, sondern schon, wenn sie die **Schritte des Assistenten** hörten, der das Futter brachte. Dieses „Nebenergebnis“ untersuchte er in einem berühmten Experiment genauer."
+    },
+    {
+     "typ": "text",
+     "text": "**Das Experiment in drei Schritten:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Gab Pawlow einem Hund **Futter**, begann der Hund sofort zu speicheln – eine **angeborene** Reaktion.\n- Ein **Glockenton** dagegen löste keine Speichelreaktion aus.\n- Nun ließ Pawlow den Glockenton mehrmals **kurz vor der Fütterung** erklingen. Nach einigen Wiederholungen speichelte der Hund schon, wenn nur die **Glocke** ertönte – ganz ohne Futter."
+    },
+    {
+     "typ": "merke",
+     "text": "Der Hund hat gelernt: Die Glocke **kündigt** das Futter an. Der Ton ist für ihn vom bedeutungslosen Geräusch zum **Signal** geworden. Deshalb spricht man auch von **Signallernen**.",
+     "label": "Merke"
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Bringe das Experiment in die richtige Reihenfolge.",
+     "hinweis": "Von der Beobachtung zum Ergebnis",
+     "absaetze": [
+      "Futter löst beim Hund Speichelfluss aus – eine angeborene Reaktion.",
+      "Ein Glockenton allein löst keinen Speichelfluss aus.",
+      "Der Glockenton ertönt mehrmals kurz vor der Fütterung.",
+      "Nach einigen Wiederholungen speichelt der Hund schon bei der Glocke allein."
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum ist die Speichelreaktion auf die Glocke gelernt, die auf das Futter aber nicht?",
+     "optionen": [
+      "Auf das Futter ist die Reaktion angeboren, auf die Glocke entsteht sie erst durch die wiederholte Kopplung mit dem Futter.",
+      "Weil der Hund die Glocke lieber mag als das Futter.",
+      "Weil Futter nur bei Hunden wirkt, die Glocke bei allen Tieren.",
+      "Weil der Hund nach dem ersten Mal Futter alles verknüpft."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die Speichelreaktion auf Futter ist ein angeborener Reflex. Die Reaktion auf die Glocke entsteht erst, weil die Glocke mehrmals mit dem Futter gekoppelt wurde."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Der Konditionierungsprozess: drei Phasen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Der Ablauf lässt sich in drei Phasen gliedern. Ein Beispiel von heute zeigt, dass es beim Menschen genauso funktioniert: die Angst vor dem weißen Kittel."
+    },
+    {
+     "typ": "text",
+     "text": "**Phase 1 – vor der Konditionierung.** Es gibt einen Reiz, der von selbst eine Reaktion auslöst (Futter bzw. Spritze), und einen Reiz, der nichts Besonderes auslöst (Glocke bzw. weißer Kittel)."
+    },
+    {
+     "typ": "text",
+     "text": "**Phase 2 – während der Konditionierung.** Der neutrale Reiz und der auslösende Reiz werden mehrmals gekoppelt, kurz nacheinander."
+    },
+    {
+     "typ": "text",
+     "text": "**Phase 3 – nach der Konditionierung.** Der ursprünglich neutrale Reiz löst jetzt allein die Reaktion aus."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Die drei Phasen im Vergleich",
+     "zeilen": [
+      {
+       "label": "1. vor der Konditionierung",
+       "text": "Hund: Futter (UCS) → Speichelfluss (UCR); Glockenton (NS) → keine spezifische Reaktion.  |  Impfung: Spritze (UCS) → Schmerz und Angst (UCR); weißer Kittel (NS) → keine spezifische Reaktion.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "2. während der Konditionierung",
+       "text": "Hund: Glockenton (NS) + Futter (UCS) → Speichelfluss (UCR), mehrmals wiederholt.  |  Impfung: Bei mehreren Arztbesuchen trägt die Ärztin einen weißen Kittel (NS), dann folgt die Spritze (UCS) → Angst (UCR).",
+       "farbe": "blau"
+      },
+      {
+       "label": "3. nach der Konditionierung",
+       "text": "Hund: Glockenton (CS) → Speichelfluss (CR).  |  Impfung: Schon der Anblick eines weißen Kittels (CS) löst bei Noah (4) Angst und Weinen aus (CR).",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "In welcher Phase befinden wir uns?",
+     "kategorien": [
+      {
+       "name": "Phase 1: vor der Konditionierung",
+       "items": [
+        "Noah (4) sieht die Ärztin im weißen Kittel – nichts passiert; die Spritze dagegen tut weh.",
+        "Der Glockenton löst beim Hund noch keinen Speichelfluss aus."
+       ]
+      },
+      {
+       "name": "Phase 2: während der Konditionierung",
+       "items": [
+        "Bei jedem Arztbesuch folgt auf den Anblick des weißen Kittels eine Spritze.",
+        "Die Glocke ertönt mehrmals kurz vor der Fütterung."
+       ]
+      },
+      {
+       "name": "Phase 3: nach der Konditionierung",
+       "items": [
+        "Schon der weiße Kittel allein lässt Noah weinen.",
+        "Der Hund speichelt bei der Glocke, obwohl kein Futter kommt."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Die fünf Begriffe: UCS, UCR, NS, CS, CR",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Die Abkürzungen kommen aus dem Englischen: **u**nconditioned **s**timulus, **u**nconditioned **r**esponse, **n**eutral **s**timulus, **c**onditioned **s**timulus, **c**onditioned **r**esponse. Ein Reiz ist ein Ereignis, das auf einen Menschen oder ein Tier wirkt; eine Reaktion ist die Antwort darauf."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Reize und Reaktionen",
+     "zeilen": [
+      {
+       "label": "unbedingter Reiz (UCS)",
+       "text": "löst ohne Lernen eine angeborene Reaktion aus",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "unbedingte Reaktion (UCR)",
+       "text": "angeborene Reaktion auf den UCS",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "neutraler Reiz (NS)",
+       "text": "führt (noch) zu keiner spezifischen Reaktion",
+       "farbe": "blau"
+      },
+      {
+       "label": "bedingter Reiz (CS)",
+       "text": "ursprünglich neutraler Reiz, der nach mehrmaliger Kopplung mit dem UCS eine gelernte Reaktion auslöst",
+       "farbe": "gruen"
+      },
+      {
+       "label": "bedingte Reaktion (CR)",
+       "text": "erlernte Reaktion, die durch den CS ausgelöst wird",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Unbedingter Reiz (UCS) ist ein Reiz, der ohne vorangegangenes Lernen eine angeborene Reaktion auslöst. Unbedingte Reaktion (UCR) ist eine angeborene Reaktion, die durch den UCS ausgelöst wird. Neutraler Reiz (NS) ist ein Reiz, der zu keiner spezifischen Reaktion führt. Bedingter Reiz (CS) ist ein ursprünglich neutraler Reiz, der aufgrund einer mehrmaligen Koppelung mit einem UCS eine gelernte oder bedingte Reaktion bewirkt. Bedingte Reaktion (CR) ist eine erlernte Reaktion, die durch den CS ausgelöst wird.",
+     "label": "Definition: Die Begriffe des klassischen Konditionierens"
+    },
+    {
+     "typ": "merke",
+     "text": "Manche Schulbücher sagen „unkonditionierter“ und „konditionierter“ Reiz statt „unbedingter“ und „bedingter“ Reiz. Gemeint ist dasselbe: „bedingt“ heißt, dass die Wirkung erst durch Lernen entstanden ist, also an eine Bedingung (die Kopplung) geknüpft ist.",
+     "label": "Gut zu wissen"
+    },
+    {
+     "typ": "text",
+     "text": "**So findest du die Begriffe in einem Beispiel – drei Fragen:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Welcher Reiz löst **von Natur aus** eine Reaktion aus? → **UCS**, die Reaktion darauf ist die **UCR**.\n- Welcher Reiz war **vorher bedeutungslos**? → das war der **NS**; nach der Kopplung ist er der **CS**.\n- Welche Reaktion zeigt sich **jetzt auf den CS allein**? → **CR** (sieht oft wie die UCR aus, ist aber gelernt)."
+    },
+    {
+     "typ": "merke",
+     "text": "Weil der Ton, der Kittel oder die Glocke vorher bedeutungslos waren, ist **NS** und **CS** derselbe Reiz – nur zu verschiedenen Zeiten. Und: **UCR** und **CR** sind meist ähnlich (Speichelfluss, Angst) – der Unterschied ist, **wodurch** sie ausgelöst werden: durch den UCS (angeboren) oder durch den CS (gelernt).",
+     "label": "Merke"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne dem Begriff die passende Erklärung zu.",
+     "paare": [
+      [
+       "UCS (unbedingter Reiz)",
+       "Löst ohne Lernen eine angeborene Reaktion aus."
+      ],
+      [
+       "UCR (unbedingte Reaktion)",
+       "Angeborene Reaktion auf den UCS."
+      ],
+      [
+       "NS (neutraler Reiz)",
+       "Führt (noch) zu keiner spezifischen Reaktion."
+      ],
+      [
+       "CS (bedingter Reiz)",
+       "Ursprünglich neutraler Reiz, der nach mehrmaliger Kopplung eine gelernte Reaktion auslöst."
+      ],
+      [
+       "CR (bedingte Reaktion)",
+       "Erlernte Reaktion, die durch den CS ausgelöst wird."
+      ]
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Bestimme im Beispiel der Hundebiss-Angst: Was ist was?",
+     "kategorien": [
+      {
+       "name": "UCS",
+       "items": [
+        "Der schmerzhafte Biss des Schäferhunds"
+       ]
+      },
+      {
+       "name": "UCR",
+       "items": [
+        "Schmerz und Schreck beim Biss"
+       ]
+      },
+      {
+       "name": "NS → CS",
+       "items": [
+        "Der Anblick eines Schäferhunds"
+       ]
+      },
+      {
+       "name": "CR",
+       "items": [
+        "Lea bekommt beim Anblick eines Hundes Herzklopfen und Angst"
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage über den bedingten Reiz (CS) stimmt?",
+     "optionen": [
+      "Er war vorher neutral und löst nach mehrmaliger Kopplung mit dem UCS eine gelernte Reaktion aus.",
+      "Er löst von Geburt an eine Reaktion aus.",
+      "Er ist dasselbe wie die bedingte Reaktion.",
+      "Er ist ein Reiz, der nie eine Reaktion auslöst."
+     ],
+     "richtig": 0,
+     "erklaerung": "Der CS ist der ursprünglich neutrale Reiz, der durch die Kopplung mit dem UCS zum Signal geworden ist. Die Reaktion darauf ist die CR."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 5",
+   "titel": "Wann klappt die Kopplung?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Pawlow stellte fest: Neutraler und unbedingter Reiz müssen **mehrmals**, **zeitlich kurz nacheinander** und **räumlich beieinander** auftreten. Das nennt man das **Gesetz der Kontiguität** (von lateinisch „Berührung, Nähe“). Hätte die Glocke im Nebenraum oder fünf Minuten vor dem Futter geläutet, hätte der Hund keinen Zusammenhang hergestellt."
+    },
+    {
+     "typ": "text",
+     "text": "Der ursprünglich neutrale Reiz übernimmt eine **Signalfunktion**: Er kündigt an, dass gleich der unbedingte Reiz folgt."
+    },
+    {
+     "typ": "merke",
+     "text": "Als klassisches Konditionieren bezeichnet man den Prozess der (wiederholten) Koppelung eines neutralen Reizes mit einem unbedingten Reiz. Dabei wird der ursprünglich neutrale Reiz zu einem bedingten Reiz, der eine bedingte Reaktion auslöst.",
+     "label": "Definition: Klassisches Konditionieren"
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Wann gelingt die Konditionierung am ehesten?",
+     "aussagen": [
+      {
+       "text": "Der NS ertönt mehrmals kurz vor dem UCS.",
+       "richtig": true,
+       "erklaerung": "Mehrfache, zeitlich enge Kopplung ist die Grundlage."
+      },
+      {
+       "text": "Der NS ertönt einmal, der UCS folgt fünf Minuten später.",
+       "richtig": false,
+       "erklaerung": "Zu großer zeitlicher Abstand – es entsteht keine Verknüpfung."
+      },
+      {
+       "text": "Beide Reize treten räumlich beieinander auf.",
+       "richtig": true,
+       "erklaerung": "Auch die räumliche Nähe gehört zum Gesetz der Kontiguität."
+      },
+      {
+       "text": "Der NS kommt immer im Nebenraum und lange vor dem UCS.",
+       "richtig": false,
+       "erklaerung": "Weder zeitlich noch räumlich nah – keine Kopplung."
+      }
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze das Gesetz der Kontiguität.",
+     "text": "Neutraler und unbedingter Reiz müssen {{mehrmals}}, zeitlich kurz {{nacheinander}} und {{räumlich}} beieinander auftreten.",
+     "woerter": [
+      "mehrmals",
+      "nacheinander",
+      "räumlich",
+      "einmalig",
+      "gleichzeitig",
+      "getrennt"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 6",
+   "titel": "Reizgeneralisierung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Pawlows Hund speichelte nicht nur bei genau dem Glockenton, auf den er konditioniert war, sondern auch bei etwas **höheren oder tieferen Tönen**. Die bedingte Reaktion überträgt sich auf **ähnliche Reize**."
+    },
+    {
+     "typ": "merke",
+     "text": "Von Reizgeneralisierung spricht man, wenn ein Reiz, der mit dem bedingten Reiz Ähnlichkeit hat, ebenfalls die bedingte Reaktion auslöst.",
+     "label": "Definition: Reizgeneralisierung"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Ursprünglicher CS und ähnlicher Reiz",
+     "zeilen": [
+      {
+       "label": "Weißer Kittel der Kinderärztin",
+       "text": "Noah weint auch beim Friseur, weil der einen weißen Umhang trägt.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Biss eines Schäferhunds",
+       "text": "Lea bekommt Herzklopfen bei jedem Hund – auch beim Mops ihrer Nachbarin.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Schmerzhafte Behandlung im Krankenhaus",
+       "text": "Frau S. (82) wird im Pflegeheim unruhig, sobald es nach Desinfektionsmittel riecht.",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "Wie stark Angst generalisieren kann, zeigt das bekannte – und aus heutiger Sicht **ethisch nicht vertretbare** – Experiment von **Watson und Rayner** (1920): Dem kleinen **Albert** (11 Monate) wurde jedes Mal, wenn er eine weiße Ratte berührte, ein lauter Schlag hinter seinem Kopf präsentiert. Bald fürchtete er nicht nur die Ratte, sondern auch ein Kaninchen, einen Pelzmantel und eine Weihnachtsmann-Maske mit weißem Bart."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Das Experiment mit dem kleinen Albert",
+     "zeilen": [
+      {
+       "label": "Vorher",
+       "text": "UCS: lauter Schlag → UCR: Schreck und Angst. NS: weiße Ratte → keine Angst.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Während",
+       "text": "Weiße Ratte (NS) + lauter Schlag (UCS) → Angst (UCR), mehrmals.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Nachher",
+       "text": "Weiße Ratte (CS) → Angst (CR). Generalisierung: auch Kaninchen, Pelzmantel, Weihnachtsmann-Maske lösen Angst aus.",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Eine Frau wurde als Kind von einem Schäferhund gebissen. Heute hat sie auch vor dem Mops der Nachbarin Angst. Wie nennt man das?",
+     "optionen": [
+      "Reizgeneralisierung",
+      "Reifung",
+      "Konditionierung höherer Ordnung",
+      "Lernen am Erfolg"
+     ],
+     "richtig": 0,
+     "erklaerung": "Ein dem ursprünglichen CS ähnlicher Reiz (Hund) löst ebenfalls die bedingte Reaktion (Angst) aus – das ist Reizgeneralisierung."
+    },
+    {
+     "typ": "frei",
+     "frage": "Warum ist das Experiment mit dem kleinen Albert aus heutiger Sicht ethisch nicht vertretbar? Nenne einen Grund.",
+     "hinweis": "1–2 Sätze.",
+     "muster": "Dem kleinen Albert wurde mit Absicht Angst erzeugt – ein Kind (11 Monate) wurde einer bewussten psychischen Belastung ausgesetzt, ohne dass es zustimmen konnte und ohne dass die erzeugte Angst nachher abgebaut wurde. Heute müssen Versuchspersonen geschützt werden."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 7",
+   "titel": "Konditionierung höherer Ordnung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Eine Konditionierung kann auch auf einer **bereits gelernten** Reiz-Reaktions-Verbindung aufbauen. Dann wird ein neuer neutraler Reiz nicht mit einem unbedingten, sondern mit einem **bedingten Reiz** gekoppelt."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "1. und 2. Ordnung im Vergleich",
+     "zeilen": [
+      {
+       "label": "Grundlage",
+       "text": "1. Ordnung: Ein NS wird mit einem UCS gekoppelt.  |  2. Ordnung: Ein neuer NS wird mit einem CS (CS₁) gekoppelt.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Ablauf",
+       "text": "1. Ordnung: weißer Kittel (NS) + Spritze (UCS) → Angst (UCR).  |  2. Ordnung: Wartezimmer mit Spielecke (NS) + weißer Kittel (CS₁) → Angst (CR₁).",
+       "farbe": "blau"
+      },
+      {
+       "label": "Ergebnis",
+       "text": "1. Ordnung: weißer Kittel (CS) → Angst (CR).  |  2. Ordnung: schon das Wartezimmer (CS₂) → Angst (CR₂).",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "So entstehen ganze **Ketten von Signalen**: Am Ende reicht für Noah vielleicht schon der Satz „Morgen gehen wir zur Ärztin“. Auch die **Werbung** nutzt das: Ein Getränk wird zuerst mit coolen Sport- und Partyszenen gekoppelt (CS₁) und später nur noch mit dem Jingle des Spots (CS₂). Irgendwann reicht der Sound in der Story, damit uns das Getränk sympathisch ist."
+    },
+    {
+     "typ": "merke",
+     "text": "Bei der Konditionierung höherer Ordnung wird ein neuer neutraler Reiz mit einem **bereits bedingten Reiz** gekoppelt – nicht mehr mit dem unbedingten Reiz.",
+     "label": "Merke"
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Bringe die Kette in die richtige Reihenfolge (Konditionierung 2. Ordnung).",
+     "hinweis": "Von der ersten zur zweiten Konditionierung",
+     "absaetze": [
+      "Der weiße Kittel (NS) wird mehrmals mit der Spritze (UCS) gekoppelt.",
+      "Der weiße Kittel ist zum CS₁ geworden und löst Angst (CR₁) aus.",
+      "Ein neuer neutraler Reiz, das Wartezimmer mit Spielecke (NS), tritt mehrmals zusammen mit dem Kittel (CS₁) auf.",
+      "Schon das Wartezimmer (CS₂) löst Angst (CR₂) aus."
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Ein Energydrink wird erst mit Sport- und Partyszenen gekoppelt, später nur noch mit dem Jingle. Welcher Reiz ist der CS₂?",
+     "optionen": [
+      "Der Jingle",
+      "Die Partyszenen",
+      "Der Geschmack",
+      "Die Dose"
+     ],
+     "richtig": 0,
+     "erklaerung": "Die Partyszenen lösen schon positive Gefühle aus (CS₁). Der Jingle wird mit diesem bedingten Reiz gekoppelt und wird dadurch zum CS₂."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 8",
+   "titel": "Klassisches Konditionieren in Alltag und Erziehung",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Klassisches Konditionieren findet jeden Tag statt – **vor allem dort, wo Gefühle im Spiel sind**:"
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Wo klassisches Konditionieren wirkt",
+     "zeilen": [
+      {
+       "label": "Gefühle und Einstellungen",
+       "text": "Ein Lied, das in deinem ersten Sommerurlaub mit Freunden lief, macht dich jedes Mal gut gelaunt. Der Geruch einer Schule kann bei manchen Erwachsenen noch Jahre später Prüfungsangst auslösen.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Werbung und Medien",
+       "text": "Produkte werden mit beliebten Stars, Influencern, Musik oder Urlaubsbildern gezeigt. Die positiven Gefühle übertragen sich auf das Produkt – meist ohne dass wir es bemerken.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Erziehung: positive Gefühle aufbauen",
+       "text": "In der Kita-Eingewöhnung verbindet die Bezugserzieherin ihre Anwesenheit mit angenehmen Erlebnissen (Kuscheln, Lieblingsspiel, Vorlesen). Bald löst schon ihr Anblick beim Kind Sicherheit aus.",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Erziehung: negative Gefühle vermeiden",
+       "text": "Eine Lehrkraft, die Schüler oft vor der Klasse bloßstellt, kann selbst zum Angstauslöser werden – und über Reizgeneralisierung auch der Raum, das Fach oder die Schule.",
+       "farbe": "rot"
+      }
+     ]
+    },
+    {
+     "typ": "merke",
+     "text": "Erziehende und Pflegekräfte werden selbst zu Reizen, die Gefühle auslösen. Wer freundlich, ruhig und verlässlich ist, wird für Kinder und Pflegebedürftige zum Signal für Sicherheit. Unangenehme Situationen (Impfen, Waschen, Verbandwechsel) lassen sich mit angenehmen Reizen verbinden – etwa mit einer ruhigen Stimme, einem vertrauten Lied oder einem Lieblingskuscheltier. Umgekehrt gilt: Eine drohende Stimme oder ständiges Schimpfen kann die Person selbst zum Angstauslöser machen.",
+     "label": "Für die Praxis"
+    },
+    {
+     "typ": "frei",
+     "frage": "Frau K. (84) hat seit einem Sturz im Bad Angst vor dem Duschen. Erkläre mit den Begriffen des klassischen Konditionierens (UCS, UCR, NS, CS, CR), wie die Angst entstanden ist, und nenne eine Möglichkeit, wie eine Pflegekraft die Situation angenehmer gestalten kann.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Entstehung:** Der Sturz mit Schmerz und Schreck (UCS) löste Angst und Schmerz (UCR) aus. Das Bad bzw. die Dusche (NS) trat mit dem Sturz zusammen auf und wurde dadurch zum CS. Jetzt löst schon die Dusche allein Angst (CR) aus.\n- **Möglichkeit:** Die Dusche mit angenehmen Reizen koppeln, z. B. ruhige Stimme, vertrautes Radioprogramm, warme Handtücher, Sicherheit durch Haltegriff und Hilfe – so kann sich die Verknüpfung langsam in Richtung Sicherheit verändern.",
+     "kriterien": [
+      "UCS und UCR richtig bestimmt",
+      "NS wird zum CS erklärt",
+      "Passende Maßnahme genannt"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Fälle bestimmen",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "text": "Mia (5) bekommt beim Zahnarzt immer eine Spritze. Im Raum läuft ein Radio mit Kinderliedern. Nach drei Besuchen weint Mia schon, wenn sie die Kinderlieder im Wartezimmer hört.",
+     "label": "Fall: Mia beim Zahnarzt"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Ordne den Fachbegriff zu.",
+     "kategorien": [
+      {
+       "name": "UCS",
+       "items": [
+        "Die Spritze"
+       ]
+      },
+      {
+       "name": "UCR",
+       "items": [
+        "Schmerz und Angst bei der Spritze"
+       ]
+      },
+      {
+       "name": "NS → CS",
+       "items": [
+        "Die Kinderlieder im Radio"
+       ]
+      },
+      {
+       "name": "CR",
+       "items": [
+        "Mia weint beim Hören der Kinderlieder"
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Wenige Wochen später weint Mia auch beim Hören ähnlicher Kinderlieder im Auto. Was ist das?",
+     "optionen": [
+      "Reizgeneralisierung",
+      "Konditionierung höherer Ordnung",
+      "Reifung",
+      "Unbedingte Reaktion"
+     ],
+     "richtig": 0,
+     "erklaerung": "Die Reaktion überträgt sich auf ähnliche Reize (andere Kinderlieder) – das ist Reizgeneralisierung."
+    },
+    {
+     "typ": "frei",
+     "frage": "Wie könnte eine Zahnarzthelferin Mia helfen, damit die Kinderlieder wieder positiv besetzt werden? Begründe mit klassischem Konditionieren.",
+     "hinweis": "2–3 Sätze.",
+     "muster": "Die Lieder müssten mit angenehmen Reizen gekoppelt werden (z. B. zuhause beim Spielen oder Kuscheln, Stoffbär, ruhiger Stimme der Helferin). Wenn der CS (Lieder) wiederholt ohne den UCS (Spritze) und stattdessen mit Angenehmem auftritt, verliert er seine Signalfunktion für Angst bzw. wird neu positiv verknüpft."
+    },
+    {
+     "typ": "situation",
+     "text": "Ein Getränkehersteller zeigt in jedem Spot erst Strand, Sonne, Freunde (angenehme Gefühle) und blendet das Produkt ein. Später wird nur noch der Jingle gespielt.",
+     "label": "Fall: Werbung"
+    },
+    {
+     "typ": "frei",
+     "frage": "Beschreibe den Vorgang als Konditionierung höherer Ordnung: Was ist UCS, was ist NS bzw. CS₁, was ist CS₂?",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "Strand, Sonne, Freunde lösen angenehme Gefühle aus (UCS/UCR). Das Produkt wird mit diesen Bildern gekoppelt und wird zum CS₁: Schon das Produkt löst positive Gefühle (CR₁) aus. Der Jingle (NS) wird dann mit dem Produkt (CS₁) gekoppelt und wird zum CS₂, der allein positive Gefühle auslöst (CR₂).",
+     "kriterien": [
+      "Angenehme Reize als UCS",
+      "Produkt als CS₁",
+      "Jingle als CS₂"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Was ist beim klassischen Konditionieren für das Lernen entscheidend?",
+     "optionen": [
+      "Reize, die einem Verhalten vorausgehen, werden miteinander verknüpft.",
+      "Die Konsequenzen, die einem Verhalten folgen.",
+      "Das Beobachten anderer Menschen.",
+      "Die Reifung des Nervensystems."
+     ],
+     "richtig": 0,
+     "erklaerung": "Beim klassischen Konditionieren werden Reize gekoppelt, die dem Verhalten vorausgehen – es ist Signallernen."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne zu.",
+     "paare": [
+      [
+       "Nach der Kopplung löst die Glocke den Speichelfluss aus.",
+       "CS → CR"
+      ],
+      [
+       "Futter im Mund löst den Speichelfluss aus.",
+       "UCS → UCR"
+      ],
+      [
+       "Vor dem Training löst die Glocke nichts aus.",
+       "NS"
+      ],
+      [
+       "Auch ein höherer Ton löst Speichelfluss aus.",
+       "Reizgeneralisierung"
+      ],
+      [
+       "Ein neuer neutraler Reiz wird mit dem Glockenton gekoppelt.",
+       "Konditionierung höherer Ordnung"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Der NS wird durch Kopplung mit dem UCS zum CS.",
+       "richtig": true,
+       "erklaerung": "Genau das beschreibt das klassische Konditionieren."
+      },
+      {
+       "text": "Die bedingte Reaktion ist angeboren.",
+       "richtig": false,
+       "erklaerung": "Sie ist erlernt; angeboren ist die unbedingte Reaktion."
+      },
+      {
+       "text": "Bei der Reizgeneralisierung löst ein ähnlicher Reiz ebenfalls die bedingte Reaktion aus.",
+       "richtig": true,
+       "erklaerung": "So lautet die Definition."
+      },
+      {
+       "text": "Bei der Konditionierung höherer Ordnung wird ein neuer NS mit dem UCS gekoppelt.",
+       "richtig": false,
+       "erklaerung": "Er wird mit einem bereits bedingten Reiz gekoppelt."
+      }
+     ]
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Als klassisches Konditionieren bezeichnet man den Prozess der (wiederholten) {{Koppelung}} eines {{neutralen}} Reizes mit einem {{unbedingten}} Reiz. Dabei wird der ursprünglich neutrale Reiz zu einem {{bedingten}} Reiz, der eine bedingte {{Reaktion}} auslöst.",
+     "woerter": [
+      "Koppelung",
+      "neutralen",
+      "unbedingten",
+      "bedingten",
+      "Reaktion",
+      "Belohnung",
+      "Bestrafung",
+      "angeborenen"
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Erkläre am Beispiel „Noah (4) hat Angst vor weißen Kitteln“ den Ablauf der drei Phasen und nenne alle fünf Begriffe (UCS, UCR, NS, CS, CR).",
+     "hinweis": "5–8 Sätze.",
+     "muster": "Phase 1: Die Spritze (UCS) löst Schmerz und Angst (UCR) aus; der weiße Kittel (NS) löst keine spezifische Reaktion aus. Phase 2: Bei mehreren Arztbesuchen trägt die Ärztin den weißen Kittel (NS) und kurz danach folgt die Spritze (UCS) – Angst (UCR). Phase 3: Schon der Anblick des weißen Kittels (CS) löst bei Noah Angst und Weinen (CR) aus.",
+     "kriterien": [
+      "Drei Phasen genannt",
+      "Alle fünf Begriffe richtig zugeordnet",
+      "Kopplung mehrmals / kurz nacheinander"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "Beim klassischen Konditionieren wird ein **neutraler Reiz** mehrmals mit einem **unbedingten Reiz** gekoppelt und wird so zum **bedingten Reiz**, der eine **bedingte Reaktion** auslöst (Signallernen). Bei der **Reizgeneralisierung** lösen auch ähnliche Reize die bedingte Reaktion aus. Bei der **Konditionierung höherer Ordnung** wird ein neuer neutraler Reiz mit einem bereits bedingten Reiz gekoppelt.",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Lerntheorien definieren und die drei wichtigsten unterscheiden.\n- Ich kann den Konditionierungsprozess nach Pawlow in drei Phasen beschreiben.\n- Ich kann UCS, UCR, NS, CS und CR an Beispielen bestimmen.\n- Ich kann Reizgeneralisierung und Konditionierung höherer Ordnung erklären.\n- Ich kann klassisches Konditionieren in Alltag, Werbung und Pflege erkennen."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Beim klassischen Konditionieren reagiert der Lernende auf Reize. Aber Menschen lernen auch, indem sie **aktiv etwas tun** und die **Folgen** erleben. Das ist das Thema des nächsten Kurses: operantes Konditionieren."
+    }
+   ]
+  }
+ ],
+ "voranlegen": true
+}

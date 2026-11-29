@@ -1,0 +1,608 @@
+{
+ "titel": "Merkmale des Begriffs Lernen",
+ "modulart": "selbstlern",
+ "lb": 4,
+ "nr": "22",
+ "einleitung": "Geschätzte Dauer: 45 Minuten. Du lernst das Thema Schritt für Schritt – lies, probiere die kleinen Aufgaben aus und vergleiche mit der Erklärung.",
+ "abschnitte": [
+  {
+   "kicker": "Lernziele und Einstieg",
+   "titel": "Einstieg",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Was hast du heute schon gelernt? – Woran man Lernen erkennt"
+    },
+    {
+     "typ": "text",
+     "text": "**Lernziele:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Du kannst **Lernen** definieren und die fünf Merkmale des Begriffs nennen und erklären.\n- Du kannst Lernen von **Reifung**, angeborenen Reaktionen und vorübergehenden Zuständen abgrenzen.\n- Du kannst erklären, warum Lernen **nicht direkt beobachtbar** ist und wie man trotzdem darauf schließt.\n- Du kannst Veränderungen in Alltag und Praktikum danach beurteilen, ob sie Lernen sind."
+    },
+    {
+     "typ": "situation",
+     "text": "**Situation A:** Jonas (17) hat zweimal den Bus verpasst. Seitdem stellt er den Wecker zehn Minuten früher.\n**Situation B:** Mit etwa einem Jahr beginnen fast alle Kinder zu laufen – auch ohne dass es ihnen jemand beibringt.\n**Situation C:** Nach dem Frühdienst im Altenheim ist Elif so unkonzentriert, dass sie dreimal dieselbe Frage stellt.\n**Überlege:** In allen drei Fällen hat sich etwas im Verhalten verändert. Ist es überall Lernen?",
+     "label": "Einstieg: Veränderung ist nicht gleich Lernen"
+    },
+    {
+     "typ": "mc",
+     "frage": "Deine erste Einschätzung: In welcher Situation hat die Person etwas gelernt?",
+     "optionen": [
+      "Nur in Situation A (Jonas)",
+      "In A und B",
+      "In A und C",
+      "In allen drei Situationen"
+     ],
+     "richtig": 0,
+     "erklaerung": "Nur Jonas hat aus einer Erfahrung (zweimal den Bus verpasst) sein Verhalten dauerhaft geändert. Das Laufen beruht vor allem auf Reifung, Elifs Konzentrationsmangel ist ein vorübergehender Zustand. Im Kurs lernst du die Kriterien kennen, mit denen man das sicher entscheidet."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 1",
+   "titel": "Lernen im Alltag und in der Wissenschaft",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Fragt man Schülerinnen und Schüler, was Lernen ist, denken die meisten an Schule: Formeln einprägen, Vokabeln wiederholen, für die Schulaufgabe büffeln. Die Psychologie fasst den Begriff **wesentlich weiter**. Gelernt werden nicht nur Wissen und Fertigkeiten, sondern auch Gewohnheiten, Einstellungen, Gefühle und der Umgang mit anderen Menschen."
+    },
+    {
+     "typ": "aufbau",
+     "beschriftung": "Was alles gelernt wird",
+     "zeilen": [
+      {
+       "label": "Wissen",
+       "text": "Fakten und Zusammenhänge",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Fertigkeiten",
+       "text": "Handlungen und Bewegungsabläufe",
+       "farbe": "blau"
+      },
+      {
+       "label": "Gewohnheiten",
+       "text": "Verhalten, das automatisch abläuft",
+       "farbe": "gruen"
+      },
+      {
+       "label": "Einstellungen und Gefühle",
+       "text": "Wie man Dinge bewertet und was man dabei empfindet",
+       "farbe": "gelb"
+      },
+      {
+       "label": "Soziales Verhalten",
+       "text": "Umgang mit anderen Menschen, Regeln und Rollen",
+       "farbe": "rot"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "**Beispiele aus dem Alltag und aus dem Praktikum:**"
+    },
+    {
+     "typ": "text",
+     "text": "- **Wissen:** Du weißt, dass die Hauptstadt von Kanada Ottawa ist – nicht Toronto.\n- **Fertigkeiten:** Im Pflegepraktikum lernt Elif, einen Rollstuhl sicher über eine Bordsteinkante zu bringen.\n- **Gewohnheiten:** Nach dem Aufwachen greift Jonas als Erstes zum Handy.\n- **Einstellungen und Gefühle:** Seit dem Biss eines Hundes hat Lea Angst vor Hunden; Tom mag Jazz, seit er mit seinem Opa auf Konzerte geht.\n- **Soziales Verhalten:** Nach zwei Wochen in der Kita weiß Max, dass man sich im Morgenkreis meldet, bevor man spricht."
+    },
+    {
+     "typ": "merke",
+     "text": "Ältere Lerntheorien betrachteten nur das **beobachtbare Verhalten**. Neuere Ansätze beziehen auch das **Erleben** mit ein – also Denken, Gefühle, Motivation, Werte und Einstellungen. Deshalb sprechen wir in der Definition von „Verhalten **sowie Erleben**“.",
+     "label": "Wichtig"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Was wird hier gelernt?",
+     "kategorien": [
+      {
+       "name": "Wissen",
+       "items": [
+        "Ben weiß jetzt, dass Spinnen acht Beine haben."
+       ]
+      },
+      {
+       "name": "Fertigkeit",
+       "items": [
+        "Lisa kann nach drei Tutorials einen französischen Zopf flechten."
+       ]
+      },
+      {
+       "name": "Gewohnheit",
+       "items": [
+        "Nach dem Mittagessen putzt Mia automatisch die Zähne."
+       ]
+      },
+      {
+       "name": "Einstellung / Gefühl",
+       "items": [
+        "Seit dem Streit im Verein meidet Tim jedes Mannschaftsspiel."
+       ]
+      },
+      {
+       "name": "Soziales Verhalten",
+       "items": [
+        "Anna begrüßt im Praktikum jetzt zuerst die Eltern, dann die Kinder."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum greift der Begriff „Lernen“ in der Psychologie weiter als der Schulbegriff?",
+     "optionen": [
+      "Weil auch Gewohnheiten, Einstellungen, Gefühle und soziales Verhalten gelernt werden.",
+      "Weil in der Psychologie nur das Lernen in der Schule zählt.",
+      "Weil Lernen immer bewusst und gewollt geschieht.",
+      "Weil nur Wissen und Fertigkeiten gelernt werden können."
+     ],
+     "richtig": 0,
+     "erklaerung": "Lernen betrifft den ganzen Menschen: Wissen, Fertigkeiten, Gewohnheiten, Einstellungen, Gefühle und soziales Verhalten. Vieles davon lernen wir nebenbei und ungewollt."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 2",
+   "titel": "Die fünf Merkmale des Begriffs Lernen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Damit man in der Psychologie von Lernen spricht, müssen **mehrere Merkmale zusammenkommen**. Wir gehen sie nacheinander durch und prüfen sie jeweils an einem Beispiel."
+    },
+    {
+     "typ": "text",
+     "text": "**Merkmal 1 – Verhaltensaufbau oder -änderung.** Ein neues Verhalten oder Erleben entsteht, oder ein bestehendes verändert sich."
+    },
+    {
+     "typ": "merke",
+     "text": "**Aufbau:** Ben (3) kann jetzt seine Jacke allein zumachen. **Änderung:** Seit Jonas zweimal den Bus verpasst hat, stellt er den Wecker zehn Minuten früher.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "text",
+     "text": "**Merkmal 2 – relativ dauerhaft.** Die Veränderung überdauert den Augenblick. Was nur zufällig einmal klappt, ist noch nicht gelernt. „Relativ“ heißt: Auch Gelerntes kann sich später wieder verändern oder verlernt werden – es bleibt aber über längere Zeit bestehen."
+    },
+    {
+     "typ": "merke",
+     "text": "Ein Kind schließt zufällig einmal den Reißverschluss. Gelernt hat es das erst, wenn es ihn immer wieder schließen kann.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "text",
+     "text": "**Merkmal 3 – durch Erfahrung und Übung.** Die Veränderung entsteht durch die Auseinandersetzung mit der Umwelt – durch Erleben, Ausprobieren und Wiederholen."
+    },
+    {
+     "typ": "merke",
+     "text": "Wer seinen Duolingo-Streak 200 Tage hält, versteht im Spanien-Urlaub auf einmal die Speisekarte.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "text",
+     "text": "**Merkmal 4 – keine Reifung.** Die Veränderung ist nicht organisch bedingt, also nicht durch Wachstum oder körperliche Entwicklung gesteuert. Mehr dazu im nächsten Schritt."
+    },
+    {
+     "typ": "merke",
+     "text": "Der Stimmbruch in der Pubertät ist kein Lernen – das Singen im Chor schon.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "text",
+     "text": "**Merkmal 5 – nicht direkt beobachtbar.** Der Lernprozess spielt sich im Inneren ab. Sichtbar sind nur seine Ursachen und sein Ergebnis."
+    },
+    {
+     "typ": "merke",
+     "text": "Man sieht, dass Mia (2) erst „Ball“ und Wochen später „Ball haben!“ sagt – den Lernvorgang dazwischen sieht man nicht.",
+     "label": "Beispiel"
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne jedem Merkmal die passende Erklärung zu.",
+     "paare": [
+      [
+       "Verhaltensaufbau oder -änderung",
+       "Ein neues Verhalten oder Erleben entsteht, oder ein bestehendes verändert sich."
+      ],
+      [
+       "relativ dauerhaft",
+       "Die Veränderung überdauert den Augenblick; was nur zufällig einmal klappt, ist noch nicht gelernt."
+      ],
+      [
+       "durch Erfahrung und Übung",
+       "Die Veränderung entsteht durch Auseinandersetzung mit der Umwelt: Erleben, Ausprobieren, Wiederholen."
+      ],
+      [
+       "keine Reifung",
+       "Die Veränderung ist nicht durch Wachstum oder körperliche Entwicklung gesteuert."
+      ],
+      [
+       "nicht direkt beobachtbar",
+       "Der Lernprozess läuft im Inneren ab; sichtbar sind nur Ursache und Ergebnis."
+      ]
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Ein Kind schließt zufällig einmal den Reißverschluss seiner Jacke. Warum spricht man noch nicht von Lernen?",
+     "optionen": [
+      "Weil die Veränderung noch nicht relativ dauerhaft ist.",
+      "Weil Kinder nicht durch Erfahrung lernen.",
+      "Weil Reißverschlüsse keine Fertigkeit sind.",
+      "Weil man es beobachten konnte."
+     ],
+     "richtig": 0,
+     "erklaerung": "Lernen verlangt eine relativ dauerhafte Veränderung. Ein einmaliger Zufallserfolg überdauert den Augenblick nicht – erst wenn das Kind es immer wieder kann, hat es gelernt."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 3",
+   "titel": "Lernen oder Reifung? Was kein Lernen ist",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Nicht jede Veränderung im Verhalten und Erleben ist Lernen. Man unterscheidet zunächst **entwicklungsbedingte** Veränderungen und **sonstige** Veränderungen. Entwicklungsbedingt sind Lernen und Reifung. Dazu kommen Veränderungen, die gar nichts mit Entwicklung zu tun haben. Drei Fälle gehören nicht zum Lernen:"
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Reifung",
+       "text": "Die Veränderung ist organisch bedingt: Sie beruht vor allem auf Wachstum und auf Anlagen, die im Körper angelegt sind – unabhängig von Übung. Beispiel: Mit etwa einem Jahr beginnen fast alle Kinder zu laufen; in der Pubertät verändert sich der Körper.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Angeborene Reaktionen",
+       "text": "Reflexe sind von Geburt an vorhanden und müssen nicht erworben werden. Beispiel: Bei einem lauten Knall zuckt man zusammen; nähert sich etwas dem Auge, schließt sich das Lid.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Vorübergehende Zustände",
+       "text": "Ermüdung, Stress, Krankheit, Rausch oder Medikamente verändern das Verhalten nur für kurze Zeit. Beispiel: Nach dem Frühdienst im Altenheim ist Elif unkonzentriert; nach drei Energydrinks zittern die Hände.",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "**Reifung und Lernen hängen trotzdem eng zusammen.** Lernen braucht Reife als Voraussetzung: Ein acht Monate altes Baby kann noch so viel üben – Fahrradfahren lernt es nicht, weil Muskeln und Gleichgewichtssinn noch nicht so weit sind. Umgekehrt nützt die Reife allein nichts: Fahrradfahren lernt man erst durch Übung."
+    },
+    {
+     "typ": "merke",
+     "text": "Die Faustregel: Fragst du dich, ob etwas Lernen ist, prüfe, ob **Erfahrung und Übung** die Veränderung verursacht haben (Lernen) – oder Wachstum, Anlage oder ein kurzer Zustand (kein Lernen).",
+     "label": "Merke"
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Lernen oder kein Lernen? Ordne die Beispiele zu.",
+     "kategorien": [
+      {
+       "name": "Lernen",
+       "items": [
+        "Leo (4) stellt sich im Wartezimmer nicht mehr an die Tür, seit er dort mehrmals ermahnt wurde.",
+        "Herr K. isst nach sechs Wochen Training mit der Ergotherapeutin wieder allein mit dem Löffel.",
+        "Lea bekommt Herzklopfen bei Hunden, seit sie einmal gebissen wurde."
+       ]
+      },
+      {
+       "name": "Reifung",
+       "items": [
+        "Mit etwa einem Jahr beginnt Mia zu laufen.",
+        "In der Pubertät verändert sich Toms Stimme."
+       ]
+      },
+      {
+       "name": "Angeborene Reaktion",
+       "items": [
+        "Bei einem lauten Knall zuckt Ben zusammen.",
+        "Nähert sich etwas dem Auge, schließt sich das Lid."
+       ]
+      },
+      {
+       "name": "Vorübergehender Zustand",
+       "items": [
+        "Nach drei Energydrinks zittern Jonas die Hände.",
+        "Mit Fieber im Bett kann Anna sich nicht konzentrieren."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum lernt ein acht Monate altes Baby auch bei viel Übung nicht Fahrradfahren?",
+     "optionen": [
+      "Weil Muskeln und Gleichgewichtssinn noch nicht so weit sind – Lernen braucht Reife als Voraussetzung.",
+      "Weil Babys grundsätzlich nicht lernen können.",
+      "Weil Fahrradfahren ein Reflex ist.",
+      "Weil Übung beim Lernen keine Rolle spielt."
+     ],
+     "richtig": 0,
+     "erklaerung": "Reife ist die Voraussetzung für Lernen. Ohne sie nützt auch viel Übung nichts; umgekehrt reicht Reife allein nicht – Fahrradfahren muss geübt werden."
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 4",
+   "titel": "Lernen ist nicht direkt beobachtbar",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Wir können beobachten, wie sich ein Mensch in einer früheren Situation A verhält und wie in einer späteren Situation B. Was **dazwischen** in ihm vorgeht, sehen wir nicht. Aus dem Unterschied schließen wir auf einen Lernprozess."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "Ursache (beobachtbar)",
+       "text": "Herr K. übt nach einem Schlaganfall jeden Tag mit der Ergotherapeutin.",
+       "farbe": "pfirsich"
+      },
+      {
+       "label": "Lernprozess (nicht beobachtbar)",
+       "text": "Verarbeitung und Speicherung im Gehirn – von außen nicht sichtbar.",
+       "farbe": "blau"
+      },
+      {
+       "label": "Ergebnis (beobachtbar)",
+       "text": "Nach sechs Wochen kann Herr K. wieder allein mit dem Löffel essen.",
+       "farbe": "gruen"
+      }
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "Zum Lernen gehören drei Teilvorgänge: die **Aneignung** (Erwerb oder Änderung von Verhalten und Erleben), die **Verarbeitung** von Informationen und ihre **Speicherung**, sodass das Gelernte später wieder abgerufen werden kann."
+    },
+    {
+     "typ": "text",
+     "text": "Weil all das im Inneren abläuft, hat die Psychologie **Lerntheorien** entwickelt: Sie beschreiben, wie Lernen vermutlich funktioniert. Die wichtigsten lernst du in den nächsten Kursen kennen (klassisches Konditionieren, operantes Konditionieren, sozial-kognitive Theorie)."
+    },
+    {
+     "typ": "merke",
+     "text": "Lernen ist ein nicht beobachtbarer Prozess, der durch Erfahrung und Übung zustande kommt und durch den Verhalten sowie Erleben relativ dauerhaft erworben oder verändert und gespeichert werden.",
+     "label": "Definition: Lernen"
+    },
+    {
+     "typ": "text",
+     "text": "Prüfe, wie die Merkmale in der Definition stecken: **nicht beobachtbarer Prozess** – **Erfahrung und Übung** – **Verhalten sowie Erleben** – **relativ dauerhaft** – **erworben oder verändert** (Aufbau oder Änderung) – **gespeichert**. Die Reifung ist nicht eigens genannt: Weil Lernen durch Erfahrung und Übung zustande kommt, ist alles ausgeschlossen, was nur auf Wachstum oder Anlagen beruht."
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Ergänze die Definition.",
+     "text": "Lernen ist ein nicht {{beobachtbarer}} Prozess, der durch {{Erfahrung}} und {{Übung}} zustande kommt und durch den Verhalten sowie Erleben relativ {{dauerhaft}} erworben oder {{verändert}} und gespeichert werden.",
+     "woerter": [
+      "beobachtbarer",
+      "Erfahrung",
+      "Übung",
+      "dauerhaft",
+      "verändert",
+      "vorübergehend",
+      "Reifung",
+      "sichtbarer"
+     ]
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Bringe die Schritte in die richtige Reihenfolge: So schließt man auf einen Lernprozess.",
+     "hinweis": "Von der Beobachtung zur Schlussfolgerung",
+     "absaetze": [
+      "Du beobachtest das Verhalten in einer früheren Situation A (z. B. Lisa kann keinen Zopf flechten).",
+      "Die Person macht Erfahrungen und übt (z. B. sie sieht sich drei Tutorials an und probiert es aus).",
+      "Im Inneren findet der Lernprozess statt – er ist von außen nicht sichtbar.",
+      "Du beobachtest das veränderte Verhalten in Situation B (am Wochenende flicht Lisa einen Zopf).",
+      "Du schließt aus dem Unterschied auf einen Lernprozess."
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Erarbeitung · Schritt 5",
+   "titel": "Folgen für die Praxis",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Was bedeutet es für Erziehende und Pflegekräfte, dass man Lernen nie direkt sieht?"
+    },
+    {
+     "typ": "text",
+     "text": "- **Über längere Zeit beobachten und dokumentieren.** Man sieht nie das Lernen selbst, sondern nur Ergebnisse – z. B. im Portfolio eines Kita-Kindes.\n- **Den Reifestand beachten.** Wer zu früh etwas verlangt, wofür ein Kind körperlich noch nicht bereit ist (z. B. „trocken werden“), erzeugt Frust statt Lernerfolg.\n- **Zustände mitdenken.** Ein müdes oder krankes Kind kann etwas, das es gelernt hat, im Moment vielleicht nur nicht zeigen."
+    },
+    {
+     "typ": "frei",
+     "frage": "Die Erzieherin Frau Weber verlangt von der 18 Monate alten Lina, sich allein anzuziehen. Lina scheitert und weint. Beurteile mit den Begriffen Lernen und Reifung, was hier schiefläuft, und gib einen Rat.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Beurteilung:** Selbstständiges Anziehen setzt körperliche Reife (Feinmotorik, Gleichgewicht) voraus. Diese Voraussetzung ist bei einer 18 Monate alten Lina noch nicht gegeben. Übung allein nützt dann nichts; es entsteht Frust statt Lernerfolg.\n- **Rat:** Den Reifestand beachten und Lina nur Teilschritte anbieten (z. B. die Mütze abziehen), mit Lob für jeden Schritt. Später, wenn die Reife da ist, wird Üben zum Lernen.",
+     "kriterien": [
+      "Reifung als Voraussetzung genannt",
+      "Frust statt Lernerfolg begründet",
+      "Alterspassenden Rat formuliert"
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Welche Aussagen zur Praxis treffen zu?",
+     "aussagen": [
+      {
+       "text": "Ein müdes Kind kann Gelerntes im Moment eventuell nur nicht zeigen.",
+       "richtig": true,
+       "erklaerung": "Vorübergehende Zustände verändern das Verhalten nur kurz; gelernt ist es trotzdem."
+      },
+      {
+       "text": "Wenn man ein Kind nur lange genug übt, lernt es jede Fertigkeit unabhängig vom Alter.",
+       "richtig": false,
+       "erklaerung": "Ohne Reife als Voraussetzung nützt Übung nichts."
+      },
+      {
+       "text": "Lernen lässt sich nur über längere Beobachtung erschließen, nicht direkt sehen.",
+       "richtig": true,
+       "erklaerung": "Der Lernprozess ist nicht direkt beobachtbar."
+      },
+      {
+       "text": "Reflexe sind ein Beispiel für gelerntes Verhalten.",
+       "richtig": false,
+       "erklaerung": "Reflexe sind angeboren und müssen nicht erworben werden."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Übung",
+   "titel": "Übung: Alles zusammen am Fall",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "text": "Im Pflegepraktikum beobachtest du Frau M. (79) nach einer Hüftoperation. Nach vier Wochen Reha kann sie wieder allein vom Bett in den Rollstuhl wechseln. In der ersten Woche hatte sie sich geweigert, es zu versuchen. Heute hat sie über Rückenschmerzen geklagt und alles lieber der Pflegerin überlassen.",
+     "label": "Fall: Frau M."
+    },
+    {
+     "typ": "frei",
+     "frage": "Prüfe an diesem Beispiel die Merkmale des Begriffs Lernen: Welche Veränderung ist Lernen, welche nicht? Begründe mit mindestens vier Merkmalen.",
+     "hinweis": "Schreibe in ganzen Sätzen.",
+     "muster": "- **Lernen:** Der Wechsel ins Rollstuhl ist eine **Änderung/ein Aufbau von Verhalten**, **relativ dauerhaft**, **durch Erfahrung und Übung** (Reha-Training), **keine Reifung**; der Lernprozess selbst ist **nicht direkt beobachtbar** – man sieht nur Ursache (Training) und Ergebnis (selbstständiger Wechsel).\n- **Kein Lernen:** Das Verweigern am Anfang und die Schonung wegen Rückenschmerzen sind vorübergehende Zustände (Schmerz, Unsicherheit) – sie verändern das Verhalten nur kurz und sagen nichts über das Gelernte.",
+     "kriterien": [
+      "Mindestens vier Merkmale angewandt",
+      "vorübergehenden Zustand erkannt",
+      "Fachbegriffe korrekt"
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Warum ist es sinnvoll, Frau M. über mehrere Wochen zu beobachten, statt an einem einzigen Tag zu urteilen? Nutze zwei Merkmale des Lernbegriffs.",
+     "hinweis": "2–3 Sätze.",
+     "muster": "Lernen ist **relativ dauerhaft** und **nicht direkt beobachtbar**: An einem einzelnen Tag kann ein vorübergehender Zustand (Schmerzen, Müdigkeit) das Verhalten verfälschen. Erst über längere Zeit zeigt sich, ob eine Veränderung bleibt – und man erschließt den Lernprozess aus Ursache und Ergebnis."
+    }
+   ]
+  },
+  {
+   "kicker": "Abschluss",
+   "titel": "Abschlusstest",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Zum Abschluss prüfst du dein Wissen. Offene Aufgaben vergleichst du selbst mit der Musterlösung."
+    },
+    {
+     "typ": "mc",
+     "frage": "Welche Aussage beschreibt den Begriff Lernen am besten?",
+     "optionen": [
+      "Ein nicht beobachtbarer Prozess, durch den Verhalten und Erleben durch Erfahrung und Übung relativ dauerhaft erworben oder verändert und gespeichert werden.",
+      "Jede Veränderung des Verhaltens, egal wodurch sie entsteht.",
+      "Das bewusste Einprägen von Wissen in der Schule.",
+      "Ein direkt beobachtbarer Vorgang, der durch Wachstum entsteht."
+     ],
+     "richtig": 0,
+     "erklaerung": "Die Definition nennt Prozess, Erfahrung und Übung, Verhalten und Erleben sowie relativ dauerhaften Erwerb oder Änderung und Speicherung."
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Ordne dem Beispiel das passende Merkmal zu.",
+     "paare": [
+      [
+       "Ben (3) kann seine Jacke jetzt allein zumachen.",
+       "Verhaltensaufbau oder -änderung"
+      ],
+      [
+       "Ein Kind schließt zufällig einmal den Reißverschluss.",
+       "noch nicht relativ dauerhaft"
+      ],
+      [
+       "Duolingo-Streak von 200 Tagen: Speisekarte im Urlaub verstanden.",
+       "durch Erfahrung und Übung"
+      ],
+      [
+       "Der Stimmbruch in der Pubertät.",
+       "Reifung – kein Lernen"
+      ],
+      [
+       "Zwischen „Ball“ und „Ball haben!“ liegen Wochen.",
+       "nicht direkt beobachtbar"
+      ]
+     ]
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Reflexe und Reifung sind kein Lernen.",
+       "richtig": true,
+       "erklaerung": "Beide sind angeboren bzw. organisch bedingt."
+      },
+      {
+       "text": "Lernen umfasst nur Wissen und Fertigkeiten.",
+       "richtig": false,
+       "erklaerung": "Auch Gewohnheiten, Einstellungen, Gefühle und soziales Verhalten werden gelernt."
+      },
+      {
+       "text": "Man schließt aus Ursache und Ergebnis auf den Lernprozess.",
+       "richtig": true,
+       "erklaerung": "Der Prozess selbst ist nicht sichtbar."
+      },
+      {
+       "text": "Nach drei Energydrinks zitternde Hände sind ein Lernergebnis.",
+       "richtig": false,
+       "erklaerung": "Das ist ein vorübergehender Zustand."
+      }
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Lernen oder kein Lernen?",
+     "kategorien": [
+      {
+       "name": "Lernen",
+       "items": [
+        "Leo schreit im Supermarkt, weil das schon einmal geholfen hat.",
+        "Tom mag Jazz, seit er mit seinem Opa auf Konzerte geht."
+       ]
+      },
+      {
+       "name": "Kein Lernen",
+       "items": [
+        "Das Kind wird in einem Jahr 7 cm größer.",
+        "Der Lidschluss bei einem Fremdkörper im Auge.",
+        "Elif ist nach dem Nachtdienst unkonzentriert."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Formuliere die Definition von Lernen und erkläre, was „nicht direkt beobachtbar“ bedeutet. Gib ein Beispiel aus dem Praktikum.",
+     "hinweis": "4–6 Sätze.",
+     "muster": "Lernen ist ein nicht beobachtbarer Prozess, der durch Erfahrung und Übung zustande kommt und durch den Verhalten sowie Erleben relativ dauerhaft erworben oder verändert und gespeichert werden. „Nicht direkt beobachtbar“ heißt: Wir sehen nur die Ursache (z. B. tägliches Üben) und das Ergebnis (z. B. Herr K. isst wieder allein), nicht den inneren Vorgang dazwischen – deshalb schließen wir auf ihn.",
+     "kriterien": [
+      "Definition vollständig",
+      "nicht beobachtbar erklärt",
+      "Beispiel aus der Praxis"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Reflexion",
+   "titel": "Auf den Punkt gebracht",
+   "bloecke": [
+    {
+     "typ": "merke",
+     "text": "Lernen ist der Aufbau oder die Änderung von Verhalten und Erleben, die **relativ dauerhaft** ist und durch **Erfahrung und Übung** entsteht. Es ist **keine Reifung** (organisch bedingt) und kein vorübergehender Zustand. Der Lernprozess selbst ist **nicht direkt beobachtbar** – wir schließen aus Ursache und Ergebnis auf ihn.",
+     "label": "Auf den Punkt gebracht"
+    },
+    {
+     "typ": "text",
+     "text": "**Das kann ich jetzt:**"
+    },
+    {
+     "typ": "text",
+     "text": "- Ich kann Lernen definieren und die fünf Merkmale nennen und erklären.\n- Ich kann Lernen von Reifung, Reflexen und vorübergehenden Zuständen abgrenzen.\n- Ich kann erklären, warum man aus Ursache und Ergebnis auf Lernprozesse schließt.\n- Ich kann Praxisbeispiele danach beurteilen, ob sie Lernen sind."
+    },
+    {
+     "typ": "text",
+     "text": "**Weiterdenken:** Wie lernen Menschen genau? Darauf geben **Lerntheorien** Antworten. Im nächsten Kurs lernst du die erste kennen: das klassische Konditionieren nach Pawlow."
+    }
+   ]
+  }
+ ],
+ "voranlegen": true
+}

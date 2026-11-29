@@ -876,6 +876,346 @@
    "url": "lb3-kprim/kprim_lb3-4_kindergarten-baybep.html",
    "ord": 300,
    "bib": true
+  },
+  {
+   "id": "ub-pp4p1-afb1",
+   "wocheId": "pp4p1",
+   "kategorie": "uebung",
+   "titel": "Begriffe zuordnen",
+   "url": "uebungsbausteine/station.html?s=ub-pp4p1-afb1",
+   "ord": 10
+  },
+  {
+   "id": "ub-pp4p1-afb2",
+   "wocheId": "pp4p1",
+   "kategorie": "vertiefung2",
+   "titel": "Zusammenhänge im Lückentext",
+   "url": "uebungsbausteine/station.html?s=ub-pp4p1-afb2",
+   "ord": 20
+  },
+  {
+   "id": "ub-pp4p1-afb3",
+   "wocheId": "pp4p1",
+   "kategorie": "vertiefung3",
+   "titel": "Fallarbeit: Veränderungen im Hort",
+   "url": "uebungsbausteine/station.html?s=ub-pp4p1-afb3",
+   "ord": 30
+  },
+  {
+   "id": "ub-pp13-afb1",
+   "wocheId": "pp13",
+   "kategorie": "uebung",
+   "titel": "Begriffe zuordnen",
+   "url": "uebungsbausteine/station.html?s=ub-pp13-afb1",
+   "ord": 10
+  },
+  {
+   "id": "ub-pp13-afb2",
+   "wocheId": "pp13",
+   "kategorie": "vertiefung2",
+   "titel": "Zusammenhänge im Lückentext",
+   "url": "uebungsbausteine/station.html?s=ub-pp13-afb2",
+   "ord": 20
+  },
+  {
+   "id": "ub-pp13-afb3",
+   "wocheId": "pp13",
+   "kategorie": "vertiefung3",
+   "titel": "Fallarbeit: Yusufs Angst vor dem weißen Kittel",
+   "url": "uebungsbausteine/station.html?s=ub-pp13-afb3",
+   "ord": 30
+  },
+  {
+   "id": "ub-pp14-afb1",
+   "wocheId": "pp14",
+   "kategorie": "uebung",
+   "titel": "Begriffe zuordnen",
+   "url": "uebungsbausteine/station.html?s=ub-pp14-afb1",
+   "ord": 10
+  },
+  {
+   "id": "ub-pp14-afb2",
+   "wocheId": "pp14",
+   "kategorie": "vertiefung2",
+   "titel": "Zusammenhänge im Lückentext",
+   "url": "uebungsbausteine/station.html?s=ub-pp14-afb2",
+   "ord": 20
+  },
+  {
+   "id": "ub-pp14-afb3",
+   "wocheId": "pp14",
+   "kategorie": "vertiefung3",
+   "titel": "Fallarbeit: Verstärkung in Kita und Hort",
+   "url": "uebungsbausteine/station.html?s=ub-pp14-afb3",
+   "ord": 30
+  },
+  {
+   "id": "ub-pp15-afb1",
+   "wocheId": "pp15",
+   "kategorie": "uebung",
+   "titel": "Begriffe zuordnen",
+   "url": "uebungsbausteine/station.html?s=ub-pp15-afb1",
+   "ord": 10
+  },
+  {
+   "id": "ub-pp15-afb2",
+   "wocheId": "pp15",
+   "kategorie": "vertiefung2",
+   "titel": "Zusammenhänge im Lückentext",
+   "url": "uebungsbausteine/station.html?s=ub-pp15-afb2",
+   "ord": 20
+  },
+  {
+   "id": "ub-pp15-afb3",
+   "wocheId": "pp15",
+   "kategorie": "vertiefung3",
+   "titel": "Fallarbeit: Ben und die Schleife",
+   "url": "uebungsbausteine/station.html?s=ub-pp15-afb3",
+   "ord": 30
+  },
+  {
+   "id": "ub-pp16-afb1",
+   "wocheId": "pp16",
+   "kategorie": "uebung",
+   "titel": "Begriffe zuordnen",
+   "url": "uebungsbausteine/station.html?s=ub-pp16-afb1",
+   "ord": 10
+  },
+  {
+   "id": "ub-pp16-afb2",
+   "wocheId": "pp16",
+   "kategorie": "vertiefung2",
+   "titel": "Zusammenhänge im Lückentext",
+   "url": "uebungsbausteine/station.html?s=ub-pp16-afb2",
+   "ord": 20
+  },
+  {
+   "id": "ub-pp16-afb3",
+   "wocheId": "pp16",
+   "kategorie": "vertiefung3",
+   "titel": "Fallarbeit: Samir und die Challenge-Videos",
+   "url": "uebungsbausteine/station.html?s=ub-pp16-afb3",
+   "ord": 30
+  },
+  {
+   "id": "info-lb401",
+   "wocheId": "pp4p1",
+   "kategorie": "lehrtext",
+   "titel": "Merkmale des Begriffs Lernen",
+   "url": "infotexte/LB4-1_Merkmale-des-Begriffs-Lernen.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb402",
+   "wocheId": "pp13",
+   "kategorie": "lehrtext",
+   "titel": "Klassisches Konditionieren nach Pawlow",
+   "url": "infotexte/LB4-2_Klassisches-Konditionieren-nach-Pawlow.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb403",
+   "wocheId": "pp14",
+   "kategorie": "lehrtext",
+   "titel": "Operantes Konditionieren nach Thorndike und Skinner",
+   "url": "infotexte/LB4-3_Operantes-Konditionieren-nach-Thorndike-und-Skinner.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb404",
+   "wocheId": "pp15",
+   "kategorie": "lehrtext",
+   "titel": "Sozial-kognitive Theorie nach Bandura",
+   "url": "infotexte/LB4-4_Sozial-kognitive-Theorie-nach-Bandura.pdf",
+   "ord": 10
+  },
+  {
+   "id": "info-lb405",
+   "wocheId": "pp16",
+   "kategorie": "lehrtext",
+   "titel": "Medien als Einflussfaktor für Lernprozesse",
+   "url": "infotexte/LB4-5_Medien-als-Einflussfaktor.pdf",
+   "ord": 10
+  },
+  {
+   "id": "lb4p-pp4p1-wer-bin-ich",
+   "wocheId": "pp4p1",
+   "kategorie": "uebung",
+   "titel": "Wer bin ich? Begriffsrätsel",
+   "url": "lb4-lernen/ebene-1-rot-begriffe/e1-rot_wer-bin-ich.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp4p1-sortier-labor",
+   "wocheId": "pp4p1",
+   "kategorie": "vertiefung2",
+   "titel": "Sortier-Labor",
+   "url": "lb4-lernen/ebene-2-blau-theorie/e2-blau_sortier-labor.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp4p1-lern-detektive",
+   "wocheId": "pp4p1",
+   "kategorie": "praxis",
+   "titel": "Lern-Detektive im Schulhaus",
+   "url": "lb4-lernen/ebene-3-gruen-anwendung/e3-gruen_lern-detektive.html",
+   "ord": 10,
+   "hinweis": "Teams · Schulhaus"
+  },
+  {
+   "id": "lb4p-pp13-begriffe-memory",
+   "wocheId": "pp13",
+   "kategorie": "uebung",
+   "titel": "Begriffe-Memory",
+   "url": "lb4-lernen/ebene-1-rot-begriffe/e1-rot_begriffe-memory.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp13-reihenfolge-puzzle",
+   "wocheId": "pp13",
+   "kategorie": "vertiefung2",
+   "titel": "Reihenfolge-Puzzle",
+   "url": "lb4-lernen/ebene-2-blau-theorie/e2-blau_reihenfolge-puzzle.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp13-konditionierungs-labor",
+   "wocheId": "pp13",
+   "kategorie": "praxis",
+   "titel": "Konditionierungs-Labor: Klick und Blinzeln",
+   "url": "lb4-lernen/ebene-3-gruen-anwendung/e3-gruen_konditionierungs-labor.html",
+   "ord": 10,
+   "hinweis": "3er-Teams"
+  },
+  {
+   "id": "lb4p-pp14-lueckentext-definitionen",
+   "wocheId": "pp14",
+   "kategorie": "uebung",
+   "titel": "Lückentext: Definitionen",
+   "url": "lb4-lernen/ebene-1-rot-begriffe/e1-rot_lueckentext-definitionen.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp14-kontingenz-tafel",
+   "wocheId": "pp14",
+   "kategorie": "vertiefung2",
+   "titel": "Kontingenz-Tafel",
+   "url": "lb4-lernen/ebene-2-blau-theorie/e2-blau_kontingenz-tafel.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp14-klatsch-spiel",
+   "wocheId": "pp14",
+   "kategorie": "praxis",
+   "titel": "Das Klatsch-Spiel: Verstärkung live",
+   "url": "lb4-lernen/ebene-3-gruen-anwendung/e3-gruen_klatsch-spiel.html",
+   "ord": 10,
+   "hinweis": "Gruppenspiel"
+  },
+  {
+   "id": "lb4p-pp15-verwechslungsgefahr",
+   "wocheId": "pp15",
+   "kategorie": "uebung",
+   "titel": "Verwechslungsgefahr!",
+   "url": "lb4-lernen/ebene-1-rot-begriffe/e1-rot_verwechslungsgefahr.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp15-fall-diagnose",
+   "wocheId": "pp15",
+   "kategorie": "vertiefung2",
+   "titel": "Fall-Diagnose",
+   "url": "lb4-lernen/ebene-2-blau-theorie/e2-blau_fall-diagnose.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp15-modell-duell",
+   "wocheId": "pp15",
+   "kategorie": "praxis",
+   "titel": "Modell-Duell: Wer bringt es besser bei?",
+   "url": "lb4-lernen/ebene-3-gruen-anwendung/e3-gruen_modell-duell.html",
+   "ord": 10,
+   "hinweis": "Partnerarbeit"
+  },
+  {
+   "id": "lb4p-pp16-fehler-detektiv",
+   "wocheId": "pp16",
+   "kategorie": "vertiefung2",
+   "titel": "Fehler-Detektiv",
+   "url": "lb4-lernen/ebene-2-blau-theorie/e2-blau_fehler-detektiv.html",
+   "ord": 100,
+   "hinweis": "Übt den gesamten LB 4",
+   "auto": true
+  },
+  {
+   "id": "lb4p-pp16-medien-check",
+   "wocheId": "pp16",
+   "kategorie": "praxis",
+   "titel": "Medien-Check: Influencer unter der Lupe",
+   "url": "lb4-lernen/ebene-3-gruen-anwendung/e3-gruen_medien-check.html",
+   "ord": 10,
+   "hinweis": "Partnerarbeit"
+  },
+  {
+   "id": "kprim-lb4-1",
+   "wocheId": "pp4p1",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB4-1 Merkmale des Begriffs Lernen",
+   "url": "lb4-kprim/kprim_lb4-1_lernbegriff.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb4-2",
+   "wocheId": "pp13",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB4-2 Klassisches Konditionieren nach Pawlow",
+   "url": "lb4-kprim/kprim_lb4-2_pawlow.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb4-3",
+   "wocheId": "pp14",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB4-3 Operantes Konditionieren nach Thorndike und Skinner",
+   "url": "lb4-kprim/kprim_lb4-3_thorndike-skinner.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb4-4",
+   "wocheId": "pp15",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB4-4 Sozial-kognitive Theorie nach Bandura",
+   "url": "lb4-kprim/kprim_lb4-4_bandura.html",
+   "ord": 300,
+   "bib": true
+  },
+  {
+   "id": "kprim-lb4-5",
+   "wocheId": "pp16",
+   "kategorie": "vertiefung2",
+   "titel": "K-Prim-Training: LB4-5 Medien als Einflussfaktor für Lernprozesse",
+   "url": "lb4-kprim/kprim_lb4-5_medien.html",
+   "ord": 300,
+   "bib": true
   }
  ]
 }

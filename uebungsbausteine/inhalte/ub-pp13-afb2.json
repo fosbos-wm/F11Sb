@@ -1,0 +1,11 @@
+{
+ "titel": "LB 4 · Klassisches Konditionieren nach Pawlow · Lückentext (AFB II)",
+ "anleitung": "Tippe zuerst ein Wort im Wortspeicher an und dann die Lücke, in die es gehört. Es gibt mehr Wörter als Lücken.",
+ "text": "Beim klassischen Konditionieren wird ein neutraler Reiz mehrmals mit einem unbedingten Reiz gekoppelt. Bei Pawlow ist das Futter der [[UCS]] und der Speichelfluss die [[UCR]]. Der Glockenton ist zunächst ein neutraler Reiz (NS). Nach mehrmaliger Kopplung wird er zum bedingten Reiz (CS) und löst die [[bedingte]] Reaktion (CR) aus. Man spricht von [[Signallernen]], weil der CS den UCS ankündigt. Die Kopplung gelingt nur, wenn beide Reize mehrmals, zeitlich kurz nacheinander und räumlich beieinander auftreten (Gesetz der [[Kontiguität]]). Löst auch ein ähnlicher Reiz die bedingte Reaktion aus, spricht man von [[Reizgeneralisierung]]. Wird ein neuer neutraler Reiz mit einem bedingten Reiz gekoppelt, liegt eine Konditionierung [[höherer]] Ordnung vor. Beim kleinen [[Albert]] entstand auf diesem Weg die Angst vor weißen Pelzen.",
+ "extra": [
+  "Verstärkung",
+  "Effektgesetz",
+  "Modell",
+  "Bekräftigung"
+ ]
+}
