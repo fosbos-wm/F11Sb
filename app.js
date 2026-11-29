@@ -5116,7 +5116,7 @@ async function renderUnterrichtsfaecherAlt(){await kwLaden().catch(()=>{});const
 
 
 /* Wochenraster: Gemeinsame Unterrichtszeit / Anwesenheit Lehrkraefte (Platzhalter-Zeiten, bitte an den Stundenplan anpassen) */
-const LXW_STUNDEN=[["07:45","08:30"],["08:30","09:15"],["09:35","10:20"],["10:20","11:05"],["11:20","12:05"],["12:05","12:50"],["13:10","13:55"],["13:55","14:40"],["14:50","15:35"],["15:35","16:20"]];
+const LXW_STUNDEN=[["08:00","08:45"],["08:45","09:30"],["09:45","10:30"],["10:30","11:15"],["11:30","12:15"],["12:15","13:00"],["13:00","13:45"],["13:45","14:30"],["14:30","15:15"],["15:15","16:00"]];
 var LXG={w:0,sel:null,drag:null,tab:"pt"};
 function lxGrTage(){const d=new Date;d.setDate(d.getDate()+LXG.w*7);const k=d.getDay()||7;d.setDate(d.getDate()-k+1);return[0,1,2,3,4].map(i=>{const x=new Date(d);x.setDate(d.getDate()+i);return lxIso(x)})}
 function lxGrBer(p){const z=p.zeit;if(!z)return null;const e=p.zeitBis||"";let a=-1,b=-1;LXW_STUNDEN.forEach((s,i)=>{const ok=e?(z<s[1]&&e>s[0]):(z>=s[0]&&z<s[1]);if(ok){if(a<0)a=i;b=i}});return a<0?null:[a,b]}
