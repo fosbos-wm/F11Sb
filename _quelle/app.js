@@ -23310,39 +23310,217 @@ document.addEventListener("click",async ev=>{
 
 /* --- Lehrkräfte: Live-Ansicht --- */
 const LXL_FARBE={checkin:["#469BDC","Check-in"],infotext:["#9BBF41","Infotext"],ueben:["#E08A00","Üben und Vertiefen"],checkout:["#17324B","Check-out"]};
-function lxLiveHTML(docs,roster){
- const jetzt=Date.now(),ms=d=>d.ts&&d.ts.toMillis?d.ts.toMillis():jetzt;
+/* ===== Empfehlung nach Check-in/Check-out und Live-Auswertung (Lehrkraft) =====
+   Datenbasis (alles schon vorhanden): basischeckVersuche (1. Versuch = verlauf[0], Fragen-Tags in tg, richtig/falsch je Frage in rf),
+   ubErgebnisse (Übungen), lehrplanFortschritt (gewählter Weg: weg.ci / weg.co), checkoutEinstellungen/empfehlung (Schwellen). */
+const EW={set:{rot:40,gruen:75},t:0};
+const EW_FARBE={rot:"#C0392B",orange:"#E0A800",gruen:"#2E7D57",none:"#9AA5B1"};
+const EW_ABC={b:"A",t:"B",a:"C"};
+const EW_WEGE={
+ b:{kopf:"Weg A · Grundlagen sichern",schritte:["Lernvideo oder Infotext durcharbeiten","Selbstlernkurs bearbeiten","Übungen AFB I machen (Karteikarten, Zuordnen, Memory)"]},
+ t:{kopf:"Weg B · Festigen und üben",schritte:["Übungen AFB II machen (Vergleichen, Lückentext, Strukturieren)","Bei Unsicherheit den Selbstlernkurs noch einmal ansehen"]},
+ a:{kopf:"Weg C · Anwenden und vertiefen",schritte:["Übungen AFB III machen (Fälle, Dilemmata)","Praxisauftrag oder Fachaufsatz-Training angehen"]}
+};
+async function ewEinstLaden(){
+ if(Date.now()-EW.t<60000)return EW.set;
+ try{
+  const s=await getDoc(doc(db,"checkoutEinstellungen","empfehlung"));
+  if(s.exists()){const d=s.data(),r=Number(d.rot),g=Number(d.gruen);if(r>=5&&g>r&&g<=100)EW.set={rot:r,gruen:g}}
+ }catch(e){console.warn("Schwellen laden:",e)}
+ EW.t=Date.now();return EW.set;
+}
+function ewStufe(q,set){set=set||EW.set;return q<set.rot/100?"rot":q>=set.gruen/100?"gruen":"orange"}
+/* 1. Versuch eines Check-in-/Check-out-Dokuments */
+function ewErster(x){
+ if(!x)return null;const v=ciVerlauf(x);if(!v.length)return null;const e=v[0];
+ return{r:e.r,g:e.g,q:e.r/e.g,rf:e.rf?String(e.rf):"",n:v.length,last:v[v.length-1].r/v[v.length-1].g};
+}
+/* Lernziele (Tags) der falsch beantworteten Fragen im 1. Versuch */
+function ewFehlTags(x,id){
+ const e=ewErster(x);if(!e||!e.rf)return[];
+ const tg=ceTags(x,id),out=[];
+ for(let i=0;i<e.rf.length;i++)if(e.rf[i]==="0"){const t=tg[i];if(t&&!out.includes(t))out.push(t)}
+ return out;
+}
+function ewEmpfehlung(x,id,set){
+ const e=ewErster(x);if(!e)return null;
+ const ende=ceIstEnde(id),stufe=ewStufe(e.q,set),weg=stufe==="rot"?"b":stufe==="orange"?"t":"a",tags=ewFehlTags(x,id);
+ const T=tags.length?tags.slice(0,3).join(", "):"";
+ const wo=ende?"Im ersten Check-out":"Im ersten Check-in",z=`${wo} hast du ${e.r} von ${e.g} Aufgaben richtig. `;
+ let grund;
+ if(!ende)grund=stufe==="rot"?z+"Dir fehlen noch Grundlagen"+(T?" (z. B. "+T+")":"")+". Starte mit dem Basisweg."
+  :stufe==="orange"?z+"Das Grundwissen sitzt zum Teil"+(T?". Noch unsicher bei: "+T:"")+". Mit gezieltem Üben festigst du es."
+  :z+"Die Basis sitzt. Du kannst direkt anwenden und vertiefen.";
+ else grund=stufe==="rot"?z+"Das Thema sitzt noch nicht"+(T?" (z. B. "+T+")":"")+". Hol die Grundlagen nach und wiederhole danach den Check-out."
+  :stufe==="orange"?z+"Ein Teil sitzt schon"+(T?". Noch unsicher bei: "+T:"")+". Übe gezielt und wiederhole dann den Check-out."
+  :z+"Das Lernziel sitzt. Vertiefe mit schwierigeren Aufgaben oder starte das nächste Thema.";
+ return{stufe,weg,grund,tags,e,ende};
+}
+function ewKarteHTML(id,emp,wahl){
+ const f=EW_FARBE[emp.stufe],w=EW_WEGE[emp.weg];
+ const knopf=k=>`<button type="button" class="ew-w${wahl===k?" an":""}" data-ew="wahl" data-id="${esc(id)}" data-weg="${k}" data-empf="${emp.weg}"><b>${esc(EW_WEGE[k].kopf)}</b>${emp.weg===k?"<em>empfohlen</em>":""}</button>`;
+ return`<section class="ew-karte" style="--a:${f}"><small>EMPFEHLUNG FÜR DICH</small><h3>${esc(w.kopf)}</h3><p>${esc(emp.grund)}</p>
+  <ul>${w.schritte.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+  <p class="ew-frage"><b>Du entscheidest selbst.</b> Welchen Weg gehst du?</p>
+  <div class="ew-wahl">${["b","t","a"].map(knopf).join("")}</div>
+  <small class="ew-fuss">${wahl?"Dein Weg ist gespeichert. Du kannst ihn jederzeit ändern. ":""}Für die Empfehlung zählt dein erster Versuch.</small>
+  <div class="ew-akt"><button type="button" class="primary" data-ew="thema" data-id="${esc(ceBasis(id))}">Zum Thema und weiterarbeiten</button></div></section>`;
+}
+async function ewKarteFuellen(id){
+ if(isTeacher()||!currentUser)return;
+ const el=$("ciAnsicht");if(!el||!el.querySelector(".ci-res"))return;
+ const[x,set,fs]=await Promise.all([getMyBasischeckVersuch(id),ewEinstLaden(),getDoc(doc(db,"lehrplanFortschritt",`${currentUser.uid}_${ceBasis(id)}`)).catch(()=>null)]);
+ const el2=$("ciAnsicht");if(!x||!el2)return;
+ const emp=ewEmpfehlung(x,id,set);if(!emp)return;
+ const w=fs&&fs.exists&&fs.exists()?((fs.data().weg||{})[ceIstEnde(id)?"co":"ci"]||{}):{};
+ const html=ewKarteHTML(id,emp,w.wahl||""),alt=el2.querySelector(".ew-karte");
+ if(alt){alt.outerHTML=html;return}
+ const fuss=el2.querySelector(".ci-fuss");
+ if(fuss)fuss.insertAdjacentHTML("beforebegin",html);else el2.insertAdjacentHTML("beforeend",html);
+}
+async function ewWaehlen(id,weg,empf){
+ if(!currentUser||isTeacher()||!EW_WEGE[weg])return;
+ const basis=ceBasis(id),art=ceIstEnde(id)?"co":"ci";
+ try{
+  await setDoc(doc(db,"lehrplanFortschritt",`${currentUser.uid}_${basis}`),{uid:currentUser.uid,wocheId:basis,fach:"paedagogik",weg:{[art]:{empf:EW_WEGE[empf]?empf:"",wahl:weg,t:Date.now()}},updatedAt:serverTimestamp()},{merge:true});
+  toast("Dein Weg ist gespeichert.");
+  await ewKarteFuellen(id);
+ }catch(e){console.error("Weg speichern:",e);toast("Das konnte nicht gespeichert werden.")}
+}
+document.addEventListener("click",ev=>{
+ const t=ev.target.closest&&ev.target.closest("[data-ew]");if(!t)return;
+ const a=t.dataset.ew;
+ if(a==="wahl"){ewWaehlen(t.dataset.id,t.dataset.weg,t.dataset.empf);return}
+ if(a==="thema"){try{closeModal()}catch(e){}activeKwThema=t.dataset.id;window.go("kw-thema");return}
+});
+
+/* ---------- Live-Ansicht für Lehrkräfte ---------- */
+const EWL={docs:[],roster:[],D:null};
+function ewThemenListe(D,live){
+ const s=new Set();
+ (D.ci||[]).forEach(x=>{const b=ceBasis(x.wocheId);if(b)s.add(b)});
+ live.forEach(d=>{if(d.themaId)s.add(d.themaId)});
+ return[...s].sort((a,b)=>lsThemaName(a).localeCompare(lsThemaName(b),"de",{numeric:true}));
+}
+function ewStandardThema(live,D,themen){
+ const z={};live.forEach(d=>{if(d.themaId&&themen.includes(d.themaId))z[d.themaId]=(z[d.themaId]||0)+1});
+ const top=Object.entries(z).sort((a,b)=>b[1]-a[1])[0];
+ if(top)return top[0];
+ const ts=x=>x&&x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0;
+ const neu=[...(D.ci||[])].sort((a,b)=>ts(b)-ts(a))[0];
+ return neu?ceBasis(neu.wocheId):themen[0];
+}
+function ewZeile(u,live,tid,D,set,jetzt){
+ const uid=u.uid;
+ const ci=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid)||null,co=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid+"@ende")||null;
+ const e1=ewErster(ci),e2=ewErster(co),s1=e1?ewStufe(e1.q,set):null,s2=e2?ewStufe(e2.q,set):null;
+ const fo=((D.fort||{})[uid]||{})[tid]||{},weg=fo.weg||{};
+ const ub=(D.ub||[]).filter(r=>r.uid===uid&&r.wocheId===tid);
+ const uP=ub.reduce((s,r)=>s+(+r.punkte||0),0),uM=ub.reduce((s,r)=>s+(+r.max||0),0),uN=new Set(ub.map(r=>r.stationId)).size;
+ const sig=[];
+ if(s1==="rot"&&!co)sig.push({k:"rot",t:"Grundlagen fehlen"});
+ if(s2==="rot")sig.push({k:"rot",t:"Check-out rot"});
+ if(e1&&e2&&e2.q<=e1.q)sig.push({k:"rot",t:"kein Zuwachs"});
+ if(uM&&ub.length>=2&&uP/uM<set.rot/100)sig.push({k:"gelb",t:"Übungen schwach ("+Math.round(uP/uM*100)+" %)"});
+ if(!e1&&live&&live.themaId===tid&&/^(ueben|checkout)$/.test(live.schritt||""))sig.push({k:"gelb",t:"ohne Check-in"});
+ if(e1&&weg.ci&&weg.ci.wahl==="a"&&s1==="rot")sig.push({k:"gelb",t:"wählt Weg C statt A"});
+ return{u,live,ci,co,e1,e2,s1,s2,weg,uN,uQ:uM?uP/uM:null,sig,hilfe:sig.length>0,empf:s1?(s1==="rot"?"b":s1==="orange"?"t":"a"):""};
+}
+function ewErgZelle(e,s){
+ if(!e)return'<span class="ew-leer">–</span>';
+ const tip=e.n>1?`${e.n} Versuche, letzter Stand ${Math.round(e.last*100)} %`:"1 Versuch";
+ return`<span title="${esc(tip)}"><i class="ew-pkt" style="background:${EW_FARBE[s]}"></i><b>${e.r}/${e.g}</b> <small>${Math.round(e.q*100)} %${e.n>1?" · ×"+e.n:""}</small></span>`;
+}
+function ewProfil(zeilen,D){
+ const m={};
+ zeilen.forEach(z=>[[z.ci,z.e1,z.u.uid,0],[z.co,z.e2,z.u.uid,1]].forEach(([x,e])=>{
+  if(!x||!e||!e.rf)return;
+  const tg=ceTags(x,x.wocheId);
+  for(let i=0;i<e.rf.length;i++){const t=tg[i],c=e.rf[i];if(!t||c==="x")continue;const o=m[t]=m[t]||{f:0,n:0};o.n++;if(c==="0")o.f++}
+ }));
+ return Object.entries(m).filter(([,o])=>o.f>0).sort((a,b)=>b[1].f/b[1].n-a[1].f/a[1].n||b[1].f-a[1].f).slice(0,5);
+}
+function lxLiveHTML(docs,roster,D){
+ D=D||EWL.D||{ci:[],ub:[],fort:{}};
+ const set=EW.set,jetzt=Date.now(),ms=d=>d.ts&&d.ts.toMillis?d.ts.toMillis():jetzt;
  const l=docs.filter(d=>jetzt-ms(d)<12*3600e3).sort((a,b)=>ms(b)-ms(a));
  const vor=t=>{const m=Math.round((jetzt-t)/60000);return m<1?"gerade eben":m<60?`vor ${m} Min.`:`vor ${Math.round(m/60)} Std.`};
- const aktiv=l.filter(d=>jetzt-ms(d)<4*60000),stat={};
- aktiv.forEach(d=>{const k=d.schritt&&LXL_FARBE[d.schritt]?LXL_FARBE[d.schritt][1]:"Sonstiges";stat[k]=(stat[k]||0)+1});
- const kopf=`<div class="lxl-sum"><b>${aktiv.length} aktiv</b></div>`;
- const zeile=d=>{const c=LXL_FARBE[d.schritt],a=jetzt-ms(d)<4*60000,wo=d.themaId?`<b>${esc(d.thema||"")}</b>`:`<b>${esc(d.ort||"–")}</b>`;
-  return`<tr class="${a?"":"inaktiv"}" title="zuletzt ${vor(ms(d))}"><td><i class="lxl-pkt ${a?"an":""}"></i>${esc(d.name||"–")}</td><td>${wo}</td><td>${c?`<span class="lxl-chip" style="background:${c[0]}">${c[1]}</span>`:`<span class="lxl-chip grau">${esc(d.ort||"")}</span>`}</td></tr>`};
- const ids=new Set(l.map(d=>d.uid||d.id)),weg=(roster||[]).filter(u=>!ids.has(u.uid)).map(u=>anzeigeName(u));
- return`${kopf}<div class="kw-tabwrap"><table class="kw-tab lxl-tab"><thead><tr><th>Name</th><th>Thema / Seite</th><th>Schritt</th></tr></thead><tbody>${l.map(zeile).join("")||`<tr><td colspan="3">Gerade ist niemand aktiv.</td></tr>`}</tbody></table></div>${weg.length?`<p class="lxl-weg"><b>Nicht aktiv:</b> ${weg.map(esc).join(", ")}</p>`:""}`;
+ const live={};l.forEach(d=>{live[d.uid||d.id]=d});
+ const aktiv=l.filter(d=>jetzt-ms(d)<4*60000);
+ const themen=ewThemenListe(D,l);
+ const ks=!!(zuordnungMap&&zuordnungMap.size&&!window.__zAus);
+ const box=`<p class="ew-ks${ks?" an":""}">${ks?"Klassenschlüssel aktiv: Du siehst zum Pseudonym auch den Namen.":"Es werden nur Pseudonyme angezeigt. Mit dem Klassenschlüssel (Menü oben) siehst du zusätzlich die Namen."}</p>`;
+ if(!themen.length)return`${box}<div class="lxl-sum"><b>${aktiv.length} aktiv</b></div><p class="kw-leer">Noch keine Check-in-Ergebnisse. Sobald jemand einen Check-in abgibt, siehst du sie hier.</p>`;
+ let tid=window.__ewThema;if(!tid||!themen.includes(tid))tid=ewStandardThema(l,D,themen);
+ const zeilen=(roster||[]).map(u=>ewZeile(u,live[u.uid],tid,D,set,jetzt));
+ const rang={rot:0,orange:1,gruen:2};
+ zeilen.sort((a,b)=>(b.hilfe-a.hilfe)||((a.s1?rang[a.s1]:3)-(b.s1?rang[b.s1]:3))||anzeigeName(a.u).localeCompare(anzeigeName(b.u),"de"));
+ const nHilfe=zeilen.filter(z=>z.hilfe).length,nur=window.__ewNur==="hilfe";
+ const z1=s=>zeilen.filter(z=>z.s1===s).length,nCi=zeilen.filter(z=>z.e1).length,nCo=zeilen.filter(z=>z.e2).length;
+ const zeigen=nur?zeilen.filter(z=>z.hilfe):zeilen;
+ const zeile=z=>{
+  const lv=z.live,a=lv&&jetzt-ms(lv)<4*60000,c=lv&&LXL_FARBE[lv.schritt];
+  const jetztZ=lv?`<i class="lxl-pkt ${a?"an":""}"></i>${c?`<span class="lxl-chip" style="background:${c[0]}">${c[1]}</span>`:`<span class="lxl-chip grau">${esc(lv.ort||"")}</span>`}${lv.themaId&&lv.themaId!==tid?`<small class="ew-and">${esc(lv.thema||"")}</small>`:""}<small class="ew-and">${vor(ms(lv))}</small>`:'<span class="ew-leer">nicht aktiv</span>';
+  const w=z.weg.ci,wegZ=z.empf?`<span>empf. <b>${EW_ABC[z.empf]}</b></span>${w&&w.wahl?` · gewählt <b>${EW_ABC[w.wahl]||"?"}</b>`:' · <span class="ew-leer">noch offen</span>'}`:'<span class="ew-leer">–</span>';
+  const zu=z.e1&&z.e2?Math.round((z.e2.q-z.e1.q)*100):null;
+  const zuZ=zu==null?'<span class="ew-leer">–</span>':`<b style="color:${zu>0?EW_FARBE.gruen:zu<0?EW_FARBE.rot:"#5b6b7b"}">${zu>0?"+":zu<0?"−":"±"}${Math.abs(zu)}</b> <small>Pkt.</small>`;
+  const ueb=z.uN?`<b>${z.uN}</b> <small>Üb.${z.uQ!=null?" · Ø "+Math.round(z.uQ*100)+" %":""}</small>`:'<span class="ew-leer">–</span>';
+  const hin=z.sig.length?z.sig.map(s=>`<span class="ew-sig ${s.k}">${esc(s.t)}</span>`).join(""):'<span class="ew-leer">–</span>';
+  return`<tr class="${z.hilfe?"ew-hilfe":""}"><td>${esc(zName(anzeigeName(z.u)))}</td><td>${jetztZ}</td><td>${ewErgZelle(z.e1,z.s1)}</td><td>${wegZ}</td><td>${ueb}</td><td>${ewErgZelle(z.e2,z.s2)}</td><td>${zuZ}</td><td>${hin}</td></tr>`;
+ };
+ const profil=ewProfil(zeilen,D);
+ const prof=profil.length?`<div class="ew-profil"><b>Hier ist die Klasse am unsichersten</b><small>Anteil falscher Antworten bei den ersten Versuchen (Check-in und Check-out)</small>${profil.map(([t,o])=>`<div class="ew-pz"><span>${esc(t)}</span><i style="--w:${Math.round(o.f/o.n*100)}%"></i><em>${o.f} von ${o.n}</em></div>`).join("")}</div>`:"";
+ const opt=themen.map(t=>`<option value="${esc(t)}"${t===tid?" selected":""}>${esc(lsThemaName(t))}</option>`).join("");
+ const kopf=`<div class="ew-kopf"><label>Thema <select onchange="ewThemaWahl(this.value)">${opt}</select></label>
+  <div class="ew-fil"><button type="button" class="${nur?"":"an"}" onclick="ewFilter('alle')">Alle (${zeilen.length})</button><button type="button" class="${nur?"an":""}" onclick="ewFilter('hilfe')">Braucht Unterstützung (${nHilfe})</button></div>
+  <details class="ew-schw"><summary>Schwellen</summary><div>rot unter <input id="ewRot" type="number" min="5" max="95" value="${set.rot}"> % · grün ab <input id="ewGruen" type="number" min="10" max="100" value="${set.gruen}"> % <button type="button" class="secondary" onclick="ewSchwellenSpeichern()">Speichern</button><small>Gelten für die Empfehlung an die Lernenden und für diese Ansicht.</small></div></details></div>`;
+ const sum=`<div class="lxl-sum"><b>${aktiv.length} aktiv</b> · Check-in (1. Versuch): ${nCi} von ${zeilen.length} · <span style="color:${EW_FARBE.gruen}">${z1("gruen")} grün</span> · <span style="color:#B38600">${z1("orange")} gelb</span> · <span style="color:${EW_FARBE.rot}">${z1("rot")} rot</span> · Check-out: ${nCo}</div>`;
+ return`${box}${sum}${kopf}${prof}<div class="kw-tabwrap"><table class="kw-tab lxl-tab ew-tab"><thead><tr><th>Name</th><th>Jetzt</th><th>Check-in<br><small>1. Versuch</small></th><th>Weg</th><th>Üben</th><th>Check-out<br><small>1. Versuch</small></th><th>Zuwachs</th><th>Hinweis</th></tr></thead><tbody>${zeigen.map(zeile).join("")||`<tr><td colspan="8">${nur?"Gerade braucht niemand Unterstützung.":"Keine Schüler:innen gefunden."}</td></tr>`}</tbody></table></div>
+ <p class="ew-leg">Ampel: rot unter ${set.rot} %, gelb bis ${set.gruen-1} %, grün ab ${set.gruen} %. Zuwachs = Check-out minus Check-in, jeweils erster Versuch (in Prozentpunkten). Namen siehst du nur, wenn dein Klassenschlüssel geladen ist.</p>`;
 }
+function ewLiveZeichnen(){
+ const b=$("lxLiveBox");if(!b)return;
+ const f=document.activeElement;
+ if(f&&b.contains(f)&&/^(INPUT|SELECT)$/.test(f.tagName))return;
+ b.innerHTML=lxLiveHTML(EWL.docs,EWL.roster,EWL.D);
+}
+window.ewThemaWahl=v=>{window.__ewThema=v;ewLiveZeichnen()};
+window.ewFilter=v=>{window.__ewNur=v;ewLiveZeichnen()};
+window.ewSchwellenSpeichern=async()=>{
+ const r=Math.round(Number($("ewRot")&&$("ewRot").value)),g=Math.round(Number($("ewGruen")&&$("ewGruen").value));
+ if(!(r>=5&&g>r&&g<=100)){toast("Bitte rot kleiner als grün wählen (z. B. 40 und 75).");return}
+ try{
+  await setDoc(doc(db,"checkoutEinstellungen","empfehlung"),{rot:r,gruen:g,updatedAt:serverTimestamp()},{merge:true});
+  EW.set={rot:r,gruen:g};EW.t=Date.now();toast("Schwellen gespeichert.");
+  const b=$("lxLiveBox"),f=document.activeElement;if(f&&f.blur)f.blur();if(b)b.innerHTML=lxLiveHTML(EWL.docs,EWL.roster,EWL.D);
+ }catch(e){console.error(e);toast("Die Schwellen konnten nicht gespeichert werden.")}
+};
+async function lxLiveStart(){
+ if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}
+ clearInterval(window.__lxLiveIv);
+ const tok=window.__lxLiveTok=(window.__lxLiveTok||0)+1;
+ EWL.docs=[];EWL.roster=[];EWL.D=null;
+ try{await ewEinstLaden()}catch(e){}
+ try{const D=await lxKlasseLaden();EWL.D=D;EWL.roster=D.schueler}catch(e){}
+ for(let w=0;w<150&&!$("lxLiveBox");w++)await new Promise(r=>setTimeout(r,100));
+ if(tok!==window.__lxLiveTok)return;
+ window.__ewZeichne=ewLiveZeichnen;
+ const stop=()=>{if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}clearInterval(window.__lxLiveIv)};
+ const zeichne=()=>{if(!$("lxLiveBox")){stop();return}ewLiveZeichnen()};
+ if(!$("lxLiveBox"))return;
+ window.__lxLiveUn=onSnapshot(collection(db,"lernLive"),s=>{EWL.docs=s.docs.map(d=>({id:d.id,...d.data()}));zeichne()},err=>{const b=$("lxLiveBox");if(b)b.innerHTML='<div class="kw-leer">Die Live-Daten konnten nicht geladen werden. Wurden die neuen Firestore-Regeln veröffentlicht?</div>';console.warn(err)});
+ window.__lxLiveIv=setInterval(async()=>{
+  if(!$("lxLiveBox")){stop();return}
+  try{const D=await lxKlasseLaden();EWL.D=D;EWL.roster=D.schueler}catch(e){}
+  zeichne();
+ },20000);
+}
+
 async function renderLiveL(){
  if(!isTeacher())return`<div class="card"><p>Diese Seite ist für Lehrkräfte.</p></div>`;
  setTimeout(lxLiveStart,0);
  return`<div class="lx-seite">${pageHead("LEHRKRÄFTE · LIVE","Was machen die Schüler:innen gerade?","Du siehst live, an welchem Thema und in welchem Lernschritt jede Person arbeitet. Die Anzeige aktualisiert sich von selbst.","")}<div id="lxLiveBox"><div class="kw-leer">Wird geladen …</div></div></div>${footer()}`;
 }
-async function lxLiveStart(){
- if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}
- clearInterval(window.__lxLiveIv);
- const tok=window.__lxLiveTok=(window.__lxLiveTok||0)+1;
- let docs=[],roster=[];
- try{roster=(await lxKlasseLaden()).schueler}catch(e){}
- /* Die Seite wird erst nach dem Laden eingesetzt: auf das Anzeigefeld warten (max. 15 s), statt stillschweigend abzubrechen */
- for(let w=0;w<150&&!$("lxLiveBox");w++)await new Promise(r=>setTimeout(r,100));
- if(tok!==window.__lxLiveTok)return;
- const zeichne=()=>{const b=$("lxLiveBox");if(!b){if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}clearInterval(window.__lxLiveIv);return}b.innerHTML=lxLiveHTML(docs,roster)};
- if(!$("lxLiveBox"))return;
- window.__lxLiveUn=onSnapshot(collection(db,"lernLive"),s=>{docs=s.docs.map(d=>({id:d.id,...d.data()}));zeichne()},err=>{const b=$("lxLiveBox");if(b)b.innerHTML=`<div class="kw-leer">Die Live-Daten konnten nicht geladen werden. Wurden die neuen Firestore-Regeln veröffentlicht?</div>`;console.warn(err)});
- window.__lxLiveIv=setInterval(zeichne,20000);
-}
-
-/* ===== Basis-Auswahl je Thema (Unterrichtsbibliothek → Lernpfad der Schüler:innen) ===== */
 KW.basis=KW.basis||{};
 const LXB_GRP=[["info","Infotext"],["tafel","Tafelbild"],["lue","Lernübersicht"],["slk","Selbstlernkurs"],["baust","Weitere Lerneinheiten"],["afb1","Übungsaufgaben AFB I"],["afb2","Übungsaufgaben AFB II"],["afb3","Übungsaufgaben AFB III"],["fa","Fachaufsatztraining"]];
 function lxBibItems(e,ph,K,ea,eaS,trInfos){
@@ -25084,6 +25262,9 @@ async function wbExportPdf(){
  try{await wbExport();}finally{wb.pdfModus=false;}
 }
 Object.assign(window,{pp12Lern:typeof pp12Lern==="function"?pp12Lern:undefined,pp12Wb:typeof pp12Wb==="function"?pp12Wb:undefined,lbOrdnerOeffnen,lbOrdnerNeu,lbBereitstellen,lbOrdnerLoeschen,lbZuordnenDialog,lbZuordnenSetzen,lbZFilter,lbZTab,lbZLernNeu,lbZRf,lbRfDialog,lbRfWahl,lbRfWebSpeichern,lbRfOeffnen,lbRfSchliessen,lbRfNeuerTab,pp12LernZuordnen,lbLoesenDialog,lbLoesen,pp12Loesen});
+
+/* Empfehlungskarte unter dem Ergebnis von Check-in und Check-out */
+{const ewOrig=openCheckIn;openCheckIn=async function(id){await ewOrig(id);try{await ewKarteFuellen(id)}catch(e){console.warn("Empfehlung:",e)}};window.openCheckIn=openCheckIn}
 
 /* Ladestabilität (iPhone/iPad): fehlgeschlagene Ladeversuche werden wiederholt, nicht dauerhaft gemerkt */
 function ladeWarte(ms){return new Promise(r=>setTimeout(r,ms))}
