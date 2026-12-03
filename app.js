@@ -5336,7 +5336,7 @@ function ewZeile(u,live,tid,D,set,jetzt){
  const sig=[];
  if(s1==="rot"&&!co)sig.push({k:"rot",t:"Grundlagen fehlen"});
  if(s2==="rot")sig.push({k:"rot",t:"Check-out rot"});
- if(e1&&e2&&e2.q<=e1.q)sig.push({k:"rot",t:"kein Zuwachs"});
+ if(e1&&e2&&e2.q<=e1.q&&s2!=="gruen")sig.push({k:"rot",t:"kein Zuwachs"});
  if(uM&&ub.length>=2&&uP/uM<set.rot/100)sig.push({k:"gelb",t:"Übungen schwach ("+Math.round(uP/uM*100)+" %)"});
  if(!e1&&live&&live.themaId===tid&&/^(ueben|checkout)$/.test(live.schritt||""))sig.push({k:"gelb",t:"ohne Check-in"});
  if(e1&&weg.ci&&weg.ci.wahl==="a"&&s1==="rot")sig.push({k:"gelb",t:"wählt Weg C statt A"});
