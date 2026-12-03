@@ -1660,7 +1660,7 @@ const PROJEKT_PHASEN_ROH=[
   notwendigeWochen:["pp01","pp02","pp03"],trainingWochen:["pp1a1","pp1a2","pp1a3","pp1a4"],
   meilensteine:[],bestaetigung:[]},
  {id:"lb3",lb:"LB 3",lbNum:3,titel:"Praxisbeobachtung: Erziehung und Erziehungsstile erkennen",lbTitel:"Erziehung",
-  projektSchulwochen:["sw04","sw05","sw06"],aptSchulwochen:["sw07"],
+  projektSchulwochen:["sw04","sw05"],aptSchulwochen:["sw06"],
   notwendigeWochen:["pp04","pp05"],trainingWochen:["pp06","pp07"],
   auftrag:{titel:"Praxisbeobachtung: Erziehung und Erziehungsstile erkennen",text:
 `In euren Praktika erlebt ihr täglich Erziehung, oft ohne sie so zu benennen. In diesem Projekt untersucht ihr im Team, woran man Erziehung erkennt und welche Erziehungsstile nach Baumrind in der Praxis sichtbar werden.
@@ -1676,7 +1676,7 @@ Datenschutz: Beobachtungen nur anonymisiert verwenden, also keine Namen, keine E
   meilensteine:["Team gebildet","Thema eingegrenzt, Leitfrage mit Begründung formuliert","Fachliche Grundlage erarbeitet (Merkmale von Erziehung, Baumrind)","Check-in gemacht","Praxisbezug: anonymisierte Praktikumsbeobachtung fachlich analysiert","Gliederung bzw. Entwurf liegt vor (Feedback der Lehrkraft)","Endprodukt abgegeben und präsentiert"],
   bestaetigung:[5,6]},
  {id:"lb2",lb:"LB 2",lbNum:2,titel:"Wahrnehmungs- und Gedächtnis-Parcours",lbTitel:"Wahrnehmung, Gedächtnis, Emotion, Motivation",
-  projektSchulwochen:["sw08","sw09","sw10"],aptSchulwochen:["sw11","sw12","sw13"],
+  projektSchulwochen:["sw07","sw08","sw09"],aptSchulwochen:["sw10","sw11","sw12"],
   notwendigeWochen:["pp09","pp2p2","pp12"],trainingWochen:["pp2a1","pp10","pp11"],
   auftrag:{titel:"Wahrnehmungs- und Gedächtnis-Parcours",text:
 `Wahrnehmung und Gedächtnis kann man am besten selbst erleben. Ihr entwickelt im Team eine Station für einen gemeinsamen Parcours, an der Mitschüler:innen ein Wahrnehmungs- oder Gedächtnisphänomen selbst ausprobieren.
