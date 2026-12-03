@@ -211,5 +211,30 @@
 </script>
 
 <script type="module" src="app.js?v=20261203d"></script>
+<!-- autoHide: Kopfleiste am Handy beim Runterscrollen ausblenden, beim Hochscrollen zeigen -->
+<style>
+@media(max-width:800px){
+ .topbar{transition:transform .25s ease}
+ .topbar.ah-weg{transform:translateY(-100%)}
+}
+@media(prefers-reduced-motion:reduce){.topbar{transition:none!important}}
+</style>
+<script>
+(function(){
+ var bar=document.querySelector(".topbar"),side=document.getElementById("sidebar");
+ if(!bar)return;
+ var alt=window.scrollY,mq=window.matchMedia("(max-width:800px)");
+ function zeigen(){bar.classList.remove("ah-weg")}
+ window.addEventListener("scroll",function(){
+  var y=Math.max(0,window.scrollY),d=y-alt;
+  if(!mq.matches||y<80||(side&&side.classList.contains("open"))){zeigen();alt=y;return}
+  if(Math.abs(d)<8)return; /* kleines Wackeln ignorieren */
+  bar.classList.toggle("ah-weg",d>0);
+  alt=y;
+ },{passive:true});
+ window.addEventListener("hashchange",zeigen);
+ bar.addEventListener("focusin",zeigen);
+})();
+</script>
 </body>
 </html>
