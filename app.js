@@ -5839,9 +5839,13 @@ function lsxUnterLive(tid,D){
   const rang=h=>von(h).has(r.u.uid)?-1:von(h).size;
   const t=x.ja.filter(h=>h.q!=null&&h.q>=EW.set.gruen/100&&(von(h).has(r.u.uid)||von(h).size<2)).sort((a,b)=>rang(a)-rang(b))[0];
   if(t)betreut.set(t.u.uid,von(t).add(r.u.uid));
-  zeilen.push(`<tr><td>${lsxName(r.u)}</td><td>${esc(x.t)}</td><td>${t?`<b>${lsxName(t.u)}</b>`:'<span class="lsx-leise">selbst ansprechen</span>'}</td></tr>`);
+  const k=r.u.uid+"|"+(t?t.u.uid:"");
+  let e=zeilen.find(y=>y.k===k);if(!e)zeilen.push(e={k,r,t,ziele:[]});
+  e.ziele.push(x.t);
  }));
- const tutor=`<details class="lsx-box" ${window.__lsxTutor?"open":""} ontoggle="window.__lsxTutor=this.open"><summary>Wer kann helfen? (${zeilen.length})</summary>${zeilen.length?`<p class="lsx-leise">Nur ein Vorschlag für dich. Frag die Person persönlich. Die Lernenden sehen diese Liste nicht.</p><table><thead><tr><th>Braucht Hilfe</th><th>Lernziel</th><th>Könnte helfen</th></tr></thead><tbody>${zeilen.join("")}</tbody></table>`:'<p class="lsx-leise">Zurzeit ist kein Lernziel offen.</p>'}${zeilen.length&&ohne.length?`<p class="lsx-leise">Noch nicht begonnen, bitte selbst ansprechen: ${ohne.map(r=>lsxName(r.u)).join(", ")}</p>`:""}</details>`;
+ zeilen.sort((a,b)=>lsxName(a.r.u).localeCompare(lsxName(b.r.u),"de")||!!b.t-!!a.t);
+ const personen=new Set(zeilen.map(e=>e.r.u.uid)).size;
+ const tutor=`<details class="lsx-box" ${window.__lsxTutor?"open":""} ontoggle="window.__lsxTutor=this.open"><summary>Wer kann helfen? (${personen} ${personen===1?"Person":"Personen"})</summary>${zeilen.length?`<p class="lsx-leise">Nur ein Vorschlag für dich. Frag die Person persönlich. Die Lernenden sehen diese Liste nicht.</p><table><thead><tr><th>Braucht Hilfe</th><th>Lernziele</th><th>Könnte helfen</th></tr></thead><tbody>${zeilen.map(e=>`<tr><td>${lsxName(e.r.u)}</td><td>${e.ziele.map(esc).join("<br>")}</td><td>${e.t?`<b>${lsxName(e.t.u)}</b>`:'<span class="lsx-leise">selbst ansprechen</span>'}</td></tr>`).join("")}</tbody></table>`:'<p class="lsx-leise">Zurzeit ist kein Lernziel offen.</p>'}${zeilen.length&&ohne.length?`<p class="lsx-leise">Noch nicht begonnen, bitte selbst ansprechen: ${ohne.map(r=>lsxName(r.u)).join(", ")}</p>`:""}</details>`;
  const abg=alle.filter(r=>r.tr),offen=abg.filter(r=>r.tr.status==="offen").length;
  const transfer=LSX_TRANSFER[tid]||abg.length?`<div class="lsx-box"><h3>Transfer (AFB III) prüfen${offen?` · ${offen} offen`:""}</h3>${abg.length?`<table><tbody>${abg.map(r=>`<tr><td>${lsxName(r.u)}</td><td>${{offen:"wartet auf dich",ok:"bestätigt",zurueck:"zurückgegeben"}[r.tr.status]||""}</td><td><button type="button" class="secondary" data-lsx="pruefen" data-uid="${esc(r.u.uid)}" data-id="${esc(tid)}">Ansehen</button></td></tr>`).join("")}</tbody></table>`:'<p class="lsx-leise">Noch keine Abgaben.</p>'}</div>`:"";
  return erkl+tutor+transfer;
