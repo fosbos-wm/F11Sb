@@ -64,6 +64,7 @@ $("chk").addEventListener("click",()=>{
   tries++;res={};let ok=0;K.forEach(k=>{res[k.i]=place[k.i]===k.s;if(res[k.i])ok++});
   if(first===null)first=ok;
   if(ok===K.length){done=true;clearInterval(tick);secs=Math.round((Date.now()-t0)/1000);draw();$("m").innerHTML=`<div class="msg">Alles richtig! ${tries===1?"Gleich beim ersten Versuch.":"Nach "+tries+" Prüfungen."}${HINT}</div>`;report(first,K.length,tries,secs)}
+  else if(tries>=3){K.forEach(k=>{place[k.i]=k.s;res[k.i]=true});done=true;sel=null;clearInterval(tick);secs=Math.round((Date.now()-t0)/1000);draw();$("m").innerHTML=`<div class="msg n">Nach 3 Versuchen: So sind die Karten richtig sortiert (alle grün). Schau dir die Zuordnung in Ruhe an und versuche es später noch einmal von vorn.</div>`;report(first,K.length,tries,secs)}
   else{draw();$("m").innerHTML=`<div class="msg n">${ok} von ${K.length} richtig. Falsche Karten sind rot: tippe sie an, um sie zurückzulegen, und sortiere sie neu.</div>`}
 });
 $("re").addEventListener("click",()=>{if(!TS){const q=new URLSearchParams(location.search);q.set("spiel",String(Math.floor(Math.random()*99)+1));history.replaceState(null,"","?"+q);location.reload();return}init()});

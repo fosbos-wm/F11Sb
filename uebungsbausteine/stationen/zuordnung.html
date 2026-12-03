@@ -83,6 +83,7 @@ function check(){
   tries++;const res={};let ok=0;Object.keys(link).forEach(l=>{res[l]=+link[l]===+l;if(res[l])ok++});
   if(first===null)first=ok;
   if(ok===P.length){done=true;clearInterval(tick);secs=Math.round((Date.now()-t0)/1000);render(res);m(`Alles richtig! ${tries===1?"Gleich beim ersten Versuch.":"Nach "+tries+" Prüfungen."}`+(""));report(first)}
+  else if(tries>=3){link={};const r2={};P.forEach((_,i)=>{link[i]=i;r2[i]=true});done=true;sel=null;clearInterval(tick);secs=Math.round((Date.now()-t0)/1000);render(r2);m("Nach 3 Versuchen: So gehören die Paare richtig zusammen (gleiche Nummern). Präge sie dir ein und versuche es später noch einmal von vorn.",true);report(first)}
   else{render(res);m(`${ok} von ${P.length} richtig. Die falschen Verbindungen sind rot: tippe sie an, um sie zu lösen, und verbinde neu.`,true)}
 }
 function init(){

@@ -62,6 +62,7 @@ $("chk").addEventListener("click",()=>{
   tries++;res={};let ok=0;G.forEach((w,g)=>{res[g]=chips.find(x=>x.id===fill[g]).w===w;if(res[g])ok++});
   if(first===null)first=ok;
   if(ok===G.length){done=true;clearInterval(tick);secs=Math.round((Date.now()-t0)/1000);draw();$("m").innerHTML=`<div class="msg">Der Text ist vollständig! ${tries===1?"Gleich beim ersten Versuch.":"Nach "+tries+" Prüfungen."}${HINT}</div>`;report(first,G.length,tries,secs)}
+  else if(tries>=3){const used=new Set();fill={};res={};G.forEach((w,g)=>{const c=chips.find(x=>x.w===w&&!used.has(x.id));used.add(c.id);fill[g]=c.id;res[g]=true});done=true;clearInterval(tick);secs=Math.round((Date.now()-t0)/1000);draw();$("m").innerHTML=`<div class="msg n">Nach 3 Versuchen: So sieht der richtige Text aus (alle Lücken grün). Lies ihn dir in Ruhe durch und versuche es später noch einmal von vorn.</div>`;report(first,G.length,tries,secs)}
   else{draw();$("m").innerHTML=`<div class="msg n">${ok} von ${G.length} Lücken richtig. Falsche sind rot: tippe sie an, um das Wort zurückzulegen.</div>`}
 });
 $("re").addEventListener("click",()=>{if(!TS){const q=new URLSearchParams(location.search);q.set("spiel",String(Math.floor(Math.random()*99)+1));history.replaceState(null,"","?"+q);location.reload();return}init()});
