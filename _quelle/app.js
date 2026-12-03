@@ -99,7 +99,7 @@ function authError(err){
  $("authError").textContent=map[err?.code]||("Anmeldung konnte nicht durchgeführt werden."+(err?.code?" ("+err.code+")":""));
 }
 function modal(html){$("modal").innerHTML=html;$("modalBackdrop").hidden=false}
-function closeModal(){$("modalBackdrop").hidden=true;if(window.__coUnsub){try{window.__coUnsub()}catch(e){}window.__coUnsub=null;}if(ppDirty){ppDirty=false;if(activeFach==="paedagogik")render();}}
+function closeModal(){$("modalBackdrop").hidden=true;if(window.__coUnsub){try{window.__coUnsub()}catch(e){}window.__coUnsub=null;}if(ppDirty){ppDirty=false;if(activeFach==="paedagogik"||/^(kw-thema|start|pp-auftraege|lernstaende|kw-projekt|kw-fortschritt|kw-checkouts)$/.test(location.hash.replace("#","")))render();}}
 function pageHead(k,h,p,actions=""){return`<header class="kw-kopf page-head" style="--c:#3A8FD4;--t:#1F6FB2"><div><div class="kicker">${k}</div><h1>${h}</h1><p>${p}</p>
 </div><div class="actions">${actions}</div></header>`}
 function footer(){return`<div class="footer"><span>F11Sb · FOSBOS Weilheim</span><span>Gemeinsam · offen ·
@@ -23183,7 +23183,7 @@ async function lxThemaPfadSeite(e,ph,F){
  KW_TRAININGS_ALLE.forEach((x,i)=>{const n=trInfos[i];if(!n||n.entwurf||aus.has(x)||nb.has(x)||((n.themen||[]).length&&!n.themen.includes(e.id))||!sicht("tr:"+x))return;const h=KW_TR_HINT[x];(slPos("tr:"+x)?slS.a:zus).push(zx("tr:"+x,kachel("FACHAUFSATZ-TRAINING",n.titel,(h?h+" · ":"")+(n.aufgaben?n.aufgaben+" Aufgaben":"Selbstlernkurs"),`<button class="secondary" data-kw="ea" data-id="${esc(x)}">Öffnen</button>`)))});
  const bmap={};LX_BEREICH.forEach(b=>{bmap[b.k]=b});
  const tag=k=>{const b=bmap[k];return b?`<span class="lxq-tag" style="--k:${b.c}">${b.n}</span>`:""};
- const spalten=stufen.map(([nk,nn,nh])=>{const l=items.filter(x=>x.n===nk).map(x=>`<div class="lxq-it">${x.h}${tag(x.b)}${x.z?`<button type="button" class="lxq-zdel" data-bb="zdel" data-id="${esc(e.id)}" data-k="${esc(x.z)}" title="Wieder entfernen">×</button>`:""}</div>`).join("")+(nk==="g"?sl.join(""):(slS[nk]||[]).join(""));return`<section class="lxq-sp"><header><b>${nn}</b><small>${nh}</small></header>${l||`<div class="lxq-leer">noch nichts eingestellt</div>`}</section>`}).join("");
+ const spalten=stufen.map(([nk,nn,nh])=>{const l=items.filter(x=>x.n===nk).map(x=>`<div class="lxq-it">${x.h}${tag(x.b)}${x.z?`<button type="button" class="lxq-zdel" data-bb="zdel" data-id="${esc(e.id)}" data-k="${esc(x.z)}" title="Wieder entfernen">×</button>`:""}</div>`).join("")+(nk==="g"?sl.join(""):(slS[nk]||[]).join(""));return`<section class="lxq-sp" data-niv="${nk}"><header><b>${nn}</b><small>${nh}</small></header>${l||`<div class="lxq-leer">noch nichts eingestellt</div>`}</section>`}).join("");
  const hatUeb=items.length||sl.length||zus.length||slS.e.length||slS.a.length;
  const uebIn0=hatUeb?`<div class="lxq-3">${spalten}</div>${zus.length?`<h3 class="lxq-h3">Weitere Trainings</h3><div class="lxq-zg">${zus.join("")}</div>`:""}`:`<div class="kw-leer">Zu diesem Thema sind noch keine Übungen eingestellt.</div>`;
  /* Check-out mit Selbsteinschätzung */
@@ -23317,9 +23317,9 @@ const EW={set:{rot:40,gruen:75},t:0};
 const EW_FARBE={rot:"#C0392B",orange:"#E0A800",gruen:"#2E7D57",none:"#9AA5B1"};
 const EW_ABC={b:"A",t:"B",a:"C"};
 const EW_WEGE={
- b:{kopf:"Weg A · Grundlagen sichern",schritte:["Lernvideo oder Infotext durcharbeiten","Selbstlernkurs bearbeiten","Übungen AFB I machen (Karteikarten, Zuordnen, Memory)"]},
- t:{kopf:"Weg B · Festigen und üben",schritte:["Übungen AFB II machen (Vergleichen, Lückentext, Strukturieren)","Bei Unsicherheit den Selbstlernkurs noch einmal ansehen"]},
- a:{kopf:"Weg C · Anwenden und vertiefen",schritte:["Übungen AFB III machen (Fälle, Dilemmata)","Praxisauftrag oder Fachaufsatz-Training angehen"]}
+ b:{kopf:"Weg A · Grundlagen sichern",schritte:[{t:"Lernvideo oder Infotext durcharbeiten",s:"infotext"},{t:"Selbstlernkurs bearbeiten",s:"ueben",f:"slk"},{t:"Übungen AFB I machen (Karteikarten, Zuordnen, Memory)",s:"ueben",n:"g"}]},
+ t:{kopf:"Weg B · Festigen und üben",schritte:[{t:"Übungen AFB II machen (Vergleichen, Lückentext, Strukturieren)",s:"ueben",n:"e"},{t:"Bei Unsicherheit den Selbstlernkurs noch einmal ansehen",s:"ueben",f:"slk"}]},
+ a:{kopf:"Weg C · Anwenden und vertiefen",schritte:[{t:"Übungen AFB III machen (Fälle, Dilemmata)",s:"ueben",n:"a"},{t:"Praxisauftrag oder Fachaufsatz-Training angehen",s:"ueben",f:"fa"}]}
 };
 async function ewEinstLaden(){
  if(Date.now()-EW.t<60000)return EW.set;
@@ -23357,14 +23357,16 @@ function ewEmpfehlung(x,id,set){
  return{stufe,weg,grund,tags,e,ende};
 }
 function ewKarteHTML(id,emp,wahl){
- const f=EW_FARBE[emp.stufe],w=EW_WEGE[emp.weg];
+ const f=EW_FARBE[emp.stufe],gw=wahl&&EW_WEGE[wahl]?wahl:emp.weg,w=EW_WEGE[gw];
  const knopf=k=>`<button type="button" class="ew-w${wahl===k?" an":""}" data-ew="wahl" data-id="${esc(id)}" data-weg="${k}" data-empf="${emp.weg}"><b>${esc(EW_WEGE[k].kopf)}</b>${emp.weg===k?"<em>empfohlen</em>":""}</button>`;
- return`<section class="ew-karte" style="--a:${f}"><small>EMPFEHLUNG FÜR DICH</small><h3>${esc(w.kopf)}</h3><p>${esc(emp.grund)}</p>
-  <ul>${w.schritte.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ const schritt=(x,i)=>`<button type="button" class="ew-schritt" data-ew="ziel" data-id="${esc(ceBasis(id))}" data-weg="${gw}" data-i="${i}">${esc(x.t)}</button>`;
+ return`<section class="ew-karte" style="--a:${f}"><small>EMPFEHLUNG FÜR DICH</small><h3>${esc(EW_WEGE[emp.weg].kopf)}</h3><p>${esc(emp.grund)}</p>
   <p class="ew-frage"><b>Du entscheidest selbst.</b> Welchen Weg gehst du?</p>
   <div class="ew-wahl">${["b","t","a"].map(knopf).join("")}</div>
   <small class="ew-fuss">${wahl?"Dein Weg ist gespeichert. Du kannst ihn jederzeit ändern. ":""}Für die Empfehlung zählt dein erster Versuch.</small>
-  <div class="ew-akt"><button type="button" class="primary" data-ew="thema" data-id="${esc(ceBasis(id))}">Zum Thema und weiterarbeiten</button></div></section>`;
+  <p class="ew-sh"><b>${esc(w.kopf)}</b> · tippe einen Schritt an, dann öffnet er sich im Thema:</p>
+  <div class="ew-schritte">${w.schritte.map(schritt).join("")}</div>
+  <div class="ew-akt"><button type="button" class="primary" data-ew="ziel" data-id="${esc(ceBasis(id))}" data-weg="${gw}" data-i="0">Mit ${esc(w.kopf.split(" · ")[0])} starten</button></div></section>`;
 }
 async function ewKarteFuellen(id){
  if(isTeacher()||!currentUser)return;
@@ -23391,8 +23393,38 @@ document.addEventListener("click",ev=>{
  const t=ev.target.closest&&ev.target.closest("[data-ew]");if(!t)return;
  const a=t.dataset.ew;
  if(a==="wahl"){ewWaehlen(t.dataset.id,t.dataset.weg,t.dataset.empf);return}
- if(a==="thema"){try{closeModal()}catch(e){}activeKwThema=t.dataset.id;window.go("kw-thema");return}
+ if(a==="ziel"){ewZiel(t.dataset.id,t.dataset.weg,Number(t.dataset.i)||0);return}
+ if(a==="thema"){ewZiel(t.dataset.id,"",0);return}
 });
+/* Sprung in den passenden Bereich der Themenseite (Infotext, AFB I/II/III, Selbstlernkurs, Fachaufsatz) */
+async function ewZiel(id,weg,i){
+ const basis=ceBasis(id),w=EW_WEGE[weg],x=w&&w.schritte[i]||{s:"infotext"};
+ window.__lxPfadWahl=window.__lxPfadWahl||{};window.__lxPfadWahl[basis]=x.s;
+ window.__ewFokus={id:basis,n:x.n||"",f:x.f||"",t:Date.now()};
+ ppDirty=false;try{closeModal()}catch(e){}
+ activeKwThema=basis;
+ try{
+  if(location.hash.replace("#","")==="kw-thema")await render();else window.go("kw-thema");
+ }catch(e){console.warn("Sprung zum Thema:",e)}
+ ewFokusStart();
+}
+function ewFokusStart(){
+ clearInterval(window.__ewFokusIv);let n=0;
+ window.__ewFokusIv=setInterval(()=>{
+  n++;const z=window.__ewFokus;if(!z||n>40||Date.now()-z.t>10000){clearInterval(window.__ewFokusIv);return}
+  const root=document.querySelector('.lxp-seite[data-id="'+z.id+'"]');if(!root)return;
+  const pan=root.querySelector('.lxq-p[data-s="'+(window.__lxPfadWahl[z.id]||"")+'"]');if(!pan||pan.hidden)return;
+  clearInterval(window.__ewFokusIv);window.__ewFokus=null;
+  let el=null;
+  if(z.f==="slk")el=[...pan.querySelectorAll(".lxq-zus")].find(q=>/SELBSTLERN/i.test((q.querySelector("small")||{}).textContent||""))||pan.querySelector(".lxq-zg")||pan.querySelector('.lxq-sp[data-niv="g"]');
+  else if(z.f==="fa")el=[...pan.querySelectorAll(".lxq-zus")].find(q=>/FACHAUFSATZ/i.test((q.querySelector("small")||{}).textContent||""))||pan.querySelector(".lxq-zg")||pan.querySelector('.lxq-sp[data-niv="a"]');
+  else if(z.n)el=pan.querySelector('.lxq-sp[data-niv="'+z.n+'"]');
+  el=el||pan;
+  el.classList.add("ew-fokus");
+  try{el.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){el.scrollIntoView()}
+  setTimeout(()=>el.classList.remove("ew-fokus"),5000);
+ },150);
+}
 
 /* ---------- Live-Ansicht für Lehrkräfte ---------- */
 const EWL={docs:[],roster:[],D:null};
