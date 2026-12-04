@@ -5262,7 +5262,7 @@ function ewLiveZeichnen(){
  if(f&&b.contains(f)&&/^(INPUT|SELECT)$/.test(f.tagName))return;
  b.innerHTML=lxLiveHTML(EWL.docs,EWL.roster,EWL.D);
 }
-window.ewThemaWahl=v=>{window.__ewThema=v;ewLiveZeichnen()};
+window.ewThemaWahl=v=>{window.__ewThema=v;const f=document.activeElement;if(f&&f.blur)f.blur();ewLiveZeichnen()};
 window.ewFilter=v=>{window.__ewNur=v;ewLiveZeichnen()};
 window.ewSchwellenSpeichern=async()=>{
  const r=Math.round(Number($("ewRot")&&$("ewRot").value)),g=Math.round(Number($("ewGruen")&&$("ewGruen").value));
