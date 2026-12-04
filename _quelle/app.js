@@ -2755,7 +2755,7 @@ pp16:{tz:"Mediale Einflüsse zuordnen",tf:"Chance und Risiko von Medien",
 // Standard-Check-Ins (5 Fragen je Thema): 2 Multiple-Choice, 1 Aufgabe mit anderem Typ (Zuordnung/Lückentext/Reihenfolge), 1 K-Prim-Fall, 1 Freitext. Eine in Firebase gespeicherte Fassung hat Vorrang.
 function checkinHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function checkinMischen(arr,key){return arr.map((x,i)=>({x,h:checkinHash(key+"|"+i+"|"+String(x))})).sort((p,q)=>p.h-q.h).map(o=>o.x)}
-function checkinAusBank(id){
+function checkinAusBankAlt(id){
  const ende=/@ende$/.test(id);if(ende)id=id.slice(0,-5);const b=(ende?CHECKOUT_11:CHECKIN_11)[id];if(!b)return[];
  const n=CHECKIN_NEU[id],t=CHECKIN_TAGS_11[id]||[];
  let items,tags,ph;
@@ -2787,13 +2787,7 @@ function checkinAusBank(id){
  });
  return out.map((o,qi)=>o?{...o,phase:ph[qi]}:o).filter(Boolean);
 }
-async function getBasischeckFragen(wocheId){
- try{
- const snap=await getDoc(doc(db,"basischeckFragen",wocheId));
- if(snap.exists()&&snap.data().v===2&&(snap.data().fragen||[]).length)return snap.data().fragen;
- return checkinAusBank(wocheId);
- }catch(e){console.error("Check-in-Fragen laden:",e);return checkinAusBank(wocheId)}
-}
+
 function basischeckTypToggle(i){
  const typ=$(`bcTyp${i}`)?.value;
  const card=$(`bcCard${i}`);if(card)card.className=`card ci-ed ci-k-${typ}`;
@@ -2874,74 +2868,8 @@ function basischeckAmpelText(ampel){
 }
 // Wertet eine einzelne Check-in-Frage aus, je nach Typ. Alte Fragen ohne
 // "typ"-Feld werden wie Multiple Choice behandelt (Rückwärtskompatibilität).
-function basischeckGradeFrage(f,i){
- const typ=f.typ||"mc";
- if(typ==="mc"){
- const antwort=parseInt(document.querySelector(`input[name="bcQ${i}"]:checked`)?.value,10);
- return {beantwortet:Number.isFinite(antwort),richtig:antwort===f.richtig,antwort};
- }
- if(typ==="kprim"){
- const werte=f.statements.map((s,j)=>document.querySelector(`input[name="bcKp${i}_${j}"]:checked`)?.value||"");
- const alleBeantwortet=werte.every(Boolean);
- const {allCorrect}=kprimGrade({statements:f.statements},werte.map(w=>w==="r"));
- // als Text speichern ("rfrf"), weil Firestore keine verschachtelten Listen erlaubt
- return {beantwortet:alleBeantwortet,richtig:alleBeantwortet&&allCorrect,antwort:werte.map(w=>w||"-").join("")};
- }
- if(typ==="offen"){
- const text=($(`bcOffenAntwort${i}`)?.value||"").trim();
- if(!text)return{beantwortet:false,richtig:false,antwort:""};
- const treffer=f.stichworte.every(w=>text.toLowerCase().includes(w.toLowerCase()));
- return {beantwortet:true,richtig:treffer,antwort:text};
- }
- if(typ==="zuordnung"){
- const w=f.paare.map((p,j)=>document.querySelector(`#bcZ${i}_${j}`)?.value||"");
- const ok=w.every(Boolean);
- return {beantwortet:ok,richtig:ok&&w.every((v,j)=>v===String(j)),antwort:w.map(v=>v===""?"-":v).join(",")};
- }
- if(typ==="lueckentext"){
- const w=f.loesung.map((l,j)=>document.querySelector(`#bcL${i}_${j}`)?.value||"");
- const ok=w.every(Boolean);
- return {beantwortet:ok,richtig:ok&&w.every((v,j)=>v===f.loesung[j]),antwort:w.map(v=>v||"-").join("|")};
- }
- if(typ==="reihenfolge"){
- const w=f.schritte.map((x,j)=>document.querySelector(`#bcR${i}_${j}`)?.value||"");
- const ok=w.every(Boolean)&&new Set(w).size===w.length;
- return {beantwortet:ok,richtig:ok&&w.every((v,j)=>v===String(j+1)),antwort:w.map(v=>v||"-").join(",")};
- }
- if(typ==="frei"){
- const text=($(`bcFrei${i}`)?.value||"").trim();
- return {beantwortet:!!f.opt||text.length>=10,richtig:false,antwort:text,frei:true};
- }
- return {beantwortet:false,richtig:false,antwort:null};
-}
-async function submitBasischeck(fach,wocheId){
- const fragen=await getBasischeckFragen(wocheId);
- if(!fragen.length){toast("Keine Fragen vorhanden.");return}
- const ergebnisse=fragen.map((f,i)=>basischeckGradeFrage(f,i));
- const fehlt=ergebnisse.findIndex(e=>!e.beantwortet);
- if(fehlt>=0){toast(fragen[fehlt].typ==="frei"?"Bitte schreibe bei der Freitext-Aufgabe mindestens einen Satz.":"Bitte alle Fragen beantworten.");return}
- const gewertet=ergebnisse.filter(e=>!e.frei);
- const richtig=gewertet.filter(e=>e.richtig).length;
- const gesamt=gewertet.length;
- const ampel=basischeckAmpel(richtig,gesamt);
- try{
- const alt=await getMyBasischeckVersuch(wocheId);
- const sicher=parseInt(document.querySelector('input[name="ciSich"]:checked')?.value,10)||0;
- const altMs=alt&&alt.createdAt&&alt.createdAt.toMillis?alt.createdAt.toMillis():0;
- const verlauf=[...(alt?(alt.verlauf||[{r:alt.richtig,g:alt.gesamt,s:alt.sicher||0,t:altMs}]):[]),{r:richtig,g:gesamt,s:sicher,t:Date.now(),rf:ergebnisse.map(f=>f.frei?"x":f.richtig?"1":"0").join("")}].slice(-10);
- await setDoc(doc(db,"basischeckVersuche",`${currentUser.uid}_${wocheId}`),{
- uid:currentUser.uid,wocheId,fach,antworten:ergebnisse.map(e=>e.antwort),tg:fragen.map(f=>f.tag||""),richtig,gesamt,ampel,sicher,verlauf,
- name:anzeigeName(profile,currentUser),createdAt:serverTimestamp()
- });
- delete CI_NEU[wocheId];
- toast(`${richtig} von ${gesamt} richtig.`);
- if($("ciAnsicht")){(/@ende$/.test(wocheId)||await setDoc(doc(db,"lehrplanFortschritt",`${currentUser.uid}_${wocheId}`),{uid:currentUser.uid,wocheId,fach,basischeckErledigt:true,updatedAt:serverTimestamp()},{merge:true}).catch(e=>console.error(e)));ppDirty=true;await openCheckIn(wocheId);if(ampel==="gruen")showMotivationsBild(false,"lernen","bc:"+wocheId);return}
- if(lehrplanWocheById(fach,wocheId)?.typ==="apt"){await aptSetzen(wocheId,{basischeckErledigt:true},{tab:"basischeck"});return}
- (/@ende$/.test(wocheId)||await setDoc(doc(db,"lehrplanFortschritt",`${currentUser.uid}_${wocheId}`),{uid:currentUser.uid,wocheId,fach,basischeckErledigt:true,updatedAt:serverTimestamp()},{merge:true}).catch(e=>console.error(e)));
- await reopenDetail(fach,wocheId);
- if(ampel==="gruen")showMotivationsBild(false,"lernen","bc:"+wocheId);
- }catch(e){console.error("Check-in abgeben:",e);toast(e?.code==="permission-denied"?"Firebase verweigert das Speichern. Bitte die Firestore-Regeln prüfen.":"Konnte nicht gespeichert werden.");}
-}
+
+
 window.submitBasischeck=submitBasischeck;
 
 // ---- Live-Wochenübersicht für Lehrkräfte: Fortschritt-Position je Person,
@@ -7888,26 +7816,7 @@ function basischeckReihenfolgeAnzeige(f){
  if(o.every((v,k)=>v===k))o=o.slice(1).concat(o.slice(0,1));
  return o;
 }
-function basischeckEingabeHTML(f,i,typ){
- if(typ==="mc")return`<div class="ci-opts">${f.optionen.map((o,j)=>`<label class="ci-o"><input type="radio"name="bcQ${i}"value="${j}"><span class="ci-m"></span><span class="ci-ot">${esc(o)}</span></label>`).join("")}</div>`;
- if(typ==="kprim")return kprimTabelleHTML(`bcKp${i}`,f.statements.map(x=>x.text));
- if(typ==="offen")return`<textarea id="bcOffenAntwort${i}"rows="3"placeholder="Deine Antwort …"></textarea>`;
- if(typ==="frei")return`<textarea id="bcFrei${i}"class="ci-frei"rows="4"placeholder="${esc(f.platzhalter||"Schreibe ein bis zwei Sätze in deinen eigenen Worten …")}"></textarea><p class="ci-hinw">${esc(f.hinweis||"Diese Aufgabe wird nicht bewertet. Danach siehst du eine Musterantwort zum Vergleichen.")}</p>`;
- if(typ==="zuordnung"){
-  const rs=checkinMischen(f.paare.map((p,j)=>j),f.text);
-  return`<div class="ci-zu">${f.paare.map((p,j)=>`<div class="ci-zr"><span class="ci-zl">${esc(p.l)}</span><select id="bcZ${i}_${j}"aria-label="${esc(p.l)}"><option value="">– wählen –</option>${rs.map(k=>`<option value="${k}">${esc(f.paare[k].r)}</option>`).join("")}</select></div>`).join("")}</div>`;
- }
- if(typ==="lueckentext"){
-  const teile=String(f.text).split("___");
-  const sel=j=>`<select class="ci-lue"id="bcL${i}_${j}"aria-label="Lücke ${j+1}"><option value="">…</option>${(f.woerter||f.loesung).map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join("")}</select>`;
-  return`<p class="ci-lt">${teile.map((t,j)=>esc(t)+(j<teile.length-1?sel(j):"")).join("")}</p>`;
- }
- if(typ==="reihenfolge"){
-  const o=basischeckReihenfolgeAnzeige(f),n=f.schritte.length;
-  return`<div class="ci-re"><p class="ci-hinw">Wähle bei jedem Schritt, an welcher Stelle er steht (1 = zuerst).</p>${o.map(k=>`<div class="ci-zr"><span class="ci-zl">${esc(f.schritte[k])}</span><select id="bcR${i}_${k}"aria-label="Position"><option value="">Platz …</option>${f.schritte.map((_,p)=>`<option value="${p+1}">${p+1}</option>`).join("")}</select></div>`).join("")}</div>`;
- }
- return"";
-}
+
 function basischeckFreiErgebnisHTML(fragen,mein){
  const l=[];
  fragen.forEach((f,i)=>{
@@ -7995,7 +7904,7 @@ function ciVerlaufText(x){const v=x&&x.verlauf;return v&&v.length>1?`<small>Verl
 const CI_NEU={};
 function ciWiederholen(wocheId){CI_NEU[wocheId]=true;openCheckIn(wocheId)}
 window.ciWiederholen=ciWiederholen;
-function basischeckPanelHTML(fach,wocheId,basischeckFragen,meinBasischeck,extraSchueler=""){
+function basischeckPanelHTMLAlt(fach,wocheId,basischeckFragen,meinBasischeck,extraSchueler=""){
  if(isTeacher())return basischeckEditorHTML(fach,wocheId,basischeckFragen);
  if(!basischeckFragen.length)return`<div class="empty">Für diesen Inhalt wurde noch kein Check-in eingerichtet.</div>${extraSchueler}`;
  if(meinBasischeck){const af=ampelFarbe(meinBasischeck.ampel);return`<div class="ci-res"style="--a:${af}"><div class="ci-ring"><b>${meinBasischeck.richtig}</b><small>von ${meinBasischeck.gesamt}</small></div><div><strong>${meinBasischeck.richtig} von ${meinBasischeck.gesamt} richtig</strong><p>${esc(ceIstEnde(wocheId)?ciEndeText(meinBasischeck.ampel):basischeckAmpelText(meinBasischeck.ampel))}</p>${ciVerlaufText(meinBasischeck)}</div></div>${basischeckFreiErgebnisHTML(basischeckFragen,meinBasischeck)}${ciVerlaufSVG(meinBasischeck)?`<div class="ci-verlauf"><b>Dein Verlauf</b>${ciVerlaufSVG(meinBasischeck)}</div>`:""}<button type="button"class="secondary"onclick="ciWiederholen('${wocheId}')">${ceIstEnde(wocheId)?"Noch einmal machen":"Wissen erneut prüfen"}</button>`}
@@ -8028,9 +7937,9 @@ async function openCheckIn(wocheId){
  modal(`<button class="modal-close"onclick="closeModal()">×</button>
   <div id="ciAnsicht"class="ci-seite"style="--c:${c}">
    <div class="kicker"style="color:${c}">Pädagogik / Psychologie › ${esc(kwKurz?kwKurz(e):e.thema)} › ${ende?"Check-out":"Check-in"}</div>
-   <div class="ci-titel"><h2>${ende?"Check-out":"Check-in"}</h2><div class="ci-chips">${ende?"<span>ca. 20 Minuten</span><span>anspruchsvoller als der Check-in</span><span>mit Transfer</span>":"<span>ca. 10 Minuten</span><span>ohne Note</span><span>Niveau: Basis</span>"}</div></div>
+   <div class="ci-titel"><h2>${ende?"Check-out":"Check-in"}</h2><div class="ci-chips">${ende?"<span>ca. 20 Minuten</span><span>anspruchsvoller als der Check-in</span><span>mit Transfer</span>":"<span>ca. 12 Minuten</span><span>ohne Note</span><span>Wissen bis Beurteilen</span>"}</div></div>
    <nav class="lxp-st lxp-mini">${["Check-in","Infotext","Selbstlernkurs","Üben","Check-out"].map((x,i)=>`<span class="${(ende?4:0)===i?"an":""}"><i>${i+1}</i>${x}</span>`).join("")}</nav>
-   <p class="ci-intro">${lehrer?(ende?"Lehrkraft-Ansicht (Check-out): Dieselben Lernziele wie am Anfang, anders formuliert und etwas anspruchsvoller. Du kannst alles bearbeiten oder ergänzen. Das Feld Lernziel verbindet die Aufgabe automatisch mit dem Check-in. Gespeicherte Fragen ersetzen die Standardfragen für alle.":"Lehrkraft-Ansicht: Hier bearbeitest du die Fragen. Gespeicherte Fragen ersetzen den Standard-Check-In für alle."):mein?"Dein Ergebnis:":(ende?"Zeig, was du jetzt kannst: Du sicherst dein Wissen, wendest es auf einen Fall an, erklärst und begründest. Danach blickst du zurück und siehst deine Lernkurve. Keine Note.":"Wir starten leicht: Du liest eine Situation, zeigst, was du schon weißt, und schreibst deine Fragen auf. Kein Test, keine Note.")}</p>
+   <p class="ci-intro">${lehrer?(ende?"Lehrkraft-Ansicht (Check-out): Dieselben Lernziele wie am Anfang, anders formuliert und etwas anspruchsvoller. Du kannst alles bearbeiten oder ergänzen. Das Feld Lernziel verbindet die Aufgabe automatisch mit dem Check-in. Gespeicherte Fragen ersetzen die Standardfragen für alle.":"Lehrkraft-Ansicht: Hier bearbeitest du die Fragen. Gespeicherte Fragen ersetzen den Standard-Check-In für alle."):mein?"Dein Ergebnis:":(ende?"Zeig, was du jetzt kannst. Für die Einschätzung zählt dein erster Versuch. Keine Note.":"Zeig, was du schon kannst und wo du noch unsicher bist. Am Ende schätzt du dich selbst ein. Keine Note.")}</p>
    ${ende&&!lehrer&&mein?'<div id="ceEntw"></div>':""}${basischeckPanelHTML(fach,wocheId,fragen,mein)}
    <div class="ci-fuss"><button type="button"class="secondary"onclick="closeModal()">Schließen</button></div>
   </div>`);
@@ -23336,12 +23245,7 @@ function ewErster(x){
  return{r:e.r,g:e.g,q:e.r/e.g,rf:e.rf?String(e.rf):"",n:v.length,last:v[v.length-1].r/v[v.length-1].g};
 }
 /* Lernziele (Tags) der falsch beantworteten Fragen im 1. Versuch */
-function ewFehlTags(x,id){
- const e=ewErster(x);if(!e||!e.rf)return[];
- const tg=ceTags(x,id),out=[];
- for(let i=0;i<e.rf.length;i++)if(e.rf[i]==="0"){const t=tg[i];if(t&&!out.includes(t))out.push(t)}
- return out;
-}
+
 function ewEmpfehlung(x,id,set){
  const e=ewErster(x);if(!e)return null;
  const ende=ceIstEnde(id),stufe=ewStufe(e.q,set),weg=stufe==="rot"?"b":stufe==="orange"?"t":"a",tags=ewFehlTags(x,id);
@@ -23442,74 +23346,10 @@ function ewStandardThema(live,D,themen){
  const neu=[...(D.ci||[])].sort((a,b)=>ts(b)-ts(a))[0];
  return neu?ceBasis(neu.wocheId):themen[0];
 }
-function ewZeile(u,live,tid,D,set,jetzt){
- const uid=u.uid;
- const ci=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid)||null,co=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid+"@ende")||null;
- const e1=ewErster(ci),e2=ewErster(co),s1=e1?ewStufe(e1.q,set):null,s2=e2?ewStufe(e2.q,set):null;
- const fo=((D.fort||{})[uid]||{})[tid]||{},weg=fo.weg||{};
- const ub=(D.ub||[]).filter(r=>r.uid===uid&&r.wocheId===tid);
- const uP=ub.reduce((s,r)=>s+(+r.punkte||0),0),uM=ub.reduce((s,r)=>s+(+r.max||0),0),uN=new Set(ub.map(r=>r.stationId)).size;
- const sig=[];
- if(s1==="rot"&&!co)sig.push({k:"rot",t:"Grundlagen fehlen"});
- if(s2==="rot")sig.push({k:"rot",t:"Check-out rot"});
- if(e1&&e2&&e2.q<=e1.q&&s2!=="gruen")sig.push({k:"rot",t:"kein Zuwachs"});
- if(uM&&ub.length>=2&&uP/uM<set.rot/100)sig.push({k:"gelb",t:"Übungen schwach ("+Math.round(uP/uM*100)+" %)"});
- if(!e1&&live&&live.themaId===tid&&/^(ueben|checkout)$/.test(live.schritt||""))sig.push({k:"gelb",t:"ohne Check-in"});
- if(e1&&weg.ci&&weg.ci.wahl==="a"&&s1==="rot")sig.push({k:"gelb",t:"wählt Weg C statt A"});
- return{u,live,ci,co,e1,e2,s1,s2,weg,uN,uQ:uM?uP/uM:null,sig,hilfe:sig.length>0,empf:s1?(s1==="rot"?"b":s1==="orange"?"t":"a"):""};
-}
-function ewErgZelle(e,s){
- if(!e)return'<span class="ew-leer">–</span>';
- const tip=e.n>1?`${e.n} Versuche, letzter Stand ${Math.round(e.last*100)} %`:"1 Versuch";
- return`<span title="${esc(tip)}"><i class="ew-pkt" style="background:${EW_FARBE[s]}"></i><b>${e.r}/${e.g}</b> <small>${Math.round(e.q*100)} %${e.n>1?" · ×"+e.n:""}</small></span>`;
-}
-function ewProfil(zeilen,D){
- const m={};
- zeilen.forEach(z=>[[z.ci,z.e1,z.u.uid,0],[z.co,z.e2,z.u.uid,1]].forEach(([x,e])=>{
-  if(!x||!e||!e.rf)return;
-  const tg=ceTags(x,x.wocheId);
-  for(let i=0;i<e.rf.length;i++){const t=tg[i],c=e.rf[i];if(!t||c==="x")continue;const o=m[t]=m[t]||{f:0,n:0};o.n++;if(c==="0")o.f++}
- }));
- return Object.entries(m).filter(([,o])=>o.f>0).sort((a,b)=>b[1].f/b[1].n-a[1].f/a[1].n||b[1].f-a[1].f).slice(0,5);
-}
-function lxLiveHTML(docs,roster,D){
- D=D||EWL.D||{ci:[],ub:[],fort:{}};
- const set=EW.set,jetzt=Date.now(),ms=d=>d.ts&&d.ts.toMillis?d.ts.toMillis():jetzt;
- const l=docs.filter(d=>jetzt-ms(d)<12*3600e3).sort((a,b)=>ms(b)-ms(a));
- const vor=t=>{const m=Math.round((jetzt-t)/60000);return m<1?"gerade eben":m<60?`vor ${m} Min.`:`vor ${Math.round(m/60)} Std.`};
- const live={};l.forEach(d=>{live[d.uid||d.id]=d});
- const aktiv=l.filter(d=>jetzt-ms(d)<4*60000);
- const themen=ewThemenListe(D,l);
- const ks=!!(zuordnungMap&&zuordnungMap.size&&!window.__zAus);
- const box=`<p class="ew-ks${ks?" an":""}">${ks?"Klassenschlüssel aktiv: Du siehst zum Pseudonym auch den Namen.":"Es werden nur Pseudonyme angezeigt. Mit dem Klassenschlüssel (Menü oben) siehst du zusätzlich die Namen."}</p>`;
- if(!themen.length)return`${box}<div class="lxl-sum"><b>${aktiv.length} aktiv</b></div><p class="kw-leer">Noch keine Check-in-Ergebnisse. Sobald jemand einen Check-in abgibt, siehst du sie hier.</p>`;
- let tid=window.__ewThema;if(!tid||!themen.includes(tid))tid=ewStandardThema(l,D,themen);
- const zeilen=(roster||[]).map(u=>ewZeile(u,live[u.uid],tid,D,set,jetzt));
- const rang={rot:0,orange:1,gruen:2};
- zeilen.sort((a,b)=>(b.hilfe-a.hilfe)||((a.s1?rang[a.s1]:3)-(b.s1?rang[b.s1]:3))||anzeigeName(a.u).localeCompare(anzeigeName(b.u),"de"));
- const nHilfe=zeilen.filter(z=>z.hilfe).length,nur=window.__ewNur==="hilfe";
- const z1=s=>zeilen.filter(z=>z.s1===s).length,nCi=zeilen.filter(z=>z.e1).length,nCo=zeilen.filter(z=>z.e2).length;
- const zeigen=nur?zeilen.filter(z=>z.hilfe):zeilen;
- const zeile=z=>{
-  const lv=z.live,a=lv&&jetzt-ms(lv)<4*60000,c=lv&&LXL_FARBE[lv.schritt];
-  const jetztZ=lv?`<i class="lxl-pkt ${a?"an":""}"></i>${c?`<span class="lxl-chip" style="background:${c[0]}">${c[1]}</span>`:`<span class="lxl-chip grau">${esc(lv.ort||"")}</span>`}${lv.themaId&&lv.themaId!==tid?`<small class="ew-and">${esc(lv.thema||"")}</small>`:""}<small class="ew-and">${vor(ms(lv))}</small>`:'<span class="ew-leer">nicht aktiv</span>';
-  const w=z.weg.ci,wegZ=z.empf?`<span>empf. <b>${EW_ABC[z.empf]}</b></span>${w&&w.wahl?` · gewählt <b>${EW_ABC[w.wahl]||"?"}</b>`:' · <span class="ew-leer">noch offen</span>'}`:'<span class="ew-leer">–</span>';
-  const zu=z.e1&&z.e2?Math.round((z.e2.q-z.e1.q)*100):null;
-  const zuZ=zu==null?'<span class="ew-leer">–</span>':`<b style="color:${zu>0?EW_FARBE.gruen:zu<0?EW_FARBE.rot:"#5b6b7b"}">${zu>0?"+":zu<0?"−":"±"}${Math.abs(zu)}</b> <small>Pkt.</small>`;
-  const ueb=z.uN?`<b>${z.uN}</b> <small>Üb.${z.uQ!=null?" · Ø "+Math.round(z.uQ*100)+" %":""}</small>`:'<span class="ew-leer">–</span>';
-  const hin=z.sig.length?z.sig.map(s=>`<span class="ew-sig ${s.k}">${esc(s.t)}</span>`).join(""):'<span class="ew-leer">–</span>';
-  return`<tr class="${z.hilfe?"ew-hilfe":""}"><td>${esc(zName(anzeigeName(z.u)))}</td><td>${jetztZ}</td><td>${ewErgZelle(z.e1,z.s1)}</td><td>${wegZ}</td><td>${ueb}</td><td>${ewErgZelle(z.e2,z.s2)}</td><td>${zuZ}</td><td>${hin}</td></tr>`;
- };
- const profil=ewProfil(zeilen,D);
- const prof=profil.length?`<div class="ew-profil"><b>Hier ist die Klasse am unsichersten</b><small>Anteil falscher Antworten bei den ersten Versuchen (Check-in und Check-out)</small>${profil.map(([t,o])=>`<div class="ew-pz"><span>${esc(t)}</span><i style="--w:${Math.round(o.f/o.n*100)}%"></i><em>${o.f} von ${o.n}</em></div>`).join("")}</div>`:"";
- const opt=themen.map(t=>`<option value="${esc(t)}"${t===tid?" selected":""}>${esc(lsThemaName(t))}</option>`).join("");
- const kopf=`<div class="ew-kopf"><label>Thema <select onchange="ewThemaWahl(this.value)">${opt}</select></label>
-  <div class="ew-fil"><button type="button" class="${nur?"":"an"}" onclick="ewFilter('alle')">Alle (${zeilen.length})</button><button type="button" class="${nur?"an":""}" onclick="ewFilter('hilfe')">Braucht Unterstützung (${nHilfe})</button></div>
-  <details class="ew-schw"><summary>Schwellen</summary><div>rot unter <input id="ewRot" type="number" min="5" max="95" value="${set.rot}"> % · grün ab <input id="ewGruen" type="number" min="10" max="100" value="${set.gruen}"> % <button type="button" class="secondary" onclick="ewSchwellenSpeichern()">Speichern</button><small>Gelten für die Empfehlung an die Lernenden und für diese Ansicht.</small></div></details></div>`;
- const sum=`<div class="lxl-sum"><b>${aktiv.length} aktiv</b> · Check-in (1. Versuch): ${nCi} von ${zeilen.length} · <span style="color:${EW_FARBE.gruen}">${z1("gruen")} grün</span> · <span style="color:#B38600">${z1("orange")} gelb</span> · <span style="color:${EW_FARBE.rot}">${z1("rot")} rot</span> · Check-out: ${nCo}</div>`;
- return`${box}${sum}${kopf}${prof}<div class="kw-tabwrap"><table class="kw-tab lxl-tab ew-tab"><thead><tr><th>Name</th><th>Jetzt</th><th>Check-in<br><small>1. Versuch</small></th><th>Weg</th><th>Üben</th><th>Check-out<br><small>1. Versuch</small></th><th>Zuwachs</th><th>Hinweis</th></tr></thead><tbody>${zeigen.map(zeile).join("")||`<tr><td colspan="8">${nur?"Gerade braucht niemand Unterstützung.":"Keine Schüler:innen gefunden."}</td></tr>`}</tbody></table></div>
- <p class="ew-leg">Ampel: rot unter ${set.rot} %, gelb bis ${set.gruen-1} %, grün ab ${set.gruen} %. Zuwachs = Check-out minus Check-in, jeweils erster Versuch (in Prozentpunkten). Namen siehst du nur, wenn dein Klassenschlüssel geladen ist.</p>`;
-}
+
+
+
+
 function ewLiveZeichnen(){
  const b=$("lxLiveBox");if(!b)return;
  const f=document.activeElement;
@@ -24624,7 +24464,7 @@ function ceZiele(M,themaId){
  const ra=M.vs.length&&M.vs[0].rf?String(M.vs[0].rf):"",rb=M.ve.length&&M.ve[M.ve.length-1].rf?String(M.ve[M.ve.length-1].rf):"";
  const ta=ceTags(M.s,themaId),tb=ceTags(M.e,themaId+"@ende");
  const eintrag=t=>{if(!out[t]){out[t]={a:null,b:null};reihe.push(t)}return out[t]};
- const wert=c=>c==="1"?1:c==="0"?0:null;
+ const wert=c=>c==="1"?1:c==="0"||c==="h"?0:null;
  ta.forEach((t,i)=>{if(t&&ra[i]&&ra[i]!=="x")eintrag(t).a=wert(ra[i])});
  tb.forEach((t,i)=>{if(t&&rb[i]&&rb[i]!=="x")eintrag(t).b=wert(rb[i])});
  return reihe.map(t=>({t,a:out[t].a,b:out[t].b}));
@@ -25334,3 +25174,243 @@ function fsLeseMitWiederholung(fn){
 }
 
 window.__booted=1,window.__bootOk&&window.__bootOk()
+
+/* ===== Check-in/Check-out 2 (neue Aufgabentypen, Selbsteinschätzung, Lösungen) ===== */
+function ciHat(id){const w=window.CI2&&window.CI2[ceBasis(id)];return !!(w&&(ceIstEnde(id)?w.co:w.ci));}
+function checkinAusBank(id){
+ if(!ciHat(id))return checkinAusBankAlt(id);
+ const w=window.CI2[ceBasis(id)];
+ return (ceIstEnde(id)?w.co:w.ci).map(d=>{
+  const k={ci2:true,tag:d[1]};
+  if(d[0]==="Z")return{...k,typ:"zuordnung",phase:"Wissen",text:d[2],paare:d[3].map(p=>{const i=p.indexOf("=");return{l:p.slice(0,i),r:p.slice(i+1)}}),extra:d[4]||[]};
+  if(d[0]==="L")return{...k,typ:"lueckentext",phase:"Wissen",text:d[2],loesung:d[3].map(a=>a[0]),alt:d[3]};
+  if(d[0]==="M"){const o=checkinMischen(d[4].slice(),id+d[3]+d[2]);return{...k,typ:"mc",phase:"Anwenden",situation:d[2],text:d[3],optionen:o,richtig:o.indexOf(d[4][0])};}
+  return{...k,typ:"kprim",phase:"Beurteilen",vignette:d[2],text:d[3],statements:checkinMischen(d[4].slice(),id+d[3]).map(s=>({text:s.slice(1),correct:s[0]==="+"}))};
+ });
+}
+async function getBasischeckFragen(id){
+ try{
+  const s=await getDoc(doc(db,"basischeckFragen",id));
+  if(s.exists()){const d=s.data();if(d.v===(ciHat(id)?3:2)&&(d.fragen||[]).length)return d.fragen;}
+ }catch(err){console.error("Check-in-Fragen laden:",err)}
+ return checkinAusBank(id);
+}
+function ciZahl(x){return String(Math.round(Number(x)*10)/10).replace(".",",")}
+function ciNorm(s){return String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"")}
+function ciEinTippfehler(a,b){
+ if(Math.abs(a.length-b.length)>1)return false;
+ let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;
+ return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+}
+function ciWortOk(eingabe,alternativen){
+ const e=ciNorm(eingabe);if(!e)return false;
+ return alternativen.some(x=>{
+  const a=ciNorm(x);
+  if(e===a)return true;
+  if(a.length>=5&&["e","en","er","es","em","n","s"].some(z=>e===a+z||a===e+z))return true;
+  return a.length>=8&&ciEinTippfehler(e,a);
+ });
+}
+function basischeckEingabeHTML(f,t,typ){
+ if(typ==="mc")return`<div class="ci-opts">${f.optionen.map((o,r)=>`<label class="ci-o"><input type="radio" name="bcQ${t}" value="${r}"><span class="ci-m"></span><span class="ci-ot">${esc(o)}</span></label>`).join("")}</div>`;
+ if(typ==="kprim")return kprimTabelleHTML(`bcKp${t}`,f.statements.map(s=>s.text));
+ if(typ==="offen")return`<textarea id="bcOffenAntwort${t}" rows="3" placeholder="Deine Antwort …"></textarea>`;
+ if(typ==="frei")return`<textarea id="bcFrei${t}" class="ci-frei" rows="4" placeholder="${esc(f.platzhalter||"Schreibe ein bis zwei Sätze in deinen eigenen Worten …")}"></textarea><p class="ci-hinw">${esc(f.hinweis||"Diese Aufgabe wird nicht bewertet. Danach siehst du eine Musterantwort zum Vergleichen.")}</p>`;
+ if(typ==="zuordnung"){
+  const rechts=f.paare.map(p=>p.r).concat(f.extra||[]),reihe=checkinMischen(rechts.map((x,i)=>i),f.text+rechts.join("|"));
+  return`${(f.extra||[]).length?`<p class="ci-hinw">Achtung: ${(f.extra||[]).length} Antworten bleiben übrig.</p>`:""}<div class="ci-zu ci-zu2">${f.paare.map((p,a)=>`<div class="ci-zr"><span class="ci-zl">${esc(p.l)}</span><select id="bcZ${t}_${a}" aria-label="${esc(p.l)}"><option value="">– wählen –</option>${reihe.map(s=>`<option value="${s}">${esc(rechts[s])}</option>`).join("")}</select></div>`).join("")}</div>`;
+ }
+ if(typ==="lueckentext"){
+  const teile=String(f.text).split("___");
+  const feld=a=>f.alt?`<input type="text" class="ci-lue ci-lue2" id="bcL${t}_${a}" aria-label="Lücke ${a+1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(${a+1})">`
+   :`<select class="ci-lue" id="bcL${t}_${a}" aria-label="Lücke ${a+1}"><option value="">…</option>${(f.woerter||f.loesung).map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join("")}</select>`;
+  return`${f.alt?'<p class="ci-hinw">Schreibe die Fachbegriffe selbst in die Lücken.</p>':""}<p class="ci-lt">${teile.map((x,i)=>esc(x)+(i<teile.length-1?feld(i):"")).join("")}</p>`;
+ }
+ if(typ==="reihenfolge"){const r=basischeckReihenfolgeAnzeige(f),n=f.schritte.length;return`<div class="ci-re"><p class="ci-hinw">Wähle bei jedem Schritt, an welcher Stelle er steht (1 = zuerst).</p>${r.map(a=>`<div class="ci-zr"><span class="ci-zl">${esc(f.schritte[a])}</span><select id="bcR${t}_${a}" aria-label="Position"><option value="">Platz …</option>${f.schritte.map((s,l)=>`<option value="${l+1}">${l+1}</option>`).join("")}</select></div>`).join("")}</div>`;}
+ return"";
+}
+function basischeckGradeFrage(f,t){
+ const typ=f.typ||"mc",wert=id=>($(id)&&$(id).value)||"",erg=(beantwortet,pkt,antwort)=>({beantwortet,pkt:beantwortet?pkt:0,richtig:beantwortet&&pkt===1,antwort});
+ const teil=(ok,n,halb)=>ok===n?1:halb&&ok===n-1?.5:0;
+ if(typ==="mc"){const i=parseInt(document.querySelector(`input[name="bcQ${t}"]:checked`)?.value,10);return erg(Number.isFinite(i),i===f.richtig?1:0,i);}
+ if(typ==="kprim"){
+  const a=f.statements.map((s,l)=>document.querySelector(`input[name="bcKp${t}_${l}"]:checked`)?.value||""),n=a.length;
+  const ok=a.filter((x,l)=>(x==="r")===!!f.statements[l].correct).length;
+  return erg(a.every(Boolean),teil(ok,n,!!f.ci2),a.map(x=>x||"-").join(""));
+ }
+ if(typ==="offen"){const x=wert(`bcOffenAntwort${t}`).trim();return erg(!!x,x&&f.stichworte.every(s=>x.toLowerCase().includes(s.toLowerCase()))?1:0,x);}
+ if(typ==="zuordnung"){const a=f.paare.map((p,s)=>wert(`bcZ${t}_${s}`)),ok=a.filter((x,s)=>x===String(s)).length;return erg(a.every(x=>x!==""),teil(ok,a.length,!!f.ci2),a.map(x=>x===""?"-":x).join(","));}
+ if(typ==="lueckentext"){
+  /* Lücke mitten im Wort: auch das ganz ausgeschriebene Wort zählt */
+  const T=String(f.text||"").split("___"),alt=f.alt&&f.alt.map((l,s)=>{const v=(String(T[s]||"").match(/[A-Za-zÄÖÜäöüß-]*$/)||[""])[0],n=(String(T[s+1]||"").match(/^[A-Za-zÄÖÜäöüß-]*/)||[""])[0];return l.concat(...l.map(w=>[v+w,w+n,v+w+n]));});
+  const a=f.loesung.map((l,s)=>wert(`bcL${t}_${s}`).trim()),ok=a.filter((x,s)=>alt?ciWortOk(x,alt[s])&&!a.some((y,p)=>p<s&&ciNorm(y)===ciNorm(x)&&ciNorm(alt[p][0])!==ciNorm(alt[s][0])&&ciWortOk(y,alt[p])):x===f.loesung[s]).length;
+  /* leere Lücken sind erlaubt (zählen als falsch), sonst würde geraten */
+  return erg(f.alt?a.some(Boolean):a.every(Boolean),teil(ok,a.length,!!f.ci2&&a.length>=3),a.map(x=>x||"-").join("|"));
+ }
+ if(typ==="reihenfolge"){const a=f.schritte.map((x,s)=>wert(`bcR${t}_${s}`)),ok=a.every(Boolean)&&new Set(a).size===a.length;return erg(ok,a.every((x,s)=>x===String(s+1))?1:0,a.map(x=>x||"-").join(","));}
+ if(typ==="frei"){const x=wert(`bcFrei${t}`).trim();return{beantwortet:!!f.opt||x.length>=10,pkt:0,richtig:false,antwort:x,frei:true};}
+ return{beantwortet:false,pkt:0,richtig:false,antwort:null};
+}
+async function submitBasischeck(fach,id){
+ const fragen=await getBasischeckFragen(id);
+ if(!fragen.length){toast("Keine Fragen vorhanden.");return}
+ const erg=fragen.map((f,i)=>basischeckGradeFrage(f,i)),offen=erg.findIndex(x=>!x.beantwortet);
+ if(offen>=0){toast(fragen[offen].typ==="frei"?"Bitte schreibe bei der Freitext-Aufgabe mindestens einen Satz.":`Bitte bearbeite noch Aufgabe ${offen+1}.`);return}
+ const sicher=parseInt(document.querySelector('input[name="ciSich"]:checked')?.value,10)||0,neu=ciHat(id);
+ if(neu&&!sicher){toast("Bitte schätze dich am Ende noch selbst ein.");return}
+ const werte=erg.filter(x=>!x.frei),r=werte.reduce((s,x)=>s+x.pkt,0),g=werte.length,ampel=basischeckAmpel(r,g);
+ try{
+  const alt=await getMyBasischeckVersuch(id),ver=neu?3:2;
+  const t0=alt&&alt.createdAt&&alt.createdAt.toMillis?alt.createdAt.toMillis():0;
+  let bisher=alt?(alt.verlauf||[{r:alt.richtig,g:alt.gesamt,s:alt.sicher||0,t:t0}]):[],frueher=alt&&alt.frueher||null;
+  /* Neue Aufgaben = neue Messung: alte Versuche bleiben nur zum Nachsehen erhalten */
+  if(alt&&neu&&alt.ver!==3){frueher=bisher;bisher=[]}
+  const eintrag={r,g,s:sicher,t:Date.now(),rf:erg.map(x=>x.frei?"x":x.pkt===1?"1":x.pkt>0?"h":"0").join("")};
+  let verlauf=bisher.concat([eintrag]);
+  if(verlauf.length>10)verlauf=[verlauf[0],...verlauf.slice(-9)];
+  const versuche=(alt&&neu&&alt.ver===3?alt.versuche||bisher.length:bisher.length)+1;
+  await setDoc(doc(db,"basischeckVersuche",`${currentUser.uid}_${id}`),{uid:currentUser.uid,wocheId:id,fach,ver,versuche,frueher,antworten:erg.map(x=>x.antwort),tg:fragen.map(f=>f.tag||""),art:fragen.map(f=>(f.typ||"mc").charAt(0)==="m"?"M":(f.typ||"")[0].toUpperCase()).join(""),richtig:r,gesamt:g,ampel,sicher,verlauf,name:anzeigeName(profile,currentUser),createdAt:serverTimestamp()});
+  delete CI_NEU[id];
+  toast(`${ciZahl(r)} von ${g} Punkten.`);
+  const inAnsicht=!!$("ciAnsicht");
+  if(!inAnsicht&&lehrplanWocheById(fach,id)?.typ==="apt"){await aptSetzen(id,{basischeckErledigt:true},{tab:"basischeck"});return}
+  if(ceIstEnde(id))await lxThemaAbschliessen(ceBasis(id));
+  else await setDoc(doc(db,"lehrplanFortschritt",`${currentUser.uid}_${id}`),{uid:currentUser.uid,wocheId:id,fach,basischeckErledigt:true,updatedAt:serverTimestamp()},{merge:true}).catch(e=>console.error(e));
+  if(inAnsicht){ppDirty=true;await openCheckIn(id)}else await reopenDetail(fach,id);
+  if(ampel==="gruen")showMotivationsBild(false,"lernen","bc:"+id);
+ }catch(err){
+  console.error("Check-in abgeben:",err);
+  toast(err?.code==="permission-denied"?"Firebase verweigert das Speichern. Bitte die Firestore-Regeln prüfen.":"Konnte nicht gespeichert werden.");
+ }
+}
+const CI_SICHER=["–","noch nicht","teilweise","sicher"];
+function ciLoesungHTML(f,i){
+ let l="";
+ if(f.typ==="mc")l=`<p><b>${esc(f.optionen[f.richtig])}</b></p>`;
+ else if(f.typ==="kprim")l=`<ul>${f.statements.map(s=>`<li><b>${s.correct?"richtig":"falsch"}:</b> ${esc(s.text)}</li>`).join("")}</ul>`;
+ else if(f.typ==="zuordnung")l=`<ul>${f.paare.map(p=>`<li>${esc(p.l)} → <b>${esc(p.r)}</b></li>`).join("")}</ul>`;
+ else if(f.typ==="lueckentext"){const t=String(f.text).split("___");l=`<p>${t.map((x,k)=>esc(x)+(k<t.length-1?`<b>${esc(f.loesung[k])}</b>`:"")).join("")}</p>${f.alt&&f.alt.some(a=>a.length>1)?`<p class="ci-hinw">Auch richtig: ${f.alt.map((a,k)=>a.length>1?`(${k+1}) ${esc(a.slice(1).join(", "))}`:"").filter(Boolean).join(" · ")}</p>`:""}`}
+ const kopf=f.typ==="lueckentext"?"Lückentext":f.text;
+ return`<section class="ci-q ci-loes"><div class="ci-qk"><span class="ci-n">${i+1}</span><b class="ci-t">${esc(kopf)}</b></div>${f.vignette||f.situation?`<p class="ci-sit">${esc(f.vignette||f.situation)}</p>`:""}${l}</section>`;
+}
+function ciAufgabenHTML(fragen){
+ const art={mc:"Fall und eine Antwort",kprim:"Richtig oder falsch",zuordnung:"Zuordnen",lueckentext:"Lückentext"};
+ return fragen.map((f,i)=>`${i===0||fragen[i-1].phase!==f.phase?`<h3 class="ci-phase">${esc(f.phase||"")}</h3>`:""}<section class="ci-q ci-k-${f.typ}">
+  ${f.situation?`<p class="ci-sit">${esc(f.situation)}</p>`:""}${f.vignette?`<p class="ci-sit">${esc(f.vignette)}</p>`:""}
+  <div class="ci-qk"><span class="ci-n">${i+1}</span><b class="ci-t">${f.typ==="lueckentext"?"Ergänze den Text.":esc(f.text)}</b></div>
+  <span class="ci-art">${art[f.typ]||""}</span>${f.typ==="kprim"?'<p class="ci-hinw">Beurteile jede Aussage. Alle vier richtig = 1 Punkt, drei richtig = ½ Punkt.</p>':""}
+  ${basischeckEingabeHTML(f,i,f.typ)}</section>`).join("");
+}
+function basischeckPanelHTML(fach,id,fragen,versuch,extra=""){
+ if(!ciHat(id)||!(fragen[0]&&fragen[0].ci2))return basischeckPanelHTMLAlt(fach,id,fragen,versuch,extra);
+ const ende=ceIstEnde(id);
+ if(isTeacher())return`<div class="ci"><p class="ci-hinw">Vorschau für Lehrkräfte mit Lösungen. Die Lernenden sehen die Lösungen erst beim Check-out ab dem 3. Versuch, beim Check-in nie.</p>${fragen.map(ciLoesungHTML).join("")}</div>`;
+ if(versuch&&versuch.ver===3){
+  const v=ciVerlauf(versuch),e=v[0],n=versuch.versuche||v.length,stufe=basischeckAmpel(e.r,e.g),s=e.s||0;
+  const wort={gruen:"grün",orange:"gelb",rot:"rot"}[stufe];
+  const satz=stufe!=="rot"&&s===1?"Du kannst mehr, als du dir zutraust."
+   :stufe!=="gruen"&&s===3?"Du fühlst dich sicherer, als es die Messung zeigt. Sprich die Lücken kurz mit deiner Lehrkraft durch."
+   :stufe==="gruen"&&s===3?"Deine Einschätzung passt: Du kannst das Thema auch anderen erklären."
+   :stufe==="rot"?"Hol dir Unterstützung: Sag, an welcher Stelle du hängst."
+   :"Übe gezielt weiter und prüfe dich danach noch einmal.";
+  const loes=!ende?"":n>=3?`<h3 class="ci-phase">Lösungen</h3>${fragen.map(ciLoesungHTML).join("")}`:`<p class="ci-hinw">Die Lösungen siehst du nach dem 3. Versuch. Noch ${3-n} ${3-n===1?"Versuch":"Versuche"}.</p>`;
+  return`<div class="ci-res" style="--a:${ampelFarbe(versuch.ampel)}"><div class="ci-ring"><b>${ciZahl(versuch.richtig)}</b><small>von ${versuch.gesamt}</small></div><div><strong>${ciZahl(versuch.richtig)} von ${versuch.gesamt} Punkten</strong><p>${esc(ende?ciEndeText(versuch.ampel):basischeckAmpelText(versuch.ampel))}</p>${v.length>1?`<small>Verlauf: ${v.map(x=>ciZahl(x.r)+"/"+x.g).join(" → ")}</small>`:""}</div></div>
+  <div class="ci-vgl"><div><small>So hast du dich eingeschätzt</small><b>${CI_SICHER[s]}</b></div><div><small>Das hat die Messung ergeben (1. Versuch)</small><b>${ciZahl(e.r)} von ${e.g} · ${wort}</b></div></div><p class="ci-vgl-s">${satz}</p>
+  ${ciVerlaufSVG(versuch)?`<div class="ci-verlauf"><b>Dein Verlauf</b>${ciVerlaufSVG(versuch)}</div>`:""}
+  <button type="button" class="secondary" onclick="ciWiederholen('${id}')">${ende?"Noch einmal machen":"Wissen erneut prüfen"}</button>${loes}`;
+ }
+ return`<div class="ci">
+  <div class="ci-kopf"><span>${fragen.length} Aufgaben</span><span>etwa ${ende?15:12} Minuten</span><span>keine Note</span></div>
+  ${ciAufgabenHTML(fragen)}
+  <h3 class="ci-phase">Selbsteinschätzung</h3><div class="ci-sich"><b>Wie sicher kannst du das Thema jemandem erklären?</b><label><input type="radio" name="ciSich" value="1"> noch nicht</label><label><input type="radio" name="ciSich" value="2"> teilweise</label><label><input type="radio" name="ciSich" value="3"> sicher</label></div>
+  <button class="primary ci-go" onclick="submitBasischeck('${fach}','${id}')">${ende?"Check-out abgeben":"Check-in abgeben"}</button></div>`;
+}
+/* ----- Lehrkraft: Live-Auswertung ----- */
+function ewFehlTags(x,id){
+ const e=ewErster(x);if(!e||!e.rf)return[];
+ const tg=ceTags(x,id),out=[];
+ for(let i=0;i<e.rf.length;i++)if(e.rf[i]==="0"||e.rf[i]==="h"){const t=tg[i];if(t&&!out.includes(t))out.push(t)}
+ return out;
+}
+function ewErgZelle(e,s){
+ if(!e)return'<span class="ew-leer">–</span>';
+ const tip=e.n>1?`${e.n} Versuche, letzter Stand ${Math.round(e.last*100)} %`:"1 Versuch";
+ return`<span title="${esc(tip)}"><i class="ew-pkt" style="background:${EW_FARBE[s]}"></i><b>${ciZahl(e.r)}/${e.g}</b> <small>${Math.round(e.q*100)} %${e.n>1?" · ×"+e.n:""}</small></span>`;
+}
+function ewProfil(zeilen,D){
+ const m={};
+ zeilen.forEach(z=>[[z.ci,z.e1],[z.co,z.e2]].forEach(([x,e])=>{
+  if(!x||!e||!e.rf)return;
+  const tg=ceTags(x,x.wocheId);
+  for(let i=0;i<e.rf.length;i++){const t=tg[i],c=e.rf[i];if(!t||c==="x")continue;const o=m[t]=m[t]||{f:0,n:0};o.n++;if(c==="0")o.f++;else if(c==="h")o.f+=.5}
+ }));
+ return Object.entries(m).filter(([,o])=>o.f>0).sort((a,b)=>b[1].f/b[1].n-a[1].f/a[1].n||b[1].f-a[1].f).slice(0,5);
+}
+function ewZeile(u,live,tid,D,set,jetzt){
+ const uid=u.uid;
+ const ci=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid)||null,co=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid+"@ende")||null;
+ const e1=ewErster(ci),e2=ewErster(co),s1=e1?ewStufe(e1.q,set):null,s2=e2?ewStufe(e2.q,set):null;
+ const fo=((D.fort||{})[uid]||{})[tid]||{},weg=fo.weg||{};
+ const ub=(D.ub||[]).filter(r=>r.uid===uid&&r.wocheId===tid);
+ const uP=ub.reduce((s,r)=>s+(+r.punkte||0),0),uM=ub.reduce((s,r)=>s+(+r.max||0),0),uN=new Set(ub.map(r=>r.stationId)).size;
+ /* Maßgeblich ist die jüngste Messung: Check-out, sonst Check-in (jeweils 1. Versuch) */
+ const doc2=co&&e2?co:ci,ref=e2||e1,sRef=e2?s2:s1;
+ const sicher=doc2?((ciVerlauf(doc2)[0]||{}).s||doc2.sicher||0):0;
+ let anw=null;
+ if(doc2&&ref&&ref.rf&&doc2.art){let p=0,n=0;for(let i=0;i<ref.rf.length;i++)if(doc2.art[i]==="M"||doc2.art[i]==="K"){n++;p+=ref.rf[i]==="1"?1:ref.rf[i]==="h"?.5:0}if(n)anw=p/n}
+ const sig=[];
+ if(s1==="rot"&&!co)sig.push({k:"rot",t:"Grundlagen fehlen"});
+ if(s2==="rot")sig.push({k:"rot",t:"Check-out rot"});
+ if(e1&&e2&&e2.q<=e1.q&&s2!=="gruen")sig.push({k:"rot",t:"kein Zuwachs"});
+ if(uM&&ub.length>=2&&uP/uM<set.rot/100)sig.push({k:"gelb",t:"Übungen schwach ("+Math.round(uP/uM*100)+" %)"});
+ if(!e1&&live&&live.themaId===tid&&/^(ueben|checkout)$/.test(live.schritt||""))sig.push({k:"gelb",t:"ohne Check-in"});
+ if(e1&&weg.ci&&weg.ci.wahl==="a"&&s1==="rot")sig.push({k:"gelb",t:"wählt Weg C statt A"});
+ const hilfe=sig.length>0;
+ const staerken=!!ref&&sRef!=="rot"&&sicher===1;
+ const klaeren=!!ref&&ref.q<.6&&sicher===3;
+ const tutor=!!ref&&!hilfe&&ref.q>=.85&&sicher>=2&&(anw==null||anw>=.75);
+ const wachsen=!!(e1&&e2&&e2.q-e1.q>=.25);
+ if(staerken)sig.push({k:"blau",t:"Bestärkungsgespräch"});
+ if(klaeren)sig.push({k:"gelb",t:"sicher, aber Lücken"});
+ if(tutor)sig.push({k:"gruen",t:"Tutor möglich"});
+ if(wachsen)sig.push({k:"gruen",t:"deutlicher Zuwachs"});
+ return{u,live,ci,co,e1,e2,s1,s2,weg,uN,uQ:uM?uP/uM:null,sig,hilfe,staerken,klaeren,tutor,wachsen,sicher,empf:s1?(s1==="rot"?"b":s1==="orange"?"t":"a"):""};
+}
+function lxLiveHTML(docs,roster,D){
+ D=D||EWL.D||{ci:[],ub:[],fort:{}};
+ const set=EW.set,jetzt=Date.now(),ms=d=>d.ts&&d.ts.toMillis?d.ts.toMillis():jetzt;
+ const l=docs.filter(d=>jetzt-ms(d)<12*3600e3).sort((a,b)=>ms(b)-ms(a));
+ const vor=t=>{const m=Math.round((jetzt-t)/60000);return m<1?"gerade eben":m<60?`vor ${m} Min.`:`vor ${Math.round(m/60)} Std.`};
+ const live={};l.forEach(d=>{live[d.uid||d.id]=d});
+ const aktiv=l.filter(d=>jetzt-ms(d)<4*60000);
+ const themen=ewThemenListe(D,l);
+ const ks=!!(zuordnungMap&&zuordnungMap.size&&!window.__zAus);
+ const box=`<p class="ew-ks${ks?" an":""}">${ks?"Klassenschlüssel aktiv: Du siehst zum Pseudonym auch den Namen.":"Es werden nur Pseudonyme angezeigt. Mit dem Klassenschlüssel (Menü oben) siehst du zusätzlich die Namen."}</p>`;
+ if(!themen.length)return`${box}<div class="lxl-sum"><b>${aktiv.length} aktiv</b></div><p class="kw-leer">Noch keine Check-in-Ergebnisse. Sobald jemand einen Check-in abgibt, siehst du sie hier.</p>`;
+ let tid=window.__ewThema;if(!tid||!themen.includes(tid))tid=ewStandardThema(l,D,themen);
+ const zeilen=(roster||[]).map(u=>ewZeile(u,live[u.uid],tid,D,set,jetzt));
+ const rang={rot:0,orange:1,gruen:2};
+ zeilen.sort((a,b)=>(b.hilfe-a.hilfe)||((a.s1?rang[a.s1]:3)-(b.s1?rang[b.s1]:3))||anzeigeName(a.u).localeCompare(anzeigeName(b.u),"de"));
+ const neu=z=>!z.e1&&!z.e2&&!z.uN&&!(z.live&&z.live.themaId===tid);
+ const filter=[["alle","Alle",()=>true,""],["hilfe","Braucht Unterstützung",z=>z.hilfe,"Gerade braucht niemand Unterstützung."],["staerken","Braucht Bestärkung",z=>z.staerken,"Niemand mit gutem Ergebnis und unsicherem Gefühl."],["tutor","Könnte Tutor machen",z=>z.tutor,"Noch niemand erreicht 85 % und fühlt sich dabei sicher genug."],["klaeren","Selbstbild klären",z=>z.klaeren,"Niemand schätzt sich deutlich zu hoch ein."],["neu","Noch nicht begonnen",neu,"Alle haben begonnen."]];
+ const akt=filter.find(f=>f[0]===window.__ewNur)||filter[0];
+ const z1=s=>zeilen.filter(z=>z.s1===s).length,nCi=zeilen.filter(z=>z.e1).length,nCo=zeilen.filter(z=>z.e2).length;
+ const zeigen=zeilen.filter(akt[2]);
+ const zeile=z=>{
+  const lv=z.live,a=lv&&jetzt-ms(lv)<4*60000,c=lv&&LXL_FARBE[lv.schritt];
+  const jetztZ=lv?`<i class="lxl-pkt ${a?"an":""}"></i>${c?`<span class="lxl-chip" style="background:${c[0]}">${c[1]}</span>`:`<span class="lxl-chip grau">${esc(lv.ort||"")}</span>`}${lv.themaId&&lv.themaId!==tid?`<small class="ew-and">${esc(lv.thema||"")}</small>`:""}<small class="ew-and">${vor(ms(lv))}</small>`:'<span class="ew-leer">nicht aktiv</span>';
+  const w=z.weg.ci,wegZ=z.empf?`<span>empf. <b>${EW_ABC[z.empf]}</b></span>${w&&w.wahl?` · gewählt <b>${EW_ABC[w.wahl]||"?"}</b>`:' · <span class="ew-leer">noch offen</span>'}`:'<span class="ew-leer">–</span>';
+  const zu=z.e1&&z.e2?Math.round((z.e2.q-z.e1.q)*100):null;
+  const zuZ=zu==null?'<span class="ew-leer">–</span>':`<b style="color:${zu>0?EW_FARBE.gruen:zu<0?EW_FARBE.rot:"#5b6b7b"}">${zu>0?"+":zu<0?"−":"±"}${Math.abs(zu)}</b> <small>Pkt.</small>`;
+  const ueb=z.uN?`<b>${z.uN}</b> <small>Üb.${z.uQ!=null?" · Ø "+Math.round(z.uQ*100)+" %":""}</small>`:'<span class="ew-leer">–</span>';
+  const hin=z.sig.length?z.sig.map(s=>`<span class="ew-sig ${s.k}">${esc(s.t)}</span>`).join(""):'<span class="ew-leer">–</span>';
+  return`<tr class="${z.hilfe?"ew-hilfe":""}"><td>${esc(zName(anzeigeName(z.u)))}</td><td>${jetztZ}</td><td>${ewErgZelle(z.e1,z.s1)}</td><td>${wegZ}</td><td>${ueb}</td><td>${ewErgZelle(z.e2,z.s2)}</td><td>${zuZ}</td><td>${z.sicher?CI_SICHER[z.sicher]:'<span class="ew-leer">–</span>'}</td><td>${hin}</td></tr>`;
+ };
+ const opt=themen.map(t=>`<option value="${esc(t)}"${t===tid?" selected":""}>${esc(lsThemaName(t))}</option>`).join("");
+ const kopf=`<div class="ew-kopf"><label>Thema <select onchange="ewThemaWahl(this.value)">${opt}</select></label>
+  <div class="ew-fil">${filter.map(f=>`<button type="button" class="${f===akt?"an":""}" onclick="ewFilter('${f[0]}')">${f[1]} (${zeilen.filter(f[2]).length})</button>`).join("")}</div>
+  <details class="ew-schw"><summary>Schwellen</summary><div>rot unter <input id="ewRot" type="number" min="5" max="95" value="${set.rot}"> % · grün ab <input id="ewGruen" type="number" min="10" max="100" value="${set.gruen}"> % <button type="button" class="secondary" onclick="ewSchwellenSpeichern()">Speichern</button><small>Gelten für die Empfehlung an die Lernenden und für diese Ansicht.</small></div></details></div>`;
+ const sum=`<div class="lxl-sum"><b>${aktiv.length} aktiv</b> · Check-in (1. Versuch): ${nCi} von ${zeilen.length} · <span style="color:${EW_FARBE.gruen}">${z1("gruen")} grün</span> · <span style="color:#B38600">${z1("orange")} gelb</span> · <span style="color:${EW_FARBE.rot}">${z1("rot")} rot</span> · Check-out: ${nCo}</div>`;
+ return`${box}${sum}${kopf}<div class="kw-tabwrap"><table class="kw-tab lxl-tab ew-tab"><thead><tr><th>Name</th><th>Jetzt</th><th>Check-in<br><small>1. Versuch</small></th><th>Weg</th><th>Üben</th><th>Check-out<br><small>1. Versuch</small></th><th>Zuwachs</th><th>Selbst&shy;einschätzung</th><th>Hinweis</th></tr></thead><tbody>${zeigen.map(zeile).join("")||`<tr><td colspan="9">${akt[3]||"Keine Schüler:innen gefunden."}</td></tr>`}</tbody></table></div>
+ <p class="ew-leg">Ampel: rot unter ${set.rot} %, gelb bis ${set.gruen-1} %, grün ab ${set.gruen} %. Zuwachs = Check-out minus Check-in, jeweils erster Versuch. <b>Braucht Bestärkung:</b> mindestens gelb, schätzt sich aber als „noch nicht“ ein. <b>Könnte Tutor machen:</b> ab 85 %, Anwendungsaufgaben überwiegend richtig, fühlt sich mindestens teilweise sicher. <b>Selbstbild klären:</b> unter 60 %, schätzt sich aber als „sicher“ ein. Grundlage ist der Check-out, sonst der Check-in. Namen siehst du nur mit geladenem Klassenschlüssel.</p>${lsxUnterLive(tid,D)}`;
+}
