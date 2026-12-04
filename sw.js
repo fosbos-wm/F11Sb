@@ -1,6 +1,6 @@
 /* Service Worker: macht wiederholte Starts schnell (Dateien kommen vom Gerät statt aus dem Netz).
    - Firebase/Google-Anfragen (andere Adresse) werden NICHT angefasst.
-   - index.html: erst Netz (max. 5 s), sonst gespeicherte Fassung -> Updates kommen automatisch an.
+   - index.html: erst Netz (max. 2,5 s), sonst gespeicherte Fassung -> Updates kommen automatisch an.
    - Dateien mit Versionsnummer (?v=20261017a): einmal laden, danach vom Gerät. Neue Version = neue Adresse.
    - Bilder/Symbole: sofort vom Gerät, im Hintergrund aktualisiert.
    - Alles andere (Daten-JSON mit Zeitstempel, PDFs, Konfiguration): normal übers Netz. */
@@ -25,19 +25,16 @@ async function aufraeumen(cache,url){
     if(x.pathname===u.pathname&&x.search!==u.search)await cache.delete(r);
   }
 }
-async function netzDannCache(req){
+async function netzDannCache(req,netz){
   const cache=await caches.open(CACHE);
   try{
-    const antwort=await Promise.race([
-      fetch(req),
-      new Promise((_,nein)=>setTimeout(()=>nein(new Error("timeout")),5000))
+    return await Promise.race([
+      netz,
+      new Promise((_,nein)=>setTimeout(()=>nein(new Error("timeout")),2500))
     ]);
-    if(antwort&&antwort.ok)cache.put(req,antwort.clone());
-    return antwort;
   }catch(e){
     const alt=await cache.match(req,{ignoreSearch:true});
-    if(alt)return alt;
-    return fetch(req);
+    return alt||netz;
   }
 }
 async function cacheZuerst(req){
@@ -63,7 +60,12 @@ self.addEventListener("fetch",e=>{
   if(u.pathname.endsWith("/sw.js"))return;
   const v=u.searchParams.get("v")||"";
   const istSeite=req.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith("/index.html");
-  if(istSeite){e.respondWith(netzDannCache(req));return}
+  if(istSeite){
+    /* kommt die Seite erst nach der Wartezeit an, wird sie trotzdem für den nächsten Start gespeichert */
+    const netz=fetch(req);
+    e.waitUntil(netz.then(async a=>{if(a.ok){const kopie=a.clone();await(await caches.open(CACHE)).put(req,kopie)}}).catch(()=>{}));
+    e.respondWith(netzDannCache(req,netz));return;
+  }
   if(/^\d{8}[a-z]?$/.test(v)){e.respondWith(cacheZuerst(req));return}
   if(/\.(png|jpe?g|svg|ico|webp|woff2?)$/i.test(u.pathname)){e.respondWith(sofortUndAktualisieren(req));return}
 });
