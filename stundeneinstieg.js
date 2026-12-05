@@ -1,4 +1,5 @@
 /* Stundeneinstieg: verknüpft Termine im Wochenplan mit der passenden Digitalen Tafel.
+   Beim Planen: Art „Einführung ins Thema“ wählen, dann das Thema (nach LB1–LB4 sortiert).
    Neue Einführung anlegen:
    1. HTML-Datei in tafeln-einstieg/lb1 … lb4 hochladen.
    2. Unten in TAFELN eine Zeile ergänzen.
@@ -6,10 +7,41 @@
 (function () {
   "use strict";
 
+  var VORSATZ = "Einführung: "; /* so heißt der Termin im Wochenplan */
+  var ART = "Einführung ins Thema";
   var TAFELN = [
-    { lb: 3, titel: "Päd. Mündigkeit nach Roth", seiten: 3,
-      datei: "tafeln-einstieg/lb3/lb3-03_muendigkeit-roth.html?v=1",
-      suche: /m(ü|ue)ndigkeit/i }
+    { lb: 2, nr: 1, titel: "Wahrnehmung",
+      datei: "tafeln-einstieg/lb2/lb2-01_augenzeugen.html?v=2" },
+    { lb: 2, nr: 2, titel: "Gedächtnis",
+      datei: "tafeln-einstieg/lb2/lb2-02_gedaechtnis-quiz.html?v=2" },
+    { lb: 2, nr: 3, titel: "Speichersysteme",
+      datei: "tafeln-einstieg/lb2/lb2-03_fuenf-schubladen.html?v=2" },
+    { lb: 2, nr: 4, titel: "Strategien zum Wissenserwerb",
+      datei: "tafeln-einstieg/lb2/lb2-04_hack-oder-hoax.html?v=2" },
+    { lb: 2, nr: 5, titel: "Emotion",
+      datei: "tafeln-einstieg/lb2/lb2-05_gefuehle-ohne-worte.html?v=2" },
+    { lb: 2, nr: 6, titel: "Motivation",
+      datei: "tafeln-einstieg/lb2/lb2-06_buchstaben-challenge.html?v=2" },
+    { lb: 2, nr: 7, titel: "Attributionstheorie nach Weiner",
+      datei: "tafeln-einstieg/lb2/lb2-07_wortgefluester.html?v=2" },
+    { lb: 3, nr: 1, titel: "Was ist Erziehung?",
+      datei: "tafeln-einstieg/lb3/lb3-01_erziehung-oder-nicht.html?v=2" },
+    { lb: 3, nr: 2, titel: "Erziehungsstile nach Baumrind",
+      datei: "tafeln-einstieg/lb3/lb3-02_party-frage.html?v=2" },
+    { lb: 3, nr: 3, titel: "Päd. Mündigkeit nach Roth",
+      datei: "tafeln-einstieg/lb3/lb3-03_muendigkeit-roth.html?v=2", alt: /m(ü|ue)ndigkeit/i },
+    { lb: 3, nr: 4, titel: "Kindergarten und BayBEP",
+      datei: "tafeln-einstieg/lb3/lb3-04_nur-spielen.html?v=2" },
+    { lb: 4, nr: 1, titel: "Merkmale des Begriffs Lernen",
+      datei: "tafeln-einstieg/lb4/lb4-01_gelernt-oder-gewachsen.html?v=2" },
+    { lb: 4, nr: 2, titel: "Klassisches Konditionieren nach Pawlow",
+      datei: "tafeln-einstieg/lb4/lb4-02_zitrone-und-pausengong.html?v=2" },
+    { lb: 4, nr: 3, titel: "Operantes Konditionieren nach Thorndike und Skinner",
+      datei: "tafeln-einstieg/lb4/lb4-03_warum-immer-wieder.html?v=2" },
+    { lb: 4, nr: 4, titel: "Sozial-kognitive Theorie nach Bandura",
+      datei: "tafeln-einstieg/lb4/lb4-04_geheime-begruessung.html?v=2" },
+    { lb: 4, nr: 5, titel: "Medien als Einflussfaktor für Lernprozesse",
+      datei: "tafeln-einstieg/lb4/lb4-05_scroll-stopp.html?v=2" }
   ];
 
   var LB = {
@@ -26,8 +58,10 @@
 
   function tafelZu(el) {
     var text = (el.textContent || "") + " " + (el.getAttribute("title") || "");
+    var genau = TAFELN.filter(function (t) { return text.indexOf(VORSATZ + t.titel) >= 0; })[0];
+    if (genau) return genau;
     if (ANDERE.test(text)) return null;
-    return TAFELN.filter(function (t) { return t.suche.test(text); })[0] || null;
+    return TAFELN.filter(function (t) { return t.alt && t.alt.test(text); })[0] || null;
   }
 
   function treffer(ev) {
@@ -122,7 +156,7 @@
         var k = document.createElement("button");
         k.type = "button";
         k.className = "se-karte";
-        k.innerHTML = "<b></b><small>" + t.seiten + " Tafelseiten</small>";
+        k.innerHTML = "<b></b><small>Nr. " + t.nr + " · 3 Tafelseiten</small>";
         k.querySelector("b").textContent = t.titel;
         k.onclick = function () { oeffnen(t); };
         gitter.appendChild(k);
@@ -133,6 +167,100 @@
     });
     anker.parentNode.insertBefore(haupt, anker);
   }
+
+  /* ---------- Auswahl beim Einplanen: Art „Einführung ins Thema“ ---------- */
+  function wert(id, v) {
+    var x = document.getElementById(id);
+    if (!x) return;
+    x.value = v;
+    x.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function gewaehlt() {
+    var w = document.getElementById("seThema");
+    return w && w.value !== "" ? TAFELN[Number(w.value)] : null;
+  }
+
+  function themaUebernehmen() {
+    var t = gewaehlt(), titel = document.getElementById("ptTitel");
+    if (!titel) return;
+    if (t) {
+      titel.value = VORSATZ + t.titel;
+      wert("ptFach", "Pädagogik / Psychologie");
+      wert("ptLb", String(t.lb));
+    } else if (titel.value.indexOf(VORSATZ) === 0) {
+      titel.value = "";
+    }
+  }
+
+  function auswahlZeigen() {
+    var art = document.getElementById("ptArt"), wrap = document.getElementById("seThemaWrap");
+    if (!art || !wrap) return;
+    var an = art.value === ART;
+    wrap.hidden = !an;
+    ["ptLbWrap", "ptNeuWrap"].forEach(function (id) {
+      var x = document.getElementById(id);
+      if (x && an) x.hidden = true;
+    });
+  }
+
+  function auswahlEinbauen() {
+    var art = document.getElementById("ptArt");
+    if (!art || document.getElementById("seThemaWrap")) return;
+    var o = document.createElement("option");
+    o.textContent = ART;
+    art.insertBefore(o, art.options[1] || null);
+
+    var wrap = document.createElement("label");
+    wrap.id = "seThemaWrap";
+    wrap.hidden = true;
+    wrap.textContent = "Einführungsthema (öffnet die Digitale Tafel)";
+    var wahl = document.createElement("select");
+    wahl.id = "seThema";
+    wahl.add(new Option("Bitte wählen", ""));
+    [1, 2, 3, 4].forEach(function (n) {
+      var g = document.createElement("optgroup");
+      g.label = "LB " + n + " · " + LB[n].name;
+      TAFELN.forEach(function (t, i) {
+        if (t.lb === n) g.appendChild(new Option(t.nr + ". " + t.titel, String(i)));
+      });
+      if (!g.children.length) {
+        var leer = new Option("noch keine Einführung vorhanden", "");
+        leer.disabled = true;
+        g.appendChild(leer);
+      }
+      wahl.appendChild(g);
+    });
+    wrap.appendChild(wahl);
+    var zeile = art.closest("label");
+    zeile.parentNode.insertBefore(wrap, zeile.nextSibling);
+
+    wahl.addEventListener("change", themaUebernehmen);
+  }
+
+  /* läuft nach dem Handler der App, damit unsere Anzeige gilt */
+  window.addEventListener("change", function (ev) {
+    if (!ev.target || ev.target.id !== "ptArt") return;
+    if (ev.target.value !== ART) {
+      var w = document.getElementById("seThema");
+      if (w) { w.value = ""; themaUebernehmen(); }
+    }
+    auswahlZeigen();
+  });
+
+  /* Ohne Thema nicht speichern */
+  window.addEventListener("click", function (ev) {
+    var k = ev.target.closest && ev.target.closest('[data-wa="ptsave"]');
+    var art = document.getElementById("ptArt");
+    if (!k || !art || art.value !== ART) return;
+    if (!gewaehlt()) {
+      ev.stopPropagation();
+      ev.preventDefault();
+      alert("Bitte ein Einführungsthema wählen.");
+      return;
+    }
+    themaUebernehmen();
+  }, true);
 
   /* Anklickbare Termine kennzeichnen */
   function markieren() {
@@ -145,7 +273,7 @@
   function pruefen() {
     if (geplant) return;
     geplant = true;
-    requestAnimationFrame(function () { geplant = false; markieren(); ordner(); });
+    requestAnimationFrame(function () { geplant = false; markieren(); ordner(); auswahlEinbauen(); });
   }
 
   var css = document.createElement("style");
