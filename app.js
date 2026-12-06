@@ -5531,7 +5531,7 @@ function lxNeuCards(all){
   pr.forEach(lb=>{const ph=(a.bis||"")<heute?null:kwPhase(lb);if(ph)add({fach:a.fach||"",titel:"Projekt LB "+lb+(ph.titel?": "+ph.titel:""),bis:a.bis||"",hint:a.text||"",kz,lb,aid:a.id})});
   if(!ids.length&&!pr.length){const tx=String(a.text||"").trim();add({fach:a.fach||"",titel:tx?(tx.length>60?tx.slice(0,58)+"\u2026":tx):"Arbeitsauftrag",bis:a.bis||"",hint:tx,kz,aid:a.id,frei:true})}});
  const PP="P\u00e4dagogik / Psychologie";
- if(!cards.some(c=>c.fach===PP)){try{const ph=LX_CFG.phasen().slice().sort((x,y)=>x.start<y.start?-1:1),cur=ph.find(x=>x.start<=heute&&heute<=x.end)||ph.find(x=>x.start>heute)||ph[ph.length-1];
+ if(0&&!cards.some(c=>c.fach===PP)){try{const ph=LX_CFG.phasen().slice().sort((x,y)=>x.start<y.start?-1:1),cur=ph.find(x=>x.start<=heute&&heute<=x.end)||ph.find(x=>x.start>heute)||ph[ph.length-1];
   kwThemenSicht(cur).slice(0,6).forEach(th=>add({fach:PP,titel:kwKurz(th),bis:"",hint:"",kz:"",tid:th.id,aid:""}))}catch{}}
  cards.sort((x,y)=>(x.o==null?1e9:x.o)-(y.o==null?1e9:y.o));
  const rank={};
