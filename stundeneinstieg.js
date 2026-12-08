@@ -318,7 +318,7 @@
       '<span class="se-bs"></span><button type="button" class="se-bm">🖥 Tafel auf Beamer</button>' +
       '<button type="button" class="se-zu">✕ Schließen</button></div>' +
       '<div class="se-geteilt"><div class="se-links"><div class="se-vorschau"><iframe allow="fullscreen" allowfullscreen></iframe></div>' +
-      '<div class="se-steuer"><label class="se-gr">Tafelgröße <select data-sp="breite"><option value="0.3">klein</option><option value="0.4">mittel</option><option value="0.5">groß</option></select></label></div>' +
+      '<div class="se-steuer"><button type="button" data-sp="zurueck">‹ Zurück</button><button type="button" data-sp="vor" class="se-vor">Weiter ›</button><label class="se-gr">Tafelgröße <select data-sp="breite"><option value="0.3">klein</option><option value="0.4">mittel</option><option value="0.5">groß</option></select></label></div>' +
       '<p class="se-tipp">Pfeiltasten und Leertaste blättern weiter. Der Ablauf rechts läuft automatisch mit.</p></div>' +
       '<div class="se-rechts"></div></div>';
     box.querySelector("b").textContent = "Einführung in die Unterrichtsstunde · " + t.titel;
@@ -372,9 +372,13 @@
     box.addEventListener("click", function (ev) {
       var k = ev.target.closest && ev.target.closest("[data-sp]");
       if (!k || k.tagName === "SELECT") return;
-      if (k.getAttribute("data-sp") === "seite") {
-        try { f.contentWindow.go(parseInt(k.getAttribute("data-n"), 10) - 1); } catch (e) {}
-      }
+      var w = k.getAttribute("data-sp");
+      try {
+        var fw = f.contentWindow, cur = Number(fw.eval("cur")) || 0;
+        if (w === "seite") fw.go(parseInt(k.getAttribute("data-n"), 10) - 1);
+        else if (w === "vor") fw.go(cur + 1);
+        else if (w === "zurueck") fw.go(cur - 1);
+      } catch (e) {}
     });
     wahl.addEventListener("change", function () {
       var p = parseFloat(wahl.value);
@@ -613,7 +617,7 @@
     ".se-vorschau{position:relative;width:100%;background:#0F1420;border-radius:8px;overflow:hidden;flex:none}" +
     ".se-vorschau iframe{position:absolute;left:0;top:0;border:0}" +
     ".se-steuer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}" +
-    ".se-gr{color:#cdd6e3;font-size:13px}.se-gr select{margin-left:4px;border-radius:8px;padding:4px}" +
+    ".se-steuer button{border:0;border-radius:10px;padding:10px 18px;background:#e8edf3;color:#1B2A47;font-weight:700;font-size:16px;cursor:pointer}.se-steuer .se-vor{background:#fff;border:2px solid var(--lb)}.se-gr{margin-left:auto;color:#cdd6e3;font-size:13px}.se-gr select{margin-left:4px;border-radius:8px;padding:4px}" +
     ".se-tipp{color:#9fb0c6;font-size:12px;margin:0}" +
     ".se-rechts{background:#f4f7fb;color:#1B2A47;overflow:auto;padding:14px 18px 40px;min-width:0}" +
     ".se-rechts h3,.se-rechts h4,.se-rechts h5{margin:0}" +
