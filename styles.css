@@ -578,3 +578,12 @@ details.lxw-lb .lxw-chip:has(input:checked) span{color:#fff}
 @media(max-width:640px){
  .ls2 .lxw-live .kw-tabwrap,table.ls2-tab,.ls2-tab tbody{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}
 }
+/* ===== Lehrkraft: Check-in/Check-out bearbeiten ===== */
+.ce-ed .ce-karte{margin-top:14px}
+.ce-ed .ce-l{display:block;margin:10px 0 0;font-size:13px;font-weight:700;color:#17384f}
+.ce-ed .ce-l input,.ce-ed .ce-l textarea,.ce-ed .ce-l select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;font-weight:500;padding:8px 10px;border:1px solid #cfdde8;border-radius:10px;background:#fff;color:#17384f;box-sizing:border-box}
+.ce-ed .ce-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 12px}
+.ce-ed .ce-st{display:flex;gap:8px;align-items:center;margin-top:8px}
+.ce-ed .ce-st input{flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border:1px solid #cfdde8;border-radius:10px;box-sizing:border-box}
+.ce-ed .ce-st select{width:110px;font:inherit;padding:8px;border:1px solid #cfdde8;border-radius:10px}
+.ce-ed .ce-akt{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:sticky;bottom:0;background:#fff;padding:10px 0}

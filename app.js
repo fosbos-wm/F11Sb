@@ -5911,10 +5911,101 @@ function ciAufgabenHTML(fragen){
   <span class="ci-art">${art[f.typ]||""}</span>${f.typ==="kprim"?'<p class="ci-hinw">Beurteile jede Aussage. Alle vier richtig = 1 Punkt, drei richtig = ½ Punkt.</p>':""}
   ${basischeckEingabeHTML(f,i,f.typ)}</section>`).join("");
 }
+
+/* ===== Lehrkraft: Check-in / Check-out (neue Aufgaben) bearbeiten ===== */
+let CI2_ED=null;
+function ci2EditorHTML(fach,id,fragen){
+ CI2_ED={fach,id,fragen:fragen.map(f=>({...f}))};
+ const ende=ceIstEnde(id);
+ const art={mc:"Fall und eine Antwort",kprim:"Richtig oder falsch",zuordnung:"Zuordnen",lueckentext:"Lückentext"};
+ const tag=(f,i)=>`<label class="ce-l">Lernziel (verbindet Check-in und Check-out)<input id="ceTag${i}" type="text" value="${esc(f.tag||"")}"></label>`;
+ const karten=fragen.map((f,i)=>{
+  let b="";
+  if(f.typ==="zuordnung"){
+   b=`<label class="ce-l">Aufgabenstellung<input id="ceText${i}" type="text" value="${esc(f.text||"")}"></label>
+   <label class="ce-l">Paare, eine Zeile je Paar: „Begriff = passende Beschreibung“ (2 bis 6 Zeilen)<textarea id="cePaare${i}" rows="5">${esc((f.paare||[]).map(p=>p.l+" = "+p.r).join("\n"))}</textarea></label>
+   <label class="ce-l">Falsche Zusatzantworten (optional, eine Zeile je Antwort)<textarea id="ceExtra${i}" rows="2">${esc((f.extra||[]).join("\n"))}</textarea></label>`;
+  }else if(f.typ==="lueckentext"){
+   const alt=(f.alt&&f.alt.length?f.alt:(f.loesung||[]).map(x=>[x]));
+   b=`<label class="ce-l">Text, jede Lücke als ___ (drei Unterstriche) markieren<textarea id="ceText${i}" rows="4">${esc(f.text||"")}</textarea></label>
+   <label class="ce-l">Lösungen, eine Zeile je Lücke in der Reihenfolge der Lücken. Erstes Wort = Hauptlösung, danach durch Komma getrennt weitere akzeptierte Wörter<textarea id="ceLoes${i}" rows="4">${esc(alt.map(a=>a.join(", ")).join("\n"))}</textarea></label>`;
+  }else if(f.typ==="mc"){
+   const o=f.optionen||[];
+   b=`<label class="ce-l">Fall / Situation<textarea id="ceSit${i}" rows="2">${esc(f.situation||"")}</textarea></label>
+   <label class="ce-l">Frage<input id="ceText${i}" type="text" value="${esc(f.text||"")}"></label>
+   <div class="ce-opts">${[0,1,2,3].map(k=>`<label class="ce-l">Antwort ${k+1}${k>1?" (optional)":""}<input id="ceOpt${i}_${k}" type="text" value="${esc(o[k]||"")}"></label>`).join("")}</div>
+   <label class="ce-l">Richtige Antwort<select id="ceRichtig${i}">${[0,1,2,3].map(k=>`<option value="${k}"${f.richtig===k?" selected":""}>Antwort ${k+1}</option>`).join("")}</select></label>`;
+  }else if(f.typ==="kprim"){
+   const s=f.statements||[];
+   b=`<label class="ce-l">Fall / Einleitungstext<textarea id="ceVig${i}" rows="3">${esc(f.vignette||"")}</textarea></label>
+   <label class="ce-l">Aufgabenstellung<input id="ceText${i}" type="text" value="${esc(f.text||"")}"></label>
+   ${[0,1,2,3].map(k=>{const d=s[k]||{};return`<div class="ce-st"><input id="ceSt${i}_${k}" type="text" placeholder="Aussage ${k+1}${k>1?" (optional)":""}" value="${esc(d.text||"")}"><select id="ceStR${i}_${k}"><option value="true"${d.correct?" selected":""}>richtig</option><option value="false"${d.text&&!d.correct?" selected":""}>falsch</option></select></div>`}).join("")}`;
+  }else{
+   return ciLoesungHTML(f,i)+`<p class="ci-hinw">Dieser Aufgabentyp lässt sich hier nicht bearbeiten und bleibt unverändert.</p>`;
+  }
+  return`<section class="ci-q ce-karte ci-k-${f.typ}"><div class="ci-qk"><span class="ci-n">${i+1}</span><b class="ci-t">${esc(art[f.typ]||f.typ)}</b></div>${b}${tag(f,i)}</section>`;
+ }).join("");
+ return`<div class="ci ce-ed"><p class="ci-hinw">Du kannst alle Aufgaben bearbeiten. Gespeicherte Änderungen ersetzen den Standard-${ende?"Check-out":"Check-in"} für alle. Die Lernenden sehen die Lösungen erst beim Check-out ab dem 3. Versuch, beim Check-in nie.</p>${karten}
+  <div class="ce-akt"><button class="primary" onclick="ci2Speichern()">${ende?"Check-out":"Check-in"} speichern</button><button class="secondary" onclick="ci2Zuruecksetzen()">Auf Standard zurücksetzen</button></div></div>`;
+}
+async function ci2Speichern(){
+ if(!isTeacher()){toast("Nur Lehrkräfte können Check-in-Fragen bearbeiten.");return}
+ if(!CI2_ED){toast("Bitte den Check-in neu öffnen.");return}
+ const {fach,id,fragen}=CI2_ED,v=x=>($(x)?.value||"").trim(),neu=[];
+ for(let i=0;i<fragen.length;i++){
+  const f=fragen[i],n=i+1,o={...f};
+  if(f.typ==="zuordnung"){
+   const p=(($(`cePaare${i}`)?.value)||"").split("\n").map(z=>{const k=z.indexOf("=");return k>0?{l:z.slice(0,k).trim(),r:z.slice(k+1).trim()}:null}).filter(z=>z&&z.l&&z.r);
+   if(p.length<2||p.length>6){toast(`Aufgabe ${n}: Zuordnung braucht 2 bis 6 Zeilen der Form „Begriff = Beschreibung“.`);return}
+   if(!v(`ceText${i}`)){toast(`Aufgabe ${n}: Bitte eine Aufgabenstellung eingeben.`);return}
+   o.text=v(`ceText${i}`);o.paare=p;o.extra=(($(`ceExtra${i}`)?.value)||"").split("\n").map(z=>z.trim()).filter(Boolean);
+  }else if(f.typ==="lueckentext"){
+   const text=($(`ceText${i}`)?.value||"").trim(),luecken=(text.match(/___/g)||[]).length;
+   const alt=(($(`ceLoes${i}`)?.value)||"").split("\n").map(z=>z.split(",").map(w=>w.trim()).filter(Boolean)).filter(a=>a.length);
+   if(!luecken||luecken!==alt.length){toast(`Aufgabe ${n}: Der Text hat ${luecken} Lücke(n) (___), unten stehen aber ${alt.length} Lösungszeile(n).`);return}
+   o.text=text;o.alt=alt;o.loesung=alt.map(a=>a[0]);
+  }else if(f.typ==="mc"){
+   const alle=[0,1,2,3].map(k=>({t:v(`ceOpt${i}_${k}`),k})),mit=alle.filter(x=>x.t),r=parseInt($(`ceRichtig${i}`)?.value,10);
+   if(mit.length<2){toast(`Aufgabe ${n}: Bitte mindestens zwei Antworten eingeben.`);return}
+   const pos=mit.findIndex(x=>x.k===r);
+   if(pos<0){toast(`Aufgabe ${n}: Die als richtig gewählte Antwort ist leer.`);return}
+   if(!v(`ceText${i}`)){toast(`Aufgabe ${n}: Bitte eine Frage eingeben.`);return}
+   o.text=v(`ceText${i}`);o.situation=v(`ceSit${i}`);o.optionen=mit.map(x=>x.t);o.richtig=pos;
+  }else if(f.typ==="kprim"){
+   const st=[0,1,2,3].map(k=>({text:v(`ceSt${i}_${k}`),correct:$(`ceStR${i}_${k}`)?.value==="true"})).filter(x=>x.text);
+   if(st.length<2){toast(`Aufgabe ${n}: Bitte mindestens zwei Aussagen eingeben.`);return}
+   if(!v(`ceText${i}`)){toast(`Aufgabe ${n}: Bitte eine Aufgabenstellung eingeben.`);return}
+   o.text=v(`ceText${i}`);o.vignette=v(`ceVig${i}`);o.statements=st;
+  }else{neu.push(o);continue}
+  o.tag=v(`ceTag${i}`)||f.tag||"";
+  neu.push(o);
+ }
+ try{
+  await setDoc(doc(db,"basischeckFragen",id),{wocheId:id,fach,fragen:neu,v:3,updatedAt:serverTimestamp(),updatedBy:currentUser.uid});
+  toast(ceIstEnde(id)?"Check-out gespeichert.":"Check-in gespeichert.");
+  if($("ciAnsicht")){await openCheckIn(id);return}
+  await reopenDetail(fach,id);
+ }catch(err){
+  console.error("Check-in speichern:",err);
+  toast(err?.code==="permission-denied"?"Firebase verweigert das Speichern. Bitte die Firestore-Regeln prüfen.":"Konnte nicht gespeichert werden.");
+ }
+}
+async function ci2Zuruecksetzen(){
+ if(!isTeacher()||!CI2_ED)return;
+ const {fach,id}=CI2_ED;
+ if(!confirm("Alle gespeicherten Änderungen verwerfen und die Standardfragen wiederherstellen?"))return;
+ try{
+  await deleteDoc(doc(db,"basischeckFragen",id));
+  toast("Standardfragen wiederhergestellt.");
+  if($("ciAnsicht")){await openCheckIn(id);return}
+  await reopenDetail(fach,id);
+ }catch(err){console.error(err);toast("Konnte nicht zurückgesetzt werden.")}
+}
+window.ci2Speichern=ci2Speichern;window.ci2Zuruecksetzen=ci2Zuruecksetzen;
 function basischeckPanelHTML(fach,id,fragen,versuch,extra=""){
  if(!ciHat(id)||!(fragen[0]&&fragen[0].ci2))return basischeckPanelHTMLAlt(fach,id,fragen,versuch,extra);
  const ende=ceIstEnde(id);
- if(isTeacher())return`<div class="ci"><p class="ci-hinw">Vorschau für Lehrkräfte mit Lösungen. Die Lernenden sehen die Lösungen erst beim Check-out ab dem 3. Versuch, beim Check-in nie.</p>${fragen.map(ciLoesungHTML).join("")}</div>`;
+ if(isTeacher())return ci2EditorHTML(fach,id,fragen);
  if(versuch&&versuch.ver===3){
   const v=ciVerlauf(versuch),e=v[0],n=versuch.versuche||v.length,stufe=basischeckAmpel(e.r,e.g),s=e.s||0;
   const wort={gruen:"grün",orange:"gelb",rot:"rot"}[stufe];
