@@ -236,8 +236,9 @@
     return ablaufDaten;
   }
   /* Lehrkräfte: Referentenansicht (Tafel + mitlaufender Ablauf), wenn ein Ablauf hinterlegt ist. Schüler:innen: nur die Tafel. */
-  function oeffnen(t, termin) {
-    if (istLehrkraft()) {
+  /* erzwingen: Aufruf aus der Tafel-Übersicht der Lehrkräfte – dort immer die Referentenansicht */
+  function oeffnen(t, termin, erzwingen) {
+    if ((erzwingen || istLehrkraft())) {
       ablaufLaden().then(function (alle) {
         var a = alle && alle[t.lb + "-" + t.nr];
         if (a && a.zeilen && a.seiten) oeffnenReferent(t, termin, a); else oeffnenEinfach(t, termin);
@@ -478,7 +479,7 @@
         k.className = "se-karte";
         k.innerHTML = "<b></b><small>Nr. " + t.nr + " · 3 Tafelseiten</small>";
         k.querySelector("b").textContent = t.titel;
-        k.onclick = function () { oeffnen(t); };
+        k.onclick = function () { oeffnen(t, null, true); };
         gitter.appendChild(k);
       });
       if (!liste.length) gitter.innerHTML = '<span class="se-leer">Noch keine Tafel.</span>';
