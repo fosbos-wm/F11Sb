@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Beamer – Tafel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#0F1420;overflow:hidden;font-family:system-ui,sans-serif;color:#cfd8e6}
+#b{pointer-events:none;position:fixed;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+#h{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#h button{border:0;border-radius:12px;padding:12px 22px;font-size:18px;font-weight:700;background:#fff;color:#1B2A47;cursor:pointer}
+#h p{margin:0;max-width:560px;line-height:1.5;opacity:.85}
+</style></head><body>
+<div id="h"><b style="font-size:22px">Beamer-Ansicht</b>
+<p id="m">Warte auf die Lehrkraft-Ansicht …</p>
+<button id="fs" type="button">Vollbild</button></div>
+<iframe id="b" allow="fullscreen"></iframe>
+<script>
+(function(){
+  var f=document.getElementById("b"),h=document.getElementById("h"),conns=[],ch=null;
+  var aktuell="",seite=1,zustand=null;
+  function an(m){var j=JSON.stringify(m);
+    conns.forEach(function(c){try{if(c.state==="connected")c.send(j);}catch(e){}});
+    if(ch){try{ch.postMessage(m);}catch(e){}}}
+  function passen(){try{var w=f.contentWindow,st=w.document.getElementById("stage");
+    if(st)st.style.transform="scale("+Math.min(w.innerWidth/1920,w.innerHeight/1080)+")";}catch(e){}}
+  function eingerichtet(){try{var w=f.contentWindow,d=w.document;if(d._bx)return;d._bx=1;
+    var st=d.createElement("style");st.textContent="#nav{display:none!important}#wrap{bottom:0!important}body{cursor:none}";d.head.appendChild(st);
+    w.addEventListener("resize",passen);}catch(e){}}
+  /* Zustand der Tafel (Klassen, Stil, Texte von Timer, Strichliste, Lostopf, Aufdecken …) übernehmen */
+  function anwenden(){try{var w=f.contentWindow;eingerichtet();
+    if(typeof w.go==="function"&&Number(w.eval("cur"))!==seite-1)w.go(seite-1);
+    if(zustand){var el=w.document.querySelectorAll("#stage *");
+      for(var i=0;i<el.length&&i<zustand.length;i++){var z=zustand[i];if(!z||el[i].tagName==="IMG")continue;
+        if(el[i].getAttribute("class")!==z[0])el[i].setAttribute("class",z[0]);
+        if((el[i].getAttribute("style")||"")!==z[1])el[i].setAttribute("style",z[1]);
+        if(z[2]!==null&&el[i].textContent!==z[2])el[i].textContent=z[2];}}
+    passen();}catch(e){}}
+  f.onload=function(){anwenden();f.style.visibility="visible";h.style.display="none";};
+  function empfang(d){d=d||{};
+    if(d.typ==="ende"){h.style.display="flex";f.style.visibility="hidden";document.getElementById("m").textContent="Die Tafelansicht wurde geschlossen.";return;}
+    if(d.typ!=="stand")return;
+    seite=d.seite;zustand=d.zustand;
+    if(d.datei!==aktuell){aktuell=d.datei;f.src=d.datei+"#embed-"+seite;}else anwenden();
+  }
+  function verbinden(c){conns.push(c);
+    c.onmessage=function(e){try{empfang(JSON.parse(e.data));}catch(x){}};
+    try{c.send(JSON.stringify({typ:"hallo"}));}catch(e){}}
+  var empf=window.navigator.presentation&&navigator.presentation.receiver;
+  if(empf){empf.connectionList.then(function(l){l.connections.forEach(verbinden);l.onconnectionavailable=function(e){verbinden(e.connection);};});
+    document.getElementById("m").textContent="Verbunden. Warte auf die Lehrkraft-Ansicht …";}
+  else{ch=new BroadcastChannel("fosbos-beamer");ch.onmessage=function(e){empfang(e.data);};ch.postMessage({typ:"hallo"});}
+  addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();an({typ:"cmd",c:"vor"});}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();an({typ:"cmd",c:"zurueck"});}
+  });
+  document.getElementById("fs").onclick=function(){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);};
+})();
+</script></body></html>
