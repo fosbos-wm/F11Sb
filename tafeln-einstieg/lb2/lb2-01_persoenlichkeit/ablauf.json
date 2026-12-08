@@ -1,0 +1,96 @@
+{
+  "titel": "LB 12.2: Einführung in den Begriff „Persönlichkeit“",
+  "kopf": "Pädagogik/Psychologie · Einstieg · 15 Min.",
+  "idee": "„Wem gehört dieser Rucksack?“ Die Klasse schließt aus Gegenständen auf eine erfundene Person und entdeckt dabei die Merkmale des Persönlichkeitsbegriffs.",
+  "ziel": "Die Schüler erklären, dass Persönlichkeitsmerkmale nicht direkt beobachtbar, relativ konstant und doch veränderlich sind, und finden diese Bausteine in der Definition wieder.",
+  "material": [
+    "ein Rucksack einer erfundenen Person (keine echten Taschen, keine Mitschüler)",
+    "bunt markierter Terminkalender, Kopfhörer, Mitgliedskarte vom Kletterverein, zerlesener Roman, zwei Päckchen Pflaster",
+    "altes Tagebuch mit dem Satz „Ich traue mich nie, jemanden anzusprechen.“",
+    "aktueller Flyer: Dieselbe Person moderiert das Schulfest.",
+    "ohne Material: die Gegenstände als Zeichnungen auf der Digitalen Tafel"
+  ],
+  "zeilen": [
+    { "zeit": "3 Min.", "schritt": "Gegenstände langsam einzeln auspacken", "form": "Plenum", "impuls": "„Wer ist diese Person?“", "tafel": 1, "von": 1, "bis": 6 },
+    { "zeit": "4 Min.", "schritt": "Drei Eigenschaften mit Beleg notieren", "form": "Partnerarbeit", "impuls": "„Woran macht ihr das fest?“", "tafel": 1, "von": 7, "bis": 7 },
+    { "zeit": "3 Min.", "schritt": "Ergebnisse in zwei Spalten ordnen", "form": "Plenum", "impuls": "„Kann man Mut sehen?“", "tafel": 2, "von": 1, "bis": 5 },
+    { "zeit": "3 Min.", "schritt": "Wendung: Tagebuch und Flyer zeigen", "form": "Plenum", "impuls": "„Was ist geblieben, was hat sich verändert?“", "tafel": 3, "von": 1, "bis": 4 },
+    { "zeit": "2 Min.", "schritt": "Bausteine festhalten, Definition zeigen", "form": "Plenum", "impuls": "„Was davon findet ihr in der Definition wieder?“", "tafel": 3, "von": 5, "bis": 9 }
+  ],
+  "tafeln": [
+    {
+      "nr": 1,
+      "titel": "Wem gehört dieser Rucksack?",
+      "datei": "tafeln-einstieg/lb2/lb2-01_persoenlichkeit/01_rucksack.html?v=1",
+      "inhalt": "Rucksack, Gegenstände erscheinen einzeln, Partnerauftrag",
+      "fuehrtZu": "Eigenschaften mit Belegen",
+      "schritte": [
+        "Geschlossener Rucksack („Eine erfundene Person“)",
+        "Bunt markierter Terminkalender",
+        "Kopfhörer",
+        "Mitgliedskarte Kletterverein",
+        "Zerlesener Roman",
+        "Zwei Päckchen Pflaster",
+        "Partnerauftrag: Beschreibt die Person mit drei Eigenschaften. Woran macht ihr das fest?"
+      ]
+    },
+    {
+      "nr": 2,
+      "titel": "Gesehen oder geschlossen?",
+      "datei": "tafeln-einstieg/lb2/lb2-01_persoenlichkeit/02_gesehen_geschlossen.html?v=1",
+      "inhalt": "Spalten „Das sehen wir“ und „Das schließen wir daraus“; Beispiel: Kletterkarte und „mutig?“",
+      "fuehrtZu": "nicht direkt beobachtbar",
+      "schritte": [
+        "Zwei Spalten: „Das sehen wir“ und „Das schließen wir daraus“",
+        "Beispiel: Kletterkarte und „mutig?“",
+        "Impuls: Kann man Mut sehen?",
+        "Impuls: Könnte derselbe Gegenstand auch etwas anderes bedeuten?",
+        "Merksatz: Eigenschaften sind Vermutungen, keine Urteile"
+      ],
+      "ergebnis": {
+        "titel": "Erwartetes Tafelergebnis",
+        "kopf": ["Das sehen wir", "Das schließen wir daraus (Vermutungen)"],
+        "zeilen": [
+          ["markierter Terminkalender", "organisiert, viel unterwegs"],
+          ["Kopfhörer", "zieht sich gern zurück, mag Musik"],
+          ["Kletterkarte", "mutig, sportlich, ausdauernd"],
+          ["zerlesener Roman", "fantasievoll, interessiert"],
+          ["zwei Päckchen Pflaster", "ängstlich, vorsichtig oder fürsorglich"]
+        ],
+        "merksatz": "Dieselben Dinge lassen verschiedene Deutungen zu. Deshalb sind die Eigenschaften Vermutungen und keine Urteile."
+      }
+    },
+    {
+      "nr": 3,
+      "titel": "Noch dieselbe Person?",
+      "datei": "tafeln-einstieg/lb2/lb2-01_persoenlichkeit/03_noch_dieselbe_person.html?v=1",
+      "inhalt": "Tagebuch, Flyer, vier Bausteine, dann die Definition",
+      "fuehrtZu": "relativ konstant und doch veränderlich, einzigartig",
+      "schritte": [
+        "Titel: Noch dieselbe Person? Zwei Fundstücke aus verschiedenen Zeiten",
+        "Altes Tagebuch: „Ich traue mich nie, jemanden anzusprechen.“",
+        "Aktueller Flyer: Schulfest, Moderation durch dieselbe Person",
+        "Impuls: Was ist geblieben, was hat sich verändert?",
+        "Baustein: nicht beobachtbar",
+        "Baustein: relativ konstant und doch veränderlich",
+        "Baustein: einzigartig",
+        "Baustein: beständiges Verhaltens- und Erlebensmuster",
+        "Definition mit farbig markierten Bausteinen"
+      ],
+      "sicherung": {
+        "titel": "Sicherung",
+        "kopf": ["Baustein", "Daran haben wir es gemerkt"],
+        "zeilen": [
+          ["nicht beobachtbar", "Wir sehen Dinge und Verhalten, die Eigenschaft erschließen wir."],
+          ["relativ konstant und doch veränderlich", "Tagebuch und Flyer: Manches bleibt, manches ändert sich."],
+          ["einzigartig", "Erst das Zusammenspiel der Merkmale ergibt diese eine Person."],
+          ["beständiges Verhaltens- und Erlebensmuster", "Leitfrage: Was würde die Person wohl in mehreren Situationen ähnlich tun?"]
+        ]
+      },
+      "definition": {
+        "titel": "Definition: Persönlichkeit",
+        "text": "Die Persönlichkeit ist die einzigartige und nicht beobachtbare Struktur von relativ konstanten und doch sich verändernden Merkmalen einer Person, sogenannten Persönlichkeitsmerkmalen, die ein beständiges Verhaltens- und Erlebensmuster zur Folge hat."
+      }
+    }
+  ]
+}
