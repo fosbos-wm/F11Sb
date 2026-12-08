@@ -227,7 +227,178 @@
     };
   }
 
+  function istLehrkraft() {
+    try { return !!(window.lxIstLehrkraft && window.lxIstLehrkraft()); } catch (e) { return false; }
+  }
+  var ablaufDaten = null;
+  function ablaufLaden() {
+    if (!ablaufDaten) ablaufDaten = fetch("tafeln-einstieg/ablauf.json?v=1").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return ablaufDaten;
+  }
+  /* Lehrkräfte: Referentenansicht (Tafel + mitlaufender Ablauf), wenn ein Ablauf hinterlegt ist. Schüler:innen: nur die Tafel. */
   function oeffnen(t, termin) {
+    if (istLehrkraft()) {
+      ablaufLaden().then(function (alle) {
+        var a = alle && alle[t.lb + "-" + t.nr];
+        if (a && a.zeilen && a.seiten) oeffnenReferent(t, termin, a); else oeffnenEinfach(t, termin);
+      });
+      return;
+    }
+    oeffnenEinfach(t, termin);
+  }
+
+  /* ---------- Referentenansicht (nur Lehrkräfte) ---------- */
+  function h(x) {
+    return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c];
+    });
+  }
+  function tabelle(kopf, zeilen) {
+    return '<table class="se-tab"><thead><tr>' + kopf.map(function (k) { return "<th>" + h(k) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" + zeilen.map(function (z) {
+        return "<tr>" + z.map(function (c) { return "<td>" + h(c) + "</td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table>";
+  }
+  function aktiveZeilen(a, seite) {
+    var r = [];
+    a.zeilen.forEach(function (x, i) { if (x.seiten.indexOf(seite) >= 0) r.push(i); });
+    return r;
+  }
+  function panelHTML(a, seite, von) {
+    var akt = aktiveZeilen(a, seite);
+    var sp = a.seiten.filter(function (x) { return x.nr === seite; })[0];
+    var summe = parseInt(String(a.zeilen[a.zeilen.length - 1].zeit).split("–").pop(), 10) || 0;
+    var o = '<div class="se-tabs">' + a.seiten.map(function (x) {
+      return '<button type="button" data-sp="seite" data-n="' + x.nr + '" class="' + (x.nr === seite ? "an" : "") + '">Tafelseite ' + x.nr + "</button>";
+    }).join("") + "</div>";
+
+    o += '<section class="se-jetzt"><div class="se-jz-kopf"><span class="se-zeit">Tafelseite ' + seite + " / " + von + "</span>" +
+      '<span class="se-pos">' + h(a.titel) + "</span></div>";
+    akt.forEach(function (i) {
+      var r = a.zeilen[i];
+      o += '<div class="se-jz-zeile"><span class="se-zeit">' + h(r.zeit) + " Min.</span> <b>" + h(r.phase) + "</b><p class=\"se-impuls\">" + h(r.text) + "</p></div>";
+    });
+    if (!akt.length) o += "<p>Zu dieser Tafelseite ist im Ablauf nichts vermerkt.</p>";
+    o += "</section>";
+
+    if (sp) {
+      o += '<section class="se-info"><h4>Auf Tafelseite ' + seite + "</h4><ul class=\"se-liste\">" +
+        sp.zeilen.map(function (x) { return "<li>" + h(x) + "</li>"; }).join("") + "</ul></section>";
+    }
+    o += '<section class="se-info"><h4>' + h(a.erwartet.titel) + "</h4>" + tabelle(a.erwartet.kopf, a.erwartet.zeilen) + "</section>";
+    if (a.sicherung && a.sicherung.length) {
+      o += '<div class="se-def"><b>Sicherung an der Tafel</b><ul class="se-liste">' +
+        a.sicherung.map(function (x) { return "<li>" + h(x) + "</li>"; }).join("") + "</ul></div>";
+    }
+    o += '<section class="se-gesamt"><h4>Ablauf gesamt · ' + summe + ' Min.</h4><table class="se-tab"><thead><tr><th>Zeit</th><th>Phase</th><th>Was passiert?</th><th>Tafel</th></tr></thead><tbody>' +
+      a.zeilen.map(function (x, i) {
+        return '<tr class="se-zeile' + (akt.indexOf(i) >= 0 ? " aktiv" : "") + '"><td>' + h(x.zeit) + "</td><td>" + h(x.phase) + "</td><td>" + h(x.text) + "</td><td>" + h(x.seiten.join(", ")) + "</td></tr>";
+      }).join("") + "</tbody></table></section>";
+
+    o += '<details class="se-det"><summary>Idee, Motivation, Variante und Hinweis</summary>' +
+      a.idee.map(function (x) { return "<p>" + h(x) + "</p>"; }).join("") +
+      (a.warum ? "<p><b>Warum das motiviert:</b> " + h(a.warum) + "</p>" : "") +
+      (a.meta ? "<p>" + h(a.meta) + "</p>" : "") +
+      (a.variante ? "<p><b>Variante:</b> " + h(a.variante.replace(/^Variante:\s*/, "")) + "</p>" : "") +
+      (a.hinweis ? "<p>" + h(a.hinweis) + "</p>" : "") + "</details>";
+    return o;
+  }
+
+  function oeffnenReferent(t, termin, a) {
+    schliessen();
+    var box = document.createElement("div");
+    box.className = "se-ansicht";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Referentenansicht: " + t.titel);
+    box.style.setProperty("--lb", LB[t.lb].farbe);
+    var teil = 0.4;
+    try { var gs = parseFloat(localStorage.getItem("seTeil")); if (gs >= 0.2 && gs <= 0.6) teil = gs; } catch (e) {}
+    box.innerHTML = '<div class="se-kopf"><span class="se-chip">LB ' + t.lb + '</span><b></b>' +
+      '<span class="se-bs"></span><button type="button" class="se-bm">🖥 Tafel auf Beamer</button>' +
+      '<button type="button" class="se-zu">✕ Schließen</button></div>' +
+      '<div class="se-geteilt"><div class="se-links"><div class="se-vorschau"><iframe allow="fullscreen" allowfullscreen></iframe></div>' +
+      '<div class="se-steuer"><label class="se-gr">Tafelgröße <select data-sp="breite"><option value="0.3">klein</option><option value="0.4">mittel</option><option value="0.5">groß</option></select></label></div>' +
+      '<p class="se-tipp">Pfeiltasten und Leertaste blättern weiter. Der Ablauf rechts läuft automatisch mit.</p></div>' +
+      '<div class="se-rechts"></div></div>';
+    box.querySelector("b").textContent = "Einführung in die Unterrichtsstunde · " + t.titel;
+    box.querySelector(".se-zu").onclick = schliessen;
+    terminKnopf(box, termin);
+
+    var geteilt = box.querySelector(".se-geteilt"), vor = box.querySelector(".se-vorschau"),
+        f = vor.querySelector("iframe"), rechts = box.querySelector(".se-rechts"),
+        wahl = box.querySelector('select[data-sp="breite"]');
+    var z = { seite: 1, von: a.seiten.length }, letzte = -1, beobachter = null;
+    var bm = beamerAnbinden(box, f, t);
+
+    function breite(p) {
+      geteilt.style.gridTemplateColumns = (p * 100) + "% 1fr";
+      var best = ["0.3", "0.4", "0.5"].reduce(function (x, y) { return Math.abs(y - p) < Math.abs(x - p) ? y : x; });
+      wahl.value = best;
+      skalieren();
+    }
+    function skalieren() {
+      var s = vor.clientWidth / 1920;
+      if (s > 0) { vor.style.height = (1138 * s) + "px"; f.style.cssText = "width:1920px;height:1138px;transform-origin:0 0;transform:scale(" + s + ")"; }
+    }
+    function zeichnen() {
+      var alteScroll = rechts.scrollTop;
+      rechts.innerHTML = panelHTML(a, z.seite, z.von);
+      if (z.seite === letzte) rechts.scrollTop = alteScroll;
+      else rechts.scrollTop = 0;
+      letzte = z.seite;
+    }
+    function lesen() {
+      try {
+        var n = (Number(f.contentWindow.eval("cur")) || 0) + 1;
+        if (n !== z.seite || letzte === -1) { z.seite = n; zeichnen(); }
+      } catch (e) {}
+    }
+    f.onload = function () {
+      try {
+        var w = f.contentWindow;
+        w.focus();
+        w.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+        var st = w.document.getElementById("stage");
+        if (beobachter) beobachter.disconnect();
+        if (st && w.MutationObserver) {
+          beobachter = new w.MutationObserver(lesen);
+          beobachter.observe(st, { attributes: true, attributeFilter: ["class"], subtree: true });
+        }
+      } catch (e) {}
+      lesen();
+      bm.neu();
+    };
+    box.addEventListener("click", function (ev) {
+      var k = ev.target.closest && ev.target.closest("[data-sp]");
+      if (!k || k.tagName === "SELECT") return;
+      if (k.getAttribute("data-sp") === "seite") {
+        try { f.contentWindow.go(parseInt(k.getAttribute("data-n"), 10) - 1); } catch (e) {}
+      }
+    });
+    wahl.addEventListener("change", function () {
+      var p = parseFloat(wahl.value);
+      try { localStorage.setItem("seTeil", String(p)); } catch (e) {}
+      breite(p);
+    });
+    var ro = window.ResizeObserver ? new ResizeObserver(skalieren) : null;
+    if (ro) ro.observe(vor);
+    window.addEventListener("resize", skalieren);
+    box._ende = function () {
+      window.removeEventListener("resize", skalieren);
+      if (ro) ro.disconnect();
+      if (beobachter) beobachter.disconnect();
+      bm.ende();
+    };
+
+    document.body.appendChild(box);
+    document.documentElement.style.overflow = "hidden";
+    offen = box;
+    breite(teil);
+    zeichnen();
+    f.src = t.datei + "#embed-1";
+  }
+
+  function oeffnenEinfach(t, termin) {
     schliessen();
     var box = document.createElement("div");
     box.className = "se-ansicht";
@@ -235,7 +406,7 @@
     box.setAttribute("aria-label", "Digitale Tafel: " + t.titel);
     box.style.setProperty("--lb", LB[t.lb].farbe);
     box.innerHTML = '<div class="se-kopf"><span class="se-chip">LB ' + t.lb + '</span><b></b>' +
-      '<span class="se-bs"></span><button type="button" class="se-bm">🖥 Tafel auf Beamer</button>' +
+      (istLehrkraft() ? '<span class="se-bs"></span><button type="button" class="se-bm">🖥 Tafel auf Beamer</button>' : "") +
       '<button type="button" class="se-zu">✕ Schließen</button></div>' +
       '<iframe allow="fullscreen" allowfullscreen></iframe>';
     box.querySelector("b").textContent = "Einführung in die Unterrichtsstunde · " + t.titel;
@@ -243,7 +414,7 @@
     var f = box.querySelector("iframe");
     f.title = t.titel;
     terminKnopf(box, termin);
-    var bm = beamerAnbinden(box, f, t);
+    var bm = box.querySelector(".se-bm") ? beamerAnbinden(box, f, t) : { neu: function () {}, ende: function () {} };
     box._ende = bm.ende;
     f.onload = function () {
       bm.neu();
@@ -436,6 +607,35 @@
     ".se-zu{border:0;border-radius:10px;padding:8px 14px;background:#1B2A47;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}" +
     ".se-termin{border:2px solid #1B2A47;border-radius:10px;padding:6px 12px;background:#fff;color:#1B2A47;font-weight:700;cursor:pointer;white-space:nowrap}" +
     ".se-bm{border:2px solid #1B2A47;border-radius:10px;padding:6px 12px;background:#fff;color:#1B2A47;font-weight:700;cursor:pointer;white-space:nowrap}.se-bs{font-size:13px;color:#2e7d32;font-weight:700;white-space:nowrap}" +
+    ".se-geteilt{flex:1;min-height:0;display:grid;grid-template-columns:40% 1fr}" +
+    ".se-links{background:#0F1420;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;min-width:0}" +
+    ".se-vorschau{position:relative;width:100%;background:#0F1420;border-radius:8px;overflow:hidden;flex:none}" +
+    ".se-vorschau iframe{position:absolute;left:0;top:0;border:0}" +
+    ".se-steuer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}" +
+    ".se-gr{color:#cdd6e3;font-size:13px}.se-gr select{margin-left:4px;border-radius:8px;padding:4px}" +
+    ".se-tipp{color:#9fb0c6;font-size:12px;margin:0}" +
+    ".se-rechts{background:#f4f7fb;color:#1B2A47;overflow:auto;padding:14px 18px 40px;min-width:0}" +
+    ".se-rechts h3,.se-rechts h4,.se-rechts h5{margin:0}" +
+    ".se-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}" +
+    ".se-tabs button{border:2px solid var(--lb);background:#fff;color:var(--lb);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}" +
+    ".se-tabs button.an{background:var(--lb);color:#fff}" +
+    ".se-jetzt{background:#fff;border:2px solid var(--lb);border-left-width:10px;border-radius:14px;padding:14px 18px;margin-bottom:14px}" +
+    ".se-jz-kopf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}" +
+    ".se-jz-zeile{margin-top:8px}" +
+    ".se-zeit{background:#1B2A47;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}" +
+    ".se-pos{margin-left:auto;color:#6b7785;font-size:13px}" +
+    ".se-impuls{font-size:19px;line-height:1.4;margin:6px 0;color:#0b4f86}" +
+    ".se-info,.se-gesamt{background:#fff;border:1px solid #d8e2ec;border-radius:14px;padding:12px 16px;margin-bottom:14px}" +
+    ".se-info h4,.se-gesamt h4{font-size:16px;margin-bottom:6px;color:var(--lb)}" +
+    ".se-liste{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.45}" +
+    ".se-tab{width:100%;border-collapse:collapse;font-size:14px}" +
+    ".se-tab th,.se-tab td{border-bottom:1px solid #e3ebf2;padding:6px 8px;text-align:left;vertical-align:top}" +
+    ".se-tab th{background:#eef3f8;font-size:13px}" +
+    ".se-zeile.aktiv td{background:#fff1c9}" +
+    ".se-def{margin-bottom:14px;background:#eef7ee;border-left:6px solid #3C9A6B;border-radius:10px;padding:10px 14px;font-size:14px}" +
+    ".se-det{background:#fff;border:1px solid #d8e2ec;border-radius:14px;padding:10px 16px;font-size:14px}" +
+    ".se-det summary{cursor:pointer;font-weight:700}" +
+    "@media (max-width:900px){.se-geteilt{grid-template-columns:1fr!important;grid-template-rows:auto 1fr;overflow:auto}.se-gr{display:none}}" +
     ".se-ansicht iframe{flex:1;width:100%;border:0}" +
     ".se-ordner{margin:0 0 18px;border:1px solid #d8e2ec;border-radius:16px;padding:12px 16px;background:#fff}" +
     ".se-ordner>summary{font-size:20px;font-weight:700;cursor:pointer}" +
