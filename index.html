@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
 <link rel="modulepreload" href="firebase-local.js?v=20261016a">
-<link rel="modulepreload" href="app.js?v=20261208c">
+<link rel="modulepreload" href="app.js?v=20261213a">
 <script>window.__matP=fetch("material.json",{cache:"no-cache"});window.__matP.catch(function(){});</script>
 <link rel="stylesheet" href="styles.css?v=20261208a">
 
@@ -86,6 +86,7 @@
             <a href="#resilienz" data-page="resilienz" class="nav-link">Resilienz &amp; Respressi<small>Mini-Übungen, Schatzkiste und Resilienz-Woche.</small></a>
             <a href="#forum" data-page="forum" class="nav-link">Forum und Nachrichten<small>Fragen stellen, gemeinsam austauschen und persönliche Nachrichten schreiben.</small></a>
             <a href="#kalender" data-page="kalender" class="nav-link">Kalender<small>Termine, Schulaufgaben (SA) und Kurzarbeiten (KU).</small></a>
+            <a href="#vup" data-page="vup" class="nav-link lx-lehrer" hidden>Vernetzte Unterrichtsplanung<small>Unterrichtsbibliothek mit Lehrplanbezug (LehrplanPLUS). Nur für Lehrkräfte.</small></a>
             <button type="button" id="helpQuick" class="nav-link nav-hilfe">Hilfe anbieten<small>Wobei kannst du anderen helfen?</small></button>
             </div>
           </details>
@@ -219,7 +220,8 @@
 <script src="checkin2-lb4.js?v=20261204f"></script>
 <script src="stundeneinstieg.js?v=20261208d" defer></script>
 <script src="auftrag-loeschen.js?v=20261206" defer></script>
-<script type="module" src="app.js?v=20261208c"></script>
+<script src="vernetzte-planung.js?v=20261213a"></script>
+<script type="module" src="app.js?v=20261213a"></script>
 <!-- autoHide: Kopfleiste am Handy beim Runterscrollen ausblenden, beim Hochscrollen zeigen -->
 <style>
 @media(max-width:800px){
