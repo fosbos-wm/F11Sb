@@ -6347,11 +6347,16 @@ function lsTabWahl(t){
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-lstab]");if(t)lsTabWahl(t.dataset.lstab)});
 
 /* ---------- Seiten ---------- */
+/* Edelsteinweg: reicht vorhandene Funktionen an edelsteine.js weiter */
+function lxEdelHelfer(){const co=KW.co;return{ewEinstLaden,lxMeinLaden,lxTitelLaden,kwUbKatalog,lxBereichArt,ewErster,lsxZiele,lsThemaName,lxThemaSichtbar,kwThemenVonPhase,LX_CFG,KW,checkinAusBank,lxFachFarbe,lxFachFigur,lxFigurSVG,lxWegBei,lxWegPfad,LX_WEGFORM,lxFaecherAlle,kwSchuelerBanner,footer,esc,uid:currentUser.uid,banner:co?checkoutLiveBannerHTML(co):""}}
 async function renderLernstaendeLx(){
  const lehrerKonto=isTeacher();
  if(window.__lsFach==="fertig"&&!lehrerKonto)return(await renderBearbeiteteThemen()).replace('data-lsfach="">← Alle Fächer','data-lsfach="">← Meine Lernstände');
  if(window.__lsFach==="pruefung"&&!lehrerKonto)return(await renderPruefung()).replace('data-lsfach="">← Alle Fächer','data-lsfach="">← Meine Lernstände');
  await kwLaden().catch(()=>{});
+ if(!kwLehrer()&&window.LXEDEL&&(!window.__lsFach||String(window.__lsFach).startsWith("edel"))){
+  return await window.LXEDEL.seite(window.__lsFach||"",lxEdelHelfer());
+ }
  if(window.__lsFach==="alle"){
   let k=lxFachKarte(lxFaecherAlle()[0],"",1);
   if(!lehrerKonto)k+=await lxFertigKachel();
@@ -6387,7 +6392,8 @@ async function renderLernstaendePP(){
  const lehrerKonto=isTeacher();
  let S={liste:"",rest:""};if(!lehrerKonto)try{S=await lsSchuelerNaechstes()}catch(e){console.warn("Nächste Schritte:",e)}
  let stand="";try{stand=await lxLernstandSchueler()}catch(e){console.warn("Lernstand:",e)}
- const links=lehrerKonto?faecher:`${faecher}<button type="button" class="secondary" data-lsfach="pruefung">Für die Schulaufgabe lernen</button><button type="button" class="secondary" data-lsfach="fertig">Bearbeitete Themen</button>`;
+ const zurueck='<button type="button" class="secondary" data-lsfach="">← Meine Lernstände</button>';
+ const links=lehrerKonto?zurueck:`${zurueck}<button type="button" class="secondary" data-lsfach="pruefung">Für die Schulaufgabe lernen</button><button type="button" class="secondary" data-lsfach="fertig">Bearbeitete Themen</button>`;
  const html=huelle(`<header class="lsn-kopf ls2-kopf"><small>PÄDAGOGIK / PSYCHOLOGIE</small><h1>Meine Lernstände</h1><div class="kw-aktionen">${links}</div></header>
   ${banner}${S.liste}${stand}${S.rest}${ent}
   <details class="lsx-box"><summary>Tests und Abgaben</summary>${tests}</details>`);
