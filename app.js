@@ -6347,16 +6347,14 @@ function lsTabWahl(t){
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-lstab]");if(t)lsTabWahl(t.dataset.lstab)});
 
 /* ---------- Seiten ---------- */
-/* Edelsteinweg: reicht vorhandene Funktionen an edelsteine.js weiter */
-function lxEdelHelfer(){const co=KW.co;return{ewEinstLaden,lxMeinLaden,lxTitelLaden,kwUbKatalog,lxBereichArt,ewErster,lsxZiele,lsThemaName,lxThemaSichtbar,kwThemenVonPhase,LX_CFG,KW,checkinAusBank,lxFachFarbe,lxFachFigur,lxFigurSVG,lxWegBei,lxWegPfad,LX_WEGFORM,lxFaecherAlle,kwSchuelerBanner,footer,esc,uid:currentUser.uid,banner:co?checkoutLiveBannerHTML(co):""}}
+/* Lernstände: reicht vorhandene Funktionen an lernstand.js weiter */
+function lxStandHelfer(){const co=KW.co;return{ewEinstLaden,lxMeinLaden,lxTitelLaden,kwUbKatalog,lxUebMeta,lxBereichArt,ewErster,lsxZiele,lsThemaName,lxThemaSichtbar,kwThemenVonPhase,LX_CFG,KW,checkinAusBank,lxFachFarbe,lxFachFigur,lxFigurSVG,lxWegBei,lxWegPfad,LX_WEGFORM,lxFaecherAlle,kwSchuelerBanner,footer,esc,uid:currentUser.uid,banner:co?checkoutLiveBannerHTML(co):""}}
 async function renderLernstaendeLx(){
  const lehrerKonto=isTeacher();
  if(window.__lsFach==="fertig"&&!lehrerKonto)return(await renderBearbeiteteThemen()).replace('data-lsfach="">← Alle Fächer','data-lsfach="">← Meine Lernstände');
  if(window.__lsFach==="pruefung"&&!lehrerKonto)return(await renderPruefung()).replace('data-lsfach="">← Alle Fächer','data-lsfach="">← Meine Lernstände');
  await kwLaden().catch(()=>{});
- if(!kwLehrer()&&window.LXEDEL&&(!window.__lsFach||String(window.__lsFach).startsWith("edel"))){
-  return await window.LXEDEL.seite(window.__lsFach||"",lxEdelHelfer());
- }
+ if(!kwLehrer()&&window.LXSTAND&&window.LXSTAND.eigene(window.__lsFach))return await window.LXSTAND.seite(window.__lsFach||"",lxStandHelfer());
  if(window.__lsFach==="alle"){
   let k=lxFachKarte(lxFaecherAlle()[0],"",1);
   if(!lehrerKonto)k+=await lxFertigKachel();
