@@ -1,0 +1,527 @@
+{
+ "titel": "Transfer lernen: Bindungstypen am Fall",
+ "modulart": "selbstlern",
+ "lb": 1,
+ "einleitung": "Verbesserung zur Schulaufgabe 1: Lerne, Merkmale einer Theorie am Fall zu **begründen**, Zusammenhänge herzustellen und Schlüsse zu ziehen. Halte deine Schulaufgabe bereit (letzte Seite). Zeit: etwa 45–60 Minuten.",
+ "abschnitte": [
+  {
+   "kicker": "Start",
+   "titel": "Was ist Transfer?",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Du verbesserst hier eine Sache: die **Anwendung am Fall**. Theorie wiedergeben ist der erste Teil. Beim Transfer zeigst du, **dass** und **warum** diese Theorie auf genau diesen Fall passt."
+    },
+    {
+     "typ": "aufbau",
+     "zeilen": [
+      {
+       "label": "1. Nennen",
+       "farbe": "blau",
+       "text": "Welcher Bindungstyp bzw. welches Merkmal ist es?"
+      },
+      {
+       "label": "2. Erklären",
+       "farbe": "gelb",
+       "text": "Was besagt die Theorie dazu (Kind **und** Bindungsperson)?"
+      },
+      {
+       "label": "3. Verdeutlichen",
+       "farbe": "gruen",
+       "text": "Welche Textstellen zeigen das? Mit Zeilenangabe."
+      },
+      {
+       "label": "4. Zusammenhang begründen",
+       "farbe": "rot",
+       "text": "Warum führt das Verhalten der Bindungsperson zum Verhalten des Kindes?"
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Welcher Satz ist ein Transfer?",
+     "optionen": [
+      "Bei der unsicher-vermeidenden Bindung meidet das Kind die Bindungsperson.",
+      "Jonas schiebt sein Auto weiter, als sein Vater kommt.",
+      "Jonas meidet seinen Vater beim Wiedersehen: Er dreht sich nicht um, sondern spielt weiter (Z. 3–4)."
+     ],
+     "richtig": 2,
+     "erklaerung": "Der erste Satz ist nur Theorie, der zweite nur Nacherzählung. Der dritte verbindet das Merkmal mit dem Beleg und der Zeile."
+    }
+   ]
+  },
+  {
+   "kicker": "Schritt 1",
+   "titel": "Die Merkmale sicher kennen",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Ohne Merkmale kein Transfer: Du kannst im Fall nur finden, wonach du suchst."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Zu welchem Bindungstyp gehört das Merkmal?",
+     "hinweis": "Ordne jede Aussage zu.",
+     "kategorien": [
+      {
+       "name": "unsicher-vermeidend",
+       "items": [
+        "Das Kind zeigt bei der Trennung wenig Protest.",
+        "Das Kind meidet beim Wiedersehen die Bindungsperson.",
+        "Die Bindungsperson weist Bindungsbedürfnisse zurück."
+       ]
+      },
+      {
+       "name": "desorganisiert",
+       "items": [
+        "Das Kind nähert sich an und wendet sich gleichzeitig ab.",
+        "Das Kind erstarrt oder zeigt Stereotypien.",
+        "Die Bindungsperson wirkt ängstigend, verängstigt oder unberechenbar."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Schritt 2 · Fall A",
+   "titel": "Textstellen finden",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "label": "Übungsfall A: Jonas und sein Vater",
+     "zeilen": [
+      "Herr Berger holt seinen 14 Monate alten Sohn Jonas aus der Kinderkrippe ab. Am Morgen",
+      "hatte Jonas beim Abschied kaum aufgeschaut und mit den Bauklötzen weitergespielt. Auch als",
+      "sein Vater jetzt den Raum betritt, dreht Jonas sich nicht zu ihm um, sondern schiebt sein",
+      "Auto weiter über den Teppich. Die Erzieherin berichtet, Jonas sei „ganz unkompliziert“.",
+      "Auf dem Heimweg stolpert Jonas, schlägt sich das Knie auf und beginnt zu weinen. Herr Berger",
+      "sagt: „Stell dich nicht so an, das war doch gar nichts“, und geht weiter. Jonas hört auf zu",
+      "weinen, steht allein auf und schaut auf den Boden. Zu Hause streckt er einmal die Arme nach",
+      "seinem Vater aus. Herr Berger sagt: „Du bist doch schon groß“, und drückt ihm ein Spielzeug",
+      "in die Hand. Jonas setzt sich damit in eine Ecke und spielt lange allein."
+     ]
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Was belegt die Textstelle?",
+     "hinweis": "Nicht jede Stelle ist ein Beleg.",
+     "kategorien": [
+      {
+       "name": "Verhalten des Kindes",
+       "items": [
+        "Jonas dreht sich nicht um und spielt weiter (Z. 3–4).",
+        "Jonas hört auf zu weinen und steht allein auf (Z. 6–7)."
+       ]
+      },
+      {
+       "name": "Verhalten des Vaters",
+       "items": [
+        "„Stell dich nicht so an“ (Z. 6).",
+        "Er drückt ihm statt Nähe ein Spielzeug in die Hand (Z. 8–9)."
+       ]
+      },
+      {
+       "name": "kein Beleg",
+       "items": [
+        "Jonas ist 14 Monate alt (Z. 1).",
+        "Jonas schlägt sich das Knie auf (Z. 5)."
+       ]
+      }
+     ],
+     "erklaerung": "Ein Beleg zeigt ein Merkmal. Alter oder Sturz sind nur Rahmen: Entscheidend ist, wie Kind und Vater darauf reagieren."
+    }
+   ]
+  },
+  {
+   "kicker": "Schritt 3 · Fall A",
+   "titel": "Von der Beobachtung zum Fachbegriff",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "label": "Übungsfall A: Jonas und sein Vater",
+     "zeilen": [
+      "Herr Berger holt seinen 14 Monate alten Sohn Jonas aus der Kinderkrippe ab. Am Morgen",
+      "hatte Jonas beim Abschied kaum aufgeschaut und mit den Bauklötzen weitergespielt. Auch als",
+      "sein Vater jetzt den Raum betritt, dreht Jonas sich nicht zu ihm um, sondern schiebt sein",
+      "Auto weiter über den Teppich. Die Erzieherin berichtet, Jonas sei „ganz unkompliziert“.",
+      "Auf dem Heimweg stolpert Jonas, schlägt sich das Knie auf und beginnt zu weinen. Herr Berger",
+      "sagt: „Stell dich nicht so an, das war doch gar nichts“, und geht weiter. Jonas hört auf zu",
+      "weinen, steht allein auf und schaut auf den Boden. Zu Hause streckt er einmal die Arme nach",
+      "seinem Vater aus. Herr Berger sagt: „Du bist doch schon groß“, und drückt ihm ein Spielzeug",
+      "in die Hand. Jonas setzt sich damit in eine Ecke und spielt lange allein."
+     ]
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Was zeigt die Beobachtung theoretisch?",
+     "paare": [
+      [
+       "Jonas schaut beim Abschied kaum auf (Z. 2).",
+       "wenig Protest bei der Trennung"
+      ],
+      [
+       "Er dreht sich beim Kommen des Vaters nicht um (Z. 3).",
+       "Meiden bei der Wiedervereinigung"
+      ],
+      [
+       "„Das war doch gar nichts“ (Z. 6).",
+       "wenig feinfühlig: Das Bedürfnis wird abgewertet."
+      ],
+      [
+       "Spielzeug statt auf den Arm nehmen (Z. 8–9).",
+       "Zurückweisung des Bindungsbedürfnisses nach Nähe"
+      ],
+      [
+       "Jonas spielt lange allein (Z. 9).",
+       "Ausweichen auf Spielzeug (Exploration statt Bindungsverhalten)"
+      ]
+     ]
+    },
+    {
+     "typ": "merke",
+     "label": "Merke",
+     "text": "Eine Beobachtung wird erst zum Beleg, wenn du **sagst, was sie zeigt**: „Jonas dreht sich nicht um (Z. 3). **Darin zeigt sich**, dass er die Bindungsperson beim Wiedersehen meidet.“"
+    }
+   ]
+  },
+  {
+   "kicker": "Schritt 4 · Fall A",
+   "titel": "Zusammenhänge herstellen",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "label": "Übungsfall A: Jonas und sein Vater",
+     "zeilen": [
+      "Herr Berger holt seinen 14 Monate alten Sohn Jonas aus der Kinderkrippe ab. Am Morgen",
+      "hatte Jonas beim Abschied kaum aufgeschaut und mit den Bauklötzen weitergespielt. Auch als",
+      "sein Vater jetzt den Raum betritt, dreht Jonas sich nicht zu ihm um, sondern schiebt sein",
+      "Auto weiter über den Teppich. Die Erzieherin berichtet, Jonas sei „ganz unkompliziert“.",
+      "Auf dem Heimweg stolpert Jonas, schlägt sich das Knie auf und beginnt zu weinen. Herr Berger",
+      "sagt: „Stell dich nicht so an, das war doch gar nichts“, und geht weiter. Jonas hört auf zu",
+      "weinen, steht allein auf und schaut auf den Boden. Zu Hause streckt er einmal die Arme nach",
+      "seinem Vater aus. Herr Berger sagt: „Du bist doch schon groß“, und drückt ihm ein Spielzeug",
+      "in die Hand. Jonas setzt sich damit in eine Ecke und spielt lange allein."
+     ]
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Wie kommt es zu Jonas’ Verhalten?",
+     "hinweis": "Bringe die Schritte mit den Pfeilen in die richtige Reihenfolge.",
+     "absaetze": [
+      "Jonas weint oder streckt die Arme aus: Er sucht Nähe.",
+      "Der Vater wertet das ab und weist ihn zurück (Z. 6, Z. 8).",
+      "Jonas erfährt: Nähe zu suchen bringt nichts.",
+      "Er unterdrückt sein Bindungsverhalten und schützt sich so vor Zurückweisung.",
+      "Er zeigt kaum Protest, meidet den Vater und spielt allein (Z. 2–4, Z. 9)."
+     ],
+     "erklaerung": "Bedürfnis → Reaktion des Vaters → Erfahrung des Kindes → Strategie → sichtbares Verhalten.",
+     "okText": "✓ Richtig. So hängt eines am anderen."
+    },
+    {
+     "typ": "lueckentext",
+     "titel": "Verbinde die Gedanken",
+     "text": "{{Weil}} Herr Berger das Weinen abwertet (Z. 6), erlebt Jonas, dass sein Bedürfnis nicht erfüllt wird. {{Deshalb}} unterdrückt er sein Bindungsverhalten. {{Dies zeigt sich daran, dass}} er sich beim Wiedersehen nicht umdreht (Z. 3).",
+     "woerter": [
+      "Weil",
+      "Deshalb",
+      "Dies zeigt sich daran, dass",
+      "Obwohl",
+      "Trotzdem"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Schritt 5 · Fall A",
+   "titel": "Schlüsse ziehen, ohne zu erfinden",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "label": "Übungsfall A: Jonas und sein Vater",
+     "zeilen": [
+      "Herr Berger holt seinen 14 Monate alten Sohn Jonas aus der Kinderkrippe ab. Am Morgen",
+      "hatte Jonas beim Abschied kaum aufgeschaut und mit den Bauklötzen weitergespielt. Auch als",
+      "sein Vater jetzt den Raum betritt, dreht Jonas sich nicht zu ihm um, sondern schiebt sein",
+      "Auto weiter über den Teppich. Die Erzieherin berichtet, Jonas sei „ganz unkompliziert“.",
+      "Auf dem Heimweg stolpert Jonas, schlägt sich das Knie auf und beginnt zu weinen. Herr Berger",
+      "sagt: „Stell dich nicht so an, das war doch gar nichts“, und geht weiter. Jonas hört auf zu",
+      "weinen, steht allein auf und schaut auf den Boden. Zu Hause streckt er einmal die Arme nach",
+      "seinem Vater aus. Herr Berger sagt: „Du bist doch schon groß“, und drückt ihm ein Spielzeug",
+      "in die Hand. Jonas setzt sich damit in eine Ecke und spielt lange allein."
+     ]
+    },
+    {
+     "typ": "text",
+     "text": "Ein **Schluss** geht über den Text hinaus, lässt sich aber aus ihm begründen. **Dazugedichtet** ist, wofür es keine Stelle gibt. Ein selbst konstruiertes Beispiel musst du klar als solches kennzeichnen."
+    },
+    {
+     "typ": "sortieren",
+     "titel": "Zulässiger Schluss oder dazugedichtet?",
+     "hinweis": "Frage dich: Welche Zeile stützt das?",
+     "kategorien": [
+      {
+       "name": "zulässiger Schluss",
+       "items": [
+        "Dass Jonas „unkompliziert“ wirkt (Z. 4), heißt nicht, dass er kein Bedürfnis nach Nähe hat.",
+        "Jonas erwartet vermutlich keinen Trost mehr (Z. 6–7)."
+       ]
+      },
+      {
+       "name": "dazugedichtet",
+       "items": [
+        "Herr Berger liebt seinen Sohn nicht.",
+        "Jonas wird als Erwachsener keine Beziehung führen können."
+       ]
+      }
+     ]
+    },
+    {
+     "typ": "mc",
+     "frage": "Warum ist „Jonas ist eben selbstständig“ kein guter Schluss?",
+     "optionen": [
+      "Weil Selbstständigkeit in keiner Theorie vorkommt.",
+      "Weil er das Zurückziehen nicht mit den Zurückweisungen (Z. 6, Z. 8) in Verbindung bringt.",
+      "Weil man im Fachaufsatz keine Schlüsse ziehen darf."
+     ],
+     "richtig": 1,
+     "erklaerung": "Der Schluss muss erklären, woher das Verhalten kommt. Hier liegen die Zurückweisungen direkt davor."
+    }
+   ]
+  },
+  {
+   "kicker": "Jetzt du · Fall A",
+   "titel": "Ein ganzer Gedankengang",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "label": "Übungsfall A: Jonas und sein Vater",
+     "zeilen": [
+      "Herr Berger holt seinen 14 Monate alten Sohn Jonas aus der Kinderkrippe ab. Am Morgen",
+      "hatte Jonas beim Abschied kaum aufgeschaut und mit den Bauklötzen weitergespielt. Auch als",
+      "sein Vater jetzt den Raum betritt, dreht Jonas sich nicht zu ihm um, sondern schiebt sein",
+      "Auto weiter über den Teppich. Die Erzieherin berichtet, Jonas sei „ganz unkompliziert“.",
+      "Auf dem Heimweg stolpert Jonas, schlägt sich das Knie auf und beginnt zu weinen. Herr Berger",
+      "sagt: „Stell dich nicht so an, das war doch gar nichts“, und geht weiter. Jonas hört auf zu",
+      "weinen, steht allein auf und schaut auf den Boden. Zu Hause streckt er einmal die Arme nach",
+      "seinem Vater aus. Herr Berger sagt: „Du bist doch schon groß“, und drückt ihm ein Spielzeug",
+      "in die Hand. Jonas setzt sich damit in eine Ecke und spielt lange allein."
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Begründen Sie den Zusammenhang zwischen dem Verhalten des Vaters und dem Verhalten von Jonas.",
+     "hinweis": "Nutze: Weil … (Z.), … Deshalb … (Z.). Typisch für …, denn …",
+     "muster": "Weil Herr Berger auf Jonas’ Weinen abwertend reagiert („Stell dich nicht so an“, Z. 6) und ihm statt Nähe ein Spielzeug gibt (Z. 8–9), erlebt Jonas, dass sein Bedürfnis nach Nähe zurückgewiesen wird. Deshalb unterdrückt er sein Bindungsverhalten: Er protestiert beim Abschied kaum (Z. 2) und meidet den Vater beim Wiedersehen (Z. 3–4). So schützt er sich vor erneuter Zurückweisung. Dies ist typisch für die unsicher-vermeidende Bindung.",
+     "kriterien": [
+      "Ich habe das Verhalten des Vaters mit Zeile belegt.",
+      "Ich habe das Verhalten des Kindes mit Zeile belegt.",
+      "Ich habe mit „weil/deshalb“ erklärt, **warum** das eine zum anderen führt.",
+      "Ich habe den Bindungstyp benannt."
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Fall B",
+   "titel": "Ein neuer Fall – weniger Hilfe",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "label": "Übungsfall B: Mila und ihr Vater",
+     "zeilen": [
+      "Die 15 Monate alte Mila lebt bei ihrem Vater, Herrn Kurz. Seit einigen Monaten ist er sehr",
+      "belastet. Manchmal schreit er Mila ohne erkennbaren Anlass laut an und schlägt mit der",
+      "Hand auf den Tisch. Kurz darauf weint er, reißt sie an sich und sagt: „Papa hat dich doch",
+      "lieb.“ An anderen Tagen reagiert er lange gar nicht, wenn sie ruft. Als Herr Kurz Mila",
+      "nachmittags von der Tagesmutter abholt, läuft sie zuerst mit ausgestreckten Armen auf ihn",
+      "zu. Auf halbem Weg bleibt sie plötzlich stehen, erstarrt und schaut mit leerem Blick zur",
+      "Seite. Dann geht sie rückwärts auf ihn zu und lässt sich hochheben, dreht dabei aber den",
+      "Kopf weg. Auf seinem Arm beginnt sie, gleichförmig mit dem Oberkörper zu schaukeln."
+     ]
+    },
+    {
+     "typ": "zuordnung",
+     "titel": "Was zeigt die Beobachtung?",
+     "paare": [
+      [
+       "Anschreien ohne Anlass (Z. 2)",
+       "Die Bindungsperson ängstigt das Kind."
+      ],
+      [
+       "Anschreien, dann an sich reißen (Z. 2–3)",
+       "Die Bindungsperson ist unberechenbar."
+      ],
+      [
+       "Loslaufen und plötzlich erstarren (Z. 5–6)",
+       "Annäherung bricht ab, keine geordnete Strategie"
+      ],
+      [
+       "Rückwärts auf den Vater zugehen (Z. 7)",
+       "Annäherung und Abwendung gleichzeitig"
+      ],
+      [
+       "Gleichförmiges Schaukeln (Z. 8)",
+       "Stereotypie"
+      ]
+     ]
+    },
+    {
+     "typ": "reihenfolge",
+     "titel": "Bringe die Begründung in die richtige Reihenfolge.",
+     "hinweis": "Bringe die Schritte mit den Pfeilen in die richtige Reihenfolge.",
+     "absaetze": [
+      "Mila braucht Schutz und wendet sich deshalb an ihren Vater.",
+      "Derselbe Vater macht ihr durch sein unberechenbares Verhalten Angst (Z. 2–3).",
+      "Er ist für sie zugleich Quelle von Schutz und von Angst.",
+      "Mila kann diesen Konflikt nicht lösen und keine einheitliche Strategie entwickeln.",
+      "Sie läuft auf ihn zu, erstarrt und wendet den Kopf ab (Z. 5–8)."
+     ],
+     "erklaerung": "Der Kern beim desorganisierten Typ ist der unlösbare Konflikt zwischen Nähe suchen und Angst.",
+     "okText": "✓ Richtig. So hängt eines am anderen."
+    }
+   ]
+  },
+  {
+   "kicker": "Unterscheiden",
+   "titel": "Sieht ähnlich aus – ist es aber nicht",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Jonas und Mila wenden sich beide ab. Trotzdem sind es verschiedene Bindungstypen. Entscheidend ist, **ob dahinter eine Strategie** erkennbar ist."
+    },
+    {
+     "typ": "kprim",
+     "stamm": "Richtig oder falsch?",
+     "aussagen": [
+      {
+       "text": "Jonas’ Abwenden folgt einer gleichbleibenden Strategie: Er vermeidet Nähe.",
+       "richtig": true,
+       "erklaerung": "Er weicht durchgängig aus und spielt."
+      },
+      {
+       "text": "Mila zeigt Nähe suchen und Abwehr im selben Moment.",
+       "richtig": true,
+       "erklaerung": "Vgl. Z. 5–8."
+      },
+      {
+       "text": "Jedes Abwenden des Kindes beweist eine unsicher-vermeidende Bindung.",
+       "richtig": false,
+       "erklaerung": "Erst der Zusammenhang entscheidet."
+      },
+      {
+       "text": "Bei Mila reicht die Erklärung „Sie will Nähe vermeiden“ aus.",
+       "richtig": false,
+       "erklaerung": "Sie sucht Nähe auch: Sie läuft auf den Vater zu (Z. 5)."
+      }
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Erkläre in drei bis vier Sätzen, warum Milas Verhalten nicht unsicher-vermeidend ist.",
+     "hinweis": "Vergleiche mit Jonas und belege mit Zeilen.",
+     "muster": "Jonas meidet seinen Vater durchgängig und wendet sich seinem Spiel zu (Z. 3–4, Fall A). Mila dagegen läuft zunächst auf ihren Vater zu (Fall B, Z. 5), erstarrt dann und nähert sich rückwärts (Z. 7). Sie verfolgt also keine einheitliche Strategie. Das liegt daran, dass ihr Vater für sie zugleich Schutz und Bedrohung ist (Z. 2–3), was für die desorganisierte Bindung spricht.",
+     "kriterien": [
+      "Ich habe beide Fälle verglichen.",
+      "Ich habe mit „dagegen“ oder „während“ den Unterschied deutlich gemacht.",
+      "Ich habe die Ursache im Verhalten des Vaters genannt.",
+      "Ich habe Zeilen angegeben."
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Fachaufsatz",
+   "titel": "Der ganze Hauptteil zu Fall B",
+   "bloecke": [
+    {
+     "typ": "situation",
+     "label": "Übungsfall B: Mila und ihr Vater",
+     "zeilen": [
+      "Die 15 Monate alte Mila lebt bei ihrem Vater, Herrn Kurz. Seit einigen Monaten ist er sehr",
+      "belastet. Manchmal schreit er Mila ohne erkennbaren Anlass laut an und schlägt mit der",
+      "Hand auf den Tisch. Kurz darauf weint er, reißt sie an sich und sagt: „Papa hat dich doch",
+      "lieb.“ An anderen Tagen reagiert er lange gar nicht, wenn sie ruft. Als Herr Kurz Mila",
+      "nachmittags von der Tagesmutter abholt, läuft sie zuerst mit ausgestreckten Armen auf ihn",
+      "zu. Auf halbem Weg bleibt sie plötzlich stehen, erstarrt und schaut mit leerem Blick zur",
+      "Seite. Dann geht sie rückwärts auf ihn zu und lässt sich hochheben, dreht dabei aber den",
+      "Kopf weg. Auf seinem Arm beginnt sie, gleichförmig mit dem Oberkörper zu schaukeln."
+     ]
+    },
+    {
+     "typ": "strukturstreifen",
+     "titel": "Schreibe in vier Schritten",
+     "aufgabe": "Bestimmen Sie den Bindungstyp von Mila, erklären Sie ihn und begründen Sie am Fall den Zusammenhang zwischen dem Verhalten des Vaters und dem des Kindes.",
+     "hinweis": "Schreibe selbst, erst dann die Musterformulierung ansehen.",
+     "felder": [
+      {
+       "titel": "Nennen",
+       "farbe": "blau",
+       "hilfe": "Ein bis zwei Sätze: Wer zeigt welchen Bindungstyp?",
+       "muster": "Mila zeigt Merkmale einer desorganisierten Bindung."
+      },
+      {
+       "titel": "Erklären",
+       "farbe": "gelb",
+       "hilfe": "Nur Theorie: Kind und Bindungsperson.",
+       "muster": "Bei der desorganisierten Bindung verhält sich das Kind widersprüchlich: Es nähert sich an und wendet sich zugleich ab, erstarrt oder zeigt Stereotypien. Eine geordnete Strategie fehlt. Die Bindungsperson wirkt häufig ängstigend, selbst verängstigt oder unberechenbar."
+      },
+      {
+       "titel": "Verdeutlichen (Transfer)",
+       "farbe": "gruen",
+       "hilfe": "Kind und Vater, je höchstens zwei Belege mit Zeilen. Sage, was sie zeigen.",
+       "muster": "Herr Kurz schreit Mila ohne Anlass an und reißt sie kurz darauf an sich (Z. 2–3). Darin zeigt sich sein unberechenbares Verhalten. Mila läuft auf ihn zu, erstarrt dann aber (Z. 5–6) und dreht auf seinem Arm den Kopf weg (Z. 7–8). Ihr Verhalten ist widersprüchlich."
+      },
+      {
+       "titel": "Zusammenhang begründen",
+       "farbe": "rot",
+       "hilfe": "Schutz und Angst: Warum kann Mila sich nicht entscheiden?",
+       "muster": "Weil der Vater für Mila zugleich Quelle von Schutz und von Angst ist, gerät sie in einen unlösbaren Konflikt: Sie braucht seine Nähe und fürchtet sie. Deshalb kann sie keine einheitliche Strategie entwickeln. Das zeigt sich im Loslaufen und plötzlichen Erstarren (Z. 5–6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Deine Verbesserung",
+   "titel": "Zurück zu deiner Schulaufgabe 1",
+   "bloecke": [
+    {
+     "typ": "text",
+     "text": "Nimm jetzt deine Schulaufgabe und den Fall daraus zur Hand. Markiere in deinem Text: **blau** Nennen, **gelb** Erklären, **grün** Transfer, **rot** Zusammenhang. Was fehlt oder ist zu kurz?"
+    },
+    {
+     "typ": "strukturstreifen",
+     "titel": "Schreibe deinen Transfer neu",
+     "aufgabe": "Überarbeite deine Anwendung am Fall der Schulaufgabe.",
+     "hinweis": "Die Muster sind hier Satzgerüste. Setze deine Belege aus dem Fall der Schulaufgabe ein.",
+     "felder": [
+      {
+       "titel": "Verdeutlichen (Transfer)",
+       "farbe": "gruen",
+       "hilfe": "Textstelle, Zeile, und was sie zeigt.",
+       "muster": "… (Person) … (Verhalten) (Z. …). Darin zeigt sich … (Merkmal der Theorie)."
+      },
+      {
+       "titel": "Zusammenhang begründen",
+       "farbe": "rot",
+       "hilfe": "Bindungsperson → Erfahrung des Kindes → Verhalten des Kindes → Bindungstyp.",
+       "muster": "Weil … (Bindungsperson) … (Z. …), erlebt das Kind, dass … Deshalb … (Z. …). Dies ist typisch für die … Bindung, denn …"
+      }
+     ]
+    },
+    {
+     "typ": "frei",
+     "frage": "Was hat in deiner Schulaufgabe beim Transfer gefehlt, und woran denkst du beim nächsten Mal?",
+     "hinweis": "Ein bis zwei Sätze.",
+     "muster": "Beispiel: Ich habe die Textstellen nur nacherzählt. Beim nächsten Mal schreibe ich nach jedem Beleg, was er zeigt, und begründe mit „weil“ und „deshalb“ den Zusammenhang.",
+     "kriterien": [
+      "Jeder Beleg hat eine Zeilenangabe.",
+      "Nach jedem Beleg steht, was er zeigt.",
+      "Verhalten der Bindungsperson und des Kindes sind verknüpft."
+     ]
+    }
+   ]
+  }
+ ]
+}

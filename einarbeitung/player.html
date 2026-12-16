@@ -51,15 +51,11 @@ textarea{width:100%;min-height:130px}
 .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 2px}
 .situation{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:12px 16px;margin:12px 0}
 .situation span{white-space:pre-line}
+.zeilen{list-style:none;margin:0;padding:0;counter-reset:z}
+.zeilen li{counter-increment:z;display:flex;gap:10px;align-items:baseline;line-height:1.55}
+.zeilen li:before{content:counter(z);flex:0 0 1.5em;text-align:right;font-size:12px;color:var(--muted)}
+.logo{display:block;height:48px;width:auto;margin:0 0 10px;border-radius:6px;background:#fff}
 .situation b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
-.situation .zl{display:flex;gap:12px;align-items:baseline;line-height:1.5}
-.situation .zn{flex:0 0 1.6em;text-align:right;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;user-select:none;visibility:hidden}
-.situation .zn.f5{visibility:visible}
-.situation.nowrap .zt{white-space:nowrap}
-.situation.wrap .zn{visibility:visible}
-.situation .zt{flex:1;min-width:0}
-.situation .zl.leer{height:10px}
-.situation .zn-nach{font-style:italic;margin-top:8px;padding-left:calc(1.6em + 12px)}
 .zitat{background:#eef1fb;border-left:5px solid #8a96d6;border-radius:10px;padding:12px 16px;margin:14px 0}
 .zitat small{display:block;margin-top:4px;color:var(--muted)}
 .notizen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0}
@@ -119,27 +115,10 @@ textarea{width:100%;min-height:130px}
 .krit .stand{display:flex;align-items:center;gap:10px;margin:8px 0}
 .krit .stand .bar{flex:1}
 .krit .stand b{min-width:44px;text-align:right}
-
-.ausw{margin:14px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.ausw h3{margin:0 0 10px;font-size:1.05rem}
-.ausw-kopf{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.ausw-zahl{min-width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:#fff;background:var(--accent)}
-.ausw-zahl.ok{background:var(--ok)}
-.ausw .abar{height:10px;border-radius:999px;background:#e7eef3;overflow:hidden}
-.ausw .abar i{display:block;height:100%;background:var(--accent);border-radius:999px}
-.ausw .abar.gruen i{background:var(--ok)}
-.ausw-zeile{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(90px,1fr) auto;gap:6px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.ausw-zeile .t{font-weight:700;font-size:.93rem;line-height:1.3}
-.ausw-zeile .t small{display:block;font-weight:600;color:var(--muted)}
-.ausw-zeile .z{font-weight:800;white-space:nowrap}
-.ausw-zeile .st{grid-column:1/-1;font-size:.86rem;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.ausw-zeile .st .gut{color:var(--ok);font-weight:700}
-.ausw-zeile .st .uebe{color:var(--no);font-weight:700}
-.ausw-tipp{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff8dc;border:1px solid #f1d78a;font-size:.93rem}
 </style>
 </head>
 <body>
-<main id="app"><p class="lead">Lade Einarbeitung …</p></main>
+<main><img class="logo" src="../logo.jpg" alt="FOSBOS Weilheim"><div id="app"><p class="lead">Lade Einarbeitung …</p></div></main>
 <script>
 (function(){
 'use strict';
@@ -153,7 +132,6 @@ var store={
   set:function(k,v){try{localStorage.setItem('einarb:'+ID+':'+k,JSON.stringify(v));}catch(e){}}
 };
 var RES=store.get('res',{});     // Aufgabe -> true/false (richtig?)
-var KR=store.get('kr',{});      // Selbstcheck-Punkte der Textaufgaben: Aufgabe -> {n,max}
 var TXT=store.get('txt',{});     // Freitext-Antworten (nur lokal)
 var CONTENT=null,TOTAL=0;
 
@@ -215,7 +193,6 @@ function shell(t,key,build){
     }
     build(wrap,function(ok){
       RES[key]=!!ok;store.set('res',RES);updateProgress();
-      if(t.erklaerung&&t.typ!=='mc')wrap.append(h('div',{class:'fb info'},md(h('span'),t.erklaerung)));
       if(!ok)wrap.append(h('button',{class:'btn ghost small',type:'button',onclick:function(){delete RES[key];store.set('res',RES);draw();updateProgress();}},'Nochmal versuchen'));
     });
   }
@@ -328,24 +305,20 @@ function taskFrei(t,key){
     if(t.hinweis)box.append(h('div',{class:'sub'},t.hinweis));
     var ta=h('textarea',{'aria-label':'Deine Antwort',placeholder:'Schreibe zuerst deine eigene Antwort …'});
     ta.value=TXT[key]||'';
-    ta.addEventListener('input',function(){TXT[key]=ta.value;store.set('txt',TXT);});
+    ta.addEventListener('input',function(){TXT[key]=ta.value;store.set('txt',TXT);btn.disabled=ta.value.trim().length<40;});
     var out=h('div');
-    var btn=h('button',{class:'btn',type:'button',onclick:function(){
-      TXT[key]=ta.value;store.set('txt',TXT);
-      if(ta.value.trim().length<40){
-        out.replaceChildren(h('div',{class:'fb info'},'Schreibe zuerst deine eigene Antwort, am besten zwei bis drei Sätze. Danach kannst du die Musterlösung ansehen und vergleichen.'));
-        ta.focus();return;
-      }
+    var btn=h('button',{class:'btn',type:'button',disabled:ta.value.trim().length<40?'':false,onclick:function(){
       var kids=[h('div',{class:'fb info'},h('strong',null,'Musterlösung: '),md(h('span'),t.muster||''))];
       if(t.kriterien&&t.kriterien.length){
-        kids.push(kriterienBox(t.kriterien,function(n){KR[key]={n:n,max:t.kriterien.length};store.set('kr',KR);ta.disabled=true;finish(true);}));
+        kids.push(kriterienBox(t.kriterien,function(){ta.disabled=true;finish(true);}));
       }else{
         kids.push(h('label',{class:'opt'},h('input',{type:'checkbox',onchange:function(e){if(e.target.checked){e.target.disabled=true;ta.disabled=true;finish(true);}}}),h('span',null,'Ich habe meine Antwort mit der Musterlösung verglichen und bei Bedarf ergänzt.')));
       }
       out.replaceChildren.apply(out,kids);
       btn.disabled=true;
     }},'Musterlösung anzeigen');
-    box.append(ta,h('div',{class:'sub'},'Schreibe zuerst deine Antwort (zwei bis drei Sätze), dann klickst du auf „Musterlösung anzeigen“.'),btn,out);
+    btn.disabled=ta.value.trim().length<40;
+    box.append(ta,h('div',{class:'sub'},'Die Musterlösung erscheint, sobald du mindestens ein paar Sätze geschrieben hast.'),btn,out);
   });
 }
 var TYPEN={mc:taskMC,lueckentext:taskLuecke,zuordnung:taskZuordnung,kprim:taskKprim,frei:taskFrei};
@@ -477,20 +450,18 @@ function taskStruktur(t,key){
       var muster=h('div',{class:'muster'},h('b',null,'Musterformulierung'),md(h('span'),f.muster||''));
       var bHilfe=h('button',{class:'btn ghost small',type:'button','aria-expanded':'false',onclick:function(){var an=hilfe.classList.toggle('an');bHilfe.setAttribute('aria-expanded',an?'true':'false');}},'? Strukturhilfe');
       var gezeigt=false;
-      var hinweis=h('div',{class:'sub',style:'display:none;margin:4px 0 0'},'Schreibe zuerst zu diesem Baustein ein bis zwei Sätze. Dann kannst du die Musterformulierung ansehen.');
       var bMuster=h('button',{class:'btn small',type:'button',onclick:function(){
-        TXT[k]=ta.value;store.set('txt',TXT);
-        if(ta.value.trim().length<25){hinweis.style.display='block';ta.focus();return;}
-        hinweis.style.display='none';
         muster.style.display='block';bMuster.disabled=true;bMuster.textContent='Muster angezeigt';
         if(!gezeigt){gezeigt=true;zeigtN++;pruefeAbschluss();}
       }},'Muster anzeigen');
-      ta.addEventListener('input',function(){TXT[k]=ta.value;store.set('txt',TXT);if(ta.value.trim().length>=25)hinweis.style.display='none';});
-      var rechts=h('div',{class:'rechts'},ta,hinweis,hilfe,muster,h('div',{class:'tools'},bHilfe,bMuster));
+      function upd(){bMuster.disabled=gezeigt||ta.value.trim().length<25;}
+      ta.addEventListener('input',function(){TXT[k]=ta.value;store.set('txt',TXT);upd();});
+      upd();
+      var rechts=h('div',{class:'rechts'},ta,hilfe,muster,h('div',{class:'tools'},bHilfe,bMuster));
       box.append(h('div',{class:'sfeld'},h('div',{class:'zeile'},h('div',{class:'lab farbe-'+(f.farbe||'pfirsich')},f.titel),rechts)));
       rows.push({ta:ta});
     });
-    box.append(h('div',{class:'sub'},'Die Musterformulierung eines Bausteins kannst du ansehen, sobald du dazu ein bis zwei Sätze geschrieben hast. Hast du alle Bausteine verglichen, erscheint der Abschluss.'),abschluss);
+    box.append(h('div',{class:'sub'},'Die Musterformulierung wird frei, sobald du in einem Baustein mindestens ein bis zwei Sätze geschrieben hast.'),abschluss);
   });
 }
 TYPEN.reihenfolge=taskReihenfolge;
@@ -500,32 +471,8 @@ TYPEN.strukturstreifen=taskStruktur;
 function bText(b){return para(b.text||'');}
 function bMerke(b){return h('div',{class:'merke'},h('b',null,b.label||'Merke'),md(h('span'),b.text||''));}
 function bZitat(b){return h('div',{class:'zitat'},md(h('span'),b.text||''),b.quelle?h('small',null,b.quelle):null);}
-/* Originale Zeilenumbrüche erhalten: Schrift so verkleinern, dass die längste Zeile in die Breite passt.
-   Wird es dafür zu klein (Handy), brechen die Zeilen um und alle Zeilen tragen eine Nummer. */
-function fitZeilen(box){
-  if(!box||!box.isConnected)return;
-  var zt=box.querySelectorAll('.zt');if(!zt.length)return;
-  var zn=box.querySelector('.zn'),gut=(zn?zn.offsetWidth:24)+12;
-  box.classList.remove('wrap');box.classList.add('nowrap');box.style.fontSize='16px';
-  var max=0;zt.forEach(function(r){if(r.scrollWidth>max)max=r.scrollWidth;});
-  var cs=getComputedStyle(box),pad=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
-  var avail=box.clientWidth-pad-gut-6,fs=max?16*avail/max:16;
-  if(fs>=11.5){box.style.fontSize=Math.min(16,Math.floor(fs*10)/10)+'px';}
-  else{box.classList.remove('nowrap');box.classList.add('wrap');box.style.fontSize='';}
-}
 function bSituation(b){
-  if(Array.isArray(b.zeilen)&&b.zeilen.length){
-    var n=0;
-    var rows=b.zeilen.map(function(z){
-      if(!z)return h('div',{class:'zl leer','aria-hidden':'true'});
-      n++;
-      return h('div',{class:'zl'},h('span',{class:'zn'+((n===1||n%5===0)?' f5':''),'aria-label':'Zeile '+n},String(n)),h('span',{class:'zt'},z));
-    });
-    var box=h('div',{class:'situation'},h('b',null,b.label||'Lernsituation'),rows,b.nachsatz?h('div',{class:'zn-nach'},b.nachsatz):null);
-    var fit=function(){fitZeilen(box);};
-    setTimeout(fit,0);setTimeout(fit,250);setTimeout(fit,900);window.addEventListener('resize',fit);
-    return box;
-  }
+  if(b.zeilen)return h('div',{class:'situation'},h('b',null,b.label||'Lernsituation'),h('ol',{class:'zeilen'},b.zeilen.map(function(z){return h('li',null,z);})));
   return h('div',{class:'situation'},h('b',null,b.label||'Lernsituation'),md(h('span'),b.text||''));
 }
 function bNotizen(b){
@@ -562,60 +509,6 @@ function countTasks(c){
 }
 
 /* ---------- Abschluss ---------- */
-/* ---------- Gesamtauswertung ---------- */
-function seitenStand(){
-  var out=[];
-  (CONTENT.abschnitte||[]).forEach(function(s,si){
-    var keys=[];
-    blocksOf(s).forEach(function(b,bi){if(TYPEN[b.typ])keys.push(si+'-'+bi);});
-    if(!keys.length)return;
-    var done=0,ok=0;
-    keys.forEach(function(k){if(k in RES){done++;if(RES[k])ok++;}});
-    out.push({si:si,titel:s.titel||('Seite '+(si+1)),kicker:s.kicker||'',total:keys.length,done:done,ok:ok});
-  });
-  return out;
-}
-function renderAuswertung(box){
-  var st=stand(),seiten=seitenStand();
-  if(!TOTAL||!seiten.length)return;
-  var pct=Math.round(st.ok/TOTAL*100),w=h('div',{class:'ausw'});
-  w.append(h('h3',null,'Deine Gesamtauswertung'));
-  w.append(h('div',{class:'ausw-kopf'},
-    h('div',{class:'ausw-zahl'+(st.ok===TOTAL?' ok':'')},pct+' %'),
-    h('div',null,h('b',null,st.ok+' von '+TOTAL+' Aufgaben richtig'),
-      h('div',{class:'sub'},st.done<TOTAL?'Bearbeitet: '+st.done+' von '+TOTAL+'. Der Wert steigt, sobald du weitere Aufgaben löst.':'Alle Aufgaben sind bearbeitet.'))));
-  var schwach=[];
-  seiten.forEach(function(s){
-    var p=s.ok/s.total*100,fertig=s.done>=s.total;
-    var zeile=h('div',{class:'ausw-zeile'},
-      h('div',{class:'t'},s.titel,s.kicker?h('small',null,s.kicker):null),
-      h('div',{class:'abar'+(s.ok===s.total?' gruen':'')},h('i',{style:'width:'+p+'%'})),
-      h('div',{class:'z'},s.ok+'/'+s.total));
-    var info=h('div',{class:'st'});
-    if(s.ok===s.total)info.append(h('span',{class:'gut'},'Sicher'));
-    else if(!fertig){info.append(h('span',null,'Noch offen: '+(s.total-s.done)+' Aufgabe'+(s.total-s.done===1?'':'n')));schwach.push(s);}
-    else{info.append(h('span',{class:'uebe'},p>=60?'Fast geschafft':'Hier solltest du noch üben'));schwach.push(s);}
-    if(s.ok<s.total)info.append(h('button',{class:'btn ghost small',type:'button',onclick:function(){zeigeSeite(s.si,true);}},'Zur Seite'));
-    zeile.append(info);
-    w.append(zeile);
-  });
-  var kn=0,km=0;
-  Object.keys(KR).forEach(function(k){if(k in RES){kn+=KR[k].n;km+=KR[k].max;}});
-  if(km){
-    w.append(h('div',{class:'ausw-zeile'},
-      h('div',{class:'t'},'Selbstcheck deiner Texte',h('small',null,'Punkte, die dein Text im Vergleich mit der Musterlösung schon hatte')),
-      h('div',{class:'abar'+(kn===km?' gruen':'')},h('i',{style:'width:'+Math.round(kn/km*100)+'%'})),
-      h('div',{class:'z'},kn+'/'+km)));
-  }
-  if(schwach.length){
-    var z=schwach.slice().sort(function(a,b){return a.ok/a.total-b.ok/b.total;})[0];
-    w.append(h('div',{class:'ausw-tipp'},h('b',null,'Als Nächstes üben: '),z.titel+'. '+(z.done<z.total?'Hier sind noch Aufgaben offen.':'Löse die Aufgaben dort nochmal, am besten mit „Nochmal versuchen“.')));
-  }else if(st.ok===TOTAL){
-    w.append(h('div',{class:'ausw-tipp'},'Alle Aufgaben hast du richtig gelöst. Schreibe zum Abschluss noch einmal einen eigenen Text ohne Hilfe, so prüfst du, ob es wirklich sitzt.'));
-  }
-  box.append(w);
-}
-
 function renderFinal(box){
   var st=stand(),alle=st.done>=TOTAL&&TOTAL>0;
   box.replaceChildren(h('h2',null,'Abschluss'));
@@ -624,7 +517,6 @@ function renderFinal(box){
   }else{
     box.append(h('div',{class:'fb ok'},'Geschafft! '+st.ok+' von '+TOTAL+' Aufgaben waren beim Bearbeiten richtig.'));
   }
-  renderAuswertung(box);
   if(LINK.rolle==='lehrkraft'){box.append(h('p',{class:'lead'},'Ansicht der Lehrkraft: hier wird nichts gespeichert.'));return;}
   if(EMBED){
     if(LINK.gespeichert||LINK.abgeschlossen)box.append(h('p',{class:'done-note'},'✓ Die Einarbeitung ist als abgeschlossen gespeichert.'));
