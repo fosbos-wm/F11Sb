@@ -42,6 +42,8 @@ html,body{margin:0;height:100%;background:#0F1420;overflow:hidden;font-family:sy
   }
   function verbinden(c){conns.push(c);
     c.onmessage=function(e){try{empfang(JSON.parse(e.data));}catch(x){}};
+    /* Abgerissene Verbindungen aussortieren; die Tafel bleibt stehen, bis die Lehrkraft-Ansicht wieder da ist */
+    c.onstatechange=function(){if(c.state==="closed"||c.state==="terminated")conns=conns.filter(function(x){return x!==c;});};
     try{c.send(JSON.stringify({typ:"hallo"}));}catch(e){}}
   var empf=window.navigator.presentation&&navigator.presentation.receiver;
   if(empf){empf.connectionList.then(function(l){l.connections.forEach(verbinden);l.onconnectionavailable=function(e){verbinden(e.connection);};});
@@ -52,5 +54,9 @@ html,body{margin:0;height:100%;background:#0F1420;overflow:hidden;font-family:sy
     else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();an({typ:"cmd",c:"zurueck"});}
   });
   document.getElementById("fs").onclick=function(){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);};
+  /* Bildschirm wachhalten (Bildschirmschoner/Standby würde die Verbindung kappen) */
+  var wl=null;function wach(){try{if(!navigator.wakeLock||wl||document.hidden)return;
+    navigator.wakeLock.request("screen").then(function(s){wl=s;s.addEventListener("release",function(){wl=null;});}).catch(function(){});}catch(e){}}
+  wach();document.addEventListener("visibilitychange",wach);setInterval(wach,5000);
 })();
 </script></body></html>

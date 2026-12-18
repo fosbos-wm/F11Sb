@@ -120,6 +120,8 @@
   /* ---------- Beamer: nur die Tafel, die Ansicht am Laptop bleibt unverändert ---------- */
   function beamerAnbinden(box, f, t) {
     var kanal = null, bw = null, pc = null, bsEl = box.querySelector(".se-bs"), letzte = "", beob = null;
+    var req = null, presId = null, rcT = null, rcN = 0, beendet = false, wl = null, wlBusy = false;
+    var BEAMER_URL = "beamer.html?v=20261218a";
     try { if (window.BroadcastChannel) kanal = new BroadcastChannel("fosbos-beamer"); } catch (e) {}
     function zustand() {
       var w = f.contentWindow, d = w.document, el = d.querySelectorAll("#stage *"), r = [];
@@ -141,10 +143,47 @@
       if (pc && pc.state === "connected") { try { pc.send(JSON.stringify(m)); } catch (e) {} }
       if (bw && !bw.closed && kanal) { try { kanal.postMessage(m); } catch (e) {} }
     }
+    /* Bildschirm wachhalten, solange der Beamer verbunden ist (Standby/Bildschirmschoner kappt sonst die Verbindung) */
+    function wachhalten(an) {
+      try {
+        if (!navigator.wakeLock) return;
+        if (an) {
+          if (wl || wlBusy || beendet) return;
+          wlBusy = true;
+          navigator.wakeLock.request("screen").then(function (s) {
+            wlBusy = false;
+            if (beendet) { try { s.release(); } catch (e) {} return; }
+            wl = s;
+            s.addEventListener("release", function () { if (wl === s) wl = null; });
+          }).catch(function () { wlBusy = false; });
+        } else if (wl) { var w0 = wl; wl = null; try { w0.release(); } catch (e) {} }
+      } catch (e) { wlBusy = false; }
+    }
     function bStatus() {
       var ok = (pc && pc.state === "connected") || (bw && !bw.closed);
-      bsEl.textContent = ok ? "● Beamer verbunden" : "";
+      var neu;
+      if (ok) neu = "● Beamer verbunden";
+      else if (rcT) neu = "○ Beamer getrennt – verbinde neu …";
+      else if (pc && pc.state === "terminated") neu = "○ Beamer beendet – bitte „Tafel auf Beamer“ erneut klicken";
+      else neu = "";
+      if (bsEl.textContent !== neu) bsEl.textContent = neu;
+      wachhalten(!!ok);
       return ok;
+    }
+    /* Nach einem Abriss die laufende Präsentation selbst wieder aufnehmen (ohne Auswahlfenster) */
+    function neuVerbinden() {
+      if (beendet || rcT || !req || !presId) return;
+      rcN = 0;
+      var versuch = function () {
+        if (beendet || (pc && pc.state === "connected")) { rcT = null; bStatus(); return; }
+        rcN++;
+        req.reconnect(presId).then(function (c) { rcT = null; pcSetzen(c); }).catch(function (err) {
+          if ((err && err.name === "NotFoundError") || rcN >= 20) { rcT = null; bStatus(); return; }
+          rcT = setTimeout(versuch, 3000);
+        });
+      };
+      rcT = setTimeout(versuch, 1500);
+      bStatus();
     }
     function schritt(d) {
       try { var w = f.contentWindow; if (typeof w.go === "function") w.go((Number(w.eval("cur")) || 0) + d); } catch (e) {}
@@ -157,7 +196,7 @@
     function popup() {
       if (!kanal) { bsEl.textContent = "Dieser Browser unterstützt die Beamer-Ausgabe nicht."; return; }
       var hier = window;
-      bw = window.open("beamer.html", "fosbosBeamer", "popup,width=1280,height=720");
+      bw = window.open(BEAMER_URL, "fosbosBeamer", "popup,width=1280,height=720");
       if (!bw) { bsEl.textContent = "Pop-up blockiert – bitte Pop-ups für diese Seite erlauben."; return; }
       var zur = function () { try { hier.focus(); } catch (e) {} };
       zur(); setTimeout(zur, 300); setTimeout(zur, 1200);
@@ -170,29 +209,41 @@
       setTimeout(function () { bStatus(); senden(true); }, 700);
     }
     function pcSetzen(c) {
-      pc = c;
+      if (pc && pc !== c) { pc.onmessage = pc.onconnect = pc.onstatechange = pc.onclose = pc.onterminate = null; }
+      pc = c; presId = c.id;
       c.onmessage = function (e) { try { befehl(JSON.parse(e.data)); } catch (x) {} };
       c.onconnect = function () { bStatus(); senden(true); };
-      c.onstatechange = bStatus;
-      c.onclose = c.onterminate = bStatus;
+      c.onstatechange = function () { if (pc === c) bStatus(); };
+      c.onclose = function () { if (pc === c) { bStatus(); neuVerbinden(); } };
+      c.onterminate = function () { if (pc === c) bStatus(); };
       bStatus(); senden(true);
     }
     box.querySelector(".se-bm").onclick = function () {
       if (bStatus()) { senden(true); return; }
       if (window.PresentationRequest) {
         try {
-          var req = new PresentationRequest([new URL("beamer.html", location.href).href]);
-          req.start().then(pcSetzen).catch(function (err) {
-            if (err && err.name === "NotAllowedError") return;
-            popup();
-          });
+          if (!req) req = new PresentationRequest([new URL(BEAMER_URL, location.href).href]);
+          var neuStarten = function () {
+            /* alte, hängende Verbindung sauber beenden, damit keine zweite Beamer-Seite danebenliegt */
+            try { if (pc && pc.state !== "terminated") pc.terminate(); } catch (e) {}
+            req.start().then(pcSetzen).catch(function (err) {
+              if (err && err.name === "NotAllowedError") return;
+              popup();
+            });
+          };
+          if (rcT) { clearTimeout(rcT); rcT = null; }
+          if (pc && pc.state === "closed" && presId) {
+            /* Erst die bestehende Präsentation wieder aufnehmen */
+            req.reconnect(presId).then(pcSetzen).catch(neuStarten);
+          } else neuStarten();
           return;
         } catch (e) {}
       }
       popup();
     };
     if (kanal) kanal.onmessage = function (e) { befehl(e.data); };
-    var takt = setInterval(function () { senden(false); }, 300);
+    var tk = 0;
+    var takt = setInterval(function () { if (++tk % 3 === 0) bStatus(); senden(false); }, 300);
     /* Pfeiltasten auch, wenn der Fokus nicht in der Tafel liegt */
     function taste(e) {
       if (offen !== box) return;
@@ -216,6 +267,7 @@
       },
       ende: function () {
         clearInterval(takt);
+        beendet = true; if (rcT) { clearTimeout(rcT); rcT = null; } wachhalten(false);
         document.removeEventListener("keydown", taste);
         if (beob) beob.disconnect();
         try {
