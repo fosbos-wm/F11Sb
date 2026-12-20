@@ -126,10 +126,7 @@
       }).filter(function (t) { return t.offen || t.p != null || t.start != null; });
       return {
         nr: ph.lbNum, titel: ph.lbTitel || "", alle: X.kwThemenVonPhase(ph).filter(function (t) { return !t.leistung; }).length, themen: themen,
-        p: (function () {
-          var co = themen.filter(function (t) { return t.ende != null; });
-          return mittel((co.length ? co : themen.filter(function (t) { return t.p != null; })).map(function (t) { return co.length ? t.ende : t.p; }));
-        })(),
+        p: mittel(themen.filter(function (t) { return t.p != null; }).map(function (t) { return t.p; })),
         abg: themen.filter(function (t) { return t.ende != null; }).length,
         vorl: themen.filter(function (t) { return t.vorl; }).length
       };
@@ -147,7 +144,8 @@
     return {
       segs: segs, abg: coAlle.length, verb: coAlle.length > 0,
       beispiel: zeige, lbs: lbs, themen: alle, geuebt: mit.length, gesamt: lbs.reduce(function (s, l) { return s + l.alle; }, 0),
-      p: coAlle.length ? mittel(coAlle.map(function (t) { return t.ende; })) : mittel(mit.map(function (t) { return t.p; })),
+      modus: !coAlle.length ? "v" : coAlle.length === mit.length ? "c" : "m",
+      p: mittel(mit.map(function (t) { return t.p; })),
       cnt: { s: mit.filter(function (t) { return t.z === "s"; }).length, f: mit.filter(function (t) { return t.z === "f"; }).length, n: mit.filter(function (t) { return t.z === "n"; }).length }
     };
   }
@@ -219,8 +217,8 @@
       var cnt = aktiv ? D.cnt : { s: 0, f: 0, n: 0 }, p = aktiv ? D.p : null;
       var svg = ringThemen(aktiv ? D.segs : [], 17) + figurIn(X, g, f.c, 78, 36, 44, 72) +
         '<text x="100" y="143" text-anchor="middle" font-size="34" font-weight="800" fill="#17324B">' + (p == null ? "–" : p + " %") + "</text>" +
-        '<text x="100" y="163" text-anchor="middle" font-size="12" fill="#55697B">' + (p == null ? "" : D.verb ? "im Check-out richtig" : "vorläufig richtig") + "</text>";
-      var innen = "<h3>" + X.esc(name) + '</h3><svg class="ls4-ring" viewBox="0 0 200 200" role="img" aria-label="' + (p == null ? "noch kein Ergebnis" : p + (D.verb ? " Prozent im Check-out richtig" : " Prozent vorläufig richtig")) + '">' + svg + "</svg>" +
+        '<text x="100" y="161" text-anchor="middle" font-size="11.5" fill="#55697B">' + (p == null ? "" : D.modus === "c" ? "Check-out richtig" : D.modus === "m" ? "aktuell richtig" : "vorläufig richtig") + "</text>";
+      var innen = "<h3>" + X.esc(name) + '</h3><svg class="ls4-ring" viewBox="0 0 200 200" role="img" aria-label="' + (p == null ? "noch kein Ergebnis" : p + (D.modus === "c" ? " Prozent im Check-out richtig" : D.modus === "m" ? " Prozent aktuell richtig" : " Prozent vorläufig richtig")) + '">' + svg + "</svg>" +
         (aktiv
           ? '<span class="ls4-zeilen">' + ["s", "f", "n", "o"].map(function (k) { return "<span>" + zeichen(k, 18) + "<b>" + (k === "o" ? Math.max(D.gesamt - D.geuebt, 0) : cnt[k]) + "</b><em>" + (k === "o" ? (Math.max(D.gesamt - D.geuebt, 0) === 1 ? "Thema " : "Themen ") : cnt[k] === 1 ? "Thema: " : "Themen: ") + ST[k].kurz + "</em></span>"; }).join("") + "</span><small>" + D.abg + " von " + D.gesamt + " Themen mit Check-out</small>"
           : '<span class="ls4-zeilen">&nbsp;</span><small>Lernstand folgt</small>');
@@ -257,7 +255,7 @@
     }).join("");
     var geuebt = l.themen.filter(function (t) { return t.p != null; }).length, spaeter = l.alle - l.themen.length;
     var satz = l.p == null ? "In LB " + l.nr + " hast du noch nichts geübt."
-      : l.abg ? "In LB " + l.nr + " sind " + l.p + " % im Check-out richtig. " + l.abg + " von " + l.alle + (l.abg === 1 ? " Themen ist abgeschlossen" : " Themen sind abgeschlossen") + (l.vorl ? ", bei " + l.vorl + " sind die Werte noch vorläufig." : ".")
+      : l.abg ? "In LB " + l.nr + " sind aktuell " + l.p + " % richtig. " + l.abg + " von " + l.alle + (l.abg === 1 ? " Themen ist mit Check-out abgeschlossen" : " Themen sind mit Check-out abgeschlossen") + (l.vorl ? ", bei " + l.vorl + " sind die Werte noch vorläufig." : ".")
       : "In LB " + l.nr + " gibt es noch kein Check-out. Vorläufig sind " + l.p + " % richtig (aus den Übungen, " + geuebt + " von " + l.alle + " Themen geübt).";
     return rahmen(D, X, '<div class="ls4-kopf"><div class="ls4-titel">' + knopf("", "← Alle Fächer", "ls4-hell") + "<div><h1>Mein Lernstand: Pädagogik / Psychologie</h1><p>" + satz + " Tippe auf ein Thema für die Einzelheiten." + (spaeter > 0 ? " " + spaeter + (spaeter === 1 ? " weiteres Thema folgt." : " weitere Themen folgen.") : "") + "</p></div></div>" + legende() + "</div>" +
       '<nav class="ls4-tabs" aria-label="Lernbereiche">' + tabs + '</nav><div class="ls4-koerbe">' + spalten + "</div>");
