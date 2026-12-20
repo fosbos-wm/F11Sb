@@ -4007,7 +4007,7 @@ async function lxStartNeu(wp){
  const pp="Pädagogik / Psychologie",waPP=WA.filter(w=>w.fach===pp),waAnd=WA.filter(w=>w.fach!==pp);
  const ids=[];waPP.forEach(w=>(w.themen||[]).forEach(t=>{if(!ids.includes(t))ids.push(t)}));
  let themen=ids.map(kwThemaById).filter(Boolean);
- if(!themen.length){try{themen=kwThemenSicht(ph).slice(0,6)}catch(e){}}
+ /* Keine automatischen Themen-Vorschläge: Aufträge erscheinen bei Schülern nur, wenn eine Lehrkraft einen Arbeitsauftrag veröffentlicht hat. Die KW-Planung bleibt nur Übersicht (Unterrichtsbibliothek/Lernlandkarte). */
  const V=await Promise.all(themen.map(async e=>({ci:await getMyBasischeckVersuch(e.id).catch(()=>null),co:await getMyBasischeckVersuch(e.id+"@ende").catch(()=>null)})));
  const rest=[];let weiter=null;
  themen.forEach((e,i)=>{const {ci,co}=V[i],f=KW.fort[e.id]||{},fertig=!!f.abgeschlossen;const nxs=fertig?"geschafft":(!ci?"Check-in":(!f.info?"Infotext":(!co?"Check-out":"Üben oder Check-out")));const o={e,fertig,nxs,begonnen:!!(ci||f.info)};if(!fertig&&!weiter)weiter=o;rest.push(o)});
