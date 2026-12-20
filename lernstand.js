@@ -6,11 +6,12 @@
   "use strict";
   var SITZT = 75, FAST = 50;
   var ST = {
-    s: { c: "#2E7D4F", h: "#DCEFE2", t: "#1F5C39", name: "Das sitzt", z: "✓" },
-    f: { c: "#E59A12", h: "#FCEFD2", t: "#85560A", name: "Fast geschafft", z: "◐" },
-    n: { c: "#D4503F", h: "#FBE1DE", t: "#94281B", name: "Nochmal lernen", z: "↻" },
-    o: { c: "#AAB5C1", h: "#EEF2F6", t: "#55697B", name: "Noch offen", z: "○" }
+    s: { c: "#2E7D4F", h: "#DCEFE2", t: "#1F5C39", name: "Das sitzt", l: "#A8D1B7", z: "✓", tipp: "ab und zu wiederholen", kurz: "sitzt" },
+    f: { c: "#E59A12", h: "#FCEFD2", t: "#85560A", name: "Fast geschafft", l: "#F4D08A", z: "◐", tipp: "nochmal üben", kurz: "nochmal üben" },
+    n: { c: "#D4503F", h: "#FBE1DE", t: "#94281B", name: "Nochmal lernen", l: "#EBA79E", z: "↻", tipp: "Lehrtext lesen", kurz: "Lehrtext lesen" },
+    o: { c: "#AAB5C1", h: "#EEF2F6", t: "#55697B", name: "Noch offen", z: "○", tipp: "mit dem Check-in starten", kurz: "noch offen" }
   };
+  var EOFF = "#E6ECF2";
   var EBENE = ["Begriffe", "Theorie", "Praxis"], EFARBE = ["#B42318", "#1F4FD1", "#17783C"], GRAU = "#B3BDC9";
 
   function ms(r) { var t = r && r.createdAt; return t && t.toMillis ? t.toMillis() : (r && r.t) || 0; }
@@ -30,12 +31,16 @@
 
   /* Übungen eines Themas, die ein Ergebnis melden */
   function uebungen(t, ph, katalog, liste, X) {
-    var aus = [], da = {};
+    var aus = [], da = {}, weitere = [], wd = {};
     ((X.KW.mat || {})[t.id] || []).forEach(function (h) {
       if (!/^(uebung|vertiefung[123])$/.test(h.kategorie)) return;
       var u = String(h.url || ""), k = kennungen(u);
       /* Arbeitsblätter, Fachaufsätze, Aufträge und Seiten ohne Ergebnismeldung zählen nicht */
-      if (!k.length || /\.pdf|^fa:|auftrag|^lb\d+-kprim\/|^lb4-lernen\//i.test(u) || da[u]) return;
+      if (!k.length || /\.pdf|^fa:|auftrag|^lb\d+-kprim\/|^lb4-lernen\//i.test(u) || da[u]) {
+        /* zählt nicht für den Lernstand, soll aber zum Üben erreichbar bleiben */
+        if (u && !da[u] && !wd[u]) { wd[u] = 1; weitere.push({ url: u, titel: String(h.titel || "Übung") }); }
+        return;
+      }
       var e = 0, kprim = /kprim/i.test(u), m;
       if (/station\.html/.test(u)) {
         if (!katalog[k[0]]) return;
@@ -47,6 +52,7 @@
       var titel = String(h.titel || (katalog[k[0]] || {}).titel || "Übung");
       aus.push({ url: u, keys: k, titel: titel, e: e, kprim: kprim, versuche: [] });
     });
+    aus.weitere = weitere;
     return aus;
   }
 
@@ -106,28 +112,42 @@
         var e1 = X.ewErster(ci), e2 = X.ewErster(co);
         var start = e1 && e1.q != null ? Math.round(e1.q * 100) : null, ende = e2 && e2.q != null ? Math.round(e2.last * 100) : null;
         var geuebt = mittel(gemacht.map(function (u) { return u.letzt; }));
-        var p = geuebt != null ? geuebt : ende;
+        var p = ende != null ? ende : geuebt; /* Check-out (letzter Versuch) zählt; ohne Check-out vorläufig der Übungsschnitt */
         var ebenen = [1, 2, 3].map(function (n) {
           var alle = ueb.filter(function (u) { return u.e === n; });
           return alle.length ? { n: n, p: mittel(alle.filter(function (u) { return u.letzt != null; }).map(function (u) { return u.letzt; })) } : null;
         }).filter(Boolean);
         return {
           id: t.id, lb: ph.lbNum, name: String(X.lsThemaName(t.id)).replace(/^LB\s*\d+\s*[·:-]\s*/, ""),
-          offen: !!X.lxThemaSichtbar(t), p: p, z: zustand(p), start: start, ende: ende, geuebt: geuebt, ebenen: ebenen, ueb: ueb,
+          offen: !!X.lxThemaSichtbar(t), p: p, z: zustand(p), start: start, ende: ende, geuebt: geuebt, vorl: ende == null && geuebt != null, weitere: ueb.weitere || [], ebenen: ebenen, ueb: ueb,
           ciZeit: ms(ci), coZeit: ms(co), ubZeit: gemacht.reduce(function (s, u) { return Math.max(s, u.z); }, 0),
           check: X.checkinAusBank(t.id).length > 0
         };
       }).filter(function (t) { return t.offen || t.p != null || t.start != null; });
       return {
         nr: ph.lbNum, titel: ph.lbTitel || "", alle: X.kwThemenVonPhase(ph).filter(function (t) { return !t.leistung; }).length, themen: themen,
-        p: mittel(themen.filter(function (t) { return t.p != null; }).map(function (t) { return t.p; }))
+        p: (function () {
+          var co = themen.filter(function (t) { return t.ende != null; });
+          return mittel((co.length ? co : themen.filter(function (t) { return t.p != null; })).map(function (t) { return co.length ? t.ende : t.p; }));
+        })(),
+        abg: themen.filter(function (t) { return t.ende != null; }).length,
+        vorl: themen.filter(function (t) { return t.vorl; }).length
       };
     }).filter(function (l) { return l.alle; });
     var alle = lbs.reduce(function (a, l) { return a.concat(l.themen); }, []);
     var mit = alle.filter(function (t) { return t.p != null; });
+    var coAlle = alle.filter(function (t) { return t.ende != null; }), segs = [];
+    lbs.forEach(function (l) {
+      l.themen.forEach(function (t) { segs.push({ z: t.p == null ? "o" : t.z, v: !!t.vorl }); });
+      for (var i = l.themen.length; i < l.alle; i++) segs.push({ z: "o", v: false });
+    });
+    /* Ring: erst Grün, dann Orange, dann Rot, zuletzt Grau; verbindliche (Check-out) vor vorläufigen */
+    var rang = { s: 0, f: 1, n: 2, o: 3 };
+    segs.sort(function (a, b) { return rang[a.z] - rang[b.z] || (a.v ? 1 : 0) - (b.v ? 1 : 0); });
     return {
+      segs: segs, abg: coAlle.length, verb: coAlle.length > 0,
       beispiel: zeige, lbs: lbs, themen: alle, geuebt: mit.length, gesamt: lbs.reduce(function (s, l) { return s + l.alle; }, 0),
-      p: mittel(mit.map(function (t) { return t.p; })),
+      p: coAlle.length ? mittel(coAlle.map(function (t) { return t.ende; })) : mittel(mit.map(function (t) { return t.p; })),
       cnt: { s: mit.filter(function (t) { return t.z === "s"; }).length, f: mit.filter(function (t) { return t.z === "f"; }).length, n: mit.filter(function (t) { return t.z === "n"; }).length }
     };
   }
@@ -137,7 +157,27 @@
     var c = ST[k];
     return '<svg width="' + gr + '" height="' + gr + '" viewBox="-10 -10 20 20" role="img" aria-label="' + c.name + '"><circle r="9" fill="' + c.c + '"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + c.z + "</text></svg>";
   }
-  function legende() { return '<div class="ls4-legende">' + ["s", "f", "n", "o"].map(function (k) { return "<span>" + zeichen(k, 18) + ST[k].name + "</span>"; }).join("") + "</div>"; }
+  function legende(mitTipp) { return '<div class="ls4-legende">' + ["s", "f", "n", "o"].map(function (k) { return "<span>" + zeichen(k, 18) + "<span><b>" + ST[k].name + "</b>" + (mitTipp ? "<br><small>" + ST[k].tipp + "</small>" : "") + "</span></span>"; }).join("") + '<span><i class="ls4-hp"></i><span><b>Helle Farbe</b>' + (mitTipp ? "<br><small>vorläufig, Check-out fehlt</small>" : " = vorläufig") + "</span></span></div>"; }
+  /* Ring mit einem Stück je Thema: Farbe = Stand, hell = vorläufig (noch kein Check-out), grau = noch offen */
+  function ringThemen(segs, breite) {
+    var R = 86, n = segs.length, w = n ? 360 / n : 0, gap = n > 1 ? Math.min(3, w * 0.3) : 0;
+    var s = '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="' + EOFF + '" stroke-width="' + breite + '"/>';
+    function pt(a) { var t = (a - 90) * Math.PI / 180; return (100 + R * Math.cos(t)).toFixed(1) + " " + (100 + R * Math.sin(t)).toFixed(1); }
+    segs.forEach(function (g, i) {
+      if (g.z === "o") return;
+      var col = g.v ? ST[g.z].l : ST[g.z].c;
+      if (n === 1) { s += '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="' + breite + '"/>'; return; }
+      s += '<path d="M' + pt(i * w + gap / 2) + " A" + R + " " + R + " 0 0 1 " + pt((i + 1) * w - gap / 2) + '" fill="none" stroke="' + col + '" stroke-width="' + breite + '"/>';
+    });
+    return s;
+  }
+  /* Ein Ring, gefüllt bis zum Prozentwert (Themenseite) */
+  function ringProzent(t, breite) {
+    var R = 86, L = 2 * Math.PI * R, s = '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="' + EOFF + '" stroke-width="' + breite + '"/>';
+    if (t.p == null || t.p <= 0) return s;
+    var col = t.vorl ? ST[t.z].l : ST[t.z].c;
+    return s + '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="' + breite + '" stroke-dasharray="' + (L * Math.min(t.p, 100) / 100).toFixed(1) + " " + L.toFixed(1) + '" transform="rotate(-90 100 100)"/>';
+  }
   /* gesamt (optional): Ring steht für alle Themen; grün/orange/rot füllen nur ihren Anteil, der Rest bleibt grau */
   function ring(cnt, breite, gesamt) {
     var R = 86, L = 2 * Math.PI * R, tot = Math.max(cnt.s + cnt.f + cnt.n, gesamt || 0), ab = 0;
@@ -177,20 +217,20 @@
     var karten = X.lxFaecherAlle().filter(function (n) { return !/Wahlpflicht/.test(n); }).map(function (name) {
       var f = X.lxFachFarbe(name), g = X.lxFachFigur(name), aktiv = f.key === "pp";
       var cnt = aktiv ? D.cnt : { s: 0, f: 0, n: 0 }, p = aktiv ? D.p : null;
-      var svg = ring(cnt, 17, aktiv ? D.gesamt : 0) + figurIn(X, g, f.c, 78, 36, 44, 72) +
+      var svg = ringThemen(aktiv ? D.segs : [], 17) + figurIn(X, g, f.c, 78, 36, 44, 72) +
         '<text x="100" y="143" text-anchor="middle" font-size="34" font-weight="800" fill="#17324B">' + (p == null ? "–" : p + " %") + "</text>" +
-        '<text x="100" y="163" text-anchor="middle" font-size="12" fill="#55697B">' + (p == null ? "" : "richtig") + "</text>";
-      var innen = "<h3>" + X.esc(name) + '</h3><svg class="ls4-ring" viewBox="0 0 200 200" role="img" aria-label="' + (p == null ? "noch kein Ergebnis" : p + " Prozent richtig") + '">' + svg + "</svg>" +
+        '<text x="100" y="163" text-anchor="middle" font-size="12" fill="#55697B">' + (p == null ? "" : D.verb ? "im Check-out richtig" : "vorläufig richtig") + "</text>";
+      var innen = "<h3>" + X.esc(name) + '</h3><svg class="ls4-ring" viewBox="0 0 200 200" role="img" aria-label="' + (p == null ? "noch kein Ergebnis" : p + (D.verb ? " Prozent im Check-out richtig" : " Prozent vorläufig richtig")) + '">' + svg + "</svg>" +
         (aktiv
-          ? '<span class="ls4-zahlen">' + ["s", "f", "n"].map(function (k) { return "<span>" + zeichen(k, 18) + "<b>" + cnt[k] + "</b></span>"; }).join("") + '</span><small>' + D.geuebt + " von " + D.gesamt + " Themen geübt</small>"
-          : '<span class="ls4-zahlen">&nbsp;</span><small>Lernstand folgt</small>');
+          ? '<span class="ls4-zeilen">' + ["s", "f", "n", "o"].map(function (k) { return "<span>" + zeichen(k, 18) + "<b>" + (k === "o" ? Math.max(D.gesamt - D.geuebt, 0) : cnt[k]) + "</b><em>" + (k === "o" ? (Math.max(D.gesamt - D.geuebt, 0) === 1 ? "Thema " : "Themen ") : cnt[k] === 1 ? "Thema: " : "Themen: ") + ST[k].kurz + "</em></span>"; }).join("") + "</span><small>" + D.abg + " von " + D.gesamt + " Themen mit Check-out</small>"
+          : '<span class="ls4-zeilen">&nbsp;</span><small>Lernstand folgt</small>');
       var sty = ' style="--fc:' + f.c + '"';
       return aktiv ? '<button type="button" class="ls4-fach an" data-lsfach="pp"' + sty + ">" + innen + "</button>" : '<div class="ls4-fach"' + sty + ">" + innen + "</div>";
     }).join("");
     var n = naechste(D), los = D.themen.filter(function (t) { return t.p == null && t.offen; }).slice(0, 3);
     var zeilen = (n.length ? n : los).map(function (t) { return knopf("th:" + t.id, "<span>" + X.esc(t.name) + "</span><b>" + pz(t.p) + "</b>", "ls4-tipp"); }).join("");
     karten += '<aside class="ls4-next"><h2>Als Nächstes</h2><p>' + (n.length ? "Diese Themen lohnen sich gerade am meisten." : los.length ? (D.geuebt ? "Alles Geübte sitzt. Weiter geht es hier:" : "Hier kannst du starten:") : "Sobald Themen freigeschaltet sind, stehen sie hier.") + "</p>" + zeilen + "</aside>";
-    return rahmen(D, X, '<div class="ls4-kopf"><div><h1>Meine Lernstände in der ' + X.LX_CFG.klasse + '. Klasse</h1><p>Der Ring zeigt alle Themen: Grün sitzt, Orange ist fast geschafft, Rot ist nochmal dran. Grau ist noch nicht geübt.</p></div>' + legende() + "</div>" +
+    return rahmen(D, X, '<div class="ls4-kopf"><div><h1>Meine Lernstände in der ' + X.LX_CFG.klasse + '. Klasse</h1><p>Jedes Stück des Rings ist ein Thema. Die Farbe zeigt dein Check-out-Ergebnis und sagt dir, was als Nächstes sinnvoll ist.</p></div>' + legende(true) + "</div>" +
       '<div class="ls4-faecher">' + karten + '</div><div class="ls4-mehr">' + knopf("pruefung", "Für die Schulaufgabe lernen", "ls4-hell") + knopf("fertig", "Bearbeitete Themen", "ls4-hell") + knopf("details", "Nächste Schritte und Tests", "ls4-hell") + "</div>");
   }
 
@@ -202,21 +242,23 @@
       return z(b) - z(a);
     })[0] || D.lbs[0];
     var tabs = D.lbs.map(function (x) {
-      return knopf("lb:" + x.nr, "<span>LB " + x.nr + " · " + X.esc(x.titel) + "</span><b>" + (x.p == null ? "noch offen" : x.p + " %") + "</b>", "ls4-tab" + (x === l ? " an" : ""), x === l ? ' aria-current="true"' : "");
+      return knopf("lb:" + x.nr, "<span>LB " + x.nr + " · " + X.esc(x.titel) + "</span><b>" + (x.p == null ? "noch offen" : (x.abg ? "" : "vorl. ") + x.p + " %") + "</b>", "ls4-tab" + (x === l ? " an" : ""), x === l ? ' aria-current="true"' : "");
     }).join("");
-    var spalten = [["s", "Gut gemacht. Ab und zu wiederholen.", "Wiederholen"], ["f", "Eine Übungsrunde reicht oft schon.", "Jetzt üben"], ["n", "Hier lohnt sich der Lehrtext.", "Neu lernen"], ["o", "Starte mit dem Check-in.", "Starten"]].map(function (s) {
+    var spalten = [["s", "Ab und zu wiederholen.", "Wiederholen"], ["f", "Eine Übungsrunde reicht oft schon.", "Jetzt üben"], ["n", "Hier lohnt sich der Lehrtext.", "Neu lernen"], ["o", "Starte mit dem Check-in.", "Starten"]].map(function (s) {
       var k = s[0], c = ST[k];
       var th = l.themen.filter(function (t) { return t.z === k; });
-      if (k !== "o") th.sort(function (a, b) { return b.p - a.p; });
+      if (k !== "o") th.sort(function (a, b) { return (a.vorl ? 1 : 0) - (b.vorl ? 1 : 0) || b.p - a.p; });
       var zeilen = th.map(function (t) {
-        return knopf("th:" + t.id, '<span class="ls4-zk"><span>' + X.esc(t.name) + '</span><span class="ls4-pz">' + pz(t.p) + ' ›</span></span><span class="ls4-balken"><i style="width:' + (t.p || 0) + "%;background:" + c.c + '"></i></span>', "ls4-thema");
+        return knopf("th:" + t.id, '<span class="ls4-zk"><span>' + X.esc(t.name) + '</span><span class="ls4-pz">' + pz(t.p) + ' ›</span></span><span class="ls4-balken"><i style="width:' + (t.p || 0) + "%;background:" + (t.vorl ? c.l : c.c) + '"></i></span><span class="ls4-quelle">' + (k === "o" ? (t.start != null ? "Check-in gemacht" : "noch nichts gemacht") : t.vorl ? "vorläufig, Check-out fehlt" : "Check-out") + "</span>", "ls4-thema");
       }).join("");
       var ziel = k === "s" || k === "f" || k === "n" ? th[th.length - 1] : th[0];
       return '<section class="ls4-korb" style="--kc:' + c.c + ";--kh:" + c.h + ";--kt:" + c.t + '"><div class="ls4-korbkopf"><h2>' + c.z + " " + c.name + "</h2><b>" + th.length + "</b></div><p>" + s[1] + "</p>" + zeilen +
         (ziel ? knopf("th:" + ziel.id, s[2], "ls4-dunkel ls4-unten") : "") + "</section>";
     }).join("");
     var geuebt = l.themen.filter(function (t) { return t.p != null; }).length, spaeter = l.alle - l.themen.length;
-    var satz = l.p == null ? "In LB " + l.nr + " hast du noch nichts geübt." : "In LB " + l.nr + " sind " + l.p + " % richtig, " + geuebt + " von " + l.alle + " Themen hast du geübt.";
+    var satz = l.p == null ? "In LB " + l.nr + " hast du noch nichts geübt."
+      : l.abg ? "In LB " + l.nr + " sind " + l.p + " % im Check-out richtig. " + l.abg + " von " + l.alle + (l.abg === 1 ? " Themen ist abgeschlossen" : " Themen sind abgeschlossen") + (l.vorl ? ", bei " + l.vorl + " sind die Werte noch vorläufig." : ".")
+      : "In LB " + l.nr + " gibt es noch kein Check-out. Vorläufig sind " + l.p + " % richtig (aus den Übungen, " + geuebt + " von " + l.alle + " Themen geübt).";
     return rahmen(D, X, '<div class="ls4-kopf"><div class="ls4-titel">' + knopf("", "← Alle Fächer", "ls4-hell") + "<div><h1>Mein Lernstand: Pädagogik / Psychologie</h1><p>" + satz + " Tippe auf ein Thema für die Einzelheiten." + (spaeter > 0 ? " " + spaeter + (spaeter === 1 ? " weiteres Thema folgt." : " weitere Themen folgen.") : "") + "</p></div></div>" + legende() + "</div>" +
       '<nav class="ls4-tabs" aria-label="Lernbereiche">' + tabs + '</nav><div class="ls4-koerbe">' + spalten + "</div>");
   }
@@ -229,8 +271,8 @@
     var gemacht = t.ueb.filter(function (u) { return u.letzt != null; });
     var cnt = { s: 0, f: 0, n: 0 };
     gemacht.forEach(function (u) { cnt[zustand(u.letzt)]++; });
-    var a = '<section class="ls4-box"><h2>So stehst du</h2><svg class="ls4-gross" viewBox="0 0 200 200" role="img" aria-label="' + (t.p == null ? "noch offen" : t.p + " Prozent richtig") + '">' + ring(cnt, 17) +
-      '<text x="100" y="108" text-anchor="middle" font-size="38" font-weight="800" fill="#17324B">' + pz(t.p) + '</text><text x="100" y="131" text-anchor="middle" font-size="13" fill="#55697B">' + (t.p == null ? "" : "richtig") + "</text></svg>" +
+    var a = '<section class="ls4-box"><h2>So stehst du</h2><svg class="ls4-gross" viewBox="0 0 200 200" role="img" aria-label="' + (t.p == null ? "noch offen" : t.p + (t.vorl ? " Prozent vorläufig richtig" : " Prozent im Check-out richtig")) + '">' + ringProzent(t, 17) +
+      '<text x="100" y="108" text-anchor="middle" font-size="38" font-weight="800" fill="#17324B">' + pz(t.p) + '</text><text x="100" y="131" text-anchor="middle" font-size="13" fill="#55697B">' + (t.p == null ? "" : t.vorl ? "vorläufig (Übungen)" : "im Check-out richtig") + "</text></svg>" +
       t.ebenen.map(function (e) {
         return '<div class="ls4-ebene"><span><span>' + EBENE[e.n - 1] + "</span><span>" + pz(e.p) + '</span></span><span class="ls4-balken"><i style="width:' + (e.p || 0) + "%;background:" + EFARBE[e.n - 1] + '"></i></span></div>';
       }).join("") + "</section>";
@@ -249,17 +291,25 @@
     var b = '<section class="ls4-box"><h2>Mein Verlauf</h2><svg class="ls4-weg" viewBox="0 0 440 200" role="img" aria-label="Check-in ' + pz(t.start) + ", geübt " + pz(t.geuebt) + ", Check-out " + pz(t.ende) + '">' + svg + "</svg>" +
       (gut.length ? '<div class="ls4-satz" style="background:' + ST.s.h + '"><b style="color:' + ST.s.t + '">✓ Das klappt schon:</b> ' + namen(gut) + "</div>" : "") +
       (noch.length ? '<div class="ls4-satz" style="background:' + ST.n.h + '"><b style="color:' + ST.n.t + '">↻ Das übst du noch:</b> ' + namen(noch) + "</div>" : "") +
+      (t.start != null && t.ende != null ? '<div class="ls4-satz" style="background:' + ST.o.h + '"><b>Seit dem Check-in:</b> ' + (t.ende - t.start > 0 ? "+" + (t.ende - t.start) + " Prozentpunkte" : "Check-in " + t.start + " %, Check-out " + t.ende + " %") + "</div>" : "") +
       (!gemacht.length ? '<div class="ls4-satz" style="background:' + ST.o.h + '">Sobald du Übungen machst, siehst du hier, was schon klappt.</div>' : "") + "</section>";
 
-    var schritte = [];
+    var schritte = [], thBtn = function (txt) { return '<button type="button" data-kw="thema" data-id="' + X.esc(t.id) + '" class="CLS">' + txt + "</button>"; };
     var text = ((X.KW.mat || {})[t.id] || []).filter(function (h) { return h.kategorie === "lehrtext" && h.url; })[0];
-    if (t.p == null && t.start == null && t.check) schritte.push(["Check-in machen", "Zeigt, was du schon weißt", '<button type="button" data-kw="thema" data-id="' + X.esc(t.id) + '" class="CLS">Starten</button>']);
-    if (text && t.z !== "s") schritte.push(["Lehrtext lesen", X.esc(String(text.titel || "").replace(/^Infotext:\s*/, "")), oeffnen(text.url, t.id, text.titel || "Lehrtext", "Lesen", "CLS", X)]);
     var offen = t.ueb.filter(function (u) { return u.url && u.letzt == null; }).sort(function (x, y) { return (x.e || 4) - (y.e || 4); });
-    var ziel = noch.filter(function (u) { return u.url; })[0] || offen[0];
-    if (ziel) schritte.push([noch.indexOf(ziel) > -1 ? "Nochmal üben" : "Üben", X.esc(ziel.titel), oeffnen(ziel.url, t.id, ziel.titel, "Üben", "CLS", X)]);
-    if (t.p != null && t.ende == null) schritte.push(["Check-out machen", "Zeigt, was dazugekommen ist", '<button type="button" data-kw="thema" data-id="' + X.esc(t.id) + '" class="CLS">Starten</button>']);
-    if (!schritte.length) schritte.push(["Zum Thema", "Alles zum Wiederholen an einem Ort", '<button type="button" data-kw="thema" data-id="' + X.esc(t.id) + '" class="CLS">Öffnen</button>']);
+    var ziel = noch.filter(function (u) { return u.url; })[0] || offen[0], zielArt = noch.indexOf(ziel) > -1 ? "Nochmal üben" : "Üben";
+    if (!ziel && gut.length) { ziel = gut.filter(function (u) { return u.url; }).sort(function (x, y) { return x.letzt - y.letzt; })[0]; zielArt = "Wiederholen"; }
+    var sCheckin = t.check ? ["Check-in machen", "Zeigt, was du schon weißt", thBtn("Starten")] : null;
+    var sLehr = text ? ["Lehrtext lesen", X.esc(String(text.titel || "").replace(/^Infotext:\s*/, "")), oeffnen(text.url, t.id, text.titel || "Lehrtext", "Lesen", "CLS", X)] : null;
+    var sUeb = ziel ? [zielArt, X.esc(ziel.titel), oeffnen(ziel.url, t.id, ziel.titel, "Üben", "CLS", X)] : null;
+    var sOut = ["Check-out machen", "Macht deinen Stand verbindlich", thBtn("Starten")];
+    var reihe;
+    if (t.ende != null) reihe = t.z === "n" ? [sLehr, sUeb] : t.z === "f" ? [sUeb, sLehr] : [sUeb];       /* Check-out gemacht: Farbe sagt, was dran ist */
+    else if (t.geuebt != null) reihe = t.p >= FAST ? [sOut, sUeb] : [sLehr, sUeb, sOut];                    /* vorläufig: ab 50 % Check-out, sonst erst Lehrtext */
+    else if (t.start != null) reihe = [sUeb, sLehr];                                                          /* Check-in gemacht, noch nicht geübt */
+    else reihe = [sCheckin, sUeb];                                                                            /* noch nichts gemacht */
+    reihe.forEach(function (x) { if (x && schritte.indexOf(x) < 0) schritte.push(x); });
+    if (!schritte.length) schritte.push(["Zum Thema", "Alles zum Wiederholen an einem Ort", thBtn("Öffnen")]);
     var cs = '<section class="ls4-box"><h2>Dein nächster Schritt</h2>' + schritte.slice(0, 3).map(function (s, i) {
       return '<div class="ls4-schritt"><em>' + (i + 1) + "</em><div><b>" + s[0] + "</b><small>" + s[1] + "</small></div>" + s[2].replace("CLS", i ? "ls4-hell" : "ls4-dunkel") + "</div>";
     }).join("") + '<button type="button" class="ls4-hell" data-kw="thema" data-id="' + X.esc(t.id) + '">Zum ganzen Thema</button></section>';
@@ -271,11 +321,16 @@
       return "<tr>" + zelle("Übung", "<b>" + X.esc(u.titel) + "</b>") + zelle("Ebene", u.kprim ? "K-Prim" : u.e ? EBENE[u.e - 1] : "–") + zelle("Erster Versuch", u.erst == null ? "–" : u.erst + " %") + zelle("Letzter Versuch", u.letzt == null ? "–" : "<b>" + u.letzt + " %</b>") + zelle("Versuche", u.versuche.length) +
         zelle("Stand", '<span class="ls4-chip" style="background:' + s.h + ";color:" + s.t + '">' + s.z + " " + s.name + "</span>") + "<td>" + akt + "</td></tr>";
     }).join("");
-    var tab = '<section class="ls4-box ls4-tabbox"><h2>Meine Übungen</h2>' + (zeilen
+    var tab = '<section class="ls4-box ls4-tabbox"><h2>Meine Übungen</h2><p>Alle Übungen mit Ergebnis. Du kannst jede so oft wiederholen, wie du möchtest, zum Beispiel für den nächsten Test.</p>' + (zeilen
       ? "<table><thead><tr><th>Übung</th><th>Ebene</th><th>Erster Versuch</th><th>Letzter Versuch</th><th>Versuche</th><th>Stand</th><th></th></tr></thead><tbody>" + zeilen + "</tbody></table>"
       : "<p>Zu diesem Thema gibt es noch keine Übungen mit Ergebnis.</p>") + "</section>";
-    return rahmen(D, X, '<div class="ls4-titel">' + knopf("lb:" + t.lb, "← LB " + t.lb + " · " + X.esc(l.titel), "ls4-hell") + "<h1>" + X.esc(t.name) + '</h1><span class="ls4-chip gross" style="background:' + c.h + ";color:" + c.t + '">' + c.z + " " + c.name + "</span></div>" +
-      '<div class="ls4-detail">' + a + b + cs + "</div>" + tab);
+    var artVon = function (u) { return /^fa:/.test(u) ? "Fachaufsatz-Training" : /kprim/i.test(u) ? "K-Prim" : /\.pdf/i.test(u) ? "Arbeitsblatt (PDF)" : /auftrag/i.test(u) ? "Auftrag" : "Übung"; };
+    var weiter = (t.weitere || []).length ? '<section class="ls4-box"><h2>Weitere Übungen und Material</h2><p>Diese Aufgaben zählen nicht für deinen Lernstand. Du kannst sie trotzdem jederzeit zum Üben nutzen.</p>' + t.weitere.map(function (u) {
+      var knopfOffen = /^fa:/.test(u.url) ? '<button type="button" class="ls4-hell" data-kw="faueb" data-id="' + X.esc(u.url.slice(3)) + '">Öffnen</button>' : oeffnen(u.url, t.id, u.titel, "Öffnen", "ls4-hell", X);
+      return '<div class="ls4-zeile"><div><b>' + X.esc(u.titel) + "</b><small>" + artVon(u.url) + "</small></div>" + knopfOffen + "</div>";
+    }).join("") + "</section>" : "";
+    return rahmen(D, X, '<div class="ls4-titel">' + knopf("lb:" + t.lb, "← LB " + t.lb + " · " + X.esc(l.titel), "ls4-hell") + "<h1>" + X.esc(t.name) + '</h1><span class="ls4-chip gross" style="background:' + c.h + ";color:" + c.t + '">' + c.z + " " + c.name + (t.vorl ? " · vorläufig" : "") + "</span></div>" +
+      '<div class="ls4-detail">' + a + b + cs + "</div>" + tab + weiter);
   }
 
   function css() {
@@ -297,6 +352,8 @@
       ".ls4 button.ls4-fach.an{box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 30%,#fff)}",
       ".ls4-fach h3{margin:0;font-size:16px;line-height:1.2;min-height:39px;text-align:left}.ls4-fach small{font-size:13px;color:#55697B}",
       ".ls4-ring{display:block;width:100%;max-height:190px}",
+      ".ls4-hp{width:18px;height:18px;border-radius:50%;background:#F4D08A;border:2px solid #E59A12;box-sizing:border-box;flex:none;display:inline-block}.ls4-quelle{font-size:12px;font-weight:400;color:#55697B;text-align:left}.ls4-zeile{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #DBE3EA;padding:9px 0}.ls4-zeile small{display:block;color:#55697B;font-size:12px}",
+      ".ls4-zeilen{display:flex;flex-direction:column;gap:5px;font-size:14px;min-height:112px}.ls4-zeilen>span{display:flex;align-items:center;gap:7px}.ls4-zeilen b{min-width:20px;text-align:right;font-size:15px}.ls4-zeilen em{font-style:normal;color:#17324B;min-width:0}.ls4-legende small{color:#55697B;font-size:12px}",
       ".ls4-next{background:#17324B;color:#fff;border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}.ls4-next h2{color:#fff}.ls4 .ls4-next p{color:#D5E3F0;margin:0;font-size:13px}",
       ".ls4 .ls4-tipp{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#17324B;border:0;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;text-align:left;width:100%}.ls4-tipp b{white-space:nowrap}",
       ".ls4-mehr{display:flex;gap:10px;flex-wrap:wrap}",
