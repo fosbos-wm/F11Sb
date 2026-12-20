@@ -138,8 +138,9 @@
     return '<svg width="' + gr + '" height="' + gr + '" viewBox="-10 -10 20 20" role="img" aria-label="' + c.name + '"><circle r="9" fill="' + c.c + '"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + c.z + "</text></svg>";
   }
   function legende() { return '<div class="ls4-legende">' + ["s", "f", "n", "o"].map(function (k) { return "<span>" + zeichen(k, 18) + ST[k].name + "</span>"; }).join("") + "</div>"; }
-  function ring(cnt, breite) {
-    var R = 86, L = 2 * Math.PI * R, tot = cnt.s + cnt.f + cnt.n, ab = 0;
+  /* gesamt (optional): Ring steht für alle Themen; grün/orange/rot füllen nur ihren Anteil, der Rest bleibt grau */
+  function ring(cnt, breite, gesamt) {
+    var R = 86, L = 2 * Math.PI * R, tot = Math.max(cnt.s + cnt.f + cnt.n, gesamt || 0), ab = 0;
     var s = '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="#E6ECF2" stroke-width="' + breite + '"/>';
     ["s", "f", "n"].forEach(function (k) {
       if (!cnt[k]) return;
@@ -176,7 +177,7 @@
     var karten = X.lxFaecherAlle().filter(function (n) { return !/Wahlpflicht/.test(n); }).map(function (name) {
       var f = X.lxFachFarbe(name), g = X.lxFachFigur(name), aktiv = f.key === "pp";
       var cnt = aktiv ? D.cnt : { s: 0, f: 0, n: 0 }, p = aktiv ? D.p : null;
-      var svg = ring(cnt, 17) + figurIn(X, g, f.c, 78, 36, 44, 72) +
+      var svg = ring(cnt, 17, aktiv ? D.gesamt : 0) + figurIn(X, g, f.c, 78, 36, 44, 72) +
         '<text x="100" y="143" text-anchor="middle" font-size="34" font-weight="800" fill="#17324B">' + (p == null ? "–" : p + " %") + "</text>" +
         '<text x="100" y="163" text-anchor="middle" font-size="12" fill="#55697B">' + (p == null ? "" : "richtig") + "</text>";
       var innen = "<h3>" + X.esc(name) + '</h3><svg class="ls4-ring" viewBox="0 0 200 200" role="img" aria-label="' + (p == null ? "noch kein Ergebnis" : p + " Prozent richtig") + '">' + svg + "</svg>" +
@@ -189,7 +190,7 @@
     var n = naechste(D), los = D.themen.filter(function (t) { return t.p == null && t.offen; }).slice(0, 3);
     var zeilen = (n.length ? n : los).map(function (t) { return knopf("th:" + t.id, "<span>" + X.esc(t.name) + "</span><b>" + pz(t.p) + "</b>", "ls4-tipp"); }).join("");
     karten += '<aside class="ls4-next"><h2>Als Nächstes</h2><p>' + (n.length ? "Diese Themen lohnen sich gerade am meisten." : los.length ? (D.geuebt ? "Alles Geübte sitzt. Weiter geht es hier:" : "Hier kannst du starten:") : "Sobald Themen freigeschaltet sind, stehen sie hier.") + "</p>" + zeilen + "</aside>";
-    return rahmen(D, X, '<div class="ls4-kopf"><div><h1>Meine Lernstände in der ' + X.LX_CFG.klasse + '. Klasse</h1><p>Der Ring zeigt, wie viele Themen sitzen, fast sitzen oder nochmal dran sind.</p></div>' + legende() + "</div>" +
+    return rahmen(D, X, '<div class="ls4-kopf"><div><h1>Meine Lernstände in der ' + X.LX_CFG.klasse + '. Klasse</h1><p>Der Ring zeigt alle Themen: Grün sitzt, Orange ist fast geschafft, Rot ist nochmal dran. Grau ist noch nicht geübt.</p></div>' + legende() + "</div>" +
       '<div class="ls4-faecher">' + karten + '</div><div class="ls4-mehr">' + knopf("pruefung", "Für die Schulaufgabe lernen", "ls4-hell") + knopf("fertig", "Bearbeitete Themen", "ls4-hell") + knopf("details", "Nächste Schritte und Tests", "ls4-hell") + "</div>");
   }
 
