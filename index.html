@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
 <link rel="modulepreload" href="firebase-local.js?v=20261016a">
-<link rel="modulepreload" href="app.js?v=20261220a">
+<link rel="modulepreload" href="app.js?v=20261220b">
 <script>window.__matP=fetch("material.json",{cache:"no-cache"});window.__matP.catch(function(){});</script>
 <link rel="stylesheet" href="styles.css?v=20261218a">
 
@@ -222,7 +222,7 @@
 <script src="auftrag-loeschen.js?v=20261206" defer></script>
 <script src="vernetzte-planung.js?v=20261213a"></script>
 <script src="lernstand.js?v=20261214b"></script>
-<script type="module" src="app.js?v=20261220a"></script>
+<script type="module" src="app.js?v=20261220b"></script>
 <!-- autoHide: Kopfleiste am Handy beim Runterscrollen ausblenden, beim Hochscrollen zeigen -->
 <style>
 @media(max-width:800px){
@@ -246,6 +246,19 @@
  },{passive:true});
  window.addEventListener("hashchange",zeigen);
  bar.addEventListener("focusin",zeigen);
+})();
+</script>
+<script>
+/* Ladehinweis: erscheint, wenn die App nach 15 Sekunden noch nicht mit Firebase verbunden ist */
+(function(){
+ setTimeout(function(){
+  if(window.CampusFirebase && window.CampusFirebase.db) return;
+  var b=document.createElement("div");
+  b.setAttribute("role","alert");
+  b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#fff3cd;color:#4a3b00;border:1px solid #e0c46c;border-radius:10px;padding:12px 14px;font:15px/1.4 system-ui,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2)";
+  b.innerHTML="<b>Die App lädt ungewöhnlich lange.</b> Oft hilft es, die Seite neu zu laden oder kurz das WLAN zu wechseln (z. B. Mobilfunk). <button type=\"button\" style=\"margin-left:8px;padding:6px 12px;border:0;border-radius:8px;background:#3d8fd0;color:#fff;font-size:15px;cursor:pointer\" onclick=\"location.reload()\">Neu laden</button>";
+  document.body.appendChild(b);
+ },15000);
 })();
 </script>
 <script>

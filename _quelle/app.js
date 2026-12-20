@@ -22749,12 +22749,11 @@ function lxKachel(href,titel,text,opt){
   :`<a class="lx-kachel" href="#${esc(href)}">${inner}</a>`;
 }
 
-async function renderUnterrichtsfaecher(){
-
- const L=[["Deutsch", ""], ["Englisch", ""], ["Mathematik", ""], ["Geschichte", ""], ["Sozialwirtschaft und Recht", ""], ["Chemie", ""], ["fpV (Praktikum)", "Praktikumsblöcke, Aufgaben und Material kommen aus deinen Unterlagen."], ["Wahlpflichtbereich (Förderunterricht)", "Nicht benotet · folgt"]];
- const kachel=(t,badge,txt,href)=>`<${href?'button type="button" onclick="lxPPDirekt()"':'div'} class="lxf-k${href?" an":""}"><h3>${esc(t)}</h3><span class="lxf-b${href?" muster":""}">${esc(badge)}</span><p>${esc(txt)}</p></${href?"button":"div"}>`;
- return`${kwSchuelerBanner()}<div class="lxf"><small class="lxf-kick">LERNPFADE</small><h1>Meine Lernpfade in der 11. Klasse</h1><p class="lxf-sub">Wähle ein Fach. Du kommst direkt zum Thema, an dem du gerade arbeitest. Pädagogik / Psychologie ist das Muster, die anderen Fächer werden nach demselben Aufbau ausgearbeitet.</p>
- <div class="lxf-grid">${kachel("Pädagogik / Psychologie","Ausgearbeitet als Muster","4 Lernbereiche, Meine Lernpfade, Lernweg mit Check-in und Check-out",true)}${L.map(x=>kachel(x[0],x[1]&&x[1].startsWith("Nicht")?x[1]:"Folgt",x[1]&&!x[1].startsWith("Nicht")?x[1]:"Lernpfad, Themen und Material kommen aus deinen Unterlagen.")).join("")}</div></div>${footer()}`;
+async function renderUnterrichtsfaecher() {
+ await kwLaden().catch(() => {});
+ const alle = lxFaecherAlle(),
+  kl = LX_CFG.klasse;
+ return `${kwSchuelerBanner()}<div class="lxf lxt"><small class="lxf-kick">LERNPFADE</small><h1>Meine Lernpfade in der ${kl}. Klasse</h1><div class="lxt-grid">${alle.map((n,i)=>lxFachKarte(n,i&&/Wahlpflicht/.test(n)?"Nicht benotet \xb7 folgt":"")).join("")}</div></div>${footer()}`
 }
 async function renderUnterrichtsfaecherAlt(){
  await kwLaden().catch(()=>{});
@@ -25510,3 +25509,472 @@ function lxLiveHTML(docs,roster,D){
  return`${box}${sum}${kopf}<div class="kw-tabwrap"><table class="kw-tab lxl-tab ew-tab"><thead><tr><th>Name</th><th>Jetzt</th><th>Check-in<br><small>1. Versuch</small></th><th>Weg</th><th>Üben</th><th>Check-out<br><small>1. Versuch</small></th><th>Zuwachs</th><th>Selbst&shy;einschätzung</th><th>Hinweis</th></tr></thead><tbody>${zeigen.map(zeile).join("")||`<tr><td colspan="9">${akt[3]||"Keine Schüler:innen gefunden."}</td></tr>`}</tbody></table></div>
  <p class="ew-leg">Ampel: rot unter ${set.rot} %, gelb bis ${set.gruen-1} %, grün ab ${set.gruen} %. Zuwachs = Check-out minus Check-in, jeweils erster Versuch. <b>Braucht Bestärkung:</b> mindestens gelb, schätzt sich aber als „noch nicht“ ein. <b>Könnte Tutor machen:</b> ab 85 %, Anwendungsaufgaben überwiegend richtig, fühlt sich mindestens teilweise sicher. <b>Selbstbild klären:</b> unter 60 %, schätzt sich aber als „sicher“ ein. Grundlage ist der Check-out, sonst der Check-in. Namen siehst du nur mit geladenem Klassenschlüssel.</p>${lsxUnterLive(tid,D)}`;
 }
+async function lxThemaAbschliessen(themaId) {
+ if (!currentUser || isTeacher() || !themaId) return;
+ try {
+  const alt = KW.fort[themaId] || {};
+  await setDoc(doc(db, "lehrplanFortschritt", `${currentUser.uid}_${themaId}`), {
+   uid: currentUser.uid,
+   wocheId: themaId,
+   fach: "paedagogik",
+   abgeschlossen: true,
+   checkoutErledigt: true,
+   ...(alt.abgeschlossenAt ? {} : {
+    abgeschlossenAt: serverTimestamp()
+   }),
+   updatedAt: serverTimestamp()
+  }, {
+   merge: true
+  });
+  const neu = {
+   ...alt,
+   abgeschlossen: true,
+   checkoutErledigt: true
+  };
+  KW.fort[themaId] = neu;
+  try {
+   if (PPM.meine && PPM.meine.fortAlle) PPM.meine.fortAlle[themaId] = neu
+  } catch (x) {}
+  KW.geladen = 0;
+  LXM.t = 0;
+  try {
+   LXK.t = 0
+  } catch (x) {}
+  window.__fsDirty = Date.now();
+ } catch (err) {
+  console.error("Thema abschliessen:", err);
+  toast(err && err.code === "permission-denied" ? "Dein Check-out ist gespeichert, das Thema konnte aber nicht als abgeschlossen markiert werden (Firestore-Regeln pr\u00fcfen)." : "Dein Check-out ist gespeichert. Das Thema konnte noch nicht als abgeschlossen markiert werden. Bitte \u00f6ffne es noch einmal.");
+ }
+}
+function lxFaecherAlle() {
+ return ["P\xe4dagogik / Psychologie", ...(LX_CFG.klasse === 11 ? LX_FAECHER_KL11 : LX_FAECHER_KL12)]
+}
+function lxFachKarte(name, beschr, ls) {
+ const f = lxFachFarbe(name),
+  g = lxFachFigur(name),
+  dat = lxFachDaten(name),
+  cur = dat && dat.cur,
+  aktiv = !!cur,
+  n = aktiv ? cur.n : 0,
+  d = aktiv ? cur.d : 0,
+  fertig = aktiv && !dat.lehr && d >= n,
+  sty = `--fc:${f.c};--fb:${f.bg};--ft:${f.t}`;
+ let seg = "",
+  cap, pill, sub = "";
+ if (aktiv) {
+  const lb = `LB ${cur.p.lbNum}`;
+  seg = dat.gr.map(x => `<i title="LB ${x.p.lbNum}: ${x.d} von ${x.n}"${x===cur?' class="akt"':""}><b style="width:${Math.round(x.d/x.n*100)}%"></b></i>`).join("");
+  cap = dat.lehr ? `${lb} \xb7 ${n} Themen vorbereitet` : `${lb} \xb7 ${d} von ${n} Themen`;
+  pill = dat.lehr ? "Vorschau" : dat.alle ? "Fach geschafft" : fertig ? "Geschafft" : Math.round(d / n * 100) + " %";
+  sub = (cur.p.lbTitel || "") + (dat.lehr ? "" : ` \xb7 insgesamt ${dat.D} von ${dat.N} Themen`)
+ } else {
+  cap = beschr || "Lernpfad folgt";
+  pill = "Folgt"
+ }
+ const kopf = `<div class="lxt-kopf"><h3>${esc(name)}</h3><span class="lxt-av" title="${g==="m"?"M\xe4nnchen":"Frauchen"}">${lxFigurSVG(g,f.c,0,1)}</span></div>`,
+  bild = ls ? lxTreppe({
+   n: aktiv ? n : 8,
+   done: d,
+   c: f.c,
+   bg: f.bg,
+   fig: g,
+   fertig,
+   aktiv
+  }) : lxWeg({
+   n: aktiv ? n : 6,
+   done: d,
+   c: f.c,
+   fig: g,
+   fertig,
+   aktiv,
+   sh: LX_WEGFORM[f.key]
+  }),
+  fuss = `<div class="lxt-fuss">${seg?`<div class="lxt-seg">${seg}</div>`:'<div class="lxt-seg lxt-seg0"><i></i><i></i><i></i><i></i></div>'}<div class="lxt-cap"><span>${esc(cap)}</span><em class="lxt-pill${aktiv?"":" folgt"}${fertig?" ok":""}">${esc(pill)}</em></div>${sub?`<small class="lxt-sub">${esc(sub)}</small>`:""}</div>`,
+  cls = `lxt-k${aktiv?"":" aus"}${fertig?" fertig":""}`,
+  lab = `${name}: ${aktiv?cap:"folgt"}`;
+ return f.key === "pp" ? `<button type="button" class="${cls} an" style="${sty}" ${ls?'data-lsfach="pp"':'onclick="lxPPDirekt()"'} aria-label="${esc(lab)}">${kopf}${bild}${fuss}</button>` : `<div class="${cls}" style="${sty}" role="group" aria-label="${esc(lab)}">${kopf}${bild}${fuss}</div>`
+}
+const LX_FAECHER_KL11 = ["Deutsch", "Englisch", "Mathematik", "Geschichte", "Sozialwirtschaft und Recht", "Chemie", "fpV (Praktikum)", "Wahlpflichtbereich (F\xf6rderunterricht)"];
+const LX_FAECHER_KL12 = ["Deutsch", "Englisch", "Mathematik", "Religion / Ethik", "Politik und Gesellschaft", "Sozialwirtschaft und Recht (SWR)", "Biologie", "Soziologie", "Wahlpflicht 1", "Wahlpflicht 2"];
+function lxFachFarbe(n) {
+ const k = lxFachKey(n),
+  f = LX_FACHFARBEN[k] || ["#64748B", "#E6EAF0"];
+ return {
+  key: k,
+  c: f[0],
+  bg: f[1],
+  t: lxDunkler(f[0], .3)
+ }
+}
+function lxFachFigur(n) {
+ const k = lxFachKey(n),
+  i = lxFaecherAlle().findIndex(x => lxFachKey(x) === k);
+ return (i < 0 ? 0 : i) % 2 ? "m" : "w"
+}
+function lxFachDaten(name) {
+ if (lxFachKey(name) !== "pp") return null;
+ const lehr = kwLehrer(),
+  gr = [...LX_CFG.phasen()].sort((a, b) => a.lbNum - b.lbNum).map(p => {
+   const th = kwThemenSicht(p).filter(t => t.typ !== "projekt" && !t.leistung);
+   return {
+    p,
+    n: th.length,
+    d: lehr ? 0 : th.filter(t => kwErledigt(t.id)).length
+   }
+  }).filter(g => g.n),
+  N = gr.reduce((s, g) => s + g.n, 0),
+  D = gr.reduce((s, g) => s + g.d, 0);
+ let ci = 0;
+ gr.forEach((g, i) => {
+  if (g.d > 0) ci = i
+ });
+ return {
+  gr,
+  N,
+  D,
+  cur: gr[ci] || null,
+  lehr,
+  alle: !lehr && N > 0 && D >= N
+ }
+}
+function lxFigurSVG(g, c, oben, kopf) {
+ const h = "#F0C4A0",
+  ar = oben ? `<path d="M8 13.5L4.6 6.6M16 13.5L19.4 6.6" stroke="${c}" stroke-width="2.8" stroke-linecap="round" fill="none"/><circle cx="4.3" cy="6" r="1.6" fill="${h}"/><circle cx="19.7" cy="6" r="1.6" fill="${h}"/>` : `<path d="M8 13.8L5.4 22M16 13.8L18.6 22" stroke="${c}" stroke-width="2.8" stroke-linecap="round" fill="none"/><circle cx="5.3" cy="22.7" r="1.5" fill="${h}"/><circle cx="18.7" cy="22.7" r="1.5" fill="${h}"/>`,
+  m = g === "m",
+  hr = m ? "#3E2A1E" : "#6B3E26",
+  kp = m ? `<circle cx="12" cy="6.4" r="4.6" fill="${h}"/><path d="M7.2 6.4C7 2.8 9.2 1.3 12 1.3s5 1.5 4.8 5.1c-1.2-1.7-2.9-2.4-4.8-2.4S8.4 4.7 7.2 6.4z" fill="${hr}"/>` : `<path d="M6.4 6.2C6.4 2.1 9 1 12 1s5.6 1.1 5.6 5.2v6.4c0 .8-.6 1.3-1.3 1.3H7.7c-.7 0-1.3-.5-1.3-1.3z" fill="${hr}"/><circle cx="12" cy="6.6" r="4.5" fill="${h}"/><path d="M7.5 5.9c.4-2.6 2.2-3.9 4.5-3.9s4.1 1.3 4.5 3.9c-1.5-1-3-1.5-4.5-1.5s-3 .5-4.5 1.5z" fill="${hr}"/>`;
+ if (kopf) return `<svg viewBox="0 0 24 20" width="22" height="19" aria-hidden="true">${kp}<path d="M12 12.6c-3.6 0-6.4 1.6-7 5.4h14c-.6-3.8-3.4-5.4-7-5.4z" fill="#fff" opacity=".92"/></svg>`;
+ const k = m ? `<rect x="8.2" y="23" width="3.5" height="13.4" rx="1.6" fill="#33415C"/><rect x="12.3" y="23" width="3.5" height="13.4" rx="1.6" fill="#33415C"/><rect x="7.4" y="11" width="9.2" height="14" rx="3.2" fill="${c}"/>` : `<rect x="9.2" y="26" width="2.3" height="10.4" rx="1.1" fill="${h}"/><rect x="12.5" y="26" width="2.3" height="10.4" rx="1.1" fill="${h}"/><path d="M12 11L6.9 27.5h10.2z" fill="${c}"/><rect x="8.5" y="11" width="7" height="9" rx="3" fill="${c}"/>`;
+ return `<svg viewBox="0 0 24 38" width="26" height="41" aria-hidden="true">${k}${ar}${kp}</svg>`
+}
+function lxTreppe(o) {
+ const n = Math.max(1, o.n || 8),
+  W = 300,
+  H = 130,
+  x0 = 40,
+  x1 = 292,
+  w = (x1 - x0) / n,
+  sh = Math.min(14, 68 / n),
+  base = 124,
+  fa = !!o.aktiv;
+ let st = "";
+ for (let i = 0; i < n; i++) {
+  const hh = (i + 1) * sh,
+   on = fa && i < o.done;
+  st += `<rect x="${(x0+i*w).toFixed(1)}" y="${(base-hh).toFixed(1)}" width="${(w+.5).toFixed(1)}" height="${hh.toFixed(1)}" rx="1.4" fill="${on?o.c:fa?o.bg:"#E1E7EE"}" stroke="#fff" stroke-width="1.1"/>`
+ }
+ const px = x1 - 1.5,
+  py = base - n * sh,
+  fl = `<path d="M${px} ${py.toFixed(1)}V${(py-24).toFixed(1)}" stroke="#7B8794" stroke-width="1.6" stroke-linecap="round"/><path d="M${px} ${(py-24).toFixed(1)}l-15 5.2 15 5.2z" fill="${fa?o.c:"#B7C1CE"}"/>`,
+  pos = d => {
+   if (d <= 0) return [22 / W * 100, (H - base + 1) / H * 100];
+   const i = Math.min(n, d) - 1,
+    cx = x0 + (i + .5) * w - (d >= n ? 9 : 0);
+   return [cx / W * 100, (H - base + (i + 1) * sh) / H * 100]
+  },
+  d = fa ? Math.min(n, o.done) : 0,
+  b = pos(d),
+  top = o.fertig,
+  an = d > 0 && fa,
+  id = "lxs" + ++LXW_N;
+ let kf = "";
+ if (an) {
+  for (let k = 0; k < d; k++) {
+   const q = pos(k);
+   kf += `${(k/d*100).toFixed(2)}%{left:${q[0].toFixed(2)}%;bottom:${q[1].toFixed(2)}%}${((k+.55)/d*100).toFixed(2)}%{left:${q[0].toFixed(2)}%;bottom:${q[1].toFixed(2)}%}`
+  }
+  kf += `100%{left:${b[0].toFixed(2)}%;bottom:${b[1].toFixed(2)}%}`;
+  const dur = Math.min(7, .5 * d + .4).toFixed(2),
+   hop = (dur / d).toFixed(3);
+  kf = `<style>@keyframes ${id}{${kf}}.lxt-an .${id}{animation:${id} ${dur}s .3s ease-in-out both}.lxt-an .${id}>span{animation:lxt-hop ${hop}s .3s ${d} ease-in-out}@media(prefers-reduced-motion:reduce){.lxt-an .${id},.lxt-an .${id}>span{animation:none}}</style>`
+ }
+ return `<div class="lxt-bild${an?" lxt-an":""}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${st}<rect x="6" y="${base}" width="288" height="2.4" rx="1.2" fill="#CBD5E1"/>${fl}</svg>${kf}<span class="lxt-fig ${id}${top?" oben":""}" style="left:${b[0].toFixed(2)}%;bottom:${b[1].toFixed(2)}%"><span>${lxFigurSVG(o.fig,o.c,top)}</span></span>${top?lxFeuerwerk(o.c):""}</div>`
+}
+function lxWeg(o) {
+ const W = 300,
+  H = 130,
+  n = Math.max(1, o.n || 6),
+  fa = !!o.aktiv,
+  fr = fa ? Math.min(1, o.done / n) : 0,
+  e = lxWegBei(1, o.sh),
+  dot = 'fill="none" stroke-width="4" stroke-dasharray="0.1 8" stroke-linecap="round"';
+ let ms = "";
+ if (n <= 24)
+  for (let i = 0; i <= n; i++) {
+   const q = lxWegBei(i / n, o.sh),
+    on = fa && i <= o.done;
+   ms += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i===0||i===n?4.2:3}" fill="${on?o.c:"#fff"}" stroke="${on?o.c:"#B3BDC9"}" stroke-width="1.5"/>`
+  }
+ const fl = `<line x1="${e[0].toFixed(1)}" y1="${e[1].toFixed(1)}" x2="${e[0].toFixed(1)}" y2="${(e[1]-24).toFixed(1)}" stroke="#7B8794" stroke-width="1.6" stroke-linecap="round"/><polygon points="${e[0].toFixed(1)},${(e[1]-24).toFixed(1)} ${(e[0]+15).toFixed(1)},${(e[1]-18.8).toFixed(1)} ${e[0].toFixed(1)},${(e[1]-13.6).toFixed(1)}" fill="${fa?o.c:"#B7C1CE"}"/>`,
+  top = !!o.fertig,
+  pos = t => {
+   const q = lxWegBei(t, o.sh);
+   return [(q[0] - (top && t >= 1 ? 15 : 0)) / W * 100, q[1] / H * 100]
+  },
+  a = pos(0),
+  b = pos(fr),
+  id = "lxw" + ++LXW_N;
+ let kf = "";
+ if (fr > 0 && fa) {
+  const st = 10;
+  for (let k = 0; k <= st; k++) {
+   const q = pos(fr * k / st);
+   kf += `${Math.round(k/st*100)}%{left:${q[0].toFixed(2)}%;top:${q[1].toFixed(2)}%}`
+  }
+  kf = `<style>@keyframes ${id}{${kf}}</style>`
+ }
+ return `<div class="lxt-bild${fr>0&&fa?" lxt-an":""}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${lxWegPfad(fr,1,o.sh)}" ${dot} stroke="#B3BDC9"/>${fr>0?`<path d="${lxWegPfad(0,fr,o.sh)}" ${dot} stroke="${o.c}"/>`:""}${ms}${fl}</svg>${kf}<span class="lxt-wfig${top?" oben":""}" style="left:${b[0].toFixed(2)}%;top:${b[1].toFixed(2)}%;animation-name:${id}"><span>${lxFigurSVG(o.fig,o.c,top)}</span></span>${top?lxFeuerwerk(o.c):""}</div>`
+}
+const LX_WEGFORM = {
+ pp: 7,
+ deutsch: 0,
+ englisch: 1,
+ mathe: 2,
+ chemie: 3,
+ geschichte: 4,
+ swr: 5,
+ soziologie: 6,
+ fpv: 8,
+ wahl: 9,
+ wahl2: 10,
+ religion: 11,
+ politik: 12,
+ biologie: 13
+};
+function lxFachKey(n) {
+ n = String(n || "").toLowerCase();
+ return /p.dagog|^p\/p/.test(n) ? "pp" : /deutsch/.test(n) ? "deutsch" : /englisch/.test(n) ? "englisch" : /mathe/.test(n) ? "mathe" : /geschichte/.test(n) ? "geschichte" : /sozialwirtschaft|swr/.test(n) ? "swr" : /chemie/.test(n) ? "chemie" : /fp[va]/.test(n) ? "fpv" : /religion|ethik/.test(n) ? "religion" : /politik/.test(n) ? "politik" : /biologie/.test(n) ? "biologie" : /soziologie/.test(n) ? "soziologie" : /wahlpflicht.*2/.test(n) ? "wahl2" : /wahlpflicht/.test(n) ? "wahl" : ""
+}
+const LX_FACHFARBEN = {
+ pp: ["#C2386B", "#FBE7EF"],
+ deutsch: ["#E8761F", "#FDEBDC"],
+ englisch: ["#7B4FC4", "#EEE7F9"],
+ mathe: ["#1B9AA0", "#DDF2F3"],
+ geschichte: ["#8A5A3B", "#F1E6DE"],
+ swr: ["#4457B5", "#E3E7F8"],
+ chemie: ["#A8931C", "#F5F0D3"],
+ fpv: ["#A23BB5", "#F4E3F8"],
+ wahl: ["#64748B", "#E6EAF0"],
+ wahl2: ["#8392A8", "#EBEEF3"],
+ religion: ["#D19A12", "#FAF0D4"],
+ politik: ["#2F86C8", "#DFEEF9"],
+ biologie: ["#4C9A2A", "#E4F2DB"],
+ soziologie: ["#D8433C", "#FBE3E1"]
+};
+function lxDunkler(h, p) {
+ const n = parseInt(h.slice(1), 16),
+  f = x => Math.round(x * (1 - p)).toString(16).padStart(2, "0");
+ return "#" + f(n >> 16 & 255) + f(n >> 8 & 255) + f(n & 255)
+}
+let LXW_N = 0;
+function lxFeuerwerk(c) {
+ const f = [c, "#F5B52B", "#E94B7A", "#2FB7C9", "#7B4FC4"];
+ let h = "";
+ [
+  [66, 34, 0],
+  [84, 20, 1.1],
+  [76, 48, 2.2]
+ ].forEach(([x, y, d], b) => {
+  let p = "";
+  for (let k = 0; k < 12; k++) {
+   const a = k / 12 * Math.PI * 2,
+    r = 22 + (k % 2) * 11;
+   p += `<i style="--dx:${Math.round(Math.cos(a)*r)}px;--dy:${Math.round(Math.sin(a)*r)}px;background:${f[(k+b)%f.length]}"></i>`
+  }
+  h += `<span class="lxt-fwb" style="left:${x}%;top:${y}%;animation-delay:${(d+1.6).toFixed(1)}s">${p}</span>`
+ });
+ return `<div class="lxt-fw" aria-hidden="true">${h}</div>`
+}
+function lxWegBei(fr, k) {
+ const W = lxWegForm(k),
+  p = W.p,
+  L = W.l,
+  T = L[L.length - 1] * Math.max(0, Math.min(1, fr));
+ let i = 1;
+ while (i < L.length - 1 && L[i] < T) i++;
+ const s = (T - L[i - 1]) / ((L[i] - L[i - 1]) || 1);
+ return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * s, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * s]
+}
+function lxWegPfad(a, b, sh) {
+ const o = [];
+ for (let k = 0; k <= 60; k++) {
+  const q = lxWegBei(a + (b - a) * k / 60, sh);
+  o.push(q[0].toFixed(1) + " " + q[1].toFixed(1))
+ }
+ return "M" + o.join(" L")
+}
+function lxWegForm(k) {
+ k = k >= 0 && k < LX_WEGROH.length ? k : 7;
+ if (LX_WEGC[k]) return LX_WEGC[k];
+ const R = LX_WEGROH[k],
+  xs = R.map(p => p[0]),
+  ys = R.map(p => p[1]),
+  x0 = Math.min(...xs),
+  x1 = Math.max(...xs),
+  y0 = Math.min(...ys),
+  y1 = Math.max(...ys),
+  P = R.map(([x, y]) => [14 + (x - x0) / (x1 - x0) * 252, 52 + (y - y0) / (y1 - y0) * 62]),
+  Q = [P[0], ...P, P[P.length - 1]],
+  o = [];
+ for (let i = 1; i < Q.length - 2; i++) {
+  const a = Q[i - 1],
+   b = Q[i],
+   c = Q[i + 1],
+   d = Q[i + 2];
+  for (let m = 0; m < 24; m++) {
+   const t = m / 24,
+    f = j => .5 * (2 * b[j] + (-a[j] + c[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * t * t * t);
+   o.push([f(0), f(1)])
+  }
+ }
+ o.push(P[P.length - 1]);
+ const L = [0];
+ for (let i = 1; i < o.length; i++) L.push(L[i - 1] + Math.hypot(o[i][0] - o[i - 1][0], o[i][1] - o[i - 1][1]));
+ return LX_WEGC[k] = {
+  p: o,
+  l: L
+ }
+}
+const LX_WEGROH = [
+ [
+  [12, 112],
+  [60, 96],
+  [48, 70],
+  [100, 58],
+  [130, 86],
+  [170, 96],
+  [200, 62],
+  [190, 34],
+  [240, 22],
+  [284, 34]
+ ],
+ [
+  [10, 100],
+  [50, 70],
+  [95, 92],
+  [130, 50],
+  [170, 80],
+  [215, 40],
+  [250, 70],
+  [290, 30]
+ ],
+ [
+  [10, 118],
+  [60, 100],
+  [100, 60],
+  [140, 30],
+  [180, 58],
+  [220, 84],
+  [286, 70]
+ ],
+ [
+  [14, 110],
+  [70, 114],
+  [110, 90],
+  [90, 60],
+  [130, 48],
+  [170, 70],
+  [160, 100],
+  [210, 106],
+  [250, 80],
+  [280, 40]
+ ],
+ [
+  [10, 60],
+  [60, 40],
+  [100, 70],
+  [150, 100],
+  [200, 90],
+  [240, 60],
+  [290, 70]
+ ],
+ [
+  [20, 122],
+  [80, 112],
+  [120, 96],
+  [110, 74],
+  [150, 62],
+  [190, 44],
+  [180, 24],
+  [230, 14],
+  [280, 20]
+ ],
+ [
+  [20, 100],
+  [80, 118],
+  [150, 112],
+  [220, 100],
+  [250, 64],
+  [210, 32],
+  [150, 30],
+  [110, 50],
+  [130, 76],
+  [170, 72]
+ ],
+ [
+  [14, 70],
+  [70, 110],
+  [130, 100],
+  [150, 60],
+  [200, 40],
+  [250, 70],
+  [285, 100]
+ ],
+ [
+  [30, 116],
+  [60, 84],
+  [40, 56],
+  [80, 34],
+  [130, 46],
+  [150, 80],
+  [200, 92],
+  [240, 66],
+  [272, 32]
+ ],
+ [
+  [10, 120],
+  [50, 112],
+  [80, 98],
+  [120, 102],
+  [150, 80],
+  [190, 82],
+  [220, 58],
+  [262, 56],
+  [290, 24]
+ ],
+ [
+  [12, 40],
+  [70, 100],
+  [120, 50],
+  [170, 100],
+  [220, 50],
+  [285, 96]
+ ],
+ [
+  [14, 112],
+  [100, 118],
+  [200, 100],
+  [262, 70],
+  [230, 40],
+  [160, 30],
+  [100, 44]
+ ],
+ [
+  [280, 112],
+  [230, 90],
+  [190, 102],
+  [150, 72],
+  [110, 86],
+  [70, 52],
+  [20, 38]
+ ],
+ [
+  [20, 118],
+  [250, 106],
+  [60, 80],
+  [240, 56],
+  [60, 36],
+  [270, 14]
+ ]
+];
+const LX_WEGC = {};
