@@ -1049,7 +1049,7 @@ window.rcDialog=rcDialog;window.rcErzeugen=rcErzeugen;
 if($("motivBtn"))$("motivBtn").onclick=motivUmschalten;
 if($("recoveryBtn"))$("recoveryBtn").addEventListener("click",rcDialog);
 $("logoutBtn").onclick=async()=>{
- zuordnungMap=null;
+ 
  notenLiveZuruecksetzen();
  try{await loadFirebase();await signOut(auth)}catch(e){console.error(e)}
  showAuthMode("stuLogin");
@@ -4028,7 +4028,7 @@ async function lxStartNeu(wp){
  const byId={};rest.forEach(o=>{byId[o.e.id]=o});
  let auf=WA.map(w=>{const L=(w.themen||[]).map(t=>byId[t]).filter(Boolean);return`<article class="lxs-a"><div class="lxs-ak"><b>${esc(w.fach||"")}</b><em>bis ${esc(lxTagKurz(w.bis))}</em></div>${w.text?`<p>${esc(w.text)}</p>`:""}${L.map(o=>tz(o).replace(/<\/div>$/,(isTeacher()?`<button type="button" class="secondary" data-wa="themadel" data-id="${esc(w.id||"")}" data-t="${esc(o.e.id)}" title="Dieses Thema aus dem Auftrag entfernen" style="color:#b32b32;margin-left:6px">\u2715</button>`:"")+"</div>")).join("")}${(w.projekte||[]).map(n=>{const pj=kwPhase(n);return pj?`<div class="lxs-tz"><span><b>Projekt LB ${n}</b><small>${esc(pj.titel||pj.lbTitel||"")}</small></span><button type="button" class="primary" data-kw="projekt" data-lb="${n}">Öffnen</button></div>`:""}).join("")}${isTeacher()?`<div class="lxs-tz"><span></span><button type="button" class="secondary" data-wa="del" data-id="${esc(w.id||"")}">Auftrag l\xF6schen</button></div>`:""}</article>`}).join("");
  try{await ppmLaden().catch(()=>{});try{lxPtAutoLink()}catch(e){console.error("Termin-Zuordnung:",e)}const dw=(new Date().getDay()||7),frI=lxPlus(Math.max(0,5-dw)),uid0=currentUser&&currentUser.uid,PW=(LXWA.pt||[]).filter(x=>lxPtBis(x)>=heute&&((x.datum||"")<=frI||(x.optional&&(x.datum||"")<=lxPlus(28)))&&(!x.uid||x.uid===uid0)).sort((a,b)=>((a.datum||"")+(a.zeit||""))<((b.datum||"")+(b.zeit||""))?-1:1);
-  const bauPT=(PW0,tit,em,cl)=>{const G={};PW0.forEach(x=>{(G[x.fach||"Ohne Fach"]=G[x.fach||"Ohne Fach"]||[]).push(x)});return Object.keys(G).map(fn=>{const PW=G[fn];return PW.length?`<article class="lxs-a lxs-pt${cl}"><div class="lxs-ak"><b>${esc(fn)}</b><em>${tit} \u00B7 ${em}</em></div>${PW.map(x=>`<div class="lxs-tz"><span><b>${esc((x.art||"")+(x.titel?": "+x.titel:""))}</b><small>${esc(lxPtDat(x))}${x.zeit?" \u00B7 "+esc(lxZ(x)):""}</small></span>${x.modulId&&ppmById(x.modulId)?`<button type="button" class="primary" data-kw="modul" data-id="${esc(x.modulId)}">\u00D6ffnen</button>`:(lxPtThemaLink(x)?`<button type="button" class="primary" data-kw="thema" data-id="${esc(lxPtThemaLink(x))}">Zum Thema</button>`:"")}${isTeacher()?`<button type="button" class="secondary" data-wa="ptdel" data-id="${esc(x.id||"")}" title="Termin l\u00F6schen">L\u00F6schen</button>`:""}</div>${(x.trainings||[]).filter(t=>ppmById(t.id)).map(t=>`<div class="lxs-tz lxs-tr"><span><b>${esc(t.titel)}</b><small>Selbstlernkurs zur R\xFCckgabe</small></span><button type="button" class="primary" data-kw="modul" data-id="${esc(t.id)}">Starten</button></div>`).join("")}`).join("")}</article>`:""}).join("")};const PJ=PW.filter(x=>x.art==="Projekt"&&x.modulId&&ppmById(x.modulId)),PW2=PW.filter(x=>!PJ.includes(x)),pjK=await lxProjektKarten(PJ);auf=pjK+bauPT(PW2.filter(x=>!x.optional),"Pflichttermine","verpflichtend","")+bauPT(PW2.filter(x=>x.optional),"Optionale Termine","freiwillig"," lxs-opt")+auf}catch(e){}
+  const bauPT=(PW0,tit,em,cl)=>{const G={};PW0.forEach(x=>{(G[x.fach||"Ohne Fach"]=G[x.fach||"Ohne Fach"]||[]).push(x)});return Object.keys(G).map(fn=>{const PW=G[fn];return PW.length?`<article class="lxs-a lxs-pt${cl}"><div class="lxs-ak"><b>${esc(fn)}</b><em>${tit} \u00B7 ${em}</em></div>${PW.map(x=>`<div class="lxs-tz"><span><b>${esc((x.art||"")+(x.titel?": "+x.titel:""))}</b><small>${esc(lxPtDat(x))}${x.zeit?" \u00B7 "+esc(lxZ(x)):""}</small></span>${x.modulId&&ppmById(x.modulId)?`<button type="button" class="primary" data-kw="modul" data-id="${esc(x.modulId)}">\u00D6ffnen</button>`:(lxPtThemaLink(x)?`<button type="button" class="primary" data-kw="thema" data-id="${esc(lxPtThemaLink(x))}">Zum Thema</button>`:"")}${x.art==="Block-Feedback"?(isTeacher()?`<button type="button" class="secondary" data-bf="ergebnis">Auswertung</button>`:`<button type="button" class="primary" data-bf="open" data-id="${esc(x.id||"")}">Feedback geben</button>`):""}${isTeacher()?`<button type="button" class="secondary" data-wa="ptdel" data-id="${esc(x.id||"")}" title="Termin l\u00F6schen">L\u00F6schen</button>`:""}</div>${(x.trainings||[]).filter(t=>ppmById(t.id)).map(t=>`<div class="lxs-tz lxs-tr"><span><b>${esc(t.titel)}</b><small>Selbstlernkurs zur R\xFCckgabe</small></span><button type="button" class="primary" data-kw="modul" data-id="${esc(t.id)}">Starten</button></div>`).join("")}`).join("")}</article>`:""}).join("")};const PJ=PW.filter(x=>x.art==="Projekt"&&x.modulId&&ppmById(x.modulId)),PW2=PW.filter(x=>!PJ.includes(x)),pjK=await lxProjektKarten(PJ);auf=pjK+bauPT(PW2.filter(x=>!x.optional),"Pflichttermine","verpflichtend","")+bauPT(PW2.filter(x=>x.optional),"Optionale Termine","freiwillig"," lxs-opt")+auf}catch(e){}
  if(!waPP.length&&rest.length)auf=`<article class="lxs-a"><div class="lxs-ak"><b>Pädagogik / Psychologie</b></div>${rest.map(o=>tz(o).replace(/<\/div>$/,(isTeacher()?`<button type="button" class="secondary" data-wa="autodel" data-t="${esc(o.e.id)}" data-all="${esc(rest.map(x=>x.e.id).join(","))}" data-bis="${esc(ph&&ph.end||"")}" title="Dieses Thema aus den Auftr\u00E4gen entfernen" style="color:#b32b32;margin-left:6px">\u2715</button>`:"")+"</div>")).join("")}</article>`+auf;
  try{
   const idsP=new Set((LXWA.pt||[]).filter(x=>x.modulId&&lxPtBis(x)>=heute&&(x.datum||"")<=lxPlus(7)&&(!x.uid||x.uid===(currentUser&&currentUser.uid))).map(x=>x.modulId));
@@ -4866,7 +4866,7 @@ const PPM_TYPEN={
  experiment:{icon:"",name:"Experiment (interaktive Einheit)",kurz:"Experiment",art:"Experiment",text:"„Das Experiment“ als interaktive Einheit. Du wählst selbst, welche Teile dabei sind."},
  einfuehrung:{icon:"",name:"Einführung in den Lernbereich",kurz:"Einführung",art:"Einführung in den Lernbereich",text:"Thema wählen: Die Digitale Tafel mit Vorlagen und die passenden Selbstlernkurse sind sofort vorbereitet."},
  rallye:{icon:"",name:"Lernrallye",kurz:"Lernrallye",art:"Lernrallye",text:"Stationen mit Aufgaben, per QR-Code oder der Reihe nach, einzeln oder in Teams, mit Punkten und Rangliste."},
- fachaufsatz:{icon:"",name:"Fachaufsatz-Übung",kurz:"Fachaufsatz",art:"Fachaufsatz-Übung",text:"Kurze Schreibübungen (je 5 bis 8 Minuten) mit Fall und Zeilenangaben, Lösung zum Einblenden und KI-Rückmeldung."}
+ blockfall:{icon:"\u{1F9F1}",name:"Blockfall (Lernspiel)",kurz:"Blockfall",art:"Lernspiel",text:"Tetris-Lernspiel: Mit jeder vollen Reihe wird ein Begriff oder eine Definition abgefragt. Die Fragen stammen aus den Lehrtexten."},fachaufsatz:{icon:"",name:"Fachaufsatz-Übung",kurz:"Fachaufsatz",art:"Fachaufsatz-Übung",text:"Kurze Schreibübungen (je 5 bis 8 Minuten) mit Fall und Zeilenangaben, Lösung zum Einblenden und KI-Rückmeldung."}
 };
 // Themen für „Einführung in den Lernbereich“: Tafel-Vorlagen (Seiten in der Reihenfolge) und verknüpfte Selbstlernkurse (Einheiten-IDs aus einarbeitung/inhalte).
 // Weitere Themen lassen sich hier einfach ergänzen.
@@ -5012,7 +5012,7 @@ function ppmKursSchritte(m){
  if(Array.isArray(m.schritte)&&m.schritte.length)return m.schritte;
  return (PPM_KURSE[m.kursId]||{}).schritte||[];
 }
-async function ppmLaden(e){if(!(!e&&Date.now()-PPM.geladen<3e4)){try{const t=await getDocs(collection(db,"ppModule"));PPM.liste=t.docs.map(n=>({id:n.id,...n.data()})),PPM.aus=[...PPM.liste.filter(n=>n.modul==="trainingaus")],PPM.liste=PPM.liste.filter(n=>n.modul!=="trainingaus"),PPM.fehler=""}catch(t){console.error("Module laden:",t),PPM.fehler=t&&(t.code||t.name)||"unbekannt",PPM.liste=[]}try{await Promise.all([...new Set(PPM.liste.filter(t=>t.modul==="selbstlern"&&String(t.kursId||"").startsWith("ea:")).map(t=>t.kursId.slice(3)))].map(t=>einarbeitungInfo(t)))}catch(t){console.error("Kursinfos laden:",t)}PPM.geladen=Date.now(),PPM.liste.sort((t,n)=>ppmSwIndex(t.start)-ppmSwIndex(n.start)||(t.ord||0)-(n.ord||0)||tsSek(t.createdAt)-tsSek(n.createdAt))}}
+async function ppmLadenRoh(e){if(!(!e&&Date.now()-PPM.geladen<3e4)){try{const t=await getDocs(collection(db,"ppModule"));PPM.liste=t.docs.map(n=>({id:n.id,...n.data()})),PPM.aus=[...PPM.liste.filter(n=>n.modul==="trainingaus")],PPM.liste=PPM.liste.filter(n=>n.modul!=="trainingaus"),PPM.fehler=""}catch(t){console.error("Module laden:",t),PPM.fehler=t&&(t.code||t.name)||"unbekannt",PPM.liste=[]}try{await Promise.all([...new Set(PPM.liste.filter(t=>t.modul==="selbstlern"&&String(t.kursId||"").startsWith("ea:")).map(t=>t.kursId.slice(3)))].map(t=>einarbeitungInfo(t)))}catch(t){console.error("Kursinfos laden:",t)}PPM.geladen=Date.now(),PPM.liste.sort((t,n)=>ppmSwIndex(t.start)-ppmSwIndex(n.start)||(t.ord||0)-(n.ord||0)||tsSek(t.createdAt)-tsSek(n.createdAt))}}
 function ppmSwIndex(id){return SCHULWOCHEN_PP.findIndex(w=>w.id===id);}
 function ppmWochen(m){const i=ppmSwIndex(m.start);if(i<0)return[];return SCHULWOCHEN_PP.slice(i,i+ppmDauerDef(m).wochen);}
 function ppmStd(min){return String(Math.round(min/PPM_MIN_PRO_STUNDE*10)/10).replace(".",",");} // Minuten → Unterrichtsstunden (à 45 Min.)
@@ -5509,7 +5509,7 @@ function pjFaecherZeile(m){
  const F=(m&&m.modul==="projekt"&&m.faecher)||[];if(!F.length)return"";
  return`<div class="ppm-fach-zeile" style="margin:8px 0 0"><b>F\u00E4cher\u00FCbergreifend:</b> ${["P\u00E4dagogik / Psychologie",...F].map(f=>`<span class="pj-chip" style="display:inline-block;margin:2px 4px 2px 0">${esc(f)}</span>`).join("")}${m.faecherHinweis?`<p style="white-space:pre-wrap;margin:6px 0 0;font-size:13px">${esc(m.faecherHinweis)}</p>`:""}</div>`;
 }
-async function ppmDialog(e,t,n,i){i=i||{};const r=e?ppmById(e):null,a=r?r.modul:t;if(!PPM_TYPEN[a])return;const s=PPM_TYPEN[a],l=r?r.projektId:i.projektId,c=l?ppmById(l):null,d=new Date().toISOString().slice(0,10),u=SCHULWOCHEN_PP.find(A=>A.end>=d)||SCHULWOCHEN_PP[0],p=c?ppmWochen(c):null,m=r?r.start:n&&(!p||p.some(A=>A.id===n))?n:p?p[0].id:u.id;let f=[];if(a==="kprim")try{f=(await ladeCheckoutDaten()).checkouts||[]}catch{}const y=a==="selbstlern"?await ppmEaListe():[],v=a==="projekt"?(await Promise.all(BEP_VORLAGEN_IDS.map(bepVorlage))).filter(Boolean):[],k=r?r.lb:c?c.lb:i.lb||1,x=[1,2,3,4].map(A=>`<option value="${A}"${A===k?" selected":""}>Lernbereich ${A} \xB7 ${esc((PROJEKT_PHASEN.find(H=>H.lbNum===A)||{}).lbTitel||"")}</option>`).join(""),E=PROJEKT_PHASEN.find(A=>A.lbNum===k),W=r?ppmDauerKey(r):PPM_DAUER_STANDARD[a],j=(c?PPM_DAUERN.filter(A=>A.min):PPM_DAUERN).filter(A=>!A.alt||A.k===W),J=(j.some(H=>H.k===W)?j:[...j,{k:W,lang:W.slice(1)+" Wochen (bisher)"}]).map(H=>`<option value="${H.k}"${H.k===W?" selected":""}>${esc(H.lang)}</option>`).join(""),ge=ppmLast(r?r.id:null),Fe=(p||SCHULWOCHEN_PP).map(A=>{const H=Math.max(0,PPM_MIN_PRO_WOCHE-ge[A.id].min);return`<option value="${A.id}"${A.id===m?" selected":""}>${fmtKurz(A.start)}\u2013${fmtKurz(A.end)}${c?"":` \xB7 frei: ${ppmStd(H)} Stunden`}</option>`}).join("");let Ne="";if(a==="projekt"){const A=ppmProjektDirekt(r||{lb:k});Ne=`<div id="ppmNeuBox" style="display:contents"><label>Arbeitsauftrag f\xFCr die Klasse<textarea id="ppmAuftrag" rows="5" maxlength="2000" placeholder="Was sollen die Teams genau tun? Beschreibe Aufgabe, Vorgehen und Erwartungen.">${esc(r&&r.auftrag||"")}</textarea></label>
+async function ppmDialog(e,t,n,i){i=i||{};const r=e?ppmById(e):null,a=r?r.modul:t;if(!PPM_TYPEN[a])return;const s=PPM_TYPEN[a],l=r?r.projektId:i.projektId,c=l?ppmById(l):null,d=new Date().toISOString().slice(0,10),u=SCHULWOCHEN_PP.find(A=>A.end>=d)||SCHULWOCHEN_PP[0],p=c?ppmWochen(c):null,m=r?r.start:n&&(!p||p.some(A=>A.id===n))?n:p?p[0].id:u.id;let f=[];if(a==="kprim")try{f=(await ladeCheckoutDaten()).checkouts||[]}catch{}const y=a==="selbstlern"?await ppmEaListe():[],bfT=a==="blockfall"?await ppmBlockfallThemen():[],v=a==="projekt"?(await Promise.all(BEP_VORLAGEN_IDS.map(bepVorlage))).filter(Boolean):[],k=r?r.lb:c?c.lb:i.lb||1,x=[1,2,3,4].map(A=>`<option value="${A}"${A===k?" selected":""}>Lernbereich ${A} \xB7 ${esc((PROJEKT_PHASEN.find(H=>H.lbNum===A)||{}).lbTitel||"")}</option>`).join(""),E=PROJEKT_PHASEN.find(A=>A.lbNum===k),W=r?ppmDauerKey(r):PPM_DAUER_STANDARD[a],j=(c?PPM_DAUERN.filter(A=>A.min):PPM_DAUERN).filter(A=>!A.alt||A.k===W),J=(j.some(H=>H.k===W)?j:[...j,{k:W,lang:W.slice(1)+" Wochen (bisher)"}]).map(H=>`<option value="${H.k}"${H.k===W?" selected":""}>${esc(H.lang)}</option>`).join(""),ge=ppmLast(r?r.id:null),Fe=(p||SCHULWOCHEN_PP).map(A=>{const H=Math.max(0,PPM_MIN_PRO_WOCHE-ge[A.id].min);return`<option value="${A.id}"${A.id===m?" selected":""}>${fmtKurz(A.start)}\u2013${fmtKurz(A.end)}${c?"":` \xB7 frei: ${ppmStd(H)} Stunden`}</option>`}).join("");let Ne="";if(a==="projekt"){const A=ppmProjektDirekt(r||{lb:k});Ne=`<div id="ppmNeuBox" style="display:contents"><label>Arbeitsauftrag f\xFCr die Klasse<textarea id="ppmAuftrag" rows="5" maxlength="2000" placeholder="Was sollen die Teams genau tun? Beschreibe Aufgabe, Vorgehen und Erwartungen.">${esc(r&&r.auftrag||"")}</textarea></label>
    <label>Ziel und gew\xFCnschte Produkte<textarea id="ppmZiel" rows="3" maxlength="1500" placeholder="Was soll am Ende erreicht sein? Welche Produkte sollen entstehen und woran erkennt man ein gutes Ergebnis?">${esc(r&&r.ziel||"")}</textarea></label>
    <label>Produkt (was am Ende entsteht)<input id="ppmProdukt" maxlength="200" value="${esc(r&&r.produkt||"")}" placeholder="z. B. Plakat, Lernvideo, Rollenspiel, Pr\xE4sentation"></label>
    <p style="font-size:13px;color:var(--muted);margin:0">Das Produkt wird nicht hochgeladen und nicht gemessen. Gemessen wird nur das Hintergrundwissen (Themen weiter unten).</p>
@@ -5522,7 +5522,7 @@ async function ppmDialog(e,t,n,i){i=i||{};const r=e?ppmById(e):null,a=r?r.modul:
   ${r?"":'<p style="font-size:13px;color:var(--muted);margin:0">Zu jeder Stunde wird automatisch eine Digitale Tafel angelegt.</p>'}`),a==="einfuehrung"){const A=r&&r.thema||"gegenstand";Ne=`<label>Thema<select id="ppmThema"${r?" disabled":""}>${Object.entries(PPM_EINF_THEMEN).map(([H,re])=>`<option value="${H}"${H===A?" selected":""}>${esc(re.titel)}</option>`).join("")}</select></label>
    <p style="font-size:13px;color:var(--muted);margin:0">${r?"Das Thema l\xE4sst sich nach dem Anlegen nicht mehr \xE4ndern. Tafel und Kurse bleiben, wie sie angelegt wurden.":"Beim Speichern entsteht die Digitale Tafel mit den Vorlagen automatisch, die passenden Selbstlernkurse werden verkn\xFCpft."}</p>
    ${Object.values(PPM_EINF_THEMEN).map(H=>`<p style="font-size:12px;color:var(--muted);margin:0"><b>${esc(H.titel)}:</b> ${esc(H.text)}</p>`).join("")}`}if(a==="kprim"&&(Ne=`<label>Check-out verkn\xFCpfen<select id="ppmCheckout">${r_Zk(f,r&&r.checkoutId)}</select></label>
-   <p style="font-size:13px;color:var(--muted);margin:0">Die K-Prim-Tests stehen nach Lernbereich geordnet zur Auswahl. Eine \u201EVorlage\u201C wird beim Speichern automatisch als Check-out-Entwurf angelegt und mit diesem Modul verkn\xFCpft; freischalten kannst du ihn danach auf der Modulseite.</p>`),a==="rallye"&&(Ne=`<label>Wie spielen die Sch\xFCler:innen?<select id="ppmRModus"><option value="einzeln"${r&&r.rModus==="team"?"":" selected"}>Einzeln: Jede Person sammelt eigene Punkte</option><option value="team"${r&&r.rModus==="team"?" selected":""}>In Teams: Die Punkte z\xE4hlen f\xFCr das Team</option></select></label>
+   <p style="font-size:13px;color:var(--muted);margin:0">Die K-Prim-Tests stehen nach Lernbereich geordnet zur Auswahl. Eine \u201EVorlage\u201C wird beim Speichern automatisch als Check-out-Entwurf angelegt und mit diesem Modul verkn\xFCpft; freischalten kannst du ihn danach auf der Modulseite.</p>`),a==="blockfall"&&(Ne=(y=>`<div class="ppm-teile"><b style="font-size:13px">Themenpakete im Spiel</b>${bfT.length?bfT.map(z=>`<label class="check"><input type="checkbox" class="ppmBfTh" value="${esc(z.id)}"${y.includes(z.id)?" checked":""}><span><b>${esc(z.titel)}</b> <small>(${z.n} Karten)</small></span></label>`).join(""):'<p style="color:#b3261e;font-size:13px;margin:0">Noch keine Themenpakete vorhanden. Die Karten legst du in der Datei blockfall/aufgaben.json an (Anleitung: blockfall/README.md).</p>'}</div><p style="font-size:13px;color:var(--muted);margin:0">Mit jeder vollen Reihe stellt das Spiel eine Frage zu einem Begriff oder einer Definition.</p>`)(r&&Array.isArray(r.themen)&&r.themen.length?r.themen:bfT.map(z=>z.id))),a==="rallye"&&(Ne=`<label>Wie spielen die Sch\xFCler:innen?<select id="ppmRModus"><option value="einzeln"${r&&r.rModus==="team"?"":" selected"}>Einzeln: Jede Person sammelt eigene Punkte</option><option value="team"${r&&r.rModus==="team"?" selected":""}>In Teams: Die Punkte z\xE4hlen f\xFCr das Team</option></select></label>
    <label>Freischaltung der Stationen<select id="ppmRFrei">${Object.entries(LR_FREISCHALTUNG).map(([A,H])=>`<option value="${A}"${(r&&r.rFreischaltung||"qr")===A?" selected":""}>${esc(H)}</option>`).join("")}</select></label>
    <p style="font-size:13px;color:var(--muted);margin:0">${r?"":"Die Stationen legst du danach auf der Modulseite an. "}F\xFCr die Rallye braucht jedes Handy Internet. Eine Kartenansicht und einen Offline-Modus gibt es nicht.</p>`),a==="experiment"){const A=r?ppmExpTeile(r):PPM_EXP_TEILE.map(H=>H.k);Ne=`<div class="ppm-teile"><b style="font-size:13px">Teile der Einheit w\xE4hlen</b>
    ${PPM_EXP_TEILE.map(H=>`<label class="check"><input type="checkbox" class="ppmTeil" value="${H.k}"${A.includes(H.k)?" checked":""}><span><b>${esc(H.name)}</b> <small>(ca. ${H.min} Min.)</small><br><small style="color:var(--muted)">${esc(H.text)}</small></span></label>`).join("")}
@@ -5555,7 +5555,7 @@ async function ppmDialog(e,t,n,i){i=i||{};const r=e?ppmById(e):null,a=r?r.modul:
     ${et.map((re,ce)=>H(re,`data-mb="${ce}"`)).join("")}${xe.map((re,ce)=>H(re,`data-mn="${ce}"`)).join("")}
     <div class="ppm-zeile" style="border:0;padding:6px 0 0"><button type="button" class="ppm-btn" data-mat="datei"> Datei (PDF, Film, Audio, Bild)</button><button type="button" class="ppm-btn" data-mat="link"> Link</button><input type="file" id="ppmMatInput" accept="application/pdf,.pdf,video/*,audio/*,image/*" hidden></div>
     ${K?'<div style="display:grid;gap:8px;margin-top:6px"><input id="ppmMatUrl" placeholder="https://\u2026" aria-label="Adresse"><input id="ppmMatUrlTitel" maxlength="100" placeholder="Titel (optional)" aria-label="Titel"><div><button type="button" class="ppm-btn primaer" data-mat="link-ok">Link hinzuf\xFCgen</button> <button type="button" class="ppm-btn" data-mat="link-x">Abbrechen</button></div></div>':""}
-    <small style="color:var(--muted)">Dateien bis 15 MB. Das Material erscheint auf der Modulseite f\xFCr die Klasse.</small>`};P(),$("ppmMatBox").addEventListener("click",A=>{const H=A.target.closest("button");if(!H)return;if(H.dataset.mb!==void 0){const ce=et.splice(Number(H.dataset.mb),1)[0];ce&&ce.typ!=="link"&&ce.url&&O.push(ce.url),P();return}if(H.dataset.mn!==void 0){xe.splice(Number(H.dataset.mn),1),P();return}const re=H.dataset.mat;if(re==="datei"){const ce=$("ppmMatInput");ce.onchange=ie=>{const de=ie.target.files&&ie.target.files[0];if(de){if(de.size>DATEI_MAX_BYTES){toast("Datei ist zu gro\xDF (max. 15 MB)."),ie.target.value="";return}xe.push({typ:ppmDateiTyp(de),titel:de.name.replace(/\.[a-z0-9]{2,5}$/i,""),name:de.name,file:de}),P()}},ce.click();return}if(re==="link"){K=!0,P();const ce=$("ppmMatUrl");ce&&ce.focus();return}if(re==="link-x"){K=!1,P();return}if(re==="link-ok"){const ce=wbSichereUrl($("ppmMatUrl").value);if(!ce){toast("Das ist keine g\xFCltige Internetadresse.");return}xe.push({typ:"link",titel:$("ppmMatUrlTitel").value.trim()||ce.replace(/^https?:\/\//,""),url:ce}),K=!1,P();return}});const T=()=>[...document.querySelectorAll(".ppmTeil")].filter(A=>A.checked).map(A=>A.value),L=()=>{const A=$("ppmDauer").value;let H=!0;if(c)$("ppmKapa").innerHTML='<span style="color:#1f6a3a">\u2713 Einheit im Projekt: z\xE4hlt zur Projektzeit, kein eigener Platz n\xF6tig.</span>';else{const re=ppmPruefen($("ppmStart").value,A,r?r.id:null,a);H=re.ok,$("ppmKapa").innerHTML=ppmKapaHtml(re)}if(a==="experiment"){const re=T(),ce=ppmExpMinuten(re),ie=PPM_DAUERN.find(Se=>Se.k===A),de=$("ppmTeileInfo");let ue=`Gew\xE4hlt: ${re.length} von ${PPM_EXP_TEILE.length} Teilen, ca. ${ce} Min.`;ie&&ie.min&&(ue+=ce<=ie.min?` \xB7 passt in ${ie.min} Minuten`:` \xB7 <span style="color:#b3261e">l\xE4nger als die eingeplanten ${ie.min} Minuten</span>`),re.length||(ue='<span style="color:#b3261e">Bitte mindestens einen Teil w\xE4hlen.</span>',H=!1),de.innerHTML=ue}Ie.disabled=!H,Ie.title=H?"":"In dieser Woche ist nicht genug Platz (6,3 Unterrichtsstunden pro Woche)."};if(a==="selbstlern"){const A=$("ppmKurs");A&&A.addEventListener("change",()=>{const H=A.options[A.selectedIndex],re=H&&H.dataset.lb;re&&!ne.disabled&&(ne.value=re)})}a==="projekt"&&!r&&ne.addEventListener("change",()=>{const A=PROJEKT_PHASEN.find(re=>re.lbNum===Number(ne.value));me.placeholder=A?A.titel:s.name;const H=$("ppmDirekt");H&&(H.value=A&&A.einstieg?"experiment":"projekt")}),$("ppmStart").addEventListener("change",L),$("ppmDauer").addEventListener("change",L);const G=$("ppmVorlage");G&&G.addEventListener("change",()=>{const A=v.find(H=>H.id===G.value);A&&(me.placeholder=A.titel,!r&&A.dauerEmpfohlen&&[...$("ppmDauer").options].some(H=>H.value===A.dauerEmpfohlen)&&($("ppmDauer").value=A.dauerEmpfohlen)),L()}),document.querySelectorAll(".ppmTeil").forEach(A=>A.addEventListener("change",()=>{const H=[...document.querySelectorAll(".ppmTeil")],re=ce=>H.find(ie=>ie.value===ce);A.value==="ergebnisse"&&A.checked&&(re("experiment").checked=!0),A.value==="experiment"&&!A.checked&&(re("ergebnisse").checked=!1),L()})),L(),Ie.addEventListener("click",async()=>{const A=Number(ne.value),H={ok:!0};if(!H.ok){toast(H.zeilen&&H.zeilen[0]&&H.zeilen[0].spur?"In dieser Zeit l\xE4uft schon ein anderes Projekt.":"In dieser Woche ist nicht genug Platz (6,3 Unterrichtsstunden pro Woche).");return}const re=$("ppmDauer").value,ce=PPM_DAUERN.find(de=>de.k===re),ie={modul:a,lb:A,titel:me.value.trim(),start:$("ppmStart").value,dauer:re,wochen:ce?ce.wochen:Number(re.slice(1))||1,notiz:$("ppmNotiz").value.trim()};if(!ie.titel){const de=PROJEKT_PHASEN.find(ue=>ue.lbNum===A);ie.titel=a==="projekt"&&de?de.titel:a==="apt"?"Pr\xFCfungstraining \xB7 LB"+A:a==="kprim"?"K-Prim-Aufgabensatz \xB7 LB"+A:a==="stunde"?"Deeper-Learning-Einheit \xB7 LB"+A:a==="experiment"?"Das Experiment":a==="rallye"?"Lernrallye \xB7 LB"+A:a==="fachaufsatz"?"Fachaufsatz-\xDCbung \xB7 LB"+A:"Selbstlernkurs \xB7 LB"+A}if(a==="einfuehrung"){ie.thema=$("ppmThema").value;const de=PPM_EINF_THEMEN[ie.thema]||PPM_EINF_THEMEN.eigen;me.value.trim()||(ie.titel="Einf\xFChrung: "+de.titel),r||(ie.kurse=[...de.kurse])}if(ie.themen=[...document.querySelectorAll(".ppmThemaCb:checked")].map(de=>de.value),window.__kwThemaNeu=null,l&&(ie.projektId=l),a==="projekt"&&$("ppmDirekt")&&(ie.direkt=$("ppmDirekt").value),a==="projekt"&&$("ppmTeamModus")&&(ie.teamModus=$("ppmTeamModus").value,ie.auftrag=$("ppmAuftrag").value.trim().slice(0,2000),ie.produkt=$("ppmProdukt").value.trim().slice(0,200),ie.teamGroesse=Number($("ppmTeamGr").value)||4,ie.ziel=$("ppmZiel").value.trim().slice(0,1500),ie.meilensteine=pjMsParse($("ppmMeil").value,r&&r.meilensteine)),a==="projekt"&&$("ppmVorlage")&&(ie.vorlage=$("ppmVorlage").value,ie.vorlage&&!me.value.trim())){const de=v.find(ue=>ue.id===ie.vorlage);de&&(ie.titel=de.titel)}if(a==="projekt"&&$("ppmFachBox")){ie.faecher=[...document.querySelectorAll(".ppmFach:checked")].map(c=>c.value);ie.faecherHinweis=($("ppmFachHinw")||{value:""}).value.trim().slice(0,600)}if(a==="stunde"&&(ie.phase=Number($("ppmPhase").value)),a==="kprim"){const de=$("ppmCheckout").value||"";ie.checkoutId=de;try{if(de.startsWith("vorlage:")){const ue=CHECKOUT_VORLAGEN.find(tt=>tt.id===de.slice(8));if(!ue){toast("Vorlage nicht gefunden.");return}const Se=SCHULWOCHEN_PP.find(tt=>tt.id===ie.start);ie.checkoutId=await coAusVorlageAnlegen(ue,Se?Se.end:ue.datum),me.value.trim()||(ie.titel=coLabel(ue))}else if(de&&!me.value.trim()){const ue=f.find(Se=>Se.id===de);ue&&ue.titel&&(ie.titel=ue.titel)}}catch(ue){console.error("Check-out aus Vorlage:",ue),toast("Der Check-out konnte nicht angelegt werden.");return}}if(a==="experiment"){ie.teile=PPM_EXP_TEILE.map(ue=>ue.k).filter(ue=>T().includes(ue));const de=ppmExpMinuten(ie.teile);if(ce&&ce.min&&de>ce.min&&!confirm(`Die gew\xE4hlten Teile brauchen etwa ${de} Minuten, eingeplant sind ${ce.min}. Trotzdem speichern?`))return}if(a==="rallye"&&(ie.rModus=$("ppmRModus").value,ie.rFreischaltung=$("ppmRFrei").value),a==="selbstlern"&&(ie.kursId=$("ppmKurs").value,!me.value.trim()))if(ie.kursId.startsWith("ea:")){const de=y.find(ue=>"ea:"+ue.id===ie.kursId);de&&(ie.titel=de.id==="fa01"?de.titel||ie.titel:ppmEaLabel(de.id,{titel:de.titel,nr:de.nr,lb:de.lb,modulart:de.art}))}else PPM_KURSE[ie.kursId]&&(ie.titel=PPM_KURSE[ie.kursId].titel);try{const de=[];F=[],xe.some(Se=>Se.file)&&toast("Material wird hochgeladen \u2026");for(const Se of xe)if(Se.file){const tt=await uploadCampusDatei(Se.file,`ppMaterial/${r?r.id:"neu"}`);F.push(tt.url),de.push({typ:Se.typ,titel:Se.titel,name:Se.name,url:tt.url})}else de.push({typ:Se.typ,titel:Se.titel,url:Se.url});const ue=[...et,...de];if((ue.length||r&&(r.material||[]).length)&&(ie.material=ue),r)await updateDoc(doc(db,"ppModule",r.id),{...ie,updatedAt:serverTimestamp()}),O.forEach(Se=>deleteCampusDatei(Se));else{const Se={...ie,createdBy:currentUser.uid,createdAt:serverTimestamp()};a==="projekt"&&(Se.einheiten=[]),a==="stunde"&&(Se.material=ie.material||[],Se.fragen=[],Se.tafelId=await ppmTafelAnlegen(ie.titel)),a==="einfuehrung"&&(Se.material=ie.material||[],Se.tafelId=await r_Jk(ie.titel,(PPM_EINF_THEMEN[ie.thema]||PPM_EINF_THEMEN.eigen).tafel)),a==="rallye"&&(Se.stationen=[],Se.rAktiv=!1),a==="selbstlern"&&ie.kursId==="eigen"&&(Se.schritte=[{id:"s1",typ:"text",titel:"Erster Schritt",text:`## Willkommen
+    <small style="color:var(--muted)">Dateien bis 15 MB. Das Material erscheint auf der Modulseite f\xFCr die Klasse.</small>`};P(),$("ppmMatBox").addEventListener("click",A=>{const H=A.target.closest("button");if(!H)return;if(H.dataset.mb!==void 0){const ce=et.splice(Number(H.dataset.mb),1)[0];ce&&ce.typ!=="link"&&ce.url&&O.push(ce.url),P();return}if(H.dataset.mn!==void 0){xe.splice(Number(H.dataset.mn),1),P();return}const re=H.dataset.mat;if(re==="datei"){const ce=$("ppmMatInput");ce.onchange=ie=>{const de=ie.target.files&&ie.target.files[0];if(de){if(de.size>DATEI_MAX_BYTES){toast("Datei ist zu gro\xDF (max. 15 MB)."),ie.target.value="";return}xe.push({typ:ppmDateiTyp(de),titel:de.name.replace(/\.[a-z0-9]{2,5}$/i,""),name:de.name,file:de}),P()}},ce.click();return}if(re==="link"){K=!0,P();const ce=$("ppmMatUrl");ce&&ce.focus();return}if(re==="link-x"){K=!1,P();return}if(re==="link-ok"){const ce=wbSichereUrl($("ppmMatUrl").value);if(!ce){toast("Das ist keine g\xFCltige Internetadresse.");return}xe.push({typ:"link",titel:$("ppmMatUrlTitel").value.trim()||ce.replace(/^https?:\/\//,""),url:ce}),K=!1,P();return}});const T=()=>[...document.querySelectorAll(".ppmTeil")].filter(A=>A.checked).map(A=>A.value),L=()=>{const A=$("ppmDauer").value;let H=!0;if(c)$("ppmKapa").innerHTML='<span style="color:#1f6a3a">\u2713 Einheit im Projekt: z\xE4hlt zur Projektzeit, kein eigener Platz n\xF6tig.</span>';else{const re=ppmPruefen($("ppmStart").value,A,r?r.id:null,a);H=re.ok,$("ppmKapa").innerHTML=ppmKapaHtml(re)}if(a==="experiment"){const re=T(),ce=ppmExpMinuten(re),ie=PPM_DAUERN.find(Se=>Se.k===A),de=$("ppmTeileInfo");let ue=`Gew\xE4hlt: ${re.length} von ${PPM_EXP_TEILE.length} Teilen, ca. ${ce} Min.`;ie&&ie.min&&(ue+=ce<=ie.min?` \xB7 passt in ${ie.min} Minuten`:` \xB7 <span style="color:#b3261e">l\xE4nger als die eingeplanten ${ie.min} Minuten</span>`),re.length||(ue='<span style="color:#b3261e">Bitte mindestens einen Teil w\xE4hlen.</span>',H=!1),de.innerHTML=ue}Ie.disabled=!H,Ie.title=H?"":"In dieser Woche ist nicht genug Platz (6,3 Unterrichtsstunden pro Woche)."};if(a==="selbstlern"){const A=$("ppmKurs");A&&A.addEventListener("change",()=>{const H=A.options[A.selectedIndex],re=H&&H.dataset.lb;re&&!ne.disabled&&(ne.value=re)})}a==="projekt"&&!r&&ne.addEventListener("change",()=>{const A=PROJEKT_PHASEN.find(re=>re.lbNum===Number(ne.value));me.placeholder=A?A.titel:s.name;const H=$("ppmDirekt");H&&(H.value=A&&A.einstieg?"experiment":"projekt")}),$("ppmStart").addEventListener("change",L),$("ppmDauer").addEventListener("change",L);const G=$("ppmVorlage");G&&G.addEventListener("change",()=>{const A=v.find(H=>H.id===G.value);A&&(me.placeholder=A.titel,!r&&A.dauerEmpfohlen&&[...$("ppmDauer").options].some(H=>H.value===A.dauerEmpfohlen)&&($("ppmDauer").value=A.dauerEmpfohlen)),L()}),document.querySelectorAll(".ppmTeil").forEach(A=>A.addEventListener("change",()=>{const H=[...document.querySelectorAll(".ppmTeil")],re=ce=>H.find(ie=>ie.value===ce);A.value==="ergebnisse"&&A.checked&&(re("experiment").checked=!0),A.value==="experiment"&&!A.checked&&(re("ergebnisse").checked=!1),L()})),L(),Ie.addEventListener("click",async()=>{const A=Number(ne.value),H={ok:!0};if(!H.ok){toast(H.zeilen&&H.zeilen[0]&&H.zeilen[0].spur?"In dieser Zeit l\xE4uft schon ein anderes Projekt.":"In dieser Woche ist nicht genug Platz (6,3 Unterrichtsstunden pro Woche).");return}const re=$("ppmDauer").value,ce=PPM_DAUERN.find(de=>de.k===re),ie={modul:a,lb:A,titel:me.value.trim(),start:$("ppmStart").value,dauer:re,wochen:ce?ce.wochen:Number(re.slice(1))||1,notiz:$("ppmNotiz").value.trim()};if(!ie.titel){const de=PROJEKT_PHASEN.find(ue=>ue.lbNum===A);ie.titel=a==="projekt"&&de?de.titel:a==="apt"?"Pr\xFCfungstraining \xB7 LB"+A:a==="kprim"?"K-Prim-Aufgabensatz \xB7 LB"+A:a==="stunde"?"Deeper-Learning-Einheit \xB7 LB"+A:a==="experiment"?"Das Experiment":a==="rallye"?"Lernrallye \xB7 LB"+A:a==="blockfall"?"Blockfall":a==="fachaufsatz"?"Fachaufsatz-\xDCbung \xB7 LB"+A:"Selbstlernkurs \xB7 LB"+A}if(a==="einfuehrung"){ie.thema=$("ppmThema").value;const de=PPM_EINF_THEMEN[ie.thema]||PPM_EINF_THEMEN.eigen;me.value.trim()||(ie.titel="Einf\xFChrung: "+de.titel),r||(ie.kurse=[...de.kurse])}if(ie.themen=[...document.querySelectorAll(".ppmThemaCb:checked")].map(de=>de.value),window.__kwThemaNeu=null,l&&(ie.projektId=l),a==="projekt"&&$("ppmDirekt")&&(ie.direkt=$("ppmDirekt").value),a==="projekt"&&$("ppmTeamModus")&&(ie.teamModus=$("ppmTeamModus").value,ie.auftrag=$("ppmAuftrag").value.trim().slice(0,2000),ie.produkt=$("ppmProdukt").value.trim().slice(0,200),ie.teamGroesse=Number($("ppmTeamGr").value)||4,ie.ziel=$("ppmZiel").value.trim().slice(0,1500),ie.meilensteine=pjMsParse($("ppmMeil").value,r&&r.meilensteine)),a==="projekt"&&$("ppmVorlage")&&(ie.vorlage=$("ppmVorlage").value,ie.vorlage&&!me.value.trim())){const de=v.find(ue=>ue.id===ie.vorlage);de&&(ie.titel=de.titel)}if(a==="projekt"&&$("ppmFachBox")){ie.faecher=[...document.querySelectorAll(".ppmFach:checked")].map(c=>c.value);ie.faecherHinweis=($("ppmFachHinw")||{value:""}).value.trim().slice(0,600)}if(a==="stunde"&&(ie.phase=Number($("ppmPhase").value)),a==="kprim"){const de=$("ppmCheckout").value||"";ie.checkoutId=de;try{if(de.startsWith("vorlage:")){const ue=CHECKOUT_VORLAGEN.find(tt=>tt.id===de.slice(8));if(!ue){toast("Vorlage nicht gefunden.");return}const Se=SCHULWOCHEN_PP.find(tt=>tt.id===ie.start);ie.checkoutId=await coAusVorlageAnlegen(ue,Se?Se.end:ue.datum),me.value.trim()||(ie.titel=coLabel(ue))}else if(de&&!me.value.trim()){const ue=f.find(Se=>Se.id===de);ue&&ue.titel&&(ie.titel=ue.titel)}}catch(ue){console.error("Check-out aus Vorlage:",ue),toast("Der Check-out konnte nicht angelegt werden.");return}}if(a==="experiment"){ie.teile=PPM_EXP_TEILE.map(ue=>ue.k).filter(ue=>T().includes(ue));const de=ppmExpMinuten(ie.teile);if(ce&&ce.min&&de>ce.min&&!confirm(`Die gew\xE4hlten Teile brauchen etwa ${de} Minuten, eingeplant sind ${ce.min}. Trotzdem speichern?`))return}if(a==="blockfall"){const ne=[...document.querySelectorAll(".ppmBfTh")].filter(re=>re.checked).map(re=>re.value);if(bfT.length&&!ne.length){toast("Bitte mindestens ein Themenpaket w\xE4hlen.");return}ie.themen=ne.length===bfT.length?[]:ne}if(a==="rallye"&&(ie.rModus=$("ppmRModus").value,ie.rFreischaltung=$("ppmRFrei").value),a==="selbstlern"&&(ie.kursId=$("ppmKurs").value,!me.value.trim()))if(ie.kursId.startsWith("ea:")){const de=y.find(ue=>"ea:"+ue.id===ie.kursId);de&&(ie.titel=de.id==="fa01"?de.titel||ie.titel:ppmEaLabel(de.id,{titel:de.titel,nr:de.nr,lb:de.lb,modulart:de.art}))}else PPM_KURSE[ie.kursId]&&(ie.titel=PPM_KURSE[ie.kursId].titel);try{const de=[];F=[],xe.some(Se=>Se.file)&&toast("Material wird hochgeladen \u2026");for(const Se of xe)if(Se.file){const tt=await uploadCampusDatei(Se.file,`ppMaterial/${r?r.id:"neu"}`);F.push(tt.url),de.push({typ:Se.typ,titel:Se.titel,name:Se.name,url:tt.url})}else de.push({typ:Se.typ,titel:Se.titel,url:Se.url});const ue=[...et,...de];if((ue.length||r&&(r.material||[]).length)&&(ie.material=ue),r)await updateDoc(doc(db,"ppModule",r.id),{...ie,updatedAt:serverTimestamp()}),O.forEach(Se=>deleteCampusDatei(Se));else{const Se={...ie,createdBy:currentUser.uid,createdAt:serverTimestamp()};a==="projekt"&&(Se.einheiten=[]),a==="stunde"&&(Se.material=ie.material||[],Se.fragen=[],Se.tafelId=await ppmTafelAnlegen(ie.titel)),a==="einfuehrung"&&(Se.material=ie.material||[],Se.tafelId=await r_Jk(ie.titel,(PPM_EINF_THEMEN[ie.thema]||PPM_EINF_THEMEN.eigen).tafel)),a==="rallye"&&(Se.stationen=[],Se.rAktiv=!1),a==="selbstlern"&&ie.kursId==="eigen"&&(Se.schritte=[{id:"s1",typ:"text",titel:"Erster Schritt",text:`## Willkommen
 Hier beginnt dein Kurs.`},{id:"s2",typ:"abschluss",titel:"Geschafft",text:"Du hast den Kurs abgeschlossen."}]),await lxPtAdd(Se)}closeModal(),await ppmLaden(!0),await render(),toast("Modul gespeichert.")}catch(de){F.forEach(ue=>deleteCampusDatei(ue)),F=[],ppmFehler(de,"Das Modul konnte nicht gespeichert werden")}});const V=$("ppmLoeschen");V&&V.addEventListener("click",async()=>{if(confirm("Dieses Modul wirklich l\xF6schen? Fortschritte der Klasse bleiben in der Datenbank erhalten, sind aber nicht mehr sichtbar."))try{if(r.modul==="projekt")for(const A of PPM.liste.filter(H=>H.projektId===r.id))await deleteDoc(doc(db,"ppModule",A.id));await deleteDoc(doc(db,"ppModule",r.id)),closeModal(),activePPModul=null,await ppmLaden(!0),await render(),toast("Modul gel\xF6scht.")}catch(A){ppmFehler(A,"L\xF6schen nicht m\xF6glich")}})}
 function ppmFehler(e,text){
  console.error("Modulplaner:",e);
@@ -5585,7 +5585,7 @@ async function ppmModulSeite(m){
  if(m.modul==="projekt"){if(m.vorlage){const v=await bepVorlage(m.vorlage);if(v)return await ppmProjektVorlageSeite(m,v);}return await ppmProjektSeite(m);}
  if(m.modul==="stunde")return await ppmStundeSeite(m);
  if(m.modul==="einfuehrung")return await ppmEinfuehrungSeite(m);
- if(m.modul==="rallye")return await ppmRallyeSeite(m);
+ if(m.modul==="rallye")return await ppmRallyeSeite(m);  if(m.modul==="blockfall")return await ppmBlockfallSeite(m);
  if(m.modul==="kprim")return await ppmKprimSeite(m);
  if(m.modul==="apt")return await ppmAptSeite(m);
  if(m.modul==="fachaufsatz")return await ppmFachaufsatzSeite(m);
@@ -7148,24 +7148,25 @@ function lrAntwortLesen(st){
  return{ok:false};
 }
 // ---- Lehrkraft ----
-function lrLehrerHTML(m){
- const stationen=m.stationen||[],frei=m.rFreischaltung||"offen";
- const zeilen=stationen.map((st,i)=>{
-  const T=LR_TYPEN[st.typ]||LR_TYPEN.info;
-  return`<div class="lr-st"><span class="ppm-snr">${i+1}</span><span class="lr-ic">${T.icon}</span><div style="flex:1;min-width:160px"><b>${esc(st.titel)}</b><br><small>${esc(T.name)}${st.typ!=="info"?" · "+(Number(st.punkte)||0)+" Punkte":""}${frei==="qr"?" · Code: <b style=\"white-space:nowrap\">"+esc(st.code)+"</b>":""}</small></div>
-   <button type="button" class="ppm-btn klein" data-lr="station" data-sid="${esc(st.id)}">Ausprobieren</button>
-   <button type="button" class="ppm-btn klein" data-lr="st-auf" data-sid="${esc(st.id)}" title="Nach oben"${i===0?" disabled":""}>↑</button>
-   <button type="button" class="ppm-btn klein" data-lr="st-ab" data-sid="${esc(st.id)}" title="Nach unten"${i===stationen.length-1?" disabled":""}>↓</button>
-   <button type="button" class="ppm-btn klein" data-lr="st-edit" data-sid="${esc(st.id)}" title="Station bearbeiten">✎</button>
-   <button type="button" class="ppm-btn klein" data-lr="st-weg" data-sid="${esc(st.id)}" title="Station löschen">✕</button></div>`;
- }).join("");
- return`<div class="ppm-box"><h2>Steuerung</h2>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="ppm-status${m.rAktiv?" ok":""}">${m.rAktiv?"Rallye läuft":"Rallye noch nicht gestartet"}</span>
-   <button type="button" class="ppm-btn ${m.rAktiv?"":"primaer"}" data-lr="aktiv">${m.rAktiv?"Rallye beenden":"▶ Rallye starten"}</button>
-   <button type="button" class="ppm-btn" data-lr="auswertung">📊 Auswertung</button>${frei==="qr"?`<button type="button" class="ppm-btn" data-lr="qr-druck">🖨 QR-Codes drucken</button>`:""}</div>
-  <p style="color:var(--muted);font-size:13px;margin:8px 0 0">Freischaltung: ${esc(LR_FREISCHALTUNG[frei])}. Einstellungen änderst du über „Modul bearbeiten“. Schüler:innen sehen die Rallye erst, wenn du sie startest.</p></div>
- <div class="ppm-box"><h2>Stationen</h2>${zeilen||`<p class="ppm-leer">Noch keine Station. Lege die erste an.</p>`}
-  <div class="ppm-zeile" style="border:0"><button type="button" class="ppm-btn primaer" data-lr="st-neu">＋ Station hinzufügen</button></div></div>`;
+function lrLehrerHTML(e) {
+ const t = e.stationen || [],
+  n = e.rFreischaltung || "offen",
+  i = t.map((r, a) => {
+   const s = LR_TYPEN[r.typ] || LR_TYPEN.info;
+   return `<div class="lr-st"><span class="ppm-snr">${a+1}</span><span class="lr-ic">${s.icon}</span><div style="flex:1;min-width:160px"><b>${esc(r.titel)}</b><br><small>${esc(s.name)}${r.typ!=="info"?" \xB7 "+(Number(r.punkte)||0)+" Punkte":""}${n==="qr"?' \xB7 Code: <b style="white-space:nowrap">'+esc(r.code)+"</b>":""}</small></div>
+   <button type="button" class="ppm-btn klein" data-lr="station" data-sid="${esc(r.id)}">Ausprobieren</button>
+   <button type="button" class="ppm-btn klein" data-lr="st-auf" data-sid="${esc(r.id)}" title="Nach oben"${a===0?" disabled":""}>\u2191</button>
+   <button type="button" class="ppm-btn klein" data-lr="st-ab" data-sid="${esc(r.id)}" title="Nach unten"${a===t.length-1?" disabled":""}>\u2193</button>
+   <button type="button" class="ppm-btn klein" data-lr="st-edit" data-sid="${esc(r.id)}" title="Station bearbeiten">\u270E</button>
+   <button type="button" class="ppm-btn klein" data-lr="st-weg" data-sid="${esc(r.id)}" title="Station l\xF6schen">\u2715</button></div>`
+  }).join("");
+ return `<div class="ppm-box"><h2>Steuerung</h2>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="ppm-status${e.rAktiv?" ok":""}">${e.rAktiv?"Rallye l\xE4uft":"Rallye noch nicht gestartet"}</span>
+   <button type="button" class="ppm-btn ${e.rAktiv?"":"primaer"}" data-lr="aktiv">${e.rAktiv?"Rallye beenden":"\u25B6 Rallye starten"}</button>
+   <button type="button" class="ppm-btn" data-lr="auswertung">\u{1F4CA} Auswertung</button>${n==="qr"?'<button type="button" class="ppm-btn" data-lr="qr-druck">\u{1F5A8} QR-Codes drucken</button>':""}</div>
+  <p style="color:var(--muted);font-size:13px;margin:8px 0 0">Freischaltung: ${esc(LR_FREISCHALTUNG[n])}. Einstellungen \xE4nderst du \xFCber \u201EModul bearbeiten\u201C. Sch\xFCler:innen sehen die Rallye erst, wenn du sie startest.</p></div>
+ <div class="ppm-box"><h2>Stationen</h2>${i||'<p class="ppm-leer">Noch keine Station. Lege die erste an.</p>'}
+  <div class="ppm-zeile" style="border:0"><button type="button" class="ppm-btn primaer" data-lr="st-neu">\uFF0B Station hinzuf\xFCgen</button><button type="button" class="ppm-btn" data-lr="st-vorlage">\u{1F4E5} Stationen aus Vorlage laden</button></div></div>`
 }
 async function lrStationenSpeichern(m,liste){
  try{await updateDoc(doc(db,"ppModule",m.id),{stationen:liste,updatedAt:serverTimestamp()});await ppmLaden(true);await render();}
@@ -7351,7 +7352,137 @@ async function lrCodeEinloesen(m,stand,codeRoh){
  }catch(e){ppmFehler(e,"Station konnte nicht freigeschaltet werden");}
 }
 // ---- Klicks der Lernrallye ----
-async function lrKlick(e){const t=e.target.closest&&e.target.closest("[data-lr]");if(!t)return;const n=t.dataset.lr,i=activePPModul?ppmById(activePPModul):null;if(n==="reset"){if(!isTeacher()||!confirm("Den Stand dieser Person in der Rallye wirklich zur\xFCcksetzen?"))return;try{const s=t.dataset.doc;await deleteDoc(doc(db,"ppRallyeStand",s)),await deleteDoc(doc(db,"ppRallyeRang",s)),toast("Zur\xFCckgesetzt."),closeModal(),i&&await lrAuswertungDialog(i)}catch(s){ppmFehler(s,"Zur\xFCcksetzen nicht m\xF6glich")}return}if(!i||i.modul!=="rallye")return;const r=isTeacher(),a=LR.stand[i.id];try{if(n==="station"){const s=t.dataset.sid;LR.sicht={modulId:i.id,sid:s},await render(),window.scrollTo(0,0);return}if(n==="zurueck"){LR.sicht=null,await render();return}if(n==="neu-laden"){await render();return}if(n==="pruefen"){const s=lrStation(i,t.dataset.sid);if(!s)return;const l=lrAntwortLesen(s);if(!l.ok){toast(s.typ==="kprim"?"Bitte alle vier Aussagen beantworten.":s.typ==="zuordnen"?"Bitte jedem Begriff eine Erkl\xE4rung zuordnen.":"Bitte zuerst eine Antwort geben.");return}const c={...lrBewerten(s,l.a),a:l.a,zeit:Date.now()};if(r){LR.sicht={modulId:i.id,sid:s.id,erg:c},await render();return}if(!i.rAktiv){toast("Die Rallye ist beendet.");return}a.erg[s.id]=c,await lrSpeichern(i,a),await render();return}if(n==="team"||n==="team-neu"){if(r)return;const s=n==="team"?t.dataset.team:($("lrTeamName")?.value||"").trim().replace(/\s+/g," ");if(!s){toast("Bitte einen Teamnamen eingeben.");return}a.team=s,await lrSpeichern(i,a),await render();return}if(n==="code"){r||await lrCodeEinloesen(i,a,$("lrCode")?.value);return}if(n==="scan"){r||await lrScannen(i,a);return}if(!r)return;if(n==="aktiv"){await updateDoc(doc(db,"ppModule",i.id),{rAktiv:!i.rAktiv,updatedAt:serverTimestamp()}),await ppmLaden(!0),await render(),toast(i.rAktiv?"Die Rallye ist beendet.":"Die Rallye l\xE4uft.");return}if(n==="st-neu"){lrStationDialog(i,null);return}if(n==="st-edit"){lrStationDialog(i,t.dataset.sid);return}if(n==="st-weg"){const s=lrStation(i,t.dataset.sid);if(!s||!confirm(`Die Station \u201E${s.titel}\u201C wirklich l\xF6schen? Bereits gesammelte Punkte bleiben in der Rangliste stehen.`))return;await lrStationenSpeichern(i,(i.stationen||[]).filter(l=>l.id!==s.id));return}if(n==="st-auf"||n==="st-ab"){const s=[...i.stationen||[]],l=s.findIndex(d=>d.id===t.dataset.sid),c=n==="st-auf"?l-1:l+1;if(l<0||c<0||c>=s.length)return;[s[l],s[c]]=[s[c],s[l]],await lrStationenSpeichern(i,s);return}if(n==="auswertung"){await lrAuswertungDialog(i);return}if(n==="qr-druck"){lrQrDruck(i);return}}catch(s){ppmFehler(s,"Aktion nicht m\xF6glich")}}
+async function lrKlick(e) {
+ const t = e.target.closest && e.target.closest("[data-lr]");
+ if (!t) return;
+ const n = t.dataset.lr,
+  i = activePPModul ? ppmById(activePPModul) : null;
+ if (n === "reset") {
+  if (!isTeacher() || !confirm("Den Stand dieser Person in der Rallye wirklich zur\xFCcksetzen?")) return;
+  try {
+   const s = t.dataset.doc;
+   await deleteDoc(doc(db, "ppRallyeStand", s)), await deleteDoc(doc(db, "ppRallyeRang", s)), toast("Zur\xFCckgesetzt."), closeModal(), i && await lrAuswertungDialog(i)
+  } catch (s) {
+   ppmFehler(s, "Zur\xFCcksetzen nicht m\xF6glich")
+  }
+  return
+ }
+ if (!i || i.modul !== "rallye") return;
+ const r = isTeacher(),
+  a = LR.stand[i.id];
+ try {
+  if (n === "station") {
+   const s = t.dataset.sid;
+   LR.sicht = {
+    modulId: i.id,
+    sid: s
+   }, await render(), window.scrollTo(0, 0);
+   return
+  }
+  if (n === "zurueck") {
+   LR.sicht = null, await render();
+   return
+  }
+  if (n === "neu-laden") {
+   await render();
+   return
+  }
+  if (n === "pruefen") {
+   const s = lrStation(i, t.dataset.sid);
+   if (!s) return;
+   const l = lrAntwortLesen(s);
+   if (!l.ok) {
+    toast(s.typ === "kprim" ? "Bitte alle vier Aussagen beantworten." : s.typ === "zuordnen" ? "Bitte jedem Begriff eine Erkl\xE4rung zuordnen." : "Bitte zuerst eine Antwort geben.");
+    return
+   }
+   const o = {
+    ...lrBewerten(s, l.a),
+    a: l.a,
+    zeit: Date.now()
+   };
+   if (r) {
+    LR.sicht = {
+     modulId: i.id,
+     sid: s.id,
+     erg: o
+    }, await render();
+    return
+   }
+   if (!i.rAktiv) {
+    toast("Die Rallye ist beendet.");
+    return
+   }
+   a.erg[s.id] = o, await lrSpeichern(i, a), await render();
+   return
+  }
+  if (n === "team" || n === "team-neu") {
+   if (r) return;
+   const s = n === "team" ? t.dataset.team : ($("lrTeamName")?.value || "").trim().replace(/\s+/g, " ");
+   if (!s) {
+    toast("Bitte einen Teamnamen eingeben.");
+    return
+   }
+   a.team = s, await lrSpeichern(i, a), await render();
+   return
+  }
+  if (n === "code") {
+   r || await lrCodeEinloesen(i, a, $("lrCode")?.value);
+   return
+  }
+  if (n === "scan") {
+   r || await lrScannen(i, a);
+   return
+  }
+  if (!r) return;
+  if (n === "aktiv") {
+   await updateDoc(doc(db, "ppModule", i.id), {
+    rAktiv: !i.rAktiv,
+    updatedAt: serverTimestamp()
+   }), await ppmLaden(!0), await render(), toast(i.rAktiv ? "Die Rallye ist beendet." : "Die Rallye l\xE4uft.");
+   return
+  }
+  if (n === "st-neu") {
+   lrStationDialog(i, null);
+   return
+  }
+  if (n === "st-vorlage") {
+   await lrVorlageDialog(i);
+   return
+  }
+  if (n === "vorlage") {
+   await lrVorlageAnlegen(i, Number(t.dataset.i), t.dataset.wie === "plus");
+   return
+  }
+  if (n === "st-edit") {
+   lrStationDialog(i, t.dataset.sid);
+   return
+  }
+  if (n === "st-weg") {
+   const s = lrStation(i, t.dataset.sid);
+   if (!s || !confirm(`Die Station \u201E${s.titel}\u201C wirklich l\xF6schen? Bereits gesammelte Punkte bleiben in der Rangliste stehen.`)) return;
+   await lrStationenSpeichern(i, (i.stationen || []).filter(l => l.id !== s.id));
+   return
+  }
+  if (n === "st-auf" || n === "st-ab") {
+   const s = [...i.stationen || []],
+    l = s.findIndex(d => d.id === t.dataset.sid),
+    o = n === "st-auf" ? l - 1 : l + 1;
+   if (l < 0 || o < 0 || o >= s.length) return;
+   [s[l], s[o]] = [s[o], s[l]], await lrStationenSpeichern(i, s);
+   return
+  }
+  if (n === "auswertung") {
+   await lrAuswertungDialog(i);
+   return
+  }
+  if (n === "qr-druck") {
+   lrQrDruck(i);
+   return
+  }
+ } catch (s) {
+  ppmFehler(s, "Aktion nicht m\xF6glich")
+ }
+}
 if(!window.__lrKlickGebunden){window.__lrKlickGebunden=true;document.addEventListener("click",lrKlick);}
 
 async function renderPaedagogikPhasenZeitstrahl(fach,fortschrittMap,heute){
@@ -11592,7 +11723,7 @@ function coProz(x){return String(Math.round(x*10)/10).replace(".",",");}
  (nicht in Firebase, nicht im Browser-Speicher) und ist beim Neuladen oder Abmelden weg. Sie wird nur für
  die Anzeige in den Auswertungen und für die Respizienz-PDFs verwendet.
  ========================================================= */
-let zuordnungMap=null,zuordnungNeu=null;
+const Z_LS="lxKlassenschluessel";let zuordnungMap=zLsLaden(),zuordnungNeu=null;
 function zName(p){
  if(!zuordnungMap||!isTeacher())return p;
  const n=zuordnungMap.get(pseudoSlug(p));
@@ -11644,31 +11775,32 @@ async function zLiesDatei(datei){
  try{return new TextDecoder("utf-8",{fatal:true}).decode(buf)}
  catch(e){return new TextDecoder("windows-1252").decode(buf)}
 }
-function zuordnungLaden(){
- if(!isTeacher())return;
- const inp=document.createElement("input");inp.type="file";inp.accept=".csv,.txt,text/csv,text/plain";
- inp.onchange=async()=>{
-  const f=inp.files&&inp.files[0];if(!f)return;
-  try{
-   const r=zCsvAuswerten(await zLiesDatei(f));
-   if(!r.map.size){toast("Keine Zuordnungen gefunden. Erwartet: eine CSV mit den Spalten Pseudonym und Name.");return}
-   zuordnungMap=r.map;
-   toast(`Zuordnung geladen: ${r.map.size} Namen. Sie liegt nur in diesem Browser-Tab und wird nicht gespeichert.`+(r.doppelt?` ${r.doppelt} doppelte Pseudonyme wurden ignoriert.`:""));
-   if(zuordnungNeu)await zuordnungNeu();
-  }catch(e){console.error(e);toast("Die Datei konnte nicht gelesen werden.")}
- };
- inp.click();
+function zuordnungLaden() {
+ if (!isTeacher()) return;
+ const e = document.createElement("input");
+ e.type = "file", e.accept = ".csv,.txt,text/csv,text/plain", e.onchange = async () => {
+  const t = e.files && e.files[0];
+  if (t) try {
+   const n = zCsvAuswerten(await zLiesDatei(t));
+   if (!n.map.size) {
+    toast("Keine Zuordnungen gefunden. Erwartet: eine CSV mit den Spalten Pseudonym und Name.");
+    return
+   }
+   zuordnungMap = await zAehnlich(n.map), zLsSpeichern(), toast(`Zuordnung geladen: ${n.map.size} Namen. Sie bleibt nur auf diesem Ger\xE4t gespeichert, nie in der Cloud.` + (n.doppelt ? ` ${n.doppelt} doppelte Pseudonyme wurden ignoriert.` : "")), zuordnungNeu && await zuordnungNeu()
+  } catch (n) {
+   console.error(n), toast("Die Datei konnte nicht gelesen werden.")
+  }
+ }, e.click()
 }
-function zuordnungEntfernen(){
- zuordnungMap=null;toast("Zuordnung entfernt.");
- if(isTeacher()&&zuordnungNeu)zuordnungNeu();
+function zuordnungEntfernen() {
+ zuordnungMap = null, zLsSpeichern(), toast("Zuordnung entfernt."), isTeacher() && zuordnungNeu && zuordnungNeu()
 }
-function zuordnungBox(students,neu){
- zuordnungNeu=neu;
- const stil='margin:0 0 10px;font-size:12px';
- if(!zuordnungMap)return`<div class="notice"style="${stil}"><b>Namen zuordnen (optional):</b> Lade deine eigene Liste (CSV mit den Spalten Pseudonym und Name). Sie bleibt nur in diesem Browser-Tab, wird nirgends gespeichert und ist beim Neuladen oder Abmelden weg. <button type="button"class="secondary"style="font-size:11px;margin-left:6px"onclick="zuordnungLaden()">Zuordnung laden …</button></div>`;
- const ohne=students.filter(s=>!zuordnungMap.has(pseudoSlug(anzeigeName(s)))).map(s=>anzeigeName(s));
- return`<div class="notice"style="${stil}"><b>Zuordnung aktiv:</b> ${students.length-ohne.length} von ${students.length} Schüler:innen zugeordnet${ohne.length?` (ohne Treffer: ${ohne.slice(0,8).map(esc).join(", ")}${ohne.length>8?" …":""})`:""}. Nur im Arbeitsspeicher. PDFs mit Zuordnung enthalten Klarnamen und gehören nicht in eine Cloud. <button type="button"class="secondary"style="font-size:11px;margin-left:6px"onclick="zuordnungLaden()">Andere Datei</button> <button type="button"class="secondary"style="font-size:11px"onclick="zuordnungEntfernen()">Zuordnung entfernen</button></div>`;
+function zuordnungBox(e, t) {
+ zuordnungNeu = t;
+ const n = "margin:0 0 10px;font-size:12px";
+ if (!zuordnungMap) return `<div class="notice"style="${n}"><b>Namen zuordnen (optional):</b> Lade deine eigene Liste (CSV mit den Spalten Pseudonym und Name). Sie bleibt nur auf diesem Ger\xE4t (Browser) gespeichert, nie in der Cloud. <button type="button"class="secondary"style="font-size:11px;margin-left:6px"onclick="zuordnungLaden()">Zuordnung laden \u2026</button></div>`;
+ const i = e.filter(r => !zuordnungMap.has(pseudoSlug(anzeigeName(r)))).map(r => anzeigeName(r));
+ return `<div class="notice"style="${n}"><b>Zuordnung aktiv:</b> ${e.length-i.length} von ${e.length} Sch\xFCler:innen zugeordnet${i.length?` (ohne Treffer: ${i.slice(0,8).map(esc).join(", ")}${i.length>8?" \u2026":""})`:""}. Nur auf diesem Ger\xE4t gespeichert. PDFs mit Zuordnung enthalten Klarnamen und geh\xF6ren nicht in eine Cloud. <button type="button"class="secondary"style="font-size:11px;margin-left:6px"onclick="zuordnungLaden()">Andere Datei</button> <button type="button"class="secondary"style="font-size:11px"onclick="zuordnungEntfernen()">Zuordnung entfernen</button></div>`
 }
 
 // Ein Respizienz-Blatt: alle Angaben zur Ablage der gewählten Tests einer Person.
@@ -19364,7 +19496,7 @@ async function renderTeam(){
  let updates=[];
  try{updates=await getCollection("classTeamUpdates","createdAt",true)}catch(e){console.error("Klassenteam:",e)}
  let reports=[];
- try{reports=await getCollection("reports")}catch(e){console.error("Meldungen laden:",e)}
+ try{reports=await getCollection("reports")}catch(e){console.error("Meldungen laden:",e)}let bf=[];try{bf=await getCollection("blockFeedback","createdAt",!0,500)}catch(a){console.error("Block-Feedback laden:",a)}
  const openReports=reports.filter(r=>!r.resolved);
  const resolvedReports=reports.filter(r=>r.resolved);
 
@@ -19423,6 +19555,7 @@ async function renderTeam(){
  </div>
  ${resolvedReports.length?`<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--muted)">Erledigte Meldungen (${resolvedReports.length})</summary><div class="list"style="margin-top:8px">${resolvedReports.map(r=>`<div class="list-item"><div><strong>${esc(reportTargetLabel(r.targetCollection))}</strong><small>„${esc(r.targetPreview||"")}" · ${fmtDate(r.createdAt)}</small></div><button class="secondary"onclick="deleteReport('${r.id}')">Meldung löschen</button></div>`).join("")}</div></details>`:""}
  </section>
+ ${bfAuswertungHTML(bf)}
  ${footer()}`;
 }
 
@@ -21943,7 +22076,7 @@ function kwLeistungRow(ph){
 }
 function kwPhase(lbNum){return PROJEKT_PHASEN.find(p=>p.lbNum===Number(lbNum))||null}
 function kwFarbe(lbNum){return KW_FARBEN[lbNum]||KW_FARBEN[1]}
-async function kwLaden(){
+async function kwLadenRoh(){
  // Kurz zwischengespeichert (30 s): Wechsel zwischen Meine Lernpfade und Themen lädt nicht jedes Mal alles neu.
  // Jeder Schreibzugriff (window.__fsDirty) und jeder Benutzerwechsel macht den Zwischenspeicher ungültig.
  const uid=currentUser?currentUser.uid:"";
@@ -22160,35 +22293,63 @@ window.addEventListener("message",async e=>{
 // ---- Evidenz-Lernstand je Person × Thema ----
 const EV_ALT_TAGE=28;
 function evMs(x){const c=x&&x.createdAt;return c&&c.toMillis?c.toMillis():(x&&x.t)||0}
-function evStand(uid,wocheId,ci,ub,fort){
- const now=Date.now(),qu=[];
- const c=ci.find(x=>x.uid===uid&&x.wocheId===wocheId);
- const alter=ms=>ms&&(now-ms)/864e5>EV_ALT_TAGE?0.5:1;
- if(c&&c.gesamt>0)qu.push({q:c.richtig/c.gesamt,w:2*alter(evMs(c))});
- const letzte={};
- ub.filter(x=>x.uid===uid&&x.wocheId===wocheId).sort((a,b)=>evMs(a)-evMs(b)).forEach(x=>{if(!letzte[x.stationId])letzte[x.stationId]=x});
- const ul=Object.values(letzte);
- ul.forEach(x=>qu.push({q:x.punkte/x.max,w:(x.quelle==="fa"?0.5:1)*alter(evMs(x))}));
- const f=(fort||[]).find(x=>x.uid===uid&&x.wocheId===wocheId);
- const selbst=!!(f&&f.abgeschlossen);
- if(!qu.length)return{ampel:null,n:0,selbst,hinweis:selbst?"nur selbst abgehakt":""};
- const sw=qu.reduce((a,b)=>a+b.w,0),q=qu.reduce((a,b)=>a+b.q*b.w,0)/sw;
- const ampel=q>=0.75?"gruen":q>=0.4?"orange":"rot";
- const hin=[];
- if(selbst&&ampel!=="gruen")hin.push("selbst „erledigt“, Messung "+(ampel==="rot"?"rot":"gelb"));
- if(c&&c.sicher===3&&c.gesamt&&c.richtig/c.gesamt<0.5)hin.push("sehr sicher, aber viele Fehler");
- if(c&&c.sicher===1&&c.gesamt&&c.richtig/c.gesamt>=0.75)hin.push("unterschätzt sich");
- return{ampel,q,n:qu.length,vorlaeufig:qu.length<2,selbst,hinweis:hin.join(" · "),ub:ul.length};
+function evStand(uid, tid, ci, ub, fort) {
+ const c = ci.find(b => b.uid === uid && b.wocheId === tid),
+  co = ci.find(b => b.uid === uid && b.wocheId === tid + "@ende");
+ const e1 = ewErster(c),
+  e2 = ewErster(co),
+  ref = e2 || e1,
+  ueb = lsLetzteUeb(ub, uid, tid).filter(b => b.quelle !== "fa");
+ const f = (fort || []).find(b => b.uid === uid && b.wocheId === tid),
+  selbst = !!(f && f.abgeschlossen);
+ const n = (e1 ? 1 : 0) + (e2 ? 1 : 0) + ueb.length;
+ if (!ref) return {
+  ampel: null,
+  n,
+  selbst,
+  hinweis: selbst ? "nur selbst abgehakt" : "",
+  ub: ueb.length
+ };
+ const ampel = ewStufe(ref.q),
+  h = [];
+ const sicher = (() => {
+  const d = co && e2 ? co : c;
+  return (ciVerlauf(d)[0] || {}).s || d.sicher || 0
+ })();
+ if (selbst && ampel !== "gruen") h.push("selbst „erledigt“, Messung " + (ampel === "rot" ? "rot" : "gelb"));
+ if (sicher === 3 && ref.q < .5) h.push("sehr sicher, aber viele Fehler");
+ if (sicher === 1 && ampel === "gruen") h.push("unterschätzt sich");
+ return {
+  ampel,
+  q: ref.q,
+  n,
+  vorlaeufig: !e2,
+  selbst,
+  hinweis: h.join(" · "),
+  ub: ueb.length
+ };
 }
-function evHeatmapHTML(ci,ub,fort){
- const themen=[1,2,3,4].flatMap(n=>lsThemenLb(n));
- if(!themen.length||!LT.schueler.length)return"";
- const st=LT.schueler.map(u=>({u,z:themen.map(e=>evStand(u.uid,e.id,ci,ub,fort))}));
- const hilfe=st.map(({u,z})=>({u,rot:z.filter(x=>x.ampel==="rot").length,hin:z.filter(x=>x.hinweis&&x.ampel).length})).filter(x=>x.rot>=2||x.hin>=2).sort((a,b)=>(b.rot+b.hin)-(a.rot+a.hin)).slice(0,8);
- const kopf=themen.map(e=>`<th title="${esc(kwKurz(e))}"><span>${esc(e.nr)}</span></th>`).join("");
- const zeilen=st.map(({u,z})=>`<tr><th scope="row">${esc(anzeigeName(u))}</th>${z.map((x,i)=>`<td><button type="button"class="ev-z${x.vorlaeufig?" vl":""}"style="background:${x.ampel?LS_AMP[x.ampel][0]:"#E3E8EC"}"data-ls="detail"data-uid="${esc(u.uid)}"title="${esc(kwKurz(themen[i]))}: ${x.ampel?(x.n+" Messung(en)"+(x.vorlaeufig?", vorläufig":"")):"noch keine Messung"}${x.hinweis?" · "+esc(x.hinweis):""}">${x.hinweis&&x.ampel?"!":""}</button></td>`).join("")}</tr>`).join("");
- const hb=hilfe.length?`<div class="ls-unsbox"><b>Braucht Aufmerksamkeit</b><ul>${hilfe.map(h=>`<li>${esc(anzeigeName(h.u))} <small>${h.rot} Themen rot${h.hin?`, ${h.hin} Abweichungen Selbstbild/Messung`:""}</small></li>`).join("")}</ul></div>`:`<div class="ls-unsbox ok"><b>Aktuell keine auffälligen Personen</b></div>`;
- return`<details class="kw-card ls-lern"open><summary><b>Lernstand-Übersicht (gemessen)</b> <small>Personen × Themen, aus Check-in, Übungen und Fachaufsatz-Selbsteinschätzung</small></summary>${hb}<div class="kw-tabwrap"><table class="kw-tab ev-tab"><thead><tr><th>Pseudonym</th>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div><small>Grün ab 75 %, gelb ab 40 %, sonst rot; grau = noch keine Messung; blass = erst eine Messung (vorläufig); „!“ = Selbstbild und Messung passen nicht zusammen. Messungen älter als ${EV_ALT_TAGE} Tage zählen halb. Zelle anklicken für Details.</small></details>`;
+function evHeatmapHTML(e, t, n) {
+ const i = [1, 2, 3, 4].flatMap(o => lsThemenLb(o));
+ if (!i.length || !LT.schueler.length) return "";
+ const r = LT.schueler.map(o => ({
+   u: o,
+   z: i.map(d => evStand(o.uid, d.id, e, t, n))
+  })),
+  a = r.map(({
+   u: o,
+   z: d
+  }) => ({
+   u: o,
+   rot: d.filter(c => c.ampel === "rot").length,
+   hin: d.filter(c => c.hinweis && c.ampel).length
+  })).filter(o => o.rot >= 2 || o.hin >= 2).sort((o, d) => d.rot + d.hin - (o.rot + o.hin)).slice(0, 8),
+  s = i.map(o => `<th title="${esc(kwKurz(o))}"><span>${esc(o.nr)}</span></th>`).join(""),
+  l = r.map(({
+   u: o,
+   z: d
+  }) => `<tr><th scope="row">${esc(zName(anzeigeName(o)))}</th>${d.map((c,u)=>`<td><button type="button"class="ev-z${c.vorlaeufig?" vl":""}"style="background:${c.ampel?LS_AMP[c.ampel][0]:"#E3E8EC"}"data-ls="detail"data-uid="${esc(o.uid)}"title="${esc(kwKurz(i[u]))}: ${c.ampel?c.n+" Messung(en)"+(c.vorlaeufig?", vorl\xE4ufig":""):"noch keine Messung"}${c.hinweis?" \xB7 "+esc(c.hinweis):""}">${c.hinweis&&c.ampel?"!":""}</button></td>`).join("")}</tr>`).join("");
+ return `<details class="kw-card ls-lern"open><summary><b>Lernstand-\xDCbersicht (gemessen)</b> <small>Personen \xD7 Themen, aus Check-in und Check-out</small></summary>${a.length?`<div class="ls-unsbox"><b>Braucht Aufmerksamkeit</b><ul>${a.map(o=>`<li>${esc(zName(anzeigeName(o.u)))} <small>${o.rot} Themen rot${o.hin?`, ${o.hin} Abweichungen Selbstbild/Messung`:""}</small></li>`).join("")}</ul></div>`:'<div class="ls-unsbox ok"><b>Aktuell keine auff\xE4lligen Personen</b></div>'}<div class="kw-tabwrap"><table class="kw-tab ev-tab"><thead><tr><th>Pseudonym</th>${s}</tr></thead><tbody>${l}</tbody></table></div><small>Ampel aus Check-out, sonst Check-in (1. Versuch), mit deinen Schwellen. Grau = noch keine Messung; blass = noch kein Check-out; „!“ = Selbstbild und Messung passen nicht zusammen. Zelle anklicken für Details.</small></details>`
 }
 function lsUebersichtHTML(e, t, n) {
  const i = LT.schueler.map(r => {
@@ -23068,12 +23229,12 @@ async function lxLernstandThemaLehrer(e) {
 const LX_PFAD=[["checkin","Check-in","Was weißt du schon?"],["infotext","Infotext","Lesen, Hören oder Sehen"],["ueben","Üben und Vertiefen","Wenn du noch unsicher bist"],["checkout","Check-out","Zeig, was du kannst"]];
 window.__lxPfadWahl=window.__lxPfadWahl||{};
 const LXW_FAECHER=["Pädagogik / Psychologie","Deutsch","Englisch","Mathematik","Geschichte","Sozialwirtschaft und Recht","Chemie","fpV (Praktikum)"];
-const LXWA={t:0,d:[],pt:[]};
-async function lxWaLaden(erzwingen){
+const LXWA={t:0,d:[],pt:[],an:[]};
+async function lxWaLadenRoh(erzwingen){
  if(!erzwingen&&LXWA.t&&Date.now()-LXWA.t<30000&&LXWA.t>(window.__fsDirty||0))return LXWA.d;
  const hole=async n=>{try{return(await getDocs(collection(db,n))).docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}};
  const[a,b]=await Promise.all([hole("wochenauftraege"),hole("pflichttermine")]);
- LXWA.d=a;LXWA.pt=b;LXWA.t=Date.now();return a;
+ LXWA.d=a;LXWA.an=b.filter(x=>x.art==="Anwesenheit");LXWA.pt=b.filter(x=>x.art!=="Anwesenheit");LXWA.t=Date.now();return a;
 }
 function lxFreitag(von){const d=von?new Date(von+"T12:00:00"):new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7));return lxIso(d)}
 function lxTagKurz(iso){try{return["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(iso+"T12:00:00").getDay()]+" "+fmtKurz(iso)}catch(e){return iso||""}}
@@ -24700,7 +24861,7 @@ async function renderLkPlanung(){
  <details class="lxp-d"><summary>+ Termin ansetzen</summary>
   <div class="lxw-row" style="margin-top:10px"><label>Datum<input type="date" id="ptDatum" value="${mo}" min="${mo}" max="${fr}"></label><label>bis Datum (optional, mehrt\xE4gig)<input type="date" id="ptDatumBis" min="${mo}"></label></div><div class="lxw-row"><label>Uhrzeit von<input type="time" id="ptZeit"></label><label>bis (optional)<input type="time" id="ptZeitBis"></label></div>
   <label>Fach<select id="ptFach">${fo}</select></label>
-  <label>Art<select id="ptArt"><option>Unterrichtsstunde</option><option>\xDCbung</option><option>Rollenspiel</option><option>Lernrallye</option><option>Selbstlernkurs</option><option>Fachaufsatztraining</option><option>K-Prim-Test</option><option>Projekt</option><option>Lernstandsgespr\xE4ch</option><option>Test</option><option>R\xFCckgabe Kurzarbeit/Schulaufgabe</option><option>Sonstiges</option></select></label>${ptSch}<div id="ptTrWrap" class="lxw-tr" hidden></div>
+  <label>Art<select id="ptArt"><option>Unterrichtsstunde</option><option>\xDCbung</option><option>Rollenspiel</option><option>Lernrallye</option><option>Selbstlernkurs</option><option>Fachaufsatztraining</option><option>K-Prim-Test</option><option>Projekt</option><option>Lernstandsgespr\xE4ch</option><option>Test</option><option>R\xFCckgabe Kurzarbeit/Schulaufgabe</option><option>Block-Feedback</option><option>Sonstiges</option></select></label>${ptSch}<div id="ptTrWrap" class="lxw-tr" hidden></div>
   <label>Verbindlichkeit<select id="ptPflicht"><option value="pflicht">Verpflichtend</option><option value="optional">Optional (freiwillig)</option></select></label>
   <label>Titel<input type="text" id="ptTitel" maxlength="90" placeholder="z. B. Projektstart LB 1"></label>
   <div class="kw-aktionen"><button class="primary" data-wa="ptsave">Termin ansetzen</button></div><div class="kw-aktionen" id="ptNeuWrap"><button type="button" class="secondary" data-wa="ptneu">Termin ansetzen und gleich erstellen</button></div></details>
@@ -28565,3 +28726,268 @@ const LXW_STUNDEN = [
  ["14:30", "15:15"],
  ["15:15", "16:00"]
 ];
+const BF_SKALA = ["trifft gar nicht zu", "trifft eher nicht zu", "teils, teils", "trifft eher zu", "trifft voll zu"];
+const BF_FRAGEN = [{
+  g: "Unterricht",
+  f: [
+   ["u1", "Der Unterricht in diesem Block war gut strukturiert."],
+   ["u2", "Ich habe in diesem Block viel gelernt."],
+   ["u3", "Die Inhalte wurden verst\u00E4ndlich erkl\u00E4rt."],
+   ["u4", "Die Anforderungen waren f\u00FCr mich angemessen: weder zu leicht noch zu schwer."],
+   ["u5", "Ich konnte aktiv mitarbeiten, zum Beispiel in Gruppen\u00FCbungen oder Rollenspielen."],
+   ["u6", "Die R\u00FCckmeldungen zu meinen Leistungen haben mir geholfen."]
+  ]
+ },
+ {
+  g: "App-Nutzung",
+  f: [
+   ["a1", "Ich finde mich in der App gut zurecht."],
+   ["a2", "Die Wochenplanung und die Auftr\u00E4ge helfen mir, mein Lernen zu organisieren."],
+   ["a3", "Die Selbstlernkurse, \u00DCbungen und Check-ins helfen mir beim Lernen."],
+   ["a4", "Die App lief technisch zuverl\u00E4ssig."]
+  ]
+ },
+ {
+  g: "Klarheit",
+  f: [
+   ["k1", "Mir war meistens klar, was ich wann tun soll."],
+   ["k2", "Wenn ich etwas nicht verstanden habe, konnte ich nachfragen oder mir Hilfe holen."]
+  ]
+ },
+ {
+  g: "Gesamt",
+  f: [
+   ["z1", "Insgesamt bin ich mit diesem Block zufrieden."]
+  ]
+ }
+];
+const BF_AUFWAND = ["unter 2 Stunden", "2 bis 4 Stunden", "4 bis 6 Stunden", "mehr als 6 Stunden"];
+const BF_UNKLAR = ["Aufgabenstellungen", "Lerninhalte", "Termine und Planung", "Bedienung der App", "Bewertung und R\u00FCckmeldung", "Es gab keine Unklarheiten"];
+async function bfOeffnen(tid) {
+ const T = (LXWA.pt || []).find(x => x.id === tid);
+ if (!T || !currentUser) return;
+ let alt = null;
+ try {
+  const r = await getDoc(doc(db, "blockFeedback", tid + "_" + currentUser.uid));
+  if (r.exists()) alt = r.data()
+ } catch (e) {
+  console.error("Block-Feedback laden:", e)
+ }
+ const A = (alt && alt.antworten) || {},
+  U = (alt && alt.unklar) || [];
+ const gr = BF_FRAGEN.map(g => `<section class="bf-g"><h4>${esc(g.g)}</h4><div class="bf-leg"><span>1 = ${BF_SKALA[0]}</span><span>5 = ${BF_SKALA[4]}</span></div>${g.f.map(q=>`<div class="bf-q"><p>${esc(q[1])}</p><div class="bf-skala" role="radiogroup" aria-label="${esc(q[1])}">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${q[0]}" value="${n}"${A[q[0]]===n?" checked":""}><span>${n}</span></label>`).join("")}</div></div>`).join("")}</section>`).join("");
+ const au = `<section class="bf-g"><h4>Arbeitsaufwand</h4><p class="bf-p">Wie viel Zeit hast du in diesem Block pro Woche au\u00DFerhalb des Unterrichts f\u00FCr das Fach gebraucht?</p><div class="bf-opt">${BF_AUFWAND.map(o=>`<label><input type="radio" name="bfAufwand" value="${esc(o)}"${alt&&alt.aufwand===o?" checked":""}> ${esc(o)}</label>`).join("")}</div></section>`;
+ const un = `<section class="bf-g"><h4>Unklarheiten</h4><p class="bf-p">Wo gab es Unklarheiten? Mehrfachauswahl ist m\u00F6glich.</p><div class="bf-opt">${BF_UNKLAR.map(o=>`<label><input type="checkbox" name="bfUnklar" value="${esc(o)}"${U.includes(o)?" checked":""}> ${esc(o)}</label>`).join("")}</div></section>`;
+ const tx = `<section class="bf-g"><h4>Zum Schluss</h4><label class="bf-p">Was ich sonst noch sagen wollte (freiwillig)<textarea id="bfText" rows="4" maxlength="1500" placeholder="Zum Beispiel: Das hat mir geholfen. Das w\u00FCnsche ich mir anders. Das ist mir noch aufgefallen.">${esc((alt&&alt.text)||"")}</textarea></label></section>`;
+ modal(`<button class="modal-close" onclick="closeModal()">\u00D7</button><div class="kicker">BLOCK-FEEDBACK</div><h2>${esc(T.titel||"Block-Feedback")}</h2><p class="bf-hint">Das dauert etwa 5 bis 10 Minuten. Kreuze an, wie sehr die Aussage f\u00FCr dich zutrifft. Die Lehrkr\u00E4fte sehen nur eine zusammengefasste Auswertung ohne Namen.</p><form id="bfForm" class="bf-form" onsubmit="return false">${gr}${au}${un}${tx}</form><div class="form-actions"><button class="secondary" onclick="closeModal()">Abbrechen</button><button class="primary" onclick="bfSenden('${esc(tid)}')">${alt?"\u00C4nderungen speichern":"Absenden"}</button></div>`)
+}
+async function bfSenden(tid) {
+ const T = (LXWA.pt || []).find(x => x.id === tid),
+  f = $("bfForm");
+ if (!T || !f || !currentUser) return;
+ const ant = {};
+ let fehlt = 0;
+ BF_FRAGEN.forEach(g => g.f.forEach(q => {
+  const c = f.querySelector('input[name="' + q[0] + '"]:checked');
+  c ? ant[q[0]] = Number(c.value) : fehlt++
+ }));
+ if (fehlt) return toast("Bitte kreuze noch " + fehlt + " Aussage" + (fehlt > 1 ? "n" : "") + " an.");
+ const au = f.querySelector('input[name="bfAufwand"]:checked'),
+  un = [...f.querySelectorAll('input[name="bfUnklar"]:checked')].map(x => x.value),
+  id = tid + "_" + currentUser.uid;
+ try {
+  let alt = null;
+  try {
+   const r = await getDoc(doc(db, "blockFeedback", id));
+   if (r.exists()) alt = r.data()
+  } catch {}
+  await setDoc(doc(db, "blockFeedback", id), {
+   terminId: tid,
+   uid: currentUser.uid,
+   blockTitel: String(T.titel || "").slice(0, 90),
+   blockDatum: T.datum || "",
+   fach: T.fach || "",
+   antworten: ant,
+   aufwand: au ? au.value : "",
+   unklar: un,
+   text: String($("bfText").value || "").trim().slice(0, 1500),
+   createdAt: alt && alt.createdAt ? alt.createdAt : serverTimestamp(),
+   updatedAt: serverTimestamp()
+  });
+  closeModal();
+  toast("Danke f\u00FCr dein Feedback!")
+ } catch (e) {
+  console.error("Block-Feedback speichern:", e);
+  toast("Das hat nicht geklappt. Wurden die neuen Firestore-Regeln ver\u00F6ffentlicht?")
+ }
+}
+function bfAuswertungHTML(L) {
+ const G = {};
+ (L || []).forEach(x => {
+  const k = x.terminId || "?";
+  (G[k] = G[k] || {
+   id: k,
+   titel: x.blockTitel || "",
+   datum: x.blockDatum || "",
+   liste: []
+  }).liste.push(x)
+ });
+ const bl = Object.values(G).sort((a, b) => (b.datum || "") < (a.datum || "") ? -1 : (b.datum || "") > (a.datum || "") ? 1 : 0),
+  fm = n => (Math.round(n * 10) / 10).toFixed(1).replace(".", ","),
+  dt = d => String(d || "").split("-").reverse().join(".");
+ const kopf = '<section class="card bf-card" id="bfAuswertung"><div class="kicker">BLOCK-FEEDBACK</div><h2>Auswertung Block-Feedback</h2><p>Einmal pro Block, vor den Ferien: Unterricht, App-Nutzung, Unklarheiten und Zufriedenheit. Die Auswertung zeigt nur zusammengefasste Werte ohne Namen. Einen neuen Block-Feedback-Termin legst du unter \u201EGemeinsame Unterrichtszeit\u201C mit der Art \u201EBlock-Feedback\u201C an.</p>';
+ if (!bl.length) return kopf + '<div class="empty">Noch keine R\u00FCckmeldungen.</div></section>';
+ return kopf + bl.map((b, i) => {
+  const n = b.liste.length,
+   mw = id => {
+    const w = b.liste.map(x => (x.antworten || {})[id]).filter(v => typeof v === "number");
+    return w.length ? w.reduce((a, c) => a + c, 0) / w.length : null
+   },
+   vt = id => [1, 2, 3, 4, 5].map(v => b.liste.filter(x => (x.antworten || {})[id] === v).length),
+   z = mw("z1");
+  const zeilen = BF_FRAGEN.filter(g => g.g !== "Gesamt" || true).map(g => `<div class="bf-gr"><h4>${esc(g.g)}</h4>${g.f.map(q=>{const m=mw(q[0]);return m==null?"":`<div class="bf-r"><span class="bf-t">${esc(q[1])}</span><div class="bf-bar"><i style="width:${Math.round(m/5*100)}%"></i></div><b>\u00D8 ${fm(m)}</b><small>Verteilung 1 bis 5: ${vt(q[0]).join(" \u00B7 ")}</small></div>`}).join("")}</div>`).join("");
+  const aufw = BF_AUFWAND.map(o => [o, b.liste.filter(x => x.aufwand === o).length]).filter(a => a[1]).map(a => `<li>${esc(a[0])}: <b>${a[1]}</b></li>`).join("") || "<li>keine Angaben</li>";
+  const unk = BF_UNKLAR.map(o => [o, b.liste.filter(x => (x.unklar || []).includes(o)).length]).filter(a => a[1]).sort((a, c) => c[1] - a[1]).map(a => `<li>${esc(a[0])}: <b>${a[1]}</b></li>`).join("") || "<li>keine Angaben</li>";
+  const tx = b.liste.filter(x => x.text).map(x => `<blockquote>${esc(x.text)}</blockquote>`).join("") || '<p class="bf-p">Keine offenen Antworten.</p>';
+  return `<details class="bf-b"${i===0?" open":""}><summary><b>${esc(b.titel||"Block-Feedback")}</b>${b.datum?" \u00B7 "+esc(dt(b.datum)):""} \u00B7 ${n} R\u00FCckmeldung${n>1?"en":""}${z==null?"":`<span class="bf-z">Zufriedenheit \u00D8 ${fm(z)} von 5</span>`}</summary>${zeilen}<div class="bf-2"><div><h4>Arbeitsaufwand pro Woche</h4><ul>${aufw}</ul></div><div><h4>Unklarheiten</h4><ul>${unk}</ul></div></div><h4>Was ich sonst noch sagen wollte</h4>${tx}</details>`
+ }).join("") + "</section>"
+}
+function lrPunkteListe(e) {
+ return (e || []).reduce((t, n) => t + (Number(n.punkte) || 0), 0)
+}
+let LR_VORLAGEN = [];
+async function lrVorlageDialog(e) {
+ let t = [];
+ try {
+  const i = await fetch("lernrallye/vorlagen.json?v=" + Date.now());
+  if (!i.ok) throw new Error("HTTP " + i.status);
+  const r = await i.json();
+  t = Array.isArray(r.vorlagen) ? r.vorlagen : []
+ } catch (i) {
+  console.error("Rallye-Vorlagen:", i), toast("Die Datei lernrallye/vorlagen.json wurde nicht gefunden.");
+  return
+ }
+ LR_VORLAGEN = t;
+ const n = (e.stationen || []).length > 0;
+ modal(`${LR_CSS}<button class="modal-close" onclick="closeModal()">\xD7</button><div class="kicker">\u{1F6A9} LERNRALLYE</div><h2>Stationen aus Vorlage laden</h2>
+  <div class="lr-form"><p style="color:var(--muted);font-size:13px;margin:0 0 8px">Die Stationen kommen aus der Datei lernrallye/vorlagen.json. Sie erhalten neue Codes und lassen sich danach wie gewohnt bearbeiten.</p>
+  <label style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="lrVEinst" checked style="width:auto"> Titel und Einstellungen der Vorlage \xFCbernehmen (Teams, Freischaltung)</label>
+  ${t.map((i,r)=>`<div class="lr-st"><div style="flex:1;min-width:180px"><b>${esc(i.titel||"Vorlage")}</b><br><small>${esc(i.unter||"")}${i.unter?" \xB7 ":""}${(i.stationen||[]).length} Stationen \xB7 ${lrPunkteListe(i.stationen)} Punkte</small></div>
+   <button type="button" class="ppm-btn klein primaer" data-lr="vorlage" data-i="${r}" data-wie="neu">${n?"Ersetzen":"Laden"}</button>${n?`<button type="button" class="ppm-btn klein" data-lr="vorlage" data-i="${r}" data-wie="plus">Anh\xE4ngen</button>`:""}</div>`).join("")||'<p class="ppm-leer">Die Datei enth\xE4lt keine Vorlagen.</p>'}
+  <div class="form-actions"><button class="secondary" type="button" onclick="closeModal()">Schlie\xDFen</button></div></div>`)
+}
+async function lrVorlageAnlegen(e, t, n) {
+ const i = LR_VORLAGEN[t];
+ if (!i || !Array.isArray(i.stationen) || !n && (e.stationen || []).length && !confirm("Die vorhandenen Stationen dieser Rallye werden ersetzt. Bereits gesammelte Punkte bleiben in der Rangliste stehen. Fortfahren?")) return;
+ const r = n ? [...e.stationen || []] : [],
+  a = {
+   stationen: r
+  },
+  s = Date.now().toString(36);
+ i.stationen.forEach((o, d) => {
+  const c = JSON.parse(JSON.stringify(o));
+  c.id = "s" + s + d.toString(36) + Math.floor(Math.random() * 1296).toString(36), c.punkte = Math.max(0, Math.min(100, Number(c.punkte) || 0)), c.text = c.text || "", c.frage = c.frage || "", c.erklaerung = c.erklaerung || "", c.optionen = c.optionen || [], c.aussagen = c.aussagen || [], c.antworten = c.antworten || [], c.paare = c.paare || [], c.richtig = Number(c.richtig) || 0, c.code = lrCodeNeu(a), r.push(c)
+ });
+ const l = {
+  stationen: r,
+  updatedAt: serverTimestamp()
+ };
+ $("lrVEinst") && $("lrVEinst").checked && (i.titel && (l.titel = i.titel), i.rModus && (l.rModus = i.rModus), i.rFreischaltung && (l.rFreischaltung = i.rFreischaltung)), await updateDoc(doc(db, "ppModule", e.id), l), LR.sicht = null, closeModal(), await ppmLaden(!0), await render(), toast(`${i.stationen.length} Stationen ${n?"angeh\xE4ngt":"geladen"}.`)
+}
+let PPM_BF_CACHE = null;
+async function ppmBlockfallThemen() {
+ if (PPM_BF_CACHE) return PPM_BF_CACHE;
+ try {
+  const e = await fetch("blockfall/aufgaben.json?v=" + Date.now());
+  if (!e.ok) throw new Error(e.status);
+  PPM_BF_CACHE = ((await e.json()).themen || []).map(n => ({
+   id: n.id,
+   titel: n.titel,
+   n: (n.karten || []).length,
+   lb: n.lb || ""
+  }))
+ } catch (e) {
+  return console.error("Blockfall-Aufgaben:", e), []
+ }
+ return PPM_BF_CACHE
+}
+async function ppmBlockfallSeite(e) {
+ const t = isTeacher(),
+  n = await ppmBlockfallThemen(),
+  i = Array.isArray(e.themen) && e.themen.length ? e.themen : null,
+  r = i ? n.filter(o => i.includes(o.id)) : n,
+  a = r.reduce((o, d) => o + d.n, 0),
+  s = "blockfall/blockfall.html" + (i ? "?themen=" + encodeURIComponent(i.join(",")) : ""),
+  l = r.map(o => `<div class="ppm-zeile"><div style="flex:1;min-width:200px"><b>${esc(o.titel)}</b></div><small>${o.n} Karten</small></div>`).join("");
+ return `${ppmKopf(e,"")}
+ <div class="ppm-box"><h2>Blockfall</h2>
+  <p>Du spielst Tetris. Sobald eine Reihe voll ist, h\xE4lt das Spiel an und fragt dich einen Begriff oder eine Definition ab, f\xFCr jede Reihe eine Frage. Richtige Antworten bringen Punkte. Falsche Karten kommen sp\xE4ter noch einmal und stehen am Ende in deiner Wiederholungsliste.</p>
+  ${r.length?`<p><b>${a} Karten</b> in ${r.length} Themenpaket${r.length===1?"":"en"}:</p>${l}`:'<p class="ppm-leer">Die Aufgaben wurden nicht gefunden. Es fehlt die Datei <code>blockfall/aufgaben.json</code> im Repo.</p>'}
+  <div style="margin-top:12px"><a class="ppm-btn primaer" href="${esc(s)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">${t?"Spiel \xF6ffnen (Vorschau)":"Blockfall starten"}</a></div>
+  ${t?'<p style="font-size:13px;color:var(--muted);margin:10px 0 0">Neue Fragen erg\xE4nzt du in der Datei blockfall/aufgaben.json (Anleitung in blockfall/README.md). Welche Themenpakete im Spiel vorkommen, stellst du \xFCber \u201EModul bearbeiten\u201C ein.</p>':""}</div>
+ ${footer()}`
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-bf]");
+  if (!t) return;
+  t.dataset.bf === "open" ? bfOeffnen(t.dataset.id) : t.dataset.bf === "ergebnis" && go("team");
+});
+function zLev(a, b) {
+ const m = a.length,
+  n = b.length;
+ if (!m) return n;
+ if (!n) return m;
+ let p = Array.from({
+  length: n + 1
+ }, (_, j) => j);
+ for (let i = 1; i <= m; i++) {
+  const c = [i];
+  for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  p = c
+ }
+ return p[n]
+}
+async function zAehnlich(map) {
+ let L = [];
+ try {
+  L = (await lxKlasseLaden()).schueler || []
+ } catch {}
+ const reg = L.map(a => pseudoSlug(anzeigeName(a))).filter(Boolean),
+  ok = new Set(reg.filter(r => map.has(r))),
+  offen = reg.filter(r => !map.has(r)),
+  frei = [...map.keys()].filter(k => !reg.includes(k)),
+  paare = [];
+ offen.forEach(r => frei.forEach(k => {
+  const d = zLev(r, k);
+  if (d <= Math.max(2, Math.floor(Math.max(r.length, k.length) / 3))) paare.push([d, r, k])
+ }));
+ paare.sort((x, y) => x[0] - y[0]);
+ const rv = new Set,
+  kv = new Set;
+ window.__zUng = new Set;
+ paare.forEach(([d, r, k]) => {
+  if (rv.has(r) || kv.has(k)) return;
+  rv.add(r);
+  kv.add(k);
+  map.set(r, map.get(k));
+  map.delete(k);
+  window.__zUng.add(r)
+ });
+ return map
+}
+function zLsLaden() {
+ try {
+  const a = JSON.parse(localStorage.getItem(Z_LS) || "null");
+  return Array.isArray(a) && a.length ? new Map(a) : null
+ } catch {
+  return null
+ }
+}
+function zLsSpeichern() {
+ try {
+  zuordnungMap && zuordnungMap.size ? localStorage.setItem(Z_LS, JSON.stringify([...zuordnungMap])) : localStorage.removeItem(Z_LS)
+ } catch {}
+}
+var _kwP=null;function kwLaden(){return _kwP||(_kwP=kwLadenRoh().finally(()=>{_kwP=null}))}
+var _pmP=null;function ppmLaden(e){return e?ppmLadenRoh(e):_pmP||(_pmP=ppmLadenRoh().finally(()=>{_pmP=null}))}
+var _lwP=null;function lxWaLaden(e){return e?lxWaLadenRoh(e):_lwP||(_lwP=lxWaLadenRoh().finally(()=>{_lwP=null}))}
