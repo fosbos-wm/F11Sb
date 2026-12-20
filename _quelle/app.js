@@ -22071,24 +22071,34 @@ function lsTopUnsicher(id,max){
  const m={};(LT.ci||[]).filter(x=>x.wocheId===id).forEach(x=>lsUnsicher(x).forEach(t=>m[t]=(m[t]||0)+1));
  return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,max);
 }
-function lsThemaDetail(id){
- const e=kwThemaById(id),N=LT.schueler.length;
- const cs=(LT.ci||[]).filter(x=>x.wocheId===id);
- const rang={rot:0,orange:1,gruen:2};
- const liste=LT.schueler.map(u=>({u,x:cs.find(y=>y.uid===u.uid)})).sort((p,q)=>(p.x?rang[p.x.ampel]??1:3)-(q.x?rang[q.x.ampel]??1:3)||anzeigeName(p.u).localeCompare(anzeigeName(q.u),"de"));
- const g=k=>cs.filter(x=>x.ampel===k).length;
- const top=lsTopUnsicher(id,6);
- const mw=cs.map(ciVerlauf).filter(v=>v.length>1),mittel=f=>Math.round(mw.reduce((s,v)=>s+ciProz(f(v)),0)/mw.length);
- const wdh=mw.length?`<p style="margin:0 0 12px;font-size:13px"><b>${mw.length}</b> ${mw.length===1?"Person hat":"Personen haben"} den Check-in wiederholt: Ø erster Check-in <b>${mittel(v=>v[0])} %</b> → Ø letzter Stand <b>${mittel(v=>v[v.length-1])} %</b></p>`:"";
- const zeilen=liste.map(({u,x})=>{
-  if(!x)return`<tr><th scope="row">${esc(anzeigeName(u))}</th><td><span style="color:var(--muted)">noch nicht gemacht</span></td><td></td></tr>`;
-  const uns=lsUnsicher(x);
-  return`<tr><th scope="row">${esc(anzeigeName(u))}</th><td style="white-space:nowrap">${lsAmpelPunkt(x.ampel)} ${x.richtig} von ${x.gesamt} richtig${ciVerlaufTxt(x)?`<br><small style="color:var(--muted)">Verlauf: ${ciVerlaufTxt(x)}</small>`:""}</td><td>${uns.length?esc(uns.join(" · ")):`<span style="color:var(--muted)">–</span>`}</td></tr>`}).join("");
- modal(`<button class="modal-close" onclick="closeModal()">×</button><div class="kicker">CHECK-IN</div><h2>${esc(e?kwKurz(e):id)}</h2>
- <p style="margin:2px 0 12px;font-size:13px;color:var(--muted)">${cs.length} von ${N} haben den Check-in gemacht · <b style="color:#2E7D57">${g("gruen")} grün</b> · <b style="color:#B38600">${g("orange")} gelb</b> · <b style="color:#C0392B">${g("rot")} rot</b></p>
- ${wdh}
- ${top.length?`<div class="ls-unsbox"><b>Hier ist die Klasse noch unsicher</b><ul>${top.map(([t,n])=>`<li>${esc(t)} <small>${n} von ${cs.length}</small></li>`).join("")}</ul></div>`:(cs.length?`<div class="ls-unsbox ok"><b>Keine auffälligen Lücken</b></div>`:"")}
- <div class="kw-tabwrap"><table class="kw-tab"><thead><tr><th>Pseudonym</th><th>Ergebnis</th><th>Noch unsicher bei</th></tr></thead><tbody>${zeilen||`<tr><td>Noch keine Schüler:innen.</td></tr>`}</tbody></table></div>${lsThemaUebungenHTML(id)}`);
+function lsThemaDetail(e) {
+ const t = kwThemaById(e),
+  n = LT.schueler.length,
+  i = (LT.ci || []).filter(d => d.wocheId === e),
+  r = {
+   rot: 0,
+   orange: 1,
+   gruen: 2
+  },
+  a = LT.schueler.map(d => ({
+   u: d,
+   x: i.find(c => c.uid === d.uid)
+  })).sort((d, c) => (d.x ? r[d.x.ampel] ?? 1 : 3) - (c.x ? r[c.x.ampel] ?? 1 : 3) || anzeigeName(d.u).localeCompare(anzeigeName(c.u), "de")),
+  s = d => i.filter(c => c.ampel === d).length,
+  l = lsTopUnsicher(e, 6),
+  o = a.map(({
+   u: d,
+   x: c
+  }) => {
+   if (!c) return `<tr><th scope="row">${esc(zName(anzeigeName(d)))}</th><td><span style="color:var(--muted)">noch nicht gemacht</span></td><td></td></tr>`;
+   const u = lsUnsicher(c);
+   return `<tr><th scope="row">${esc(zName(anzeigeName(d)))}</th><td style="white-space:nowrap">${lsAmpelPunkt(c.ampel)} ${c.richtig} von ${c.gesamt} richtig${ciVerlaufTxt(c)?`<br><small style="color:var(--muted)">Verlauf: ${ciVerlaufTxt(c)}</small>`:""}</td><td>${u.length?esc(u.join(" \xB7 ")):'<span style="color:var(--muted)">\u2013</span>'}</td></tr>`
+  }).join("");
+ modal(`<button class="modal-close" onclick="closeModal()">\xD7</button><div class="kicker">CHECK-IN</div><h2>${esc(t?kwKurz(t):e)}</h2>
+ <p style="margin:2px 0 12px;font-size:13px;color:var(--muted)">${i.length} von ${n} haben den Check-in gemacht \xB7 <b style="color:#2E7D57">${s("gruen")} gr\xFCn</b> \xB7 <b style="color:#B38600">${s("orange")} gelb</b> \xB7 <b style="color:#C0392B">${s("rot")} rot</b></p>
+ ${(()=>{const d=i.map(ciVerlauf).filter(u=>u.length>1);if(!d.length)return"";const c=u=>Math.round(d.reduce((g,h)=>g+ciProz(u(h)),0)/d.length);return`<p style="margin:0 0 12px;font-size:13px"><b>${d.length}</b> ${d.length===1?"Person hat":"Personen haben"} den Check-in wiederholt: \xD8 erster Check-in <b>${c(u=>u[0])} %</b> \u2192 \xD8 letzter Stand <b>${c(u=>u[u.length-1])} %</b></p>`})()}
+ ${l.length?`<div class="ls-unsbox"><b>Hier ist die Klasse noch unsicher</b><ul>${l.map(([d,c])=>`<li>${esc(d)} <small>${c} von ${i.length}</small></li>`).join("")}</ul></div>`:i.length?'<div class="ls-unsbox ok"><b>Keine auff\xE4lligen L\xFCcken</b></div>':""}
+ <div class="kw-tabwrap"><table class="kw-tab"><thead><tr><th>Pseudonym</th><th>Ergebnis</th><th>Noch unsicher bei</th></tr></thead><tbody>${o||"<tr><td>Noch keine Sch\xFCler:innen.</td></tr>"}</tbody></table></div>${lsThemaUebungenHTML(e)}`)
 }
 // ---- Übungsergebnisse (Stationen) speichern ----
 let UB_CTX=null;
@@ -22137,27 +22147,46 @@ function evHeatmapHTML(ci,ub,fort){
  const hb=hilfe.length?`<div class="ls-unsbox"><b>Braucht Aufmerksamkeit</b><ul>${hilfe.map(h=>`<li>${esc(anzeigeName(h.u))} <small>${h.rot} Themen rot${h.hin?`, ${h.hin} Abweichungen Selbstbild/Messung`:""}</small></li>`).join("")}</ul></div>`:`<div class="ls-unsbox ok"><b>Aktuell keine auffälligen Personen</b></div>`;
  return`<details class="kw-card ls-lern"open><summary><b>Lernstand-Übersicht (gemessen)</b> <small>Personen × Themen, aus Check-in, Übungen und Fachaufsatz-Selbsteinschätzung</small></summary>${hb}<div class="kw-tabwrap"><table class="kw-tab ev-tab"><thead><tr><th>Pseudonym</th>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div><small>Grün ab 75 %, gelb ab 40 %, sonst rot; grau = noch keine Messung; blass = erst eine Messung (vorläufig); „!“ = Selbstbild und Messung passen nicht zusammen. Messungen älter als ${EV_ALT_TAGE} Tage zählen halb. Zelle anklicken für Details.</small></details>`;
 }
-function lsUebersichtHTML(ci,co,abgaben){
- const rows=LT.schueler.map(u=>{
-  const c=ci.filter(x=>x.uid===u.uid);
-  const a=abgaben.filter(x=>x.uid===u.uid&&x.abgegeben),aw=abgaben.filter(x=>x.uid===u.uid&&x.ausgewertet);
-  const np=aw.length?(aw.reduce((s,x)=>s+(Number(x.notenpunkte)||0),0)/aw.length).toFixed(1).replace(".",","):"–";
-  const t=LT.alle.filter(x=>x.uid===u.uid&&x.abgegeben);
-  const pu=["gruen","orange","rot"].map(k=>{const n=c.filter(x=>x.ampel===k).length;return n?`${lsAmpelPunkt(k)}${n} `:""}).join("");
-  return`<tr><th scope="row">${esc(anzeigeName(u))}</th><td>${c.length?`${c.length} · ${pu}`:"–"}</td><td>${a.length} abgegeben · Ø ${np} NP</td><td>${t.length}</td><td><button type="button" class="secondary kw-add" data-ls="detail" data-uid="${esc(u.uid)}">Details</button></td></tr>`;
+function lsUebersichtHTML(e, t, n) {
+ const i = LT.schueler.map(r => {
+  const a = e.filter(u => u.uid === r.uid),
+   s = n.filter(u => u.uid === r.uid && u.abgegeben),
+   l = n.filter(u => u.uid === r.uid && u.ausgewertet),
+   o = l.length ? (l.reduce((u, g) => u + (Number(g.notenpunkte) || 0), 0) / l.length).toFixed(1).replace(".", ",") : "\u2013",
+   d = LT.alle.filter(u => u.uid === r.uid && u.abgegeben),
+   c = ["gruen", "orange", "rot"].map(u => {
+    const g = a.filter(h => h.ampel === u).length;
+    return g ? `${lsAmpelPunkt(u)}${g} ` : ""
+   }).join("");
+  return `<tr><th scope="row">${esc(zName(anzeigeName(r)))}</th><td>${a.length?`${a.length} \xB7 ${c}`:"\u2013"}</td><td>${s.length} abgegeben \xB7 \xD8 ${o} NP</td><td>${d.length}</td><td><button type="button" class="secondary kw-add" data-ls="detail" data-uid="${esc(r.uid)}">Details</button></td></tr>`
  }).join("");
- return`<details class="kw-card ls-lern"><summary><b>Nach Lernenden</b> <small>Alles, was eine einzelne Person geleistet hat</small></summary><div class="kw-tabwrap">${LT.schueler.length?`<table class="kw-tab"><thead><tr><th>Pseudonym</th><th>Check-ins</th><th>Check-outs und K-Prim-Tests</th><th>Digitale Tests</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="kw-leer">Noch keine freigeschalteten Schüler:innen.</div>`}</div><small>NP = Notenpunkte. Lehrkräfte-Konten erscheinen hier nicht.</small></details>`;
+ return `<details class="kw-card ls-lern"><summary><b>Nach Lernenden</b> <small>Alles, was eine einzelne Person geleistet hat</small></summary><div class="kw-tabwrap">${LT.schueler.length?`<table class="kw-tab"><thead><tr><th>Pseudonym</th><th>Check-ins</th><th>Check-outs und K-Prim-Tests</th><th>Digitale Tests</th><th></th></tr></thead><tbody>${i}</tbody></table>`:'<div class="kw-leer">Noch keine freigeschalteten Sch\xFCler:innen.</div>'}</div><small>NP = Notenpunkte. Lehrkr\xE4fte-Konten erscheinen hier nicht.</small></details>`
 }
-function lsDetail(uid){
- const u=LT.schueler.find(x=>x.uid===uid)||{uid};
- const ci=(LT.ci||[]).filter(x=>x.uid===uid),ab=(LT.abgaben||[]).filter(x=>x.uid===uid),co=(KW.co&&KW.co.checkouts)||[];
- const lb=[1,2,3,4].map(n=>{
-  const ph=kwPhase(n),F=kwFarbe(n);
-  const th=lsThemenLb(n).map(e=>{const x=ci.find(y=>y.wocheId===e.id);return`<li>${x?lsAmpelPunkt(x.ampel):lsAmpelPunkt("")} ${esc(kwKurz(e))}: ${x?`${x.richtig} von ${x.gesamt} richtig${ciVerlaufTxt(x)?" · Verlauf: "+ciVerlaufTxt(x):""}${lsUnsicher(x).length?" · unsicher: "+esc(lsUnsicher(x).join(", ")):""}`:"Check-in offen"}</li>${(()=>{const z=ubZeilenHTML(uid,e.id);return z?`<li style="list-style:none">${z}</li>`:""})()}`}).join("");
-  const cs=co.filter(c=>Number(c.lbNum)===n).map(c=>{const a=ab.find(x=>x.checkoutId===c.id);return`<li>Check-out ${esc(coTitelAnzeige(c)||"")}: ${a?(a.ausgewertet?`${a.be} BE · ${a.notenpunkte} NP`:(a.abgegeben?"abgegeben, noch nicht ausgewertet":"begonnen")):"nicht teilgenommen"}</li>`}).join("");
-  const ts=LT.tests.filter(t=>Number(t.lb)===n).map(t=>{const a=LT.alle.find(x=>x.testId===t.id&&x.uid===uid);return`<li>Test ${esc(t.titel)}: ${esc(ltStatus(t,a))}</li>`}).join("");
-  return`<h3 style="color:${F.t};margin:14px 0 4px">LB ${n}${ph?" · "+esc(ph.lbTitel):""}</h3><ul>${th||"<li>keine Themen</li>"}${cs}${ts}</ul>`}).join("");
- modal(`<button class="modal-close" onclick="closeModal()">×</button><div class="kicker">LERNSTÄNDE</div><h2>${esc(anzeigeName(u))}</h2>${lb}`);
+function lsDetail(e) {
+ const t = LT.schueler.find(s => s.uid === e) || {
+   uid: e
+  },
+  n = (LT.ci || []).filter(s => s.uid === e),
+  i = (LT.abgaben || []).filter(s => s.uid === e),
+  r = KW.co && KW.co.checkouts || [],
+  a = [1, 2, 3, 4].map(s => {
+   const l = kwPhase(s),
+    o = kwFarbe(s),
+    d = lsThemenLb(s).map(g => {
+     const h = n.find(f => f.wocheId === g.id);
+     return `<li>${lsAmpelPunkt(h?h.ampel:"")} ${esc(kwKurz(g))}: ${h?`${h.richtig} von ${h.gesamt} richtig${ciVerlaufTxt(h)?" \xB7 Verlauf: "+ciVerlaufTxt(h):""}${lsUnsicher(h).length?" \xB7 unsicher: "+esc(lsUnsicher(h).join(", ")):""}`:"Check-in offen"}</li>${(()=>{const f=ubZeilenHTML(e,g.id);return f?`<li style="list-style:none">${f}</li>`:""})()}`
+    }).join(""),
+    c = r.filter(g => Number(g.lbNum) === s).map(g => {
+     const h = i.find(f => f.checkoutId === g.id);
+     return `<li>Check-out ${esc(coTitelAnzeige(g)||"")}: ${h?h.ausgewertet?`${h.be} BE \xB7 ${h.notenpunkte} NP`:h.abgegeben?"abgegeben, noch nicht ausgewertet":"begonnen":"nicht teilgenommen"}</li>`
+    }).join(""),
+    u = LT.tests.filter(g => Number(g.lb) === s).map(g => {
+     const h = LT.alle.find(f => f.testId === g.id && f.uid === e);
+     return `<li>Test ${esc(g.titel)}: ${esc(ltStatus(g,h))}</li>`
+    }).join("");
+   return `<h3 style="color:${o.t};margin:14px 0 4px">LB ${s}${l?" \xB7 "+esc(l.lbTitel):""}</h3><ul>${d||"<li>keine Themen</li>"}${c}${u}</ul>`
+  }).join("");
+ modal(`<button class="modal-close" onclick="closeModal()">\xD7</button><div class="kicker">LERNST\xC4NDE</div><h2>${esc(zName(anzeigeName(t)))}</h2>${a}`)
 }
 function lsCoZeile(c,d,lehrer,abgaben){
  const a=d.meineAbgaben[c.id];
@@ -22212,33 +22241,47 @@ function lsLbBlock(n,ci,co,abgaben,lehrer){
   <div class="ls-sek"><h4>Check-ins nach Thema</h4>${zeilen||`<div class="kw-leer">Keine Themen.</div>`}</div>
   <div class="ls-sek"><h4>Check-outs, K-Prim-Tests und digitale Tests</h4>${nachweise||`<div class="kw-leer">Zu diesem Lernbereich gibt es noch keinen Nachweis.</div>`}</div></details>`;
 }
-async function renderKwCheckouts(){
- await kwLaden();await ltLaden();
- const co=KW.co,lehrer=kwLehrer();
- const ci=await lsCheckInsLaden();LT.ci=ci;
- let abgaben=[];
- if(lehrer){try{abgaben=(await getDocs(collection(db,"checkoutAbgaben"))).docs.map(d=>d.data())}catch(e){}}
- LT.abgaben=abgaben;
-  let fortAll=[];
- const ub=await ubLaden();LT.ub=ub;
- if(lehrer){try{fortAll=(await getDocs(collection(db,"lehrplanFortschritt"))).docs.map(d=>d.data())}catch(e){}}
- LT.fr={};
- if(lehrer){const ids=[1,2,3,4].flatMap(n=>lsThemenLb(n).map(e=>e.id));await Promise.all(ids.map(async id=>{LT.fr[id]=await getBasischeckFragen(id)}))}
- const nav=[1,2,3,4].map(n=>{const ph=kwPhase(n),F=kwFarbe(n);return ph?`<a class="ls-nav" href="#" data-ls="sprung" data-lb="${n}" style="--c:${F.c};--bg:${F.bg};--t:${F.t}"><small>LB ${n}</small><b>${esc(ph.lbTitel)}</b></a>`:""}).join("");
- const bloecke=[1,2,3,4].map(n=>lsLbBlock(n,ci,co,abgaben,lehrer)).join("");
- const verw=co?`<details class="kw-card ls-verw"><summary><b>Check-outs verwalten und Kurzarbeit-Ersatz</b> <small>${lehrer?"neuen Check-out anlegen, Einstellungen, Klassenübersicht":"deine Auswahl für den Kurzarbeit-Ersatz"}</small></summary>${checkoutSektionHTML(co)}</details>`:"";
- return`<div class="kw kw-seite" style="--c:#3A8FD4;--bg:#E3F0FA;--t:#1F6FB2">
+async function renderKwCheckouts() {
+ await kwLaden(), await ltLaden();
+ const e = KW.co,
+  t = isTeacher(),
+  n = await lsCheckInsLaden();
+ LT.ci = n;
+ let i = [];
+ if (t) try {
+  i = (await getDocs(collection(db, "checkoutAbgaben"))).docs.map(d => d.data())
+ } catch {}
+ LT.abgaben = i;
+ let r = await ubLaden(),
+  a = [];
+ if (LT.ub = r, t) try {
+  a = (await getDocs(collection(db, "lehrplanFortschritt"))).docs.map(d => d.data())
+ } catch {}
+ if (LT.fr = {}, t) {
+  const d = [1, 2, 3, 4].flatMap(c => lsThemenLb(c).map(u => u.id));
+  await Promise.all(d.map(async c => {
+   LT.fr[c] = await getBasischeckFragen(c)
+  }))
+ }
+ const s = [1, 2, 3, 4].map(d => {
+   const c = kwPhase(d),
+    u = kwFarbe(d);
+   return c ? `<a class="ls-nav" href="#" data-ls="sprung" data-lb="${d}" style="--c:${u.c};--bg:${u.bg};--t:${u.t}"><small>LB ${d}</small><b>${esc(c.lbTitel)}</b></a>` : ""
+  }).join(""),
+  l = [1, 2, 3, 4].map(d => lsLbBlock(d, n, e, i, t)).join(""),
+  o = e ? `<details class="kw-card ls-verw"><summary><b>Check-outs verwalten und Kurzarbeit-Ersatz</b> <small>${t?"neuen Check-out anlegen, Einstellungen, Klassen\xFCbersicht":"deine Auswahl f\xFCr den Kurzarbeit-Ersatz"}</small></summary>${checkoutSektionHTML(e)}</details>` : "";
+ return `<div class="kw kw-seite" style="--c:#3A8FD4;--bg:#E3F0FA;--t:#1F6FB2">
   ${kwSchuelerBanner()}
-  <button class="secondary" data-kw="wand">← Meine Lernpfade</button>
-  <header class="kw-kopf"><small>LERNSTÄNDE</small><h1>${lehrer?"Lernstände der Klasse":"Meine Lernstände"}</h1><p>Geordnet nach Lernbereichen: Check-ins je Thema, Check-outs, K-Prim-Tests und digitale Tests. Hier liegt auch der Alternative Leistungsnachweis (Kurzarbeit-Ersatz).</p><div class="kw-aktionen"><button class="secondary" onclick="go('lernstand')">Lernstandsmessung</button>${lehrer?`<button class="secondary" data-kw="fortschritt">Erledigt? Selbstlernkurse und Rallyes</button><button class="secondary" data-ls="testneu">Neuen Test anlegen</button><button class="secondary" data-ls="kilink">KI-Assistent-Link festlegen</button>`:""}</div></header>
-  ${co?checkoutLiveBannerHTML(co):""}
-  <div class="ls-navwrap">${nav}</div>
-  <div class="kw-aktionen" style="margin:0 0 10px"><button class="secondary" data-ls="alle" data-auf="1">Alle aufklappen</button><button class="secondary" data-ls="alle" data-auf="0">Alle zuklappen</button></div>
-  ${lehrer?evHeatmapHTML(ci,ub,fortAll):""}
-  ${bloecke}
-  ${lehrer?lsUebersichtHTML(ci,co,abgaben):""}
-  ${verw}
- </div>${footer()}`;
+  <button class="secondary" data-kw="wand">\u2190 Meine Lernpfade</button>
+  <header class="kw-kopf"><small>LERNST\xC4NDE</small><h1>${t?"Lernst\xE4nde der Klasse":"Meine Lernst\xE4nde"}</h1><p>Geordnet nach Lernbereichen: Check-ins je Thema, Check-outs, K-Prim-Tests und digitale Tests. Hier liegt auch der Alternative Leistungsnachweis (Kurzarbeit-Ersatz).</p><div class="kw-aktionen"><button class="secondary" onclick="go('lernstand')">Lernstandsmessung</button>${t?'<button class="secondary" data-kw="fortschritt">Erledigt? Selbstlernkurse und Rallyes</button><button class="secondary" data-ls="testneu">Neuen Test anlegen</button><button class="secondary" data-ls="kilink">KI-Assistent-Link festlegen</button>':""}</div></header>
+  ${e?checkoutLiveBannerHTML(e):""}
+  <!--LSX:nav--><div class="ls-navwrap">${s}</div>
+  <div class="kw-aktionen" style="margin:0 0 10px"><button class="secondary" data-ls="alle" data-auf="1">Alle aufklappen</button><button class="secondary" data-ls="alle" data-auf="0">Alle zuklappen</button></div><!--/LSX-->
+  <!--LSX:uebers-->${t?evHeatmapHTML(n,r,a):""}<!--/LSX-->
+  <!--LSX:lb-->${l}<!--/LSX-->
+  <!--LSX:schueler-->${t?lsUebersichtHTML(n,e,i):""}<!--/LSX-->
+  <!--LSX:verw-->${o}<!--/LSX-->
+ </div>${footer()}`
 }
 function ltForm(id){
  const t=id?LT.tests.find(x=>x.id===id):null;
@@ -22696,38 +22739,64 @@ function lxUbTitel(sid){return(LXT.ub&&LXT.ub[sid])||sid}
 
 /* ---------- Lernstands-Kennzahlen je Person und Thema ----------
  D = {ci:[Check-in-Versuche], ub:[Übungsergebnisse], fa:[Fachaufsatz-Selbsteinschätzungen], fort:{uid:{themaId:Dokument}}} */
-function lxMetrik(uid,themaId,D){
- const c=D.ci.find(x=>x.uid===uid&&x.wocheId===themaId)||null;
- const v=c?ciVerlauf(c):[];
- const ceD=D.ci.find(x=>x.uid===uid&&x.wocheId===themaId+"@ende"),ceV=ceD?ciVerlauf(ceD):[];
- const wcErst=v.length?v[0].r/v[0].g:null,wcLetzt=ceV.length?ceV[ceV.length-1].r/ceV[ceV.length-1].g:(v.length?v[v.length-1].r/v[v.length-1].g:null);
- const st={};
- D.ub.filter(x=>x.uid===uid&&x.wocheId===themaId&&x.max>0).sort((a,b)=>lxMs(a)-lxMs(b)).forEach(x=>{(st[x.stationId]=st[x.stationId]||[]).push(x)});
- const listen=Object.values(st);
- const ubErst=lxMittel(listen.map(l=>l[0].punkte/l[0].max)),ubLetzt=lxMittel(listen.map(l=>{const z=l[l.length-1];return z.punkte/z.max}));
- const fas=D.fa.filter(x=>x.uid===uid&&x.wocheId===themaId&&x.max>0);
- const faQ=lxMittel(fas.map(x=>x.punkte/x.max));
- const f=((D.fort||{})[uid]||{})[themaId]||{};
- const selbst=Number(f.selbst)||0;
- const teile=[];
- if(wcLetzt!=null)teile.push([wcLetzt,2]);
- if(ubLetzt!=null)teile.push([ubLetzt,1.5]);
- if(faQ!=null)teile.push([faQ,0.75]);
- if(selbst)teile.push([(selbst-1)/3,0.5]);
- const sw=teile.reduce((s,t)=>s+t[1],0),q=sw?teile.reduce((s,t)=>s+t[0]*t[1],0)/sw:null;
- return{c,ende:!!ceD,wcErst,wcLetzt,wcAnz:v.length,ubN:listen.length,ubErst,ubLetzt,faN:fas.length,faQ,selbst,q,ampel:lxAmpel(q),messungen:teile.length-(selbst?1:0),erledigt:!!f.abgeschlossen};
+function lxMetrik(uid, themaId, D) {
+ const c = D.ci.find(x => x.uid === uid && x.wocheId === themaId) || null,
+  v = c ? ciVerlauf(c) : [];
+ const ceD = D.ci.find(x => x.uid === uid && x.wocheId === themaId + "@ende"),
+  ceV = ceD ? ciVerlauf(ceD) : [];
+ const anteil = x => x ? x.r / x.g : null;
+ const ciErst = anteil(v[0]),
+  coErst = anteil(ceV[0]),
+  ref = coErst != null ? coErst : ciErst;
+ const wcErst = ciErst,
+  wcLetzt = ceV.length ? anteil(ceV[ceV.length - 1]) : anteil(v[v.length - 1]);
+ const st = {};
+ (D.ub || []).filter(x => x.uid === uid && x.wocheId === themaId && x.max > 0).sort((a, b) => lxMs(a) - lxMs(b)).forEach(x => {
+  (st[x.stationId] = st[x.stationId] || []).push(x)
+ });
+ const listen = Object.values(st);
+ const ubErst = lxMittel(listen.map(l => l[0].punkte / l[0].max)),
+  ubLetzt = lxMittel(listen.map(l => {
+   const z = l[l.length - 1];
+   return z.punkte / z.max
+  }));
+ const fas = (D.fa || []).filter(x => x.uid === uid && x.wocheId === themaId && x.max > 0),
+  faQ = lxMittel(fas.map(x => x.punkte / x.max));
+ const f = ((D.fort || {})[uid] || {})[themaId] || {},
+  selbst = Number(f.selbst) || 0;
+ const q = ref != null ? ref : ubLetzt;
+ return {
+  c,
+  ende: !!ceD,
+  ciErst,
+  coErst,
+  ref,
+  wcErst,
+  wcLetzt: wcLetzt == null ? null : wcLetzt,
+  wcAnz: v.length,
+  ubN: listen.length,
+  ubErst,
+  ubLetzt,
+  faN: fas.length,
+  faQ,
+  selbst,
+  q,
+  ampel: lxAmpel(ref),
+  messungen: (ref != null ? 1 : 0) + (ubLetzt != null ? 1 : 0),
+  erledigt: !!f.abgeschlossen
+ };
 }
 // Konkrete Übungs-Hinweise für ein Thema (Schüler:innen)
-function lxHinweise(m){
- const h=[];
- if(!m.c)h.push("Mach den Check-in, damit du siehst, wo du stehst.");
- else if(m.wcLetzt<0.75)h.push(`Check-in: ${lxProz(m.wcLetzt)} richtig. Übe mit den Übungs- und Vertiefungsaufgaben (Teil 3) und mach den Check-in danach noch einmal.`);
- if(m.ubErst!=null&&m.ubErst<0.6)h.push(`Beim ersten Versuch hast du bei den Übungen im Schnitt ${lxProz(m.ubErst)} richtig. Wiederhole die Übungen.`);
- if(m.faQ!=null&&m.faQ<0.6)h.push(`Fachaufsatz-Training: Selbsteinschätzung nur ${lxProz(m.faQ)}. Übe noch einen Fachaufsatz zu diesem Thema.`);
- if(m.selbst&&m.selbst<=2)h.push("Du fühlst dich noch unsicher. Lies den Lehrtext (Teil 2) und sieh dir die Tafelbilder (Teil 5) an.");
- if(m.selbst>=3&&m.wcLetzt!=null&&m.wcLetzt<0.5)h.push("Du schätzt dich sicherer ein, als dein Ergebnis zeigt. Schau dir die Fehler im Check-in noch einmal an.");
- if(!m.selbst&&m.c)h.push("Schätze dich noch selbst ein (Teil 7), das hilft dir beim Planen.");
- return h;
+function lxHinweise(m) {
+ const t = [];
+ if (!m.c) t.push("Mach den Check-in, damit du siehst, wo du stehst.");
+ else if (m.ref != null && m.ref < EW.set.gruen / 100) t.push(`${m.coErst!=null?"Check-out":"Check-in"}: ${lxProz(m.ref)} richtig. Dein nächster Schritt: ${ewSchrittFuer(m.ref).t}.`);
+ if (m.ubLetzt != null && m.ubLetzt < .6) t.push(`Bei den Übungen hast du im Schnitt ${lxProz(m.ubLetzt)} richtig. Du kannst die Übungen wiederholen.`);
+ if (m.faQ != null && m.faQ < .6) t.push(`Zum Weiterüben passt noch ein Fachaufsatz zu diesem Thema.`);
+ if (m.selbst && m.selbst <= 2) t.push("Zum Vertiefen: Lies den Lehrtext (Teil 2) und sieh dir die Tafelbilder (Teil 5) an.");
+ if (m.selbst >= 3 && m.ref != null && m.ref < .5) t.push("Geh das Thema noch einmal in Ruhe durch.");
+ if (!m.selbst && m.c) t.push("Schätze dich noch selbst ein (Teil 7), das hilft dir beim Planen.");
+ return t;
 }
 // Alle für die Person sichtbaren Themen mit Kennzahlen, sortiert nach Übungsbedarf
 function lxMeineThemen(L){
@@ -22904,37 +22973,42 @@ const LX_SELBST=[[1,"Noch unsicher"],[2,"Ein bisschen"],[3,"Ziemlich sicher"],[4
 function lxSelbstHTML(themaId,aktuell){
  return`<div class="lx-selbst" role="group" aria-label="Selbsteinschätzung"><b>Wie sicher fühlst du dich bei diesem Thema?</b><div>${LX_SELBST.map(([w,t])=>`<button type="button" class="lx-sb${aktuell===w?" an":""}" data-lx="selbst" data-id="${esc(themaId)}" data-w="${w}">${esc(t)}</button>`).join("")}</div></div>`;
 }
-async function lxLernstandThemaSchueler(e,ph){
- await lxTitelLaden().catch(()=>{});
- const L=await lxMeinLaden();
- const D={ci:Object.values(L.ci),ub:L.ub,fa:L.fa,fort:{[currentUser.uid]:KW.fort||{}}};
- const m=lxMetrik(currentUser.uid,e.id,D);
- const zeilen=[];
- zeilen.push(`<div class="lx-ls-z"><span>Check-in</span><b>${m.c?(m.ende?`${lxProz(m.wcErst)} → ${lxProz(m.wcLetzt)}`:(m.wcAnz>1?`${lxProz(m.wcErst)} → ${lxProz(m.wcLetzt)}`:lxProz(m.wcLetzt))):(m.ende?lxProz(m.wcLetzt):"noch nicht gemacht")}</b><small>${m.ende?"Start und Check-out":(m.c?(m.wcAnz>1?`${m.wcAnz} Versuche, Start und aktueller Stand`:"nach dem Üben den Check-out machen"):"")}</small></div>`);
- zeilen.push(`<div class="lx-ls-z"><span>Übungsaufgaben</span><b>${m.ubN?`${lxProz(m.ubErst)} beim 1. Versuch`:"noch keine gemacht"}</b><small>${m.ubN?`${m.ubN} ${m.ubN===1?"Übung":"Übungen"}, zuletzt Ø ${lxProz(m.ubLetzt)}`:""}</small></div>`);
- zeilen.push(`<div class="lx-ls-z"><span>Fachaufsatz-Training</span><b>${m.faN?`Ø ${lxProz(m.faQ)} (Selbsteinschätzung)`:"noch keines gemacht"}</b><small>${m.faN?`${m.faN} ${m.faN===1?"Aufsatz":"Aufsätze"}`:""}</small></div>`);
- const hin=lxHinweise(m);
- const ampel=m.ampel?lxPunkt(m.ampel,LX_AMP[m.ampel][1]):"";
- const box=hin.length?`<div class="lx-ueben"><b>Das solltest du noch üben</b><ul>${hin.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:`<div class="lx-ueben ok"><b>Dieses Thema sitzt.</b> Mach weiter mit dem nächsten.</div>`;
- return lxSek(7,LXF[7].n,"Wo du stehst und was du noch üben solltest",`<div class="lx-ls">${m.ampel?`<div class="lx-ls-z"><span>Gesamteindruck</span><b>${ampel} ${LX_AMP[m.ampel][1]}</b><small>aus allen Messungen zu diesem Thema</small></div>`:""}${zeilen.join("")}</div>${ceThemaBlockHTML(e,D,currentUser.uid)}${lxSelbstHTML(e.id,m.selbst)}${box}`);
+async function lxLernstandThemaSchueler(e, t) {
+ await lxTitelLaden().catch(() => {});
+ const n = await lxMeinLaden(),
+  i = {
+   ci: Object.values(n.ci),
+   ub: n.ub,
+   fa: n.fa,
+   fort: {
+    [currentUser.uid]: KW.fort || {}
+   }
+  },
+  r = lxMetrik(currentUser.uid, e.id, i),
+  a = [];
+ a.push(`<div class="lx-ls-z"><span>Check-in</span><b>${r.c?r.ende?`${lxProz(r.wcErst)} \u2192 ${lxProz(r.wcLetzt)}`:r.wcAnz>1?`${lxProz(r.wcErst)} \u2192 ${lxProz(r.wcLetzt)}`:lxProz(r.wcLetzt):r.ende?lxProz(r.wcLetzt):"noch nicht gemacht"}</b><small>${r.ende?"Start und Check-out":r.c?r.wcAnz>1?`${r.wcAnz} Versuche, Start und aktueller Stand`:"nach dem \xDCben den Check-out machen":""}</small></div>`), a.push(`<div class="lx-ls-z"><span>\xDCbungsaufgaben</span><b>${r.ubN?`${lxProz(r.ubErst)} beim 1. Versuch`:"noch keine gemacht"}</b><small>${r.ubN?`${r.ubN} ${r.ubN===1?"\xDCbung":"\xDCbungen"}, zuletzt \xD8 ${lxProz(r.ubLetzt)}`:""}</small></div>`), a.push(`<div class="lx-ls-z"><span>Fachaufsatz-Training</span><b>${r.faN?`\xD8 ${lxProz(r.faQ)} (Selbsteinsch\xE4tzung)`:"noch keines gemacht"}</b><small>${r.faN?`${r.faN} ${r.faN===1?"Aufsatz":"Aufs\xE4tze"}`:""}</small></div>`);
+ const s = lxHinweise(r),
+  l = r.ampel ? lxPunkt(r.ampel, LX_AMP[r.ampel][1]) : "",
+  o = s.length ? `<div class="lx-ueben"><b>Das kannst du als N\u00E4chstes tun</b><ul>${s.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>` : '<div class="lx-ueben ok"><b>Zu diesem Thema ist nichts offen.</b> Mach weiter mit dem n\xE4chsten.</div>';
+ return lxSek(7, LXF[7].n, "Dein Stand und deine n\u00E4chsten Schritte", `<div class="lx-ls">${r.ampel?`<div class="lx-ls-z"><span>Gesamteindruck</span><b>${l} ${LX_AMP[r.ampel][1]}</b><small>aus allen Messungen zu diesem Thema</small></div>`:""}${a.join("")}</div>${ceThemaBlockHTML(e,i,currentUser.uid)}${lxSelbstHTML(e.id,r.selbst)}${o}`)
 }
-async function lxLernstandThemaLehrer(e){
- const K=await lxKlasseLaden();
- const N=K.schueler.length,cs=K.ci.filter(x=>x.wocheId===e.id);
- const mm=K.schueler.map(u=>lxMetrik(u.uid,e.id,K));
- const g=k=>mm.filter(m=>m.ampel===k).length;
- const sel=[1,2,3,4].map(w=>mm.filter(m=>m.selbst===w).length);
- const ub=lxMittel(mm.map(m=>m.ubErst).filter(v=>v!=null));
- const sicher=sel[0]+sel[1];
- return lxSek(7,LXF[7].n,"Wo die Klasse bei diesem Thema steht",
-  `<div class="lx-ls">
-   <div class="lx-ls-z"><span>Check-in gemacht</span><b>${cs.length} von ${N}</b><small>${lxPunkt("gruen")}${g("gruen")} grün · ${lxPunkt("orange")}${g("orange")} gelb · ${lxPunkt("rot")}${g("rot")} rot</small></div>
-   <div class="lx-ls-z"><span>Übungen, 1. Versuch</span><b>${ub==null?"noch keine Ergebnisse":"Ø "+lxProz(ub)}</b></div>
-   <div class="lx-ls-z"><span>Selbsteinschätzung</span><b>${sel.reduce((a,b)=>a+b,0)} von ${N}</b><small>unsicher oder ein bisschen: ${sicher}</small></div>
+async function lxLernstandThemaLehrer(e) {
+ const t = await lxKlasseLaden(),
+  n = t.schueler.length,
+  i = t.ci.filter(d => d.wocheId === e.id),
+  r = t.schueler.map(d => lxMetrik(d.uid, e.id, t)),
+  a = d => r.filter(c => c.ampel === d).length,
+  s = [1, 2, 3, 4].map(d => r.filter(c => c.selbst === d).length),
+  l = lxMittel(r.map(d => d.ubErst).filter(d => d != null)),
+  o = s[0] + s[1];
+ return lxSek(7, LXF[7].n, "Wo die Klasse bei diesem Thema steht", `<div class="lx-ls">
+   <div class="lx-ls-z"><span>Check-in gemacht</span><b>${i.length} von ${n}</b><small>${lxPunkt("gruen")}${a("gruen")} gr\xFCn \xB7 ${lxPunkt("orange")}${a("orange")} gelb \xB7 ${lxPunkt("rot")}${a("rot")} rot</small></div>
+   <div class="lx-ls-z"><span>\xDCbungen, 1. Versuch</span><b>${l==null?"noch keine Ergebnisse":"\xD8 "+lxProz(l)}</b></div>
+   <div class="lx-ls-z"><span>Selbsteinsch\xE4tzung</span><b>${s.reduce((d,c)=>d+c,0)} von ${n}</b><small>unsicher oder ein bisschen: ${o}</small></div>
   </div>
-  ${(g("rot")+g("orange")>=Math.max(2,Math.ceil(N*0.3))||sicher>=Math.max(2,Math.ceil(N*0.3)))?`<div class="lx-ueben"><b>Hier haben viele noch Schwierigkeiten</b><ul><li>${g("rot")+g("orange")} von ${N} liegen im gelben oder roten Bereich${sicher?`, ${sicher} schätzen sich unsicher ein`:""}. Plane eine Wiederholung oder eine Übungsstunde ein.</li></ul></div>`:""}
-  ${ceKlasseThemaHTML(e,K)}
-  <div class="kw-aktionen"><button class="secondary" data-ls="thema" data-id="${esc(e.id)}">Wer braucht Hilfe? (Einzelergebnisse)</button><button class="secondary" onclick="go('lernstaende')">Alle Lernstände</button></div>`);
+  ${a("rot")+a("orange")>=Math.max(2,Math.ceil(n*.3))||o>=Math.max(2,Math.ceil(n*.3))?`<div class="lx-ueben"><b>Hier haben viele noch Schwierigkeiten</b><ul><li>${a("rot")+a("orange")} von ${n} liegen im gelben oder roten Bereich${o?`, ${o} sch\xE4tzen sich unsicher ein`:""}. Plane eine Wiederholung oder eine \xDCbungsstunde ein.</li></ul></div>`:""}
+  ${ceKlasseThemaHTML(e,t)}
+  <div class="kw-aktionen"><button class="secondary" data-ls="thema" data-id="${esc(e.id)}">Einzelergebnisse ansehen</button><button class="secondary" onclick="go('lernstaende')">Alle Lernst\xE4nde</button></div>`)
 }
 /* ===== Neuer Lernpfad (Bibliothek): Check-in → Infotext → Üben und Vertiefen → Check-out ===== */
 const LX_PFAD=[["checkin","Check-in","Was weißt du schon?"],["infotext","Infotext","Lesen, Hören oder Sehen"],["ueben","Üben und Vertiefen","Wenn du noch unsicher bist"],["checkout","Check-out","Zeig, was du kannst"]];
@@ -23222,7 +23296,7 @@ const LXL_FARBE={checkin:["#469BDC","Check-in"],infotext:["#9BBF41","Infotext"],
 /* ===== Empfehlung nach Check-in/Check-out und Live-Auswertung (Lehrkraft) =====
    Datenbasis (alles schon vorhanden): basischeckVersuche (1. Versuch = verlauf[0], Fragen-Tags in tg, richtig/falsch je Frage in rf),
    ubErgebnisse (Übungen), lehrplanFortschritt (gewählter Weg: weg.ci / weg.co), checkoutEinstellungen/empfehlung (Schwellen). */
-const EW={set:{rot:40,gruen:75},t:0};
+const EW={set:{rot:40,gruen:75,basis:45},t:0};
 const EW_FARBE={rot:"#C0392B",orange:"#E0A800",gruen:"#2E7D57",none:"#9AA5B1"};
 const EW_ABC={b:"A",t:"B",a:"C"};
 const EW_WEGE={
@@ -23230,68 +23304,138 @@ const EW_WEGE={
  t:{kopf:"Weg B · Festigen und üben",schritte:[{t:"Übungen AFB II machen (Vergleichen, Lückentext, Strukturieren)",s:"ueben",n:"e"},{t:"Bei Unsicherheit den Selbstlernkurs noch einmal ansehen",s:"ueben",f:"slk"}]},
  a:{kopf:"Weg C · Anwenden und vertiefen",schritte:[{t:"Übungen AFB III machen (Fälle, Dilemmata)",s:"ueben",n:"a"},{t:"Praxisauftrag oder Fachaufsatz-Training angehen",s:"ueben",f:"fa"}]}
 };
-async function ewEinstLaden(){
- if(Date.now()-EW.t<60000)return EW.set;
- try{
-  const s=await getDoc(doc(db,"checkoutEinstellungen","empfehlung"));
-  if(s.exists()){const d=s.data(),r=Number(d.rot),g=Number(d.gruen);if(r>=5&&g>r&&g<=100)EW.set={rot:r,gruen:g}}
- }catch(e){console.warn("Schwellen laden:",e)}
- EW.t=Date.now();return EW.set;
+async function ewEinstLaden() {
+ if (Date.now() - EW.t < 60000) return EW.set;
+ try {
+  const s = await getDoc(doc(db, "checkoutEinstellungen", "empfehlung"));
+  if (s.exists()) {
+   const d = s.data(),
+    r = Number(d.rot),
+    g = Number(d.gruen);
+   if (r >= 5 && g > r && g <= 100) {
+    const b = Number(d.basis);
+    EW.set = {
+     rot: r,
+     gruen: g,
+     basis: b >= 5 && b < g ? Math.round(b) : Math.min(45, g - 1)
+    }
+   }
+  }
+ } catch (e) {
+  console.warn("Schwellen laden:", e)
+ }
+ EW.t = Date.now();
+ return EW.set;
 }
-function ewStufe(q,set){set=set||EW.set;return q<set.rot/100?"rot":q>=set.gruen/100?"gruen":"orange"}
+function ewStufe(q, set) {
+ set = set || EW.set;
+ return q < set.rot / 100 ? "rot" : q >= set.gruen / 100 ? "gruen" : "orange"
+}
 /* 1. Versuch eines Check-in-/Check-out-Dokuments */
-function ewErster(x){
- if(!x)return null;const v=ciVerlauf(x);if(!v.length)return null;const e=v[0];
- return{r:e.r,g:e.g,q:e.r/e.g,rf:e.rf?String(e.rf):"",n:v.length,last:v[v.length-1].r/v[v.length-1].g};
+function ewErster(x) {
+ if (!x) return null;
+ const v = ciVerlauf(x);
+ if (!v.length) return null;
+ const e = v[0];
+ return {
+  r: e.r,
+  g: e.g,
+  q: e.r / e.g,
+  rf: e.rf ? String(e.rf) : "",
+  n: v.length,
+  last: v[v.length - 1].r / v[v.length - 1].g
+ };
 }
 /* Lernziele (Tags) der falsch beantworteten Fragen im 1. Versuch */
 
-function ewEmpfehlung(x,id,set){
- const e=ewErster(x);if(!e)return null;
- const ende=ceIstEnde(id),stufe=ewStufe(e.q,set),weg=stufe==="rot"?"b":stufe==="orange"?"t":"a",tags=ewFehlTags(x,id);
- const T=tags.length?tags.slice(0,3).join(", "):"";
- const wo=ende?"Im ersten Check-out":"Im ersten Check-in",z=`${wo} hast du ${e.r} von ${e.g} Aufgaben richtig. `;
- let grund;
- if(!ende)grund=stufe==="rot"?z+"Dir fehlen noch Grundlagen"+(T?" (z. B. "+T+")":"")+". Starte mit dem Basisweg."
-  :stufe==="orange"?z+"Das Grundwissen sitzt zum Teil"+(T?". Noch unsicher bei: "+T:"")+". Mit gezieltem Üben festigst du es."
-  :z+"Die Basis sitzt. Du kannst direkt anwenden und vertiefen.";
- else grund=stufe==="rot"?z+"Das Thema sitzt noch nicht"+(T?" (z. B. "+T+")":"")+". Hol die Grundlagen nach und wiederhole danach den Check-out."
-  :stufe==="orange"?z+"Ein Teil sitzt schon"+(T?". Noch unsicher bei: "+T:"")+". Übe gezielt und wiederhole dann den Check-out."
-  :z+"Das Lernziel sitzt. Vertiefe mit schwierigeren Aufgaben oder starte das nächste Thema.";
- return{stufe,weg,grund,tags,e,ende};
+function ewEmpfehlung(x, id, set) {
+ const e = ewErster(x);
+ if (!e) return null;
+ const ende = ceIstEnde(id),
+  stufe = ewStufe(e.q, set),
+  schritt0 = ewSchrittFuer(e.q, set),
+  tags = ewFehlTags(x, id);
+ const schritt = schritt0.k === "video" && !ewHatVideo(ceBasis(id)) ? EW_STUFEN[0] : schritt0;
+ const T = tags.length ? tags.slice(0, 3).join(", ") : "";
+ const z = "";
+ const satz = {
+  info: "Lies noch einmal die Infotexte zu diesem Thema: Dort steht Schritt für Schritt, worum es geht. Danach helfen dir das interaktive Lernvideo und der Selbstlernkurs.",
+  video: "Das interaktive Lernvideo gibt dir einen Überblick über das Thema. Zum Nachlesen gibt es die Infotexte, zum Üben den Selbstlernkurs.",
+  slk: "Der Selbstlernkurs führt dich Schritt für Schritt durch das Thema. Zum Nachlesen gibt es die Infotexte, als Überblick das interaktive Lernvideo.",
+  afb1: "Als Nächstes passt AFB I: Begriffe nennen, zuordnen, wiedergeben.",
+  afb2: "Als Nächstes passt AFB II: erklären, vergleichen und anwenden.",
+  afb3: "Als Nächstes passt AFB III: Fälle beurteilen und Entscheidungen begründen."
+ } [schritt.k];
+ const grund = z + satz + (T && schritt.k !== "afb3" ? (" Schau dabei besonders auf: " + T + ".") : "") + (ende && stufe !== "gruen" ? " Danach kannst du den Check-out wiederholen." : "");
+ return {
+  stufe,
+  weg: schritt.k,
+  schritt,
+  grund,
+  tags,
+  e,
+  ende
+ };
 }
-function ewKarteHTML(id,emp,wahl){
- const f=EW_FARBE[emp.stufe],gw=wahl&&EW_WEGE[wahl]?wahl:emp.weg,w=EW_WEGE[gw];
- const knopf=k=>`<button type="button" class="ew-w${wahl===k?" an":""}" data-ew="wahl" data-id="${esc(id)}" data-weg="${k}" data-empf="${emp.weg}"><b>${esc(EW_WEGE[k].kopf)}</b>${emp.weg===k?"<em>empfohlen</em>":""}</button>`;
- const schritt=(x,i)=>`<button type="button" class="ew-schritt" data-ew="ziel" data-id="${esc(ceBasis(id))}" data-weg="${gw}" data-i="${i}">${esc(x.t)}</button>`;
- return`<section class="ew-karte" style="--a:${f}"><small>EMPFEHLUNG FÜR DICH</small><h3>${esc(EW_WEGE[emp.weg].kopf)}</h3><p>${esc(emp.grund)}</p>
-  <p class="ew-frage"><b>Du entscheidest selbst.</b> Welchen Weg gehst du?</p>
-  <div class="ew-wahl">${["b","t","a"].map(knopf).join("")}</div>
-  <small class="ew-fuss">${wahl?"Dein Weg ist gespeichert. Du kannst ihn jederzeit ändern. ":""}Für die Empfehlung zählt dein erster Versuch.</small>
-  <p class="ew-sh"><b>${esc(w.kopf)}</b> · tippe einen Schritt an, dann öffnet er sich im Thema:</p>
-  <div class="ew-schritte">${w.schritte.map(schritt).join("")}</div>
-  <div class="ew-akt"><button type="button" class="primary" data-ew="ziel" data-id="${esc(ceBasis(id))}" data-weg="${gw}" data-i="0">Mit ${esc(w.kopf.split(" · ")[0])} starten</button></div></section>`;
+function ewKarteHTML(id, emp, wahl) {
+ const basis = ceBasis(id),
+  f = EW_FARBE[emp.stufe],
+  gew = ewSchrittInfo(wahl),
+  ziel = gew || emp.schritt;
+ const knopf = (x, i) => `<button type="button" class="ew-st${emp.weg===x.k?" empf":""}${gew&&gew.k===x.k?" an":""}" data-ew="wahl" data-id="${esc(id)}" data-weg="${x.k}" data-empf="${emp.weg}"><i>${i+1}</i><b>${esc(x.kurz)}</b>${emp.weg===x.k?"<em>empfohlen</em>":""}</button>`;
+ return `<section class="ew-karte" style="--a:#2b6cb0"><small>DEIN NÄCHSTER SCHRITT</small><h3>${esc(ewSchrittText(emp.schritt,basis))}</h3><p>${esc(emp.grund)}</p>
+  <div class="ew-leiter">${EW_STUFEN.map(knopf).join("")}</div>
+  <small class="ew-fuss">Du entscheidest selbst: Tippe auf eine andere Stufe, wenn du lieber dort weitermachen willst. Für die Empfehlung zählt dein erster Versuch.</small>
+  <div class="ew-akt"><button type="button" class="primary" data-ew="ziel" data-id="${esc(basis)}" data-weg="${ziel.k}">Weiter mit: ${esc(ewSchrittText(ziel,basis))}</button></div></section>`;
 }
-async function ewKarteFuellen(id){
- if(isTeacher()||!currentUser)return;
- const el=$("ciAnsicht");if(!el||!el.querySelector(".ci-res"))return;
- const[x,set,fs]=await Promise.all([getMyBasischeckVersuch(id),ewEinstLaden(),getDoc(doc(db,"lehrplanFortschritt",`${currentUser.uid}_${ceBasis(id)}`)).catch(()=>null)]);
- const el2=$("ciAnsicht");if(!x||!el2)return;
- const emp=ewEmpfehlung(x,id,set);if(!emp)return;
- const w=fs&&fs.exists&&fs.exists()?((fs.data().weg||{})[ceIstEnde(id)?"co":"ci"]||{}):{};
- const html=ewKarteHTML(id,emp,w.wahl||""),alt=el2.querySelector(".ew-karte");
- if(alt){alt.outerHTML=html;return}
- const fuss=el2.querySelector(".ci-fuss");
- if(fuss)fuss.insertAdjacentHTML("beforebegin",html);else el2.insertAdjacentHTML("beforeend",html);
+async function ewKarteFuellen(id) {
+ if (isTeacher() || !currentUser) return;
+ const el = $("ciAnsicht");
+ if (!el || !el.querySelector(".ci-res")) return;
+ await kwLaden().catch(() => {});
+ const [x, set, fs] = await Promise.all([getMyBasischeckVersuch(id), ewEinstLaden(), getDoc(doc(db, "lehrplanFortschritt", `${currentUser.uid}_${ceBasis(id)}`)).catch(() => null)]);
+ const el2 = $("ciAnsicht");
+ if (!x || !el2) return;
+ const emp = ewEmpfehlung(x, id, set);
+ if (!emp) return;
+ const w = fs && fs.exists && fs.exists() ? ((fs.data().weg || {})[ceIstEnde(id) ? "co" : "ci"] || {}) : {};
+ const html = ewKarteHTML(id, emp, w.wahl || ""),
+  alt = el2.querySelector(".ew-karte");
+ if (alt) {
+  alt.outerHTML = html;
+  return
+ }
+ /* direkt unter das Ergebnis, damit die Empfehlung nicht übersehen wird */
+ const erg = el2.querySelector(".ci-vgl-s") || el2.querySelector(".ci-res");
+ if (erg) erg.insertAdjacentHTML("afterend", html);
+ else el2.insertAdjacentHTML("beforeend", html);
 }
-async function ewWaehlen(id,weg,empf){
- if(!currentUser||isTeacher()||!EW_WEGE[weg])return;
- const basis=ceBasis(id),art=ceIstEnde(id)?"co":"ci";
- try{
-  await setDoc(doc(db,"lehrplanFortschritt",`${currentUser.uid}_${basis}`),{uid:currentUser.uid,wocheId:basis,fach:"paedagogik",weg:{[art]:{empf:EW_WEGE[empf]?empf:"",wahl:weg,t:Date.now()}},updatedAt:serverTimestamp()},{merge:true});
-  toast("Dein Weg ist gespeichert.");
+async function ewWaehlen(id, weg, empf) {
+ if (!currentUser || isTeacher() || !ewSchrittInfo(weg)) return;
+ const basis = ceBasis(id),
+  art = ceIstEnde(id) ? "co" : "ci";
+ try {
+  await setDoc(doc(db, "lehrplanFortschritt", `${currentUser.uid}_${basis}`), {
+   uid: currentUser.uid,
+   wocheId: basis,
+   fach: "paedagogik",
+   weg: {
+    [art]: {
+     empf: empf || "",
+     wahl: weg,
+     t: Date.now()
+    }
+   },
+   updatedAt: serverTimestamp()
+  }, {
+   merge: true
+  });
+  toast("Dein Schritt ist gespeichert.");
   await ewKarteFuellen(id);
- }catch(e){console.error("Weg speichern:",e);toast("Das konnte nicht gespeichert werden.")}
+ } catch (e) {
+  console.error("Schritt speichern:", e);
+  toast("Das konnte nicht gespeichert werden.")
+ }
 }
 document.addEventListener("click",ev=>{
  const t=ev.target.closest&&ev.target.closest("[data-ew]");if(!t)return;
@@ -23301,91 +23445,225 @@ document.addEventListener("click",ev=>{
  if(a==="thema"){ewZiel(t.dataset.id,"",0);return}
 });
 /* Sprung in den passenden Bereich der Themenseite (Infotext, AFB I/II/III, Selbstlernkurs, Fachaufsatz) */
-async function ewZiel(id,weg,i){
- const basis=ceBasis(id),w=EW_WEGE[weg],x=w&&w.schritte[i]||{s:"infotext"};
- window.__lxPfadWahl=window.__lxPfadWahl||{};window.__lxPfadWahl[basis]=x.s;
- window.__ewFokus={id:basis,n:x.n||"",f:x.f||"",t:Date.now()};
- ppDirty=false;try{closeModal()}catch(e){}
- activeKwThema=basis;
- try{
-  if(location.hash.replace("#","")==="kw-thema")await render();else window.go("kw-thema");
- }catch(e){console.warn("Sprung zum Thema:",e)}
+async function ewZiel(id, weg) {
+ const basis = ceBasis(id),
+  x = ewSchrittInfo(weg) || EW_STUFEN[0];
+ window.__ewFokus = {
+  id: basis,
+  k: x.k,
+  t: Date.now()
+ };
+ ppDirty = false;
+ try {
+  closeModal()
+ } catch (e) {}
+ activeKwThema = basis;
+ try {
+  if (location.hash.replace("#", "") === "kw-thema") await render();
+  else window.go("kw-thema");
+ } catch (e) {
+  console.warn("Sprung zum Thema:", e)
+ }
  ewFokusStart();
 }
-function ewFokusStart(){
- clearInterval(window.__ewFokusIv);let n=0;
- window.__ewFokusIv=setInterval(()=>{
-  n++;const z=window.__ewFokus;if(!z||n>40||Date.now()-z.t>10000){clearInterval(window.__ewFokusIv);return}
-  const root=document.querySelector('.lxp-seite[data-id="'+z.id+'"]');if(!root)return;
-  const pan=root.querySelector('.lxq-p[data-s="'+(window.__lxPfadWahl[z.id]||"")+'"]');if(!pan||pan.hidden)return;
-  clearInterval(window.__ewFokusIv);window.__ewFokus=null;
-  let el=null;
-  if(z.f==="slk")el=[...pan.querySelectorAll(".lxq-zus")].find(q=>/SELBSTLERN/i.test((q.querySelector("small")||{}).textContent||""))||pan.querySelector(".lxq-zg")||pan.querySelector('.lxq-sp[data-niv="g"]');
-  else if(z.f==="fa")el=[...pan.querySelectorAll(".lxq-zus")].find(q=>/FACHAUFSATZ/i.test((q.querySelector("small")||{}).textContent||""))||pan.querySelector(".lxq-zg")||pan.querySelector('.lxq-sp[data-niv="a"]');
-  else if(z.n)el=pan.querySelector('.lxq-sp[data-niv="'+z.n+'"]');
-  el=el||pan;
-  el.classList.add("ew-fokus");
-  try{el.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){el.scrollIntoView()}
-  setTimeout(()=>el.classList.remove("ew-fokus"),5000);
- },150);
+function ewFokusStart() {
+ clearInterval(window.__ewFokusIv);
+ let n = 0;
+ window.__ewFokusIv = setInterval(() => {
+  n++;
+  const z = window.__ewFokus;
+  if (!z || n > 60) {
+   clearInterval(window.__ewFokusIv);
+   return
+  }
+  const s2 = $("lx-s2"),
+   s3 = $("lx-s3");
+  /* warten, bis die Themenseite dieses Themas steht */
+  if (activeKwThema !== z.id || (!s2 && !s3)) return;
+  clearInterval(window.__ewFokusIv);
+  window.__ewFokus = null;
+  const slkTab = s2 && [...s2.querySelectorAll("[data-lxtab]")].find(b => /Selbstlern/i.test(b.textContent));
+  const slkUeb = s3 && [...s3.querySelectorAll(".lx-ub,.kw-baust")].find(q => /Selbstlern/i.test(q.textContent));
+  let sek = s3,
+   tab = null,
+   el = null;
+  if (z.k === "video") {
+   sek = s2 || s3;
+   tab = s2 && s2.querySelector('[data-lxtab="sehen"]')
+  } else if (z.k === "info") {
+   sek = s2 || s3
+  } else if (z.k === "slk") {
+   if (slkTab) {
+    sek = s2;
+    tab = slkTab
+   } else if (slkUeb) el = slkUeb;
+   else sek = s2 || s3
+  } else {
+   const stufe = {
+    afb1: "AFB I",
+    afb2: "AFB II",
+    afb3: "AFB III"
+   } [z.k];
+   el = s3 && [...s3.querySelectorAll(".lx-eb")].find(q => ((q.querySelector(".lx-eb-n small") || {}).textContent || "").trim() === stufe)
+  }
+  if (!sek) sek = s2 || s3;
+  if (!sek.classList.contains("lx-open")) lxSekAuf(sek);
+  if (tab) tab.click();
+  const ziel = el || sek;
+  setTimeout(() => {
+   ziel.classList.add("ew-fokus");
+   try {
+    ziel.scrollIntoView({
+     behavior: "smooth",
+     block: el ? "center" : "start"
+    })
+   } catch (e) {
+    ziel.scrollIntoView()
+   }
+   setTimeout(() => ziel.classList.remove("ew-fokus"), 5000);
+  }, 80);
+ }, 150);
 }
 
 /* ---------- Live-Ansicht für Lehrkräfte ---------- */
 const EWL={docs:[],roster:[],D:null};
-function ewThemenListe(D,live){
- const s=new Set();
- (D.ci||[]).forEach(x=>{const b=ceBasis(x.wocheId);if(b)s.add(b)});
- live.forEach(d=>{if(d.themaId)s.add(d.themaId)});
- return[...s].sort((a,b)=>lsThemaName(a).localeCompare(lsThemaName(b),"de",{numeric:true}));
+function ewThemenListe(D, live) {
+ const s = new Set();
+ (D.ci || []).forEach(x => {
+  const b = ceBasis(x.wocheId);
+  if (b) s.add(b)
+ });
+ live.forEach(d => {
+  if (d.themaId) s.add(d.themaId)
+ });
+ return [...s].sort((a, b) => lsThemaName(a).localeCompare(lsThemaName(b), "de", {
+  numeric: true
+ }));
 }
-function ewStandardThema(live,D,themen){
- const z={};live.forEach(d=>{if(d.themaId&&themen.includes(d.themaId))z[d.themaId]=(z[d.themaId]||0)+1});
- const top=Object.entries(z).sort((a,b)=>b[1]-a[1])[0];
- if(top)return top[0];
- const ts=x=>x&&x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0;
- const neu=[...(D.ci||[])].sort((a,b)=>ts(b)-ts(a))[0];
- return neu?ceBasis(neu.wocheId):themen[0];
+function ewStandardThema(live, D, themen) {
+ const z = {};
+ live.forEach(d => {
+  if (d.themaId && themen.includes(d.themaId)) z[d.themaId] = (z[d.themaId] || 0) + 1
+ });
+ const top = Object.entries(z).sort((a, b) => b[1] - a[1])[0];
+ if (top) return top[0];
+ const ts = x => x && x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : 0;
+ const neu = [...(D.ci || [])].sort((a, b) => ts(b) - ts(a))[0];
+ return neu ? ceBasis(neu.wocheId) : themen[0];
 }
 
 
 
 
-function ewLiveZeichnen(){
- const b=$("lxLiveBox");if(!b)return;
- const f=document.activeElement;
- if(f&&b.contains(f)&&/^(INPUT|SELECT)$/.test(f.tagName))return;
- b.innerHTML=lxLiveHTML(EWL.docs,EWL.roster,EWL.D);
+function ewLiveZeichnen() {
+ const b = $("lxLiveBox");
+ if (!b) return;
+ const f = document.activeElement;
+ if (f && b.contains(f) && /^(INPUT|SELECT)$/.test(f.tagName)) return;
+ b.innerHTML = lxLiveHTML(EWL.docs, EWL.roster, EWL.D);
 }
 window.ewThemaWahl=v=>{window.__ewThema=v;ewLiveZeichnen()};
 window.ewFilter=v=>{window.__ewNur=v;ewLiveZeichnen()};
-window.ewSchwellenSpeichern=async()=>{
- const r=Math.round(Number($("ewRot")&&$("ewRot").value)),g=Math.round(Number($("ewGruen")&&$("ewGruen").value));
- if(!(r>=5&&g>r&&g<=100)){toast("Bitte rot kleiner als grün wählen (z. B. 40 und 75).");return}
- try{
-  await setDoc(doc(db,"checkoutEinstellungen","empfehlung"),{rot:r,gruen:g,updatedAt:serverTimestamp()},{merge:true});
-  EW.set={rot:r,gruen:g};EW.t=Date.now();toast("Schwellen gespeichert.");
-  const b=$("lxLiveBox"),f=document.activeElement;if(f&&f.blur)f.blur();if(b)b.innerHTML=lxLiveHTML(EWL.docs,EWL.roster,EWL.D);
- }catch(e){console.error(e);toast("Die Schwellen konnten nicht gespeichert werden.")}
+window.ewSchwellenSpeichern=async () => {
+ const r = Math.round(Number($("ewRot") && $("ewRot").value)),
+  g = Math.round(Number($("ewGruen") && $("ewGruen").value)),
+  b = Math.round(Number($("ewBasis") && $("ewBasis").value) || 45);
+ if (!(r >= 5 && g > r && g <= 100)) {
+  toast("Bitte rot kleiner als grün wählen (z. B. 40 und 75).");
+  return
+ }
+ if (!(b >= 5 && b < g)) {
+  toast("Die Hinweis-Schwelle muss kleiner als der grüne Wert sein (z. B. 45).");
+  return
+ }
+ try {
+  await setDoc(doc(db, "checkoutEinstellungen", "empfehlung"), {
+   rot: r,
+   gruen: g,
+   basis: b,
+   updatedAt: serverTimestamp()
+  }, {
+   merge: true
+  });
+  EW.set = {
+   rot: r,
+   gruen: g,
+   basis: b
+  };
+  EW.t = Date.now();
+  toast("Schwellen gespeichert.");
+  const b = $("lxLiveBox"),
+   f = document.activeElement;
+  if (f && f.blur) f.blur();
+  if (b) b.innerHTML = lxLiveHTML(EWL.docs, EWL.roster, EWL.D);
+ } catch (e) {
+  console.error(e);
+  toast("Die Schwellen konnten nicht gespeichert werden.")
+ }
 };
-async function lxLiveStart(){
- if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}
+async function lxLiveStart() {
+ if (window.__lxLiveUn) {
+  try {
+   window.__lxLiveUn()
+  } catch (e) {}
+  window.__lxLiveUn = null
+ }
  clearInterval(window.__lxLiveIv);
- const tok=window.__lxLiveTok=(window.__lxLiveTok||0)+1;
- EWL.docs=[];EWL.roster=[];EWL.D=null;
- try{await ewEinstLaden()}catch(e){}
- try{const D=await lxKlasseLaden();EWL.D=D;EWL.roster=D.schueler}catch(e){}
- for(let w=0;w<150&&!$("lxLiveBox");w++)await new Promise(r=>setTimeout(r,100));
- if(tok!==window.__lxLiveTok)return;
- window.__ewZeichne=ewLiveZeichnen;
- const stop=()=>{if(window.__lxLiveUn){try{window.__lxLiveUn()}catch(e){}window.__lxLiveUn=null}clearInterval(window.__lxLiveIv)};
- const zeichne=()=>{if(!$("lxLiveBox")){stop();return}ewLiveZeichnen()};
- if(!$("lxLiveBox"))return;
- window.__lxLiveUn=onSnapshot(collection(db,"lernLive"),s=>{EWL.docs=s.docs.map(d=>({id:d.id,...d.data()}));zeichne()},err=>{const b=$("lxLiveBox");if(b)b.innerHTML='<div class="kw-leer">Die Live-Daten konnten nicht geladen werden. Wurden die neuen Firestore-Regeln veröffentlicht?</div>';console.warn(err)});
- window.__lxLiveIv=setInterval(async()=>{
-  if(!$("lxLiveBox")){stop();return}
-  try{const D=await lxKlasseLaden();EWL.D=D;EWL.roster=D.schueler}catch(e){}
+ const tok = window.__lxLiveTok = (window.__lxLiveTok || 0) + 1;
+ EWL.docs = [];
+ EWL.roster = [];
+ EWL.D = null;
+ try {
+  await ewEinstLaden()
+ } catch (e) {}
+ try {
+  const D = await lxKlasseLaden();
+  EWL.D = D;
+  EWL.roster = D.schueler
+ } catch (e) {}
+ for (let w = 0; w < 150 && !$("lxLiveBox"); w++) await new Promise(r => setTimeout(r, 100));
+ if (tok !== window.__lxLiveTok) return;
+ window.__ewZeichne = ewLiveZeichnen;
+ const stop = () => {
+  if (window.__lxLiveUn) {
+   try {
+    window.__lxLiveUn()
+   } catch (e) {}
+   window.__lxLiveUn = null
+  }
+  clearInterval(window.__lxLiveIv)
+ };
+ const zeichne = () => {
+  if (!$("lxLiveBox")) {
+   stop();
+   return
+  }
+  ewLiveZeichnen()
+ };
+ if (!$("lxLiveBox")) return;
+ window.__lxLiveUn = onSnapshot(collection(db, "lernLive"), s => {
+  EWL.docs = s.docs.map(d => ({
+   id: d.id,
+   ...d.data()
+  }));
+  zeichne()
+ }, err => {
+  const b = $("lxLiveBox");
+  if (b) b.innerHTML = '<div class="kw-leer">Die Live-Daten konnten nicht geladen werden. Wurden die neuen Firestore-Regeln veröffentlicht?</div>';
+  console.warn(err)
+ });
+ window.__lxLiveIv = setInterval(async () => {
+  if (!$("lxLiveBox")) {
+   stop();
+   return
+  }
+  try {
+   const D = await lxKlasseLaden();
+   EWL.D = D;
+   EWL.roster = D.schueler
+  } catch (e) {}
   zeichne();
- },20000);
+ }, 20000);
 }
 
 async function renderLiveL(){
@@ -23806,123 +24084,184 @@ function lxCoHinweise(){
  });
  return out;
 }
-async function lxHinweisBox(){
- await kwLaden();
- if(kwLehrer()){
-  const K=await lxKlasseLaden(),N=K.schueler.length;
-  const zeilen=[];
-  LX_CFG.phasen().slice().sort((a,b)=>a.lbNum-b.lbNum).forEach(ph=>kwThemenVonPhase(ph).forEach(e=>{
-   const mm=K.schueler.map(u=>lxMetrik(u.uid,e.id,K));
-   const gemessen=mm.filter(m=>m.ampel);if(gemessen.length<2)return;
-   const schwer=gemessen.filter(m=>m.ampel!=="gruen").length,anteil=schwer/gemessen.length;
-   if(anteil>=0.4&&schwer>=2)zeilen.push({e,schwer,n:gemessen.length,anteil,ub:lxMittel(mm.map(m=>m.ubErst).filter(v=>v!=null)),uns:mm.filter(m=>m.selbst&&m.selbst<=2).length});
-  }));
-  zeilen.sort((a,b)=>b.anteil-a.anteil||b.schwer-a.schwer);
-  if(!zeilen.length)return`<div class="lx-ueben ok"><b>Hinweis für den Unterricht:</b> Im Moment fällt kein Thema auf, bei dem viele Schwierigkeiten haben.</div>`;
-  return`<div class="lx-ueben"><b>Hier haben viele noch Schwierigkeiten</b><ul>${zeilen.slice(0,5).map(z=>`<li><button type="button" class="text-button" data-ls="thema" data-id="${esc(z.e.id)}">${esc(lsThemaName(z.e.id))}</button>: ${z.schwer} von ${z.n} im gelben oder roten Bereich${z.ub!=null?`, Übungen beim 1. Versuch Ø ${lxProz(z.ub)}`:""}${z.uns?`, ${z.uns} schätzen sich unsicher ein`:""}. Eine Wiederholung oder Übungsstunde würde helfen.</li>`).join("")}</ul></div>`;
- }
- const L=await lxMeinLaden(true),T=lxMeineThemen(L);
- const lis=lxCoHinweise().map(h=>`<li><button type="button" class="text-button" onclick="go('${h.go}')">${esc(h.t)}</button></li>`);
- T.filter(x=>x.hin.length&&!x.m.erledigt).sort((a,b)=>(a.m.q==null?0.5:a.m.q)-(b.m.q==null?0.5:b.m.q)).slice(0,5)
-  .forEach(x=>lis.push(`<li><button type="button" class="text-button" data-kw="thema" data-id="${esc(x.e.id)}">${esc(lsThemaName(x.e.id))}</button>: ${esc(x.hin[0])}</li>`));
- const tab=T.map(x=>`<tr><th scope="row"><button type="button" class="text-button" data-kw="thema" data-id="${esc(x.e.id)}">${esc(lsThemaName(x.e.id))}</button></th><td>${x.m.ampel?lxPunkt(x.m.ampel,LX_AMP[x.m.ampel][1]):"–"}</td><td>${x.m.c?lxProz(x.m.wcLetzt):"–"}</td><td>${x.m.ubN?lxProz(x.m.ubErst):"–"}</td><td>${x.m.faN?lxProz(x.m.faQ):"–"}</td><td>${x.m.selbst?LX_SELBST[x.m.selbst-1][1]:"–"}</td></tr>`).join("");
- return`${lis.length?`<div class="lx-ueben"><b>Das solltest du noch üben</b><ul>${lis.join("")}</ul></div>`:`<div class="lx-ueben ok"><b>Gut gemacht.</b> Im Moment gibt es nichts, was du dringend üben musst.</div>`}
- <details class="kw-card"><summary><b>Mein Stand je Thema</b> <small>Check-in, Übungen (1. Versuch), Fachaufsatz, Selbsteinschätzung</small></summary><div class="kw-tabwrap"><table class="kw-tab"><thead><tr><th>Thema</th><th>Stand</th><th>Check-in</th><th>Übungen</th><th>Aufsatz</th><th>Selbst</th></tr></thead><tbody>${tab}</tbody></table></div></details>`;
+async function lxHinweisBox() {
+ return lxHinweisBox0()
 }
 
 /* ---------- Neue Lernstände: Check-in, Check-out, Übungen, Tests ---------- */
 function lsnBar(q,k){return q==null?`<span class="lsn-leer">–</span>`:`<span class="lsn-bar ${k||""}"><i style="width:${Math.round(q*100)}%"></i></span><b>${Math.round(q*100)} %</b>`}
 function lsnZu(a,b){if(a==null||b==null)return`<span class="lsn-leer">–</span>`;const z=Math.round((b-a)*100);return`<b class="lsn-zu ${z>0?"auf":(z<0?"ab":"")}">${z>0?"▲ +":(z<0?"▼ ":"")}${z} %</b>`}
 function lsnPz(p){return p?p.r/p.g:null}
-function lxLerntipp(rows){
- const nm=r=>esc(lsThemaName(r.e.id)),bt=r=>`<button type="button" class="secondary" data-kw="thema" data-id="${esc(r.e.id)}">Zum Thema</button>`;
- let t="",r0=null;
- const ohneCi=rows.filter(r=>!r.ciN),mitCi=rows.filter(r=>r.ci!=null);
- const schwachCi=mitCi.filter(r=>r.ci<0.5&&!r.m.ubN).sort((a,b)=>a.ci-b.ci)[0];
- const schwachUb=rows.filter(r=>r.m.ubN&&r.m.ubErst!=null&&r.m.ubErst<0.6).sort((a,b)=>a.m.ubErst-b.m.ubErst)[0];
- const schwachCo=rows.filter(r=>r.co!=null&&r.co<0.6).sort((a,b)=>a.co-b.co)[0];
- const unsicher=rows.find(r=>r.m.selbst&&r.m.selbst<=2);
- if(!mitCi.length){t="Starte mit einem Check-in. Er dauert nur wenige Minuten, zählt nicht für die Note und zeigt dir, womit du anfangen solltest.";}
- else if(schwachCo){r0=schwachCo;t=`Im Check-out zu „${nm(schwachCo)}“ hast du ${Math.round(schwachCo.co*100)} % erreicht. Lies den Infotext noch einmal und mach danach zwei bis drei Übungen auf Basis-Niveau. Wiederholen nach ein bis zwei Tagen wirkt besser als alles an einem Abend.`}
- else if(schwachUb){r0=schwachUb;t=`Bei „${nm(schwachUb)}“ lagst du in den Übungen beim ersten Versuch bei ${Math.round(schwachUb.m.ubErst*100)} %. Probiere die Übung nach einer Pause noch einmal. Beim zweiten Versuch steigen die Ergebnisse meist deutlich.`}
- else if(schwachCi){r0=schwachCi;t=`Dein Check-in zu „${nm(schwachCi)}“ lag bei ${Math.round(schwachCi.ci*100)} %. Das ist ein guter Startpunkt: Lies den Infotext und starte dann mit den Basis-Übungen.`}
- else if(unsicher){r0=unsicher;t=`Bei „${nm(unsicher)}“ hast du dich unsicher eingeschätzt. Erkläre das Thema in eigenen Worten, laut oder schriftlich. Wo du stockst, lohnt sich eine Übung.`}
- else if(ohneCi.length){r0=ohneCi[0];t=`Zu „${nm(ohneCi[0])}“ fehlt noch dein Check-in. Mach ihn vor dem Lernen, dann siehst du, wo du schon sicher bist.`}
- else t="Dein Stand sieht gut aus. Wenn du mehr willst, probiere die Übungen in AFB II oder AFB III oder erkläre einer Mitschülerin ein Thema. Erklären festigt am meisten.";
- const allg=["Kurze Lerneinheiten von 20 bis 25 Minuten mit Pause sind wirksamer als ein langer Block.","Teste dich selbst, bevor du nachliest. Abrufen bleibt besser hängen als Wiederlesen.","Wiederhole nach einem Tag, nach drei Tagen und nach einer Woche. Diese Abstände helfen dem Gedächtnis.","Verbinde neue Begriffe mit einem eigenen Beispiel aus dem Alltag oder dem Praktikum."];
- const g=allg[Math.floor(Date.now()/864e5)%allg.length];
- return`<div class="lsn-tipp"><small>LERNTIPP DER APP</small><p>${t}</p>${r0?bt(r0):""}<span>${g}</span></div>`;
+function lxLerntipp(e) {
+ const t = h => esc(lsThemaName(h.e.id)),
+  n = h => `<button type="button" class="secondary" data-kw="thema" data-id="${esc(h.e.id)}">Zum Thema</button>`;
+ let i = "",
+  r = null;
+ const a = e.filter(h => !h.ciN),
+  s = e.filter(h => h.ci != null),
+  l = s.filter(h => h.ci < .5 && !h.m.ubN).sort((h, f) => h.ci - f.ci)[0],
+  o = e.filter(h => h.m.ubN && h.m.ubErst != null && h.m.ubErst < .6).sort((h, f) => h.m.ubErst - f.m.ubErst)[0],
+  d = e.filter(h => h.co != null && h.co < .6).sort((h, f) => h.co - f.co)[0],
+  c = e.find(h => h.m.selbst && h.m.selbst <= 2);
+ s.length ? d ? (r = d, i = `Im Check-out zu \u201E${t(d)}\u201C hast du ${Math.round(d.co*100)} % erreicht. Lies den Infotext noch einmal und mach danach zwei bis drei \xDCbungen auf Basis-Niveau. Wiederholen nach ein bis zwei Tagen wirkt besser als alles an einem Abend.`) : o ? (r = o, i = `Bei \u201E${t(o)}\u201C lagst du in den \xDCbungen beim ersten Versuch bei ${Math.round(o.m.ubErst*100)} %. Probiere die \xDCbung nach einer Pause noch einmal. Beim zweiten Versuch steigen die Ergebnisse meist deutlich.`) : l ? (r = l, i = `Dein Check-in zu \u201E${t(l)}\u201C lag bei ${Math.round(l.ci*100)} %. Lies den Infotext und starte dann mit den Basis-\xDCbungen.`) : c ? (r = c, i = `Zu \u201E${t(c)}\u201C: Erkl\xE4re das Thema in eigenen Worten, laut oder schriftlich. Wo du stockst, lohnt sich eine \xDCbung.`) : a.length ? (r = a[0], i = `Zu \u201E${t(a[0])}\u201C fehlt noch dein Check-in. Mach ihn vor dem Lernen, dann siehst du, wo du anfangen kannst.`) : i = "Wenn du mehr willst, probiere die \xDCbungen in AFB II oder AFB III oder erkl\xE4re einer Mitsch\xFClerin ein Thema. Erkl\xE4ren festigt am meisten." : i = "Starte mit einem Check-in. Er dauert nur wenige Minuten, z\xE4hlt nicht f\xFCr die Note und zeigt dir, womit du anfangen solltest.";
+ const u = ["Kurze Lerneinheiten von 20 bis 25 Minuten mit Pause sind wirksamer als ein langer Block.", "Teste dich selbst, bevor du nachliest. Abrufen bleibt besser h\xE4ngen als Wiederlesen.", "Wiederhole nach einem Tag, nach drei Tagen und nach einer Woche. Diese Abst\xE4nde helfen dem Ged\xE4chtnis.", "Verbinde neue Begriffe mit einem eigenen Beispiel aus dem Alltag oder dem Praktikum."],
+  g = u[Math.floor(Date.now() / 864e5) % u.length];
+ return `<div class="lsn-tipp"><small>LERNTIPP DER APP</small><p>${i}</p>${r?n(r):""}<span>${g}</span></div>`
 }
-async function lxLernstandSchueler(){
- const L=await lxMeinLaden(true);await lxTitelLaden().catch(()=>{});
- const T=lxMeineThemen(L);
- const ciV=id=>{const x=L.ci[id];return x?ciVerlauf(x):[]},coV=id=>{const x=L.ci[id+"@ende"];return x?ciVerlauf(x):[]};
- const rows=T.map(x=>{const a=ciV(x.e.id),b=coV(x.e.id);return{...x,ci:a.length?lsnPz(a[0]):null,co:b.length?lsnPz(b[b.length-1]):null,ciN:a.length,coN:b.length}});
- const nCi=rows.filter(r=>r.ciN).length,nCo=rows.filter(r=>r.coN).length,nUb=rows.reduce((s,r)=>s+r.m.ubN,0);
- const zu=rows.filter(r=>r.ci!=null&&r.co!=null).map(r=>r.co-r.ci),zm=zu.length?zu.reduce((s,v)=>s+v,0)/zu.length:null;
- const kachel=(z,t,u)=>`<div class="lsn-k"><b>${z}</b><span>${t}</span>${u?`<small>${u}</small>`:""}</div>`;
- const sum=`<div class="lsn-sum">${kachel(`${nCi} von ${rows.length}`,"Check-ins gemacht","Wo stehst du am Anfang?")}${kachel(`${nCo} von ${rows.length}`,"Check-outs gemacht","Was kannst du am Ende?")}${kachel(zm==null?"–":(zm>0?"+":"")+Math.round(zm*100)+" %","Lernzuwachs","Check-out minus Check-in")}${kachel(nUb,"Übungen bearbeitet","inklusive Vertiefungen")}</div>`;
- const lbs=[...new Set(rows.map(r=>r.ph.lbNum))].sort();
- const block=n=>{
-  const R=rows.filter(r=>r.ph.lbNum===n);if(!R.length)return"";const ph=R[0].ph;
-  return`<details class="lsn-lb lsn-lbd"><summary><header><small>LB ${n}</small><h3>${esc(ph.lbTitel||"")}</h3></header></summary>${R.map(r=>{
-   const ub=L.ub.filter(u=>u.wocheId===r.e.id&&u.max>0),st={};ub.forEach(u=>{(st[u.stationId]=st[u.stationId]||[]).push(u)});
-   const lis=Object.entries(st).map(([id,l])=>{l.sort((a,b)=>lxMs(a)-lxMs(b));const e=l[0],z=l[l.length-1];return`<li><span>${esc(lxUbTitel(id))}</span><em>${l.length} Versuch${l.length>1?"e":""}</em><b>${Math.round(e.punkte/e.max*100)} %${l.length>1?` → ${Math.round(z.punkte/z.max*100)} %`:""}</b></li>`}).join("");
-   const fa=L.fa.filter(u=>u.wocheId===r.e.id&&u.max>0).map(u=>`<li><span>Fachaufsatz: ${esc((LXT.fa&&LXT.fa[u.aufsatzId||u.faId||u.stationId])||"Training")}</span><em>Selbsteinschätzung</em><b>${Math.round(u.punkte/u.max*100)} %</b></li>`).join("");
-   return`<article class="lsn-t"><div class="lsn-th"><button type="button" class="text-button" data-kw="thema" data-id="${esc(r.e.id)}">${esc(lsThemaName(r.e.id))}</button><span>${r.m.ampel?lxPunkt(r.m.ampel,LX_AMP[r.m.ampel][1]):""}</span></div>
-   <div class="lsn-m"><div><small>Check-in</small>${lsnBar(r.ci,"ci")}</div><div><small>Check-out</small>${lsnBar(r.co,"co")}</div><div><small>Zuwachs</small>${lsnZu(r.ci,r.co)}</div><div><small>Übungen</small>${r.m.ubN?`<b>${r.m.ubN} bearbeitet</b>`:`<span class="lsn-leer">–</span>`}</div><div><small>Selbsteinschätzung</small>${r.m.selbst?`<b>${["","noch unsicher","ein bisschen","ziemlich sicher","sicher"][r.m.selbst]}</b>`:`<span class="lsn-leer">–</span>`}</div></div>
-   ${lis||fa?`<details><summary>Übungen und Vertiefungen anzeigen</summary><ul class="lsn-ul">${lis}${fa}</ul></details>`:""}</article>`}).join("")}</details>`;
+async function lxLernstandSchueler() {
+ const M = await lxMeinLaden(true);
+ await lxTitelLaden().catch(() => {});
+ const T = lxMeineThemen(M);
+ const n = f => T.filter(f).length,
+  zz = T.filter(g => g.m.ciErst != null && g.m.coErst != null).map(g => g.m.coErst - g.m.ciErst);
+ const zu = zz.length ? zz.reduce((a, b) => a + b, 0) / zz.length : null;
+ const summe = `<p class="ls2-sum">Check-ins <b>${n(g=>g.m.ciErst!=null)} von ${T.length}</b> · Check-outs <b>${n(g=>g.m.coErst!=null)} von ${T.length}</b> · Übungen <b>${T.reduce((s,g)=>s+g.m.ubN,0)}</b> · Lernzuwachs <b>${zu==null?"–":(zu>0?"+":"")+Math.round(zu*100)+" %"}</b></p>`;
+ const wert = (q, leer) => q == null ? `<span class="ls2-w leer">${leer||"offen"}</span>` : `<span class="ls2-w">${Math.round(q*100)} %</span>`;
+ const zeile = g => {
+  const m = g.m,
+   id = g.e.id;
+  const st = {};
+  M.ub.filter(x => x.wocheId === id && x.max > 0).forEach(x => {
+   (st[x.stationId] = st[x.stationId] || []).push(x)
+  });
+  const ueb = Object.entries(st).map(([k, l]) => {
+   l.sort((a, b) => lxMs(a) - lxMs(b));
+   const a = l[0],
+    z = l[l.length - 1];
+   return `<li><span>${esc(lxUbTitel(k))}</span><em>${l.length} Versuch${l.length>1?"e":""}</em><b>${Math.round(a.punkte/a.max*100)} %${l.length>1?` → ${Math.round(z.punkte/z.max*100)} %`:""}</b></li>`
+  }).join("");
+  const fa = M.fa.filter(x => x.wocheId === id && x.max > 0).map(x => `<li><span>Fachaufsatz: ${esc(LXT.fa&&LXT.fa[x.aufsatzId||x.faId||x.stationId]||"Training")}</span><em>Selbsteinschätzung</em><b>${Math.round(x.punkte/x.max*100)} %</b></li>`).join("");
+  const s = m.ref != null ? ewSchrittFuer(m.ref) : null;
+  const hin = g.hin.length ? `<ul class="ls2-hin">${g.hin.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>` : "";
+  return `<details class="ls2-t"><summary><span class="ls2-tn">${esc(lsThemaName(id))}</span><span><small>Check-in</small>${wert(m.ciErst)}</span><span><small>Übungen</small>${wert(m.ubLetzt,"–")}</span><span><small>Check-out</small>${wert(m.coErst)}</span></summary>
+   <div class="ls2-dg"><div><small>Zuwachs</small>${lsnZu(m.ciErst,m.coErst)}</div><div><small>Selbsteinschätzung</small><b>${m.selbst?LX_SELBST[m.selbst-1][1]:"–"}</b></div><div><small>Empfohlener Schritt</small><b>${s?esc(ewSchrittText(s,id)):"erst Check-in"}</b></div></div>
+   ${hin}${ueb||fa?`<ul class="lsn-ul">${ueb}${fa}</ul>`:""}
+   <div class="kw-aktionen">${s?`<button type="button" class="primary" data-ew="ziel" data-id="${esc(id)}" data-weg="${s.k}">Empfohlenen Schritt starten</button>`:""}<button type="button" class="secondary" data-kw="thema" data-id="${esc(id)}">Zum Thema</button></div></details>`;
  };
- const tipp=lxLerntipp(rows);
- return`<section class="lsn">${tipp}<div class="lsn-h"><small>MEINE LERNSTÄNDE</small><h2>Was bisher gemessen wurde</h2></div>${sum}${lbs.map(block).join("")}</section>`;
+ const lbs = [...new Set(T.map(r => r.ph.lbNum))].sort();
+ const aktuell = Math.max(0, ...T.filter(r => r.m.c || r.m.ubN).map(r => r.ph.lbNum)) || lbs[0];
+ const block = nr => {
+  const f = T.filter(r => r.ph.lbNum === nr),
+   ph = f[0].ph;
+  return `<details class="lsn-lb lsn-lbd"${nr===aktuell?" open":""} style="--c:${kwFarbe(nr).c}"><summary><header><small>LB ${nr}</small><h3>${esc(ph.lbTitel||"")}</h3></header></summary>${f.map(zeile).join("")}</details>`
+ };
+ return `<section class="lsn"><div class="lsn-h"><h2>Mein Stand je Thema</h2></div>${summe}${lbs.map(block).join("")||'<div class="kw-leer">Noch keine Themen freigeschaltet.</div>'}</section>`;
 }
-async function lxLernstandKlasse(){
- const K=await lxKlasseLaden(),N=K.schueler.length;
- const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
- const phs=LX_CFG.phasen().slice().sort((a,b)=>a.lbNum-b.lbNum);
- let sumCi=0,sumCo=0,nT=0;
- const block=ph=>{
-  const R=kwThemenVonPhase(ph).map(e=>{
-   const mm=K.schueler.map(u=>lxMetrik(u.uid,e.id,K)),mc=mm.filter(m=>m.c),mo=mm.filter(m=>m.ende);
-   nT++;sumCi+=mc.length;sumCo+=mo.length;
-   const ci=mean(mc.map(m=>m.wcErst)),co=mean(mo.map(m=>m.wcLetzt)),zu=mean(mo.map(m=>m.wcLetzt-m.wcErst));
-   const ub=mm.filter(m=>m.ubN),ubq=mean(ub.map(m=>m.ubLetzt));
-   const g={gruen:0,orange:0,rot:0};mm.forEach(m=>{if(m.ampel)g[m.ampel]++});
-   return`<article class="lsn-t"><div class="lsn-th"><button type="button" class="text-button" data-ls="thema" data-id="${esc(e.id)}">${esc(lsThemaName(e.id))}</button><span class="lsn-amp"><i style="background:#2E7D57"></i>${g.gruen}<i style="background:#E0A800"></i>${g.orange}<i style="background:#C0392B"></i>${g.rot}</span></div>
-   <div class="lsn-m"><div><small>Check-in (${mc.length}/${N})</small>${lsnBar(ci,"ci")}</div><div><small>Check-out (${mo.length}/${N})</small>${lsnBar(co,"co")}</div><div><small>Ø Zuwachs</small>${zu==null?`<span class="lsn-leer">–</span>`:`<b class="lsn-zu ${zu>0?"auf":"ab"}">${zu>0?"▲ +":"▼ "}${Math.round(zu*100)} %</b>`}</div><div><small>Übungen (${ub.length}/${N})</small>${lsnBar(ubq)}</div></div></article>`}).join("");
-  return`<details class="lsn-lb lsn-lbd"><summary><header><small>LB ${ph.lbNum}</small><h3>${esc(ph.lbTitel||"")}</h3></header></summary>${R||`<div class="kw-leer">Keine Themen.</div>`}</details>`;
+async function lxLernstandKlasse() {
+ const K = await lxKlasseLaden(),
+  N = K.schueler.length;
+ const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+ const block = ph => {
+  const R = kwThemenVonPhase(ph).map(e => {
+   const mm = K.schueler.map(u => lxMetrik(u.uid, e.id, K)),
+    mc = mm.filter(m => m.ciErst != null),
+    mo = mm.filter(m => m.coErst != null),
+    mz = mm.filter(m => m.ciErst != null && m.coErst != null);
+   const ci = mean(mc.map(m => m.ciErst)),
+    co = mean(mo.map(m => m.coErst)),
+    zu = mean(mz.map(m => m.coErst - m.ciErst));
+   const ub = mm.filter(m => m.ubN),
+    ubq = mean(ub.map(m => m.ubLetzt));
+   const g = {
+    gruen: 0,
+    orange: 0,
+    rot: 0
+   };
+   mm.forEach(m => {
+    if (m.ampel) g[m.ampel]++
+   });
+   const zz = zu == null ? '<span class="lsn-leer">–</span>' : `<b class="lsn-zu ${zu>0?"auf":(zu<0?"ab":"")}">${zu>0?"▲ +":(zu<0?"▼ ":"")}${Math.round(zu*100)} %</b>`;
+   return `<article class="lsn-t"><div class="lsn-th"><button type="button" class="text-button" data-ls="thema" data-id="${esc(e.id)}">${esc(lsThemaName(e.id))}</button><span class="lsn-amp"><i style="background:#2E7D57"></i>${g.gruen}<i style="background:#E0A800"></i>${g.orange}<i style="background:#C0392B"></i>${g.rot}</span></div>
+   <div class="lsn-m"><div><small>Check-in (${mc.length}/${N})</small>${lsnBar(ci,"ci")}</div><div><small>Übungen (${ub.length}/${N})</small>${lsnBar(ubq)}</div><div><small>Check-out (${mo.length}/${N})</small>${lsnBar(co,"co")}</div><div><small>Ø Zuwachs (${mz.length})</small>${zz}</div></div></article>`
+  }).join("");
+  return `<details class="lsn-lb lsn-lbd" style="--c:${kwFarbe(ph.lbNum).c}"><summary><header><small>LB ${ph.lbNum}</small><h3>${esc(ph.lbTitel||"")}</h3></header></summary>${R||'<div class="kw-leer">Keine Themen.</div>'}</details>`;
  };
- const bl=phs.map(block).join("");
- const kachel=(z,t,u)=>`<div class="lsn-k"><b>${z}</b><span>${t}</span>${u?`<small>${u}</small>`:""}</div>`;
- return`<section class="lsn"><div class="lsn-h"><small>KLASSENÜBERSICHT</small><h2>Check-in, Check-out und Übungen je Thema</h2></div><div class="lsn-sum">${kachel(N,"Schüler:innen")}${kachel(sumCi,"Check-ins abgegeben","über alle Themen")}${kachel(sumCo,"Check-outs abgegeben","über alle Themen")}${kachel(nT,"Themen")}</div>${bl}</section>`;
+ return `<section class="lsn"><div class="lsn-h"><h2>Klassenübersicht je Thema</h2></div>${LX_CFG.phasen().slice().sort((a,b)=>a.lbNum-b.lbNum).map(block).join("")}</section>`;
 }
 function lsFaecherListe(){
  return LX_CFG.klasse===11
   ?["Deutsch","Englisch","Mathematik","Geschichte","Sozialwirtschaft und Recht","Chemie","fpA (Fachpraktische Ausbildung)","Wahlpflichtbereich (Förderunterricht)"]
   :["Deutsch","Englisch","Mathematik","Religion / Ethik","Politik und Gesellschaft","SWR","Biologie","Soziologie","Wahlpflicht 1","Wahlpflicht 2"];
 }
-async function renderLernstaendeLx(){
- const LV=isTeacher()?`<section class="lxw-live"><h3>Live-Ansicht: Was machen die Sch\xFCler:innen gerade?</h3><div id="lxLiveBox"><div class="kw-leer">Wird geladen \u2026</div></div></section>`:"";
- if(isTeacher())setTimeout(lxLiveStart,0);
- if(window.__lsFach==="pp"){
-  const h=await renderLernstaendePP();
-  return LV+`<div class="kw-links" style="margin:0 0 10px"><button type="button" class="secondary" data-lsfach="">\u2190 Alle F\xE4cher</button></div>`+h;
+async function renderLernstaendeLx() {
+ const lehrerKonto = isTeacher();
+ if (window.__lsFach === "fertig" && !lehrerKonto) return (await renderBearbeiteteThemen()).replace('data-lsfach="">← Alle Fächer', 'data-lsfach="">← Meine Lernstände');
+ if (window.__lsFach === "pruefung" && !lehrerKonto) return (await renderPruefung()).replace('data-lsfach="">← Alle Fächer', 'data-lsfach="">← Meine Lernstände');
+ await kwLaden().catch(() => {});
+ if (!kwLehrer() && window.LXSTAND && window.LXSTAND.eigene(window.__lsFach)) return await window.LXSTAND.seite(window.__lsFach || "", lxStandHelfer());
+ if (window.__lsFach === "alle") {
+  let k = lxFachKarte(lxFaecherAlle()[0], "", 1);
+  if (!lehrerKonto) k += await lxFertigKachel();
+  return `${kwSchuelerBanner()}<div class="kw-links" style="margin:0 0 10px"><button type="button" class="secondary" data-lsfach="">← Zurück zu Pädagogik / Psychologie</button></div><div class="lxf"><h1>Alle Fächer</h1><p class="lxf-sub">Die Treppe zeigt deinen Stand: Für jedes abgeschlossene Thema steigt deine Figur eine Stufe höher.</p><div class="lxt-grid">${k}</div><p class="ls2-folgt">Weitere Fächer folgen: ${lxFaecherAlle().slice(1).map(esc).join(", ")}</p></div>${footer()}`;
  }
- const an=`<button type="button" class="lxf-k an" data-lsfach="pp"><h3>P\xE4dagogik / Psychologie</h3><span class="lxf-b muster">Check-ins, Check-outs, \xDCbungen</span><p>Dein Stand je Lernbereich und Thema, dazu ein Lerntipp.</p></button>`;
- const aus=lsFaecherListe().map(n=>`<div class="lxf-k"><h3>${esc(n)}</h3><span class="lxf-b">Folgt</span><p>Hier erscheinen deine Lernst\xE4nde, sobald das Fach ausgearbeitet ist.</p></div>`).join("");
- return LV+`${kwSchuelerBanner()}<div class="lxf"><small class="lxf-kick">MEINE LERNST\xC4NDE</small><h1>Meine Lernst\xE4nde</h1><p class="lxf-sub">W\xE4hle ein Fach. Dort siehst du, was gemessen wurde, und bekommst einen Lerntipp.</p><div class="lxf-grid">${an}${aus}</div></div>${footer()}`;
+ if (lehrerKonto) setTimeout(lxLiveStart, 0);
+ return await renderLernstaendePP();
 }
-async function renderLernstaendePP(){
- let h=await renderKwCheckouts();
- const lehrer=kwLehrer();
- let box="";try{box=await lxHinweisBox()}catch(e){console.warn("Hinweise:",e)}
- let ov="";try{ov=lehrer?await lxLernstandKlasse():await lxLernstandSchueler()}catch(e){console.warn("Lernstand:",e)}
- let ent="";try{ent=await ceLernstandBox()}catch(e){}
- const kopf=`<header class="lsn-kopf"><small>${lehrer?"LERNSTÄNDE DER KLASSE":"MEINE LERNSTÄNDE · PÄDAGOGIK / PSYCHOLOGIE"}</small><h1>${lehrer?"Lernstände":"Meine Lernstände"}</h1><p>Check-ins und Check-outs messbar nebeneinander, dazu alle Übungen und Vertiefungen. Darunter die K-Prim-Tests und digitalen Tests${lehrer?", die du hier anlegst und verwaltest":""}.</p>${lehrer?`<div class="kw-aktionen"><button class="primary" data-lx="co" data-op="neu">＋ Neuer Check-out (K-Prim)</button><button class="secondary" data-ls="testneu">＋ Neuer digitaler Test</button><button class="secondary" data-kw="fortschritt">Erledigt? Selbstlernkurse und Rallyen</button><button class="secondary" data-ls="kilink">KI-Assistent-Link festlegen</button></div>`:""}</header>`;
- h=h.replace(/<button class="secondary" data-kw="wand">[^<]*<\/button>/,"").replace(/<header class="kw-kopf">[\s\S]*?<\/header>/,kopf);
- const m='<div class="ls-navwrap">',i=h.indexOf(m);
- const tests=`<div class="lsn-h lsn-tests"><small>TESTS</small><h2>K-Prim-Tests, Check-outs und digitale Tests</h2></div>`;
- return i<0?h.replace(kopf,kopf+box+ov+ent):h.slice(0,i).replace(kopf,kopf+box+ov+ent)+tests+h.slice(i);
+async function renderLernstaendePP() {
+ await ewEinstLaden().catch(() => {});
+ let seite = await renderKwCheckouts();
+ const lehrer = kwLehrer();
+ const P = {};
+ seite.replace(/<!--LSX:(\w+)-->([\s\S]*?)<!--\/LSX-->/g, (m, k, v) => {
+  P[k] = v;
+  return m
+ });
+ let ent = "";
+ try {
+  ent = await ceLernstandBox()
+ } catch (e) {}
+ const co = KW.co,
+  banner = co ? checkoutLiveBannerHTML(co) : "";
+ const huelle = inhalt => `<div class="kw kw-seite ls2" style="--c:#3A8FD4;--bg:#E3F0FA;--t:#1F6FB2">${kwSchuelerBanner()}${inhalt}</div>${footer()}`;
+ const tests = (P.nav || "") + lsxOhneCheckins(P.lb || "") + (P.verw || "");
+ const faecher = '<button type="button" class="secondary" data-lsfach="alle">Alle Fächer</button>';
+ if (lehrer) {
+  let hin = "";
+  try {
+   hin = await lxHinweisBox0()
+  } catch (e) {
+   console.warn("Hinweise:", e)
+  }
+  let klasse = "";
+  try {
+   klasse = await lxLernstandKlasse()
+  } catch (e) {
+   console.warn("Lernstand:", e)
+  }
+  const tab = ["live", "themen", "tests"].includes(window.__lsTab) ? window.__lsTab : "live";
+  const knopf = (k, t) => `<button type="button" role="tab" data-lstab="${k}" class="${tab===k?"an":""}" aria-selected="${tab===k}">${t}</button>`;
+  const panel = (k, h) => `<section data-lspanel="${k}"${tab===k?"":" hidden"}>${h}</section>`;
+  const personen = (P.uebers || "").replace(/<details class="kw-card ls-lern"\s*open>/, '<details class="kw-card ls-lern">');
+  return huelle(`<header class="lsn-kopf ls2-kopf"><small>PÄDAGOGIK / PSYCHOLOGIE</small><h1>Lernstände und Live-Ansicht</h1>${faecher}</header>
+   <div class="ls2-tabs" role="tablist">${knopf("live","Live")}${knopf("themen","Themenüberblick")}${knopf("tests","Tests verwalten")}</div>
+   ${panel("live",`${banner}<div class="lxw-live"><div id="lxLiveBox"><div class="kw-leer">Wird geladen …</div></div></div>`)}
+   ${panel("themen",`${lsErklaerung()}${hin}${klasse}${ent}${personen}${P.schueler||""}`)}
+   ${panel("tests",`<div class="kw-aktionen"><button class="primary" data-lx="co" data-op="neu">＋ Neuer Check-out (K-Prim)</button><button class="secondary" data-ls="testneu">＋ Neuer digitaler Test</button><button class="secondary" data-kw="fortschritt">Erledigt? Selbstlernkurse und Rallyen</button><button class="secondary" data-ls="kilink">KI-Assistent-Link festlegen</button><button class="secondary" onclick="go('lernstand')">Lernstandsmessung</button></div>${tests}`)}`);
+ }
+ /* Schülerseite (auch Schüleransicht der Lehrkraft) */
+ const lehrerKonto = isTeacher();
+ let S = {
+  liste: "",
+  rest: ""
+ };
+ if (!lehrerKonto) try {
+  S = await lsSchuelerNaechstes()
+ } catch (e) {
+  console.warn("Nächste Schritte:", e)
+ }
+ let stand = "";
+ try {
+  stand = await lxLernstandSchueler()
+ } catch (e) {
+  console.warn("Lernstand:", e)
+ }
+ const zurueck = '<button type="button" class="secondary" data-lsfach="">← Meine Lernstände</button>';
+ const links = lehrerKonto ? zurueck : `${zurueck}<button type="button" class="secondary" data-lsfach="pruefung">Für die Schulaufgabe lernen</button><button type="button" class="secondary" data-lsfach="fertig">Bearbeitete Themen</button>`;
+ const html = huelle(`<header class="lsn-kopf ls2-kopf"><small>PÄDAGOGIK / PSYCHOLOGIE</small><h1>Meine Lernstände</h1><div class="kw-aktionen">${links}</div></header>
+  ${banner}${S.liste}${stand}${S.rest}${ent}
+  <details class="lsx-box"><summary>Tests und Abgaben</summary>${tests}</details>`);
+ /* Lehrkraft in der Schüleransicht behält die Live-Anzeige darüber */
+ return lehrerKonto ? `<section class="lxw-live"><h3>Live-Ansicht</h3><div id="lxLiveBox"><div class="kw-leer">Wird geladen …</div></div></section>${html}` : html;
 }
 
 /* ---------- Startseite: kleine Kachel „Das fehlt dir noch“ ---------- */
@@ -24450,7 +24789,9 @@ function lxMatSort(){Object.keys(KW.mat||{}).forEach(k=>KW.mat[k].sort((a,b)=>lx
 function ceIstEnde(id){return/@ende$/.test(String(id||""))}
 function ceBasis(id){return String(id||"").replace(/@ende$/,"")}
 function ciEndeText(a){return a==="gruen"?"Grün – das Lernziel sitzt":a==="orange"?"Gelb – das meiste sitzt, wiederhole gezielt":a==="rot"?"Rot – übe das Thema noch einmal":"Noch nicht bearbeitet"}
-function ceFarbe(q){return q==null?"#9aa5b1":q>=0.75?"#2E7D57":q>=0.4?"#E0A800":"#C0392B"}
+function ceFarbe(e) {
+ return e == null ? "#9aa5b1" : e >= EW.set.gruen / 100 ? "#2E7D57" : e >= EW.set.rot / 100 ? "#E0A800" : "#C0392B"
+}
 // Messpunkte einer Person zu einem Thema: erster Versuch Start-Check, letzter Versuch Check-out
 function ceMess(uid,themaId,D){
  const s=D.ci.find(x=>x.uid===uid&&x.wocheId===themaId)||null,e=D.ci.find(x=>x.uid===uid&&x.wocheId===themaId+"@ende")||null;
@@ -24473,38 +24814,52 @@ function ceZiele(M,themaId){
  tb.forEach((t,i)=>{if(t&&rb[i]&&rb[i]!=="x")eintrag(t).b=wert(rb[i])});
  return reihe.map(t=>({t,a:out[t].a,b:out[t].b}));
 }
-function ceChip(w){return w==null?`<i class="ce-c n" title="noch offen">–</i>`:w?`<i class="ce-c ja" title="richtig">✓</i>`:`<i class="ce-c nein" title="noch nicht sicher">✗</i>`}
+function ceChip(e) {
+ return e == null ? '<i class="ce-c n" title="noch offen">\u2013</i>' : e ? '<i class="ce-c ja" title="richtig">\u2713</i>' : '<i class="ce-c nein" title="noch offen">\u2717</i>'
+}
 function ceZieleHTML(z){
  if(!z.length)return"";
  return`<div class="ce-ziele"><b>Lernziele im Vergleich</b>${z.map(x=>`<div class="ce-z"><span>${esc(x.t)}</span><span class="ce-zv">${ceChip(x.a)}<em>→</em>${ceChip(x.b)}</span></div>`).join("")}</div>`;
 }
 let ceSvgN=0;
 // Kurve durch die Messpunkte: pts=[{p:0..1|null,l:"Start",s:"25 %"}]
-function ceKurveSVG(pts,delta){
- const v=pts.filter(x=>x.p!=null);if(!v.length)return"";
- const W=360,H=210,L=46,R=330,T=30,B=146,n=pts.length,id="ceg"+(++ceSvgN);
- const px=i=>n===1?(L+R)/2:L+(R-L)*(0.12+0.76*i/(n-1)),py=q=>B-(B-T)*q;
- const P=pts.map((x,i)=>x.p==null?null:[px(i),py(x.p),x]).filter(Boolean);
- const band=(a,b,c)=>`<rect x="${L}" y="${py(b).toFixed(1)}" width="${R-L}" height="${(py(a)-py(b)).toFixed(1)}" fill="${c}"/>`;
- let d="",area="";
- if(P.length>1){
-  d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
-  for(let i=1;i<P.length;i++){const m=((P[i-1][0]+P[i][0])/2).toFixed(1);d+=` C${m},${P[i-1][1].toFixed(1)} ${m},${P[i][1].toFixed(1)} ${P[i][0].toFixed(1)},${P[i][1].toFixed(1)}`}
-  area=d+` L${P[P.length-1][0].toFixed(1)},${B} L${P[0][0].toFixed(1)},${B} Z`;
+function ceKurveSVG(e, t) {
+ if (!e.filter(T => T.p != null).length) return "";
+ const i = 360,
+  r = 210,
+  a = 46,
+  s = 330,
+  l = 30,
+  o = 146,
+  d = e.length,
+  c = "ceg" + ++ceSvgN,
+  u = T => d === 1 ? (a + s) / 2 : a + (s - a) * (.12 + .76 * T / (d - 1)),
+  g = T => o - (o - l) * T,
+  h = e.map((T, I) => T.p == null ? null : [u(I), g(T.p), T]).filter(Boolean),
+  f = (T, I, j) => `<rect x="${a}" y="${g(I).toFixed(1)}" width="${s-a}" height="${(g(T)-g(I)).toFixed(1)}" fill="${j}"/>`;
+ let p = "",
+  b = "";
+ if (h.length > 1) {
+  p = `M${h[0][0].toFixed(1)},${h[0][1].toFixed(1)}`;
+  for (let T = 1; T < h.length; T++) {
+   const I = ((h[T - 1][0] + h[T][0]) / 2).toFixed(1);
+   p += ` C${I},${h[T-1][1].toFixed(1)} ${I},${h[T][1].toFixed(1)} ${h[T][0].toFixed(1)},${h[T][1].toFixed(1)}`
+  }
+  b = p + ` L${h[h.length-1][0].toFixed(1)},${o} L${h[0][0].toFixed(1)},${o} Z`
  }
- const ticks=[0,50,100].map(q=>`<text x="${L-6}" y="${(py(q/100)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#7a8794">${q}</text>`).join("");
- const lab=P.map(([x,y,o],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${ceFarbe(o.p)}" stroke="#fff" stroke-width="2.5"/>`
-  +`<text x="${x.toFixed(1)}" y="${(y-12).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">${esc(o.s)}</text>`
-  +`<text x="${x.toFixed(1)}" y="${B+18}" text-anchor="middle" font-size="11" fill="#3a4a5a">${esc(o.l)}</text>`).join("");
- let badge="";
- if(delta!=null&&P.length>1){
-  const dp=Math.round(delta*100),txt=(dp>0?"+":dp<0?"−":"±")+Math.abs(dp)+" Prozentpunkte",col=dp>0?"#2E7D57":dp<0?"#C0392B":"#5b6b7b";
-  badge=`<g><rect x="${(W/2-62).toFixed(1)}" y="${B+30}" width="124" height="22" rx="11" fill="${col}"/><text x="${W/2}" y="${B+45}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${txt}</text></g>`;
+ const m = [0, 50, 100].map(T => `<text x="${a-6}" y="${(g(T/100)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#7a8794">${T}</text>`).join(""),
+  v = h.map(([T, I, j], O) => `<circle cx="${T.toFixed(1)}" cy="${I.toFixed(1)}" r="6" fill="${ceFarbe(j.p)}" stroke="#fff" stroke-width="2.5"/><text x="${T.toFixed(1)}" y="${(I-12).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">${esc(j.s)}</text><text x="${T.toFixed(1)}" y="${o+18}" text-anchor="middle" font-size="11" fill="#3a4a5a">${esc(j.l)}</text>`).join("");
+ let B = "";
+ if (t != null && h.length > 1) {
+  const T = Math.round(t * 100),
+   I = (T > 0 ? "+" : T < 0 ? "\u2212" : "\xB1") + Math.abs(T) + " Prozentpunkte",
+   j = T > 0 ? "#2E7D57" : T < 0 ? "#C0392B" : "#5b6b7b";
+  B = `<g><rect x="${(i/2-62).toFixed(1)}" y="${o+30}" width="124" height="22" rx="11" fill="${j}"/><text x="${i/2}" y="${o+45}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${I}</text></g>`
  }
- return`<svg viewBox="0 0 ${W} ${H}" width="100%" class="ce-svg" role="img" aria-label="Lernentwicklung: ${pts.map(x=>x.l+" "+x.s).join(" → ")}">
-  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3A60" stop-opacity=".28"/><stop offset="1" stop-color="#1F3A60" stop-opacity="0"/></linearGradient></defs>
-  ${band(0,.4,"#F7E3E3")}${band(.4,.75,"#FAF2DC")}${band(.75,1,"#E1EEE6")}${ticks}
-  ${area?`<path d="${area}" fill="url(#${id})"/>`:""}${d?`<path d="${d}" fill="none" stroke="#1F3A60" stroke-width="3" stroke-linecap="round"/>`:""}${lab}${badge}</svg>`;
+ return `<svg viewBox="0 0 ${i} ${r}" width="100%" class="ce-svg" role="img" aria-label="Lernentwicklung: ${e.map(T=>T.l+" "+T.s).join(" \u2192 ")}">
+  <defs><linearGradient id="${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3A60" stop-opacity=".28"/><stop offset="1" stop-color="#1F3A60" stop-opacity="0"/></linearGradient></defs>
+  ${f(0,EW.set.rot/100,"#F7E3E3")}${f(EW.set.rot/100,EW.set.gruen/100,"#FAF2DC")}${f(EW.set.gruen/100,1,"#E1EEE6")}${m}
+  ${b?`<path d="${b}" fill="url(#${c})"/>`:""}${p?`<path d="${p}" fill="none" stroke="#1F3A60" stroke-width="3" stroke-linecap="round"/>`:""}${v}${B}</svg>`
 }
 function ceSchuelerPunkte(M){
  const pts=[];
@@ -24552,21 +24907,46 @@ async function ceEntwFuellen(themaId){
  }catch(err){console.warn("Lernkurve:",err)}
 }
 // Lernbereich-Übersicht: je Thema Start und Check-out
-function ceLbSVG(rows){
- const n=rows.length;if(!n)return"";
- const W=Math.max(340,60+n*52),H=220,L=40,R=W-14,T=22,B=156,id="ceg"+(++ceSvgN);
- const px=i=>n===1?(L+R)/2:L+(R-L)*(0.06+0.88*i/(n-1)),py=q=>B-(B-T)*q;
- const band=(a,b,c)=>`<rect x="${L}" y="${py(b).toFixed(1)}" width="${R-L}" height="${(py(a)-py(b)).toFixed(1)}" fill="${c}"/>`;
- const pfad=k=>{const P=rows.map((r,i)=>r[k]==null?null:[px(i),py(r[k])]);let d="",run=false;P.forEach(p=>{if(!p){run=false;return}if(!run){d+=`M${p[0].toFixed(1)},${p[1].toFixed(1)}`;run=true;return}const q=d.match(/(-?[\d.]+),(-?[\d.]+)$/);const m=((+q[1]+p[0])/2).toFixed(1);d+=` C${m},${q[2]} ${m},${p[1].toFixed(1)} ${p[0].toFixed(1)},${p[1].toFixed(1)}`});return d};
- const ticks=[0,50,100].map(q=>`<text x="${L-6}" y="${(py(q/100)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#7a8794">${q}</text>`).join("");
- const dA=pfad("a"),dB=pfad("b");
- const bind=rows.map((r,i)=>r.a!=null&&r.b!=null?`<line x1="${px(i).toFixed(1)}" y1="${py(r.a).toFixed(1)}" x2="${px(i).toFixed(1)}" y2="${py(r.b).toFixed(1)}" stroke="${r.b>=r.a?"#2E7D57":"#C0392B"}" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>`:"").join("");
- const pk=rows.map((r,i)=>(r.a!=null?`<circle cx="${px(i).toFixed(1)}" cy="${py(r.a).toFixed(1)}" r="4.5" fill="#7a8794" stroke="#fff" stroke-width="2"/>`:"")+(r.b!=null?`<circle cx="${px(i).toFixed(1)}" cy="${py(r.b).toFixed(1)}" r="5.5" fill="${ceFarbe(r.b)}" stroke="#fff" stroke-width="2"/>`:"")
-  +`<text x="${px(i).toFixed(1)}" y="${B+16}" text-anchor="middle" font-size="10.5" fill="#3a4a5a"><title>${esc(r.titel)}</title>${esc(r.nr)}</text>`).join("");
- return`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" class="ce-svg" role="img" aria-label="Lernentwicklung im Lernbereich">
-  ${band(0,.4,"#F7E3E3")}${band(.4,.75,"#FAF2DC")}${band(.75,1,"#E1EEE6")}${ticks}${bind}
-  ${dA?`<path d="${dA}" fill="none" stroke="#7a8794" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>`:""}${dB?`<path d="${dB}" fill="none" stroke="#1F3A60" stroke-width="3" stroke-linecap="round"/>`:""}${pk}
-  <g font-size="11" fill="#3a4a5a"><circle cx="${L+8}" cy="${H-16}" r="4.5" fill="#7a8794"/><text x="${L+18}" y="${H-12}">Start</text><circle cx="${L+78}" cy="${H-16}" r="5.5" fill="#1F3A60"/><text x="${L+90}" y="${H-12}">Ende</text></g></svg>`;
+function ceLbSVG(e) {
+ const t = e.length;
+ if (!t) return "";
+ const n = Math.max(340, 60 + t * 52),
+  i = 220,
+  r = 40,
+  a = n - 14,
+  s = 22,
+  l = 156,
+  o = "ceg" + ++ceSvgN,
+  d = v => t === 1 ? (r + a) / 2 : r + (a - r) * (.06 + .88 * v / (t - 1)),
+  c = v => l - (l - s) * v,
+  u = (v, B, T) => `<rect x="${r}" y="${c(B).toFixed(1)}" width="${a-r}" height="${(c(v)-c(B)).toFixed(1)}" fill="${T}"/>`,
+  g = v => {
+   const B = e.map((j, O) => j[v] == null ? null : [d(O), c(j[v])]);
+   let T = "",
+    I = !1;
+   return B.forEach(j => {
+    if (!j) {
+     I = !1;
+     return
+    }
+    if (!I) {
+     T += `M${j[0].toFixed(1)},${j[1].toFixed(1)}`, I = !0;
+     return
+    }
+    const O = T.match(/(-?[\d.]+),(-?[\d.]+)$/),
+     Y = ((+O[1] + j[0]) / 2).toFixed(1);
+    T += ` C${Y},${O[2]} ${Y},${j[1].toFixed(1)} ${j[0].toFixed(1)},${j[1].toFixed(1)}`
+   }), T
+  },
+  h = [0, 50, 100].map(v => `<text x="${r-6}" y="${(c(v/100)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#7a8794">${v}</text>`).join(""),
+  f = g("a"),
+  p = g("b"),
+  b = e.map((v, B) => v.a != null && v.b != null ? `<line x1="${d(B).toFixed(1)}" y1="${c(v.a).toFixed(1)}" x2="${d(B).toFixed(1)}" y2="${c(v.b).toFixed(1)}" stroke="${v.b>=v.a?"#2E7D57":"#C0392B"}" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>` : "").join(""),
+  m = e.map((v, B) => (v.a != null ? `<circle cx="${d(B).toFixed(1)}" cy="${c(v.a).toFixed(1)}" r="4.5" fill="#7a8794" stroke="#fff" stroke-width="2"/>` : "") + (v.b != null ? `<circle cx="${d(B).toFixed(1)}" cy="${c(v.b).toFixed(1)}" r="5.5" fill="${ceFarbe(v.b)}" stroke="#fff" stroke-width="2"/>` : "") + `<text x="${d(B).toFixed(1)}" y="${l+16}" text-anchor="middle" font-size="10.5" fill="#3a4a5a"><title>${esc(v.titel)}</title>${esc(v.nr)}</text>`).join("");
+ return `<svg viewBox="0 0 ${n} ${i}" width="${n}" style="max-width:100%;height:auto" class="ce-svg" role="img" aria-label="Lernentwicklung im Lernbereich">
+  ${u(0,EW.set.rot/100,"#F7E3E3")}${u(EW.set.rot/100,EW.set.gruen/100,"#FAF2DC")}${u(EW.set.gruen/100,1,"#E1EEE6")}${h}${b}
+  ${f?`<path d="${f}" fill="none" stroke="#7a8794" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>`:""}${p?`<path d="${p}" fill="none" stroke="#1F3A60" stroke-width="3" stroke-linecap="round"/>`:""}${m}
+  <g font-size="11" fill="#3a4a5a"><circle cx="${r+8}" cy="${i-16}" r="4.5" fill="#7a8794"/><text x="${r+18}" y="${i-12}">Start</text><circle cx="${r+78}" cy="${i-16}" r="5.5" fill="#1F3A60"/><text x="${r+90}" y="${i-12}">Ende</text></g></svg>`
 }
 (function(){const st=document.createElement("style");st.textContent=".lsn-lbd>summary,.ce-lernd>summary{cursor:pointer;list-style:none}.lsn-lbd>summary::-webkit-details-marker,.ce-lernd>summary::-webkit-details-marker{display:none}.lsn-lbd>summary header{display:flex;align-items:baseline;gap:10px}.lsn-lbd>summary::before,.ce-lernd>summary::before{content:\"\\25B8\";float:left;margin-right:8px;font-size:18px;color:#1F3A60}.lsn-lbd[open]>summary::before,.ce-lernd[open]>summary::before{content:\"\\25BE\"}.ce-erkl{margin:8px 0;background:#f2f6fa;border-radius:10px;padding:8px 12px}.ce-erkl summary{cursor:pointer;font-weight:700}";document.head.appendChild(st)})();
 function ceLbKarte(ph,rows){
@@ -24576,31 +24956,41 @@ function ceLbKarte(ph,rows){
  const liste=rows.map(r=>`<li><em>${esc(r.nr)}</em> ${esc(r.titel)}: <b>${lxProz(r.a)}</b> → <b>${lxProz(r.b)}</b></li>`).join("");
  return`<div class="ce-lb" style="--c:${F.c}"><div class="ce-lbk"><b>LB ${ph.lbNum} · ${esc(ph.lbTitel)}</b>${kopf}</div><div class="ce-lbs">${ceLbSVG(rows)}</div><details class="ce-det"><summary>Zahlen zu den Themen</summary><ul>${liste}</ul></details></div>`;
 }
-async function ceLernstandBox(){
- try{
+async function ceLernstandBox() {
+ try {
   await kwLaden();
-  const lehrer=isTeacher()&&kwLehrer();
-  let D,uids;
-  if(lehrer){const K=await lxKlasseLaden();D=K;uids=K.schueler.map(u=>u.uid)}
-  else{const L=await lxMeinLaden();D={ci:Object.values(L.ci)};uids=[currentUser.uid]}
-  const karten=[];let nAlle=0;
-  LX_CFG.phasen().slice().sort((a,b)=>a.lbNum-b.lbNum).forEach(ph=>{
-   const rows=[];
-   kwThemenVonPhase(ph).forEach(e=>{
-    if(!lehrer&&!lxThemaSichtbar(e))return;
-    const ms=uids.map(u=>ceMess(u,e.id,D));
-    const beide=ms.filter(m=>m.d!=null);
-    let a=null,b=null;
-    if(lehrer){a=lxMittel(beide.map(m=>m.a));b=lxMittel(beide.map(m=>m.b))}
-    else{a=ms[0].a;b=ms[0].b}
-    if(a==null&&b==null)return;
-    rows.push({nr:e.nr,titel:kwKurz(e),a,b});
-   });
-   if(rows.length){nAlle+=rows.filter(r=>r.a!=null&&r.b!=null).length;karten.push(ceLbKarte(ph,rows))}
-  });
-  const ein=lehrer?"Durchschnitt der Klasse je Thema (nur Personen, die Start und Ende gemacht haben).":"Grau gestrichelt: dein Start. Dunkel: dein Check-out. Je höher die Kurve rechts liegt, desto mehr hast du dazugelernt.";
-  return`<section class="ce-lern card"><details class="ce-lernd"><summary><h3 style="display:inline">${lehrer?"Lernentwicklung der Klasse":"Deine Lernentwicklung"}</h3></summary><p class="ce-hint">${ein}</p>${`<details class="ce-erkl"><summary>Was zeigt die Grafik und was bringt sie?</summary><div><p><b>Jeder Punkt unten ist ein Thema</b> (Nummer = Thema im Lernbereich, Mauszeiger zeigt den Titel). Die <b>graue gestrichelte Linie</b> ist der Check-in am Anfang, die <b>dunkle Linie</b> der Check-out am Ende. Der <b>Balken dazwischen</b> ist der Lernzuwachs: gr\u00FCn = besser geworden, rot = schlechter.</p><p>Die Farbfl\u00E4chen sind Orientierung: gr\u00FCn ab 75 %, gelb 40 bis 75 %, rot darunter.</p><p><b>Was bringt das?</b> ${lehrer?"Du siehst sofort, bei welchem Thema die Klasse am wenigsten dazugelernt hat (kurzer oder roter Balken) und wo der Start schon hoch war (dort lohnt weniger Zeit). Die Linie verbindet nur die Themen zur besseren Lesbarkeit, sie ist kein Verlauf \u00FCber die Zeit. Gez\u00E4hlt werden nur Personen, die Check-in und Check-out gemacht haben, bei wenigen Personen ist der Durchschnitt wenig aussagekr\u00E4ftig.":"Du siehst, bei welchen Themen du am meisten dazugelernt hast und wo du noch \u00FCben solltest. Die Linie verbindet nur die Themen, sie ist kein Verlauf \u00FCber die Zeit."}</p></div></details>`}${karten.length?karten.join(""):`<div class="ce-leer">Hier erscheint die Lernkurve, sobald zu einem Thema der Check-in und am Ende gemacht wurden.</div>`}</details></section>`;
- }catch(err){console.warn("Lernentwicklung:",err);return""}
+  const e = isTeacher() && kwLehrer();
+  let t, n;
+  if (e) {
+   const s = await lxKlasseLaden();
+   t = s, n = s.schueler.map(l => l.uid)
+  } else {
+   const s = await lxMeinLaden();
+   t = {
+    ci: Object.values(s.ci)
+   }, n = [currentUser.uid]
+  }
+  const i = [];
+  let r = 0;
+  return LX_CFG.phasen().slice().sort((s, l) => s.lbNum - l.lbNum).forEach(s => {
+   const l = [];
+   kwThemenVonPhase(s).forEach(o => {
+    if (!e && !lxThemaSichtbar(o)) return;
+    const d = n.map(h => ceMess(h, o.id, t)),
+     c = d.filter(h => h.d != null);
+    let u = null,
+     g = null;
+    e ? (u = lxMittel(c.map(h => h.a)), g = lxMittel(c.map(h => h.b))) : (u = d[0].a, g = d[0].b), !(u == null && g == null) && l.push({
+     nr: o.nr,
+     titel: kwKurz(o),
+     a: u,
+     b: g
+    })
+   }), l.length && (r += l.filter(o => o.a != null && o.b != null).length, i.push(ceLbKarte(s, l)))
+  }), `<section class="ce-lern card"><details class="ce-lernd"><summary><h3 style="display:inline">${e?"Lernentwicklung der Klasse":"Deine Lernentwicklung"}</h3></summary><p class="ce-hint">${e?"Durchschnitt der Klasse je Thema (nur Personen, die Start und Ende gemacht haben).":"Grau gestrichelt: dein Start. Dunkel: dein Check-out. Je h\xF6her die Kurve rechts liegt, desto mehr hast du dazugelernt."}</p>${`<details class="ce-erkl"><summary>Was zeigt die Grafik und was bringt sie?</summary><div><p><b>Jeder Punkt unten ist ein Thema</b> (Nummer = Thema im Lernbereich, Mauszeiger zeigt den Titel). Die <b>graue gestrichelte Linie</b> ist der Check-in am Anfang, die <b>dunkle Linie</b> der Check-out am Ende. Der <b>Balken dazwischen</b> ist der Lernzuwachs: gr\xFCn = besser geworden, rot = schlechter.</p><p>Die Farbfl\xE4chen sind Orientierung: gr\xFCn ab ${EW.set.gruen} %, gelb ab ${EW.set.rot} %, rot darunter.</p><p><b>Was bringt das?</b> ${e?"Du siehst sofort, bei welchem Thema die Klasse am wenigsten dazugelernt hat (kurzer oder roter Balken) und wo der Start schon hoch war (dort lohnt weniger Zeit). Die Linie verbindet nur die Themen zur besseren Lesbarkeit, sie ist kein Verlauf \xFCber die Zeit. Gez\xE4hlt werden nur Personen, die Check-in und Check-out gemacht haben, bei wenigen Personen ist der Durchschnitt wenig aussagekr\xE4ftig.":"Du siehst, bei welchen Themen du am meisten dazugelernt hast und wo du noch \u00FCben kannst. Die Linie verbindet nur die Themen, sie ist kein Verlauf \xFCber die Zeit."}</p></div></details>`}${i.length?i.join(""):'<div class="ce-leer">Hier erscheint die Lernkurve, sobald zu einem Thema der Check-in und am Ende gemacht wurden.</div>'}</details></section>`
+ } catch (e) {
+  return console.warn("Lernentwicklung:", e), ""
+ }
 }
 document.addEventListener("click",async ev=>{
  const t=ev.target.closest&&ev.target.closest('[data-ce="co"]');if(!t||!currentUser)return;
@@ -25421,93 +25811,227 @@ function basischeckPanelHTML(fach,id,fragen,versuch,extra=""){
   <button class="primary ci-go" onclick="submitBasischeck('${fach}','${id}')">${ende?"Check-out abgeben":"Check-in abgeben"}</button></div>`;
 }
 /* ----- Lehrkraft: Live-Auswertung ----- */
-function ewFehlTags(x,id){
- const e=ewErster(x);if(!e||!e.rf)return[];
- const tg=ceTags(x,id),out=[];
- for(let i=0;i<e.rf.length;i++)if(e.rf[i]==="0"||e.rf[i]==="h"){const t=tg[i];if(t&&!out.includes(t))out.push(t)}
+function ewFehlTags(x, id) {
+ const e = ewErster(x);
+ if (!e || !e.rf) return [];
+ const tg = ceTags(x, id),
+  out = [];
+ for (let i = 0; i < e.rf.length; i++)
+  if (e.rf[i] === "0" || e.rf[i] === "h") {
+   const t = tg[i];
+   if (t && !out.includes(t)) out.push(t)
+  }
  return out;
 }
-function ewErgZelle(e,s){
- if(!e)return'<span class="ew-leer">–</span>';
- const tip=e.n>1?`${e.n} Versuche, letzter Stand ${Math.round(e.last*100)} %`:"1 Versuch";
- return`<span title="${esc(tip)}"><i class="ew-pkt" style="background:${EW_FARBE[s]}"></i><b>${ciZahl(e.r)}/${e.g}</b> <small>${Math.round(e.q*100)} %${e.n>1?" · ×"+e.n:""}</small></span>`;
+function ewErgZelle(e, s) {
+ if (!e) return '<span class="ew-leer">–</span>';
+ const tip = e.n > 1 ? `${e.n} Versuche, letzter Stand ${Math.round(e.last*100)} %` : "1 Versuch";
+ return `<span title="${esc(tip)}"><i class="ew-pkt" style="background:${EW_FARBE[s]}"></i><b>${ciZahl(e.r)}/${e.g}</b> <small>${Math.round(e.q*100)} %${e.n>1?" · ×"+e.n:""}</small></span>`;
 }
-function ewProfil(zeilen,D){
- const m={};
- zeilen.forEach(z=>[[z.ci,z.e1],[z.co,z.e2]].forEach(([x,e])=>{
-  if(!x||!e||!e.rf)return;
-  const tg=ceTags(x,x.wocheId);
-  for(let i=0;i<e.rf.length;i++){const t=tg[i],c=e.rf[i];if(!t||c==="x")continue;const o=m[t]=m[t]||{f:0,n:0};o.n++;if(c==="0")o.f++;else if(c==="h")o.f+=.5}
+function ewProfil(zeilen, D) {
+ const m = {};
+ zeilen.forEach(z => [
+  [z.ci, z.e1],
+  [z.co, z.e2]
+ ].forEach(([x, e]) => {
+  if (!x || !e || !e.rf) return;
+  const tg = ceTags(x, x.wocheId);
+  for (let i = 0; i < e.rf.length; i++) {
+   const t = tg[i],
+    c = e.rf[i];
+   if (!t || c === "x") continue;
+   const o = m[t] = m[t] || {
+    f: 0,
+    n: 0
+   };
+   o.n++;
+   if (c === "0") o.f++;
+   else if (c === "h") o.f += .5
+  }
  }));
- return Object.entries(m).filter(([,o])=>o.f>0).sort((a,b)=>b[1].f/b[1].n-a[1].f/a[1].n||b[1].f-a[1].f).slice(0,5);
+ return Object.entries(m).filter(([, o]) => o.f > 0).sort((a, b) => b[1].f / b[1].n - a[1].f / a[1].n || b[1].f - a[1].f).slice(0, 5);
 }
-function ewZeile(u,live,tid,D,set,jetzt){
- const uid=u.uid;
- const ci=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid)||null,co=(D.ci||[]).find(x=>x.uid===uid&&x.wocheId===tid+"@ende")||null;
- const e1=ewErster(ci),e2=ewErster(co),s1=e1?ewStufe(e1.q,set):null,s2=e2?ewStufe(e2.q,set):null;
- const fo=((D.fort||{})[uid]||{})[tid]||{},weg=fo.weg||{};
- const ub=(D.ub||[]).filter(r=>r.uid===uid&&r.wocheId===tid);
- const uP=ub.reduce((s,r)=>s+(+r.punkte||0),0),uM=ub.reduce((s,r)=>s+(+r.max||0),0),uN=new Set(ub.map(r=>r.stationId)).size;
+function ewZeile(u, live, tid, D, set, jetzt) {
+ const uid = u.uid;
+ const ci = (D.ci || []).find(x => x.uid === uid && x.wocheId === tid) || null,
+  co = (D.ci || []).find(x => x.uid === uid && x.wocheId === tid + "@ende") || null;
+ const e1 = ewErster(ci),
+  e2 = ewErster(co),
+  s1 = e1 ? ewStufe(e1.q, set) : null,
+  s2 = e2 ? ewStufe(e2.q, set) : null;
+ const fo = ((D.fort || {})[uid] || {})[tid] || {},
+  weg = fo.weg || {};
+ const ub = lsLetzteUeb(D.ub, uid, tid);
+ const uP = ub.reduce((s, r) => s + (+r.punkte || 0), 0),
+  uM = ub.reduce((s, r) => s + (+r.max || 0), 0),
+  uN = ub.length;
  /* Maßgeblich ist die jüngste Messung: Check-out, sonst Check-in (jeweils 1. Versuch) */
- const doc2=co&&e2?co:ci,ref=e2||e1,sRef=e2?s2:s1;
- const sicher=doc2?((ciVerlauf(doc2)[0]||{}).s||doc2.sicher||0):0;
- let anw=null;
- if(doc2&&ref&&ref.rf&&doc2.art){let p=0,n=0;for(let i=0;i<ref.rf.length;i++)if(doc2.art[i]==="M"||doc2.art[i]==="K"){n++;p+=ref.rf[i]==="1"?1:ref.rf[i]==="h"?.5:0}if(n)anw=p/n}
- const sig=[];
- if(s1==="rot"&&!co)sig.push({k:"rot",t:"Grundlagen fehlen"});
- if(s2==="rot")sig.push({k:"rot",t:"Check-out rot"});
- if(e1&&e2&&e2.q<=e1.q&&s2!=="gruen")sig.push({k:"rot",t:"kein Zuwachs"});
- if(uM&&ub.length>=2&&uP/uM<set.rot/100)sig.push({k:"gelb",t:"Übungen schwach ("+Math.round(uP/uM*100)+" %)"});
- if(!e1&&live&&live.themaId===tid&&/^(ueben|checkout)$/.test(live.schritt||""))sig.push({k:"gelb",t:"ohne Check-in"});
- if(e1&&weg.ci&&weg.ci.wahl==="a"&&s1==="rot")sig.push({k:"gelb",t:"wählt Weg C statt A"});
- const hilfe=sig.length>0;
- const staerken=!!ref&&sRef!=="rot"&&sicher===1;
- const klaeren=!!ref&&ref.q<.6&&sicher===3;
- const tutor=!!ref&&!hilfe&&ref.q>=.85&&sicher>=2&&(anw==null||anw>=.75);
- const wachsen=!!(e1&&e2&&e2.q-e1.q>=.25);
- if(staerken)sig.push({k:"blau",t:"Bestärkungsgespräch"});
- if(klaeren)sig.push({k:"gelb",t:"sicher, aber Lücken"});
- if(tutor)sig.push({k:"gruen",t:"Tutor möglich"});
- if(wachsen)sig.push({k:"gruen",t:"deutlicher Zuwachs"});
- return{u,live,ci,co,e1,e2,s1,s2,weg,uN,uQ:uM?uP/uM:null,sig,hilfe,staerken,klaeren,tutor,wachsen,sicher,empf:s1?(s1==="rot"?"b":s1==="orange"?"t":"a"):""};
-}
-function lxLiveHTML(docs,roster,D){
- D=D||EWL.D||{ci:[],ub:[],fort:{}};
- const set=EW.set,jetzt=Date.now(),ms=d=>d.ts&&d.ts.toMillis?d.ts.toMillis():jetzt;
- const l=docs.filter(d=>jetzt-ms(d)<12*3600e3).sort((a,b)=>ms(b)-ms(a));
- const vor=t=>{const m=Math.round((jetzt-t)/60000);return m<1?"gerade eben":m<60?`vor ${m} Min.`:`vor ${Math.round(m/60)} Std.`};
- const live={};l.forEach(d=>{live[d.uid||d.id]=d});
- const aktiv=l.filter(d=>jetzt-ms(d)<4*60000);
- const themen=ewThemenListe(D,l);
- const ks=!!(zuordnungMap&&zuordnungMap.size&&!window.__zAus);
- const box=`<p class="ew-ks${ks?" an":""}">${ks?"Klassenschlüssel aktiv: Du siehst zum Pseudonym auch den Namen.":"Es werden nur Pseudonyme angezeigt. Mit dem Klassenschlüssel (Menü oben) siehst du zusätzlich die Namen."}</p>`;
- if(!themen.length)return`${box}<div class="lxl-sum"><b>${aktiv.length} aktiv</b></div><p class="kw-leer">Noch keine Check-in-Ergebnisse. Sobald jemand einen Check-in abgibt, siehst du sie hier.</p>`;
- let tid=window.__ewThema;if(!tid||!themen.includes(tid))tid=ewStandardThema(l,D,themen);
- const zeilen=(roster||[]).map(u=>ewZeile(u,live[u.uid],tid,D,set,jetzt));
- const rang={rot:0,orange:1,gruen:2};
- zeilen.sort((a,b)=>(b.hilfe-a.hilfe)||((a.s1?rang[a.s1]:3)-(b.s1?rang[b.s1]:3))||anzeigeName(a.u).localeCompare(anzeigeName(b.u),"de"));
- const neu=z=>!z.e1&&!z.e2&&!z.uN&&!(z.live&&z.live.themaId===tid);
- const filter=[["alle","Alle",()=>true,""],["hilfe","Braucht Unterstützung",z=>z.hilfe,"Gerade braucht niemand Unterstützung."],["staerken","Braucht Bestärkung",z=>z.staerken,"Niemand mit gutem Ergebnis und unsicherem Gefühl."],["tutor","Könnte Tutor machen",z=>z.tutor,"Noch niemand erreicht 85 % und fühlt sich dabei sicher genug."],["klaeren","Selbstbild klären",z=>z.klaeren,"Niemand schätzt sich deutlich zu hoch ein."],["neu","Noch nicht begonnen",neu,"Alle haben begonnen."]];
- const akt=filter.find(f=>f[0]===window.__ewNur)||filter[0];
- const z1=s=>zeilen.filter(z=>z.s1===s).length,nCi=zeilen.filter(z=>z.e1).length,nCo=zeilen.filter(z=>z.e2).length;
- const zeigen=zeilen.filter(akt[2]);
- const zeile=z=>{
-  const lv=z.live,a=lv&&jetzt-ms(lv)<4*60000,c=lv&&LXL_FARBE[lv.schritt];
-  const jetztZ=lv?`<i class="lxl-pkt ${a?"an":""}"></i>${c?`<span class="lxl-chip" style="background:${c[0]}">${c[1]}</span>`:`<span class="lxl-chip grau">${esc(lv.ort||"")}</span>`}${lv.themaId&&lv.themaId!==tid?`<small class="ew-and">${esc(lv.thema||"")}</small>`:""}<small class="ew-and">${vor(ms(lv))}</small>`:'<span class="ew-leer">nicht aktiv</span>';
-  const w=z.weg.ci,wegZ=z.empf?`<span>empf. <b>${EW_ABC[z.empf]}</b></span>${w&&w.wahl?` · gewählt <b>${EW_ABC[w.wahl]||"?"}</b>`:' · <span class="ew-leer">noch offen</span>'}`:'<span class="ew-leer">–</span>';
-  const zu=z.e1&&z.e2?Math.round((z.e2.q-z.e1.q)*100):null;
-  const zuZ=zu==null?'<span class="ew-leer">–</span>':`<b style="color:${zu>0?EW_FARBE.gruen:zu<0?EW_FARBE.rot:"#5b6b7b"}">${zu>0?"+":zu<0?"−":"±"}${Math.abs(zu)}</b> <small>Pkt.</small>`;
-  const ueb=z.uN?`<b>${z.uN}</b> <small>Üb.${z.uQ!=null?" · Ø "+Math.round(z.uQ*100)+" %":""}</small>`:'<span class="ew-leer">–</span>';
-  const hin=z.sig.length?z.sig.map(s=>`<span class="ew-sig ${s.k}">${esc(s.t)}</span>`).join(""):'<span class="ew-leer">–</span>';
-  return`<tr class="${z.hilfe?"ew-hilfe":""}"><td>${esc(zName(anzeigeName(z.u)))}</td><td>${jetztZ}</td><td>${ewErgZelle(z.e1,z.s1)}</td><td>${wegZ}</td><td>${ueb}</td><td>${ewErgZelle(z.e2,z.s2)}</td><td>${zuZ}</td><td>${z.sicher?CI_SICHER[z.sicher]:'<span class="ew-leer">–</span>'}</td><td>${hin}</td></tr>`;
+ const doc2 = co && e2 ? co : ci,
+  ref = e2 || e1,
+  sRef = e2 ? s2 : s1;
+ const sicher = doc2 ? ((ciVerlauf(doc2)[0] || {}).s || doc2.sicher || 0) : 0;
+ let anw = null;
+ if (doc2 && ref && ref.rf && doc2.art) {
+  let p = 0,
+   n = 0;
+  for (let i = 0; i < ref.rf.length; i++)
+   if (doc2.art[i] === "M" || doc2.art[i] === "K") {
+    n++;
+    p += ref.rf[i] === "1" ? 1 : ref.rf[i] === "h" ? .5 : 0
+   } if (n) anw = p / n
+ }
+ const sig = [];
+ if (s1 === "rot" && !co) sig.push({
+  k: "rot",
+  t: ""
+ });
+ if (s2 === "rot") sig.push({
+  k: "rot",
+  t: "Check-out rot"
+ });
+ if (e1 && e2 && e2.q <= e1.q && s2 !== "gruen") sig.push({
+  k: "rot",
+  t: "kein Zuwachs"
+ });
+ if (uM && ub.length >= 2 && uP / uM < set.rot / 100) sig.push({
+  k: "gelb",
+  t: "Übungen schwach (" + Math.round(uP / uM * 100) + " %)"
+ });
+ if (!e1 && live && live.themaId === tid && /^(ueben|checkout)$/.test(live.schritt || "")) sig.push({
+  k: "gelb",
+  t: "ohne Check-in"
+ });
+ const wahl = weg.ci ? ewSchrittInfo(weg.ci.wahl) : null;
+ if (e1 && wahl && wahl.k === "afb3" && s1 === "rot") sig.push({
+  k: "gelb",
+  t: ""
+ });
+ const hilfe = sig.length > 0;
+ const staerken = !!ref && sRef !== "rot" && sicher === 1;
+
+ const tutor = !!ref && !hilfe && ref.q >= .85 && sicher >= 2 && (anw == null || anw >= .75);
+ const wachsen = !!(e1 && e2 && e2.q - e1.q >= .25);
+ if (staerken) sig.push({
+  k: "blau",
+  t: "Rückmeldung geben"
+ });
+
+ if (tutor) sig.push({
+  k: "gruen",
+  t: "als Tutor anfragen"
+ });
+ if (wachsen) sig.push({
+  k: "gruen",
+  t: "deutlicher Zuwachs"
+ });
+ return {
+  u,
+  live,
+  ci,
+  co,
+  e1,
+  e2,
+  s1,
+  s2,
+  weg,
+  uN,
+  uQ: uM ? uP / uM : null,
+  sig,
+  hilfe,
+  staerken,
+  tutor,
+  wachsen,
+  sicher,
+  empf: ref ? ewSchrittFuer(ref.q, set) : null
  };
- const opt=themen.map(t=>`<option value="${esc(t)}"${t===tid?" selected":""}>${esc(lsThemaName(t))}</option>`).join("");
- const kopf=`<div class="ew-kopf"><label>Thema <select onchange="ewThemaWahl(this.value)">${opt}</select></label>
-  <div class="ew-fil">${filter.map(f=>`<button type="button" class="${f===akt?"an":""}" onclick="ewFilter('${f[0]}')">${f[1]} (${zeilen.filter(f[2]).length})</button>`).join("")}</div>
-  <details class="ew-schw"><summary>Schwellen</summary><div>rot unter <input id="ewRot" type="number" min="5" max="95" value="${set.rot}"> % · grün ab <input id="ewGruen" type="number" min="10" max="100" value="${set.gruen}"> % <button type="button" class="secondary" onclick="ewSchwellenSpeichern()">Speichern</button><small>Gelten für die Empfehlung an die Lernenden und für diese Ansicht.</small></div></details></div>`;
- const sum=`<div class="lxl-sum"><b>${aktiv.length} aktiv</b> · Check-in (1. Versuch): ${nCi} von ${zeilen.length} · <span style="color:${EW_FARBE.gruen}">${z1("gruen")} grün</span> · <span style="color:#B38600">${z1("orange")} gelb</span> · <span style="color:${EW_FARBE.rot}">${z1("rot")} rot</span> · Check-out: ${nCo}</div>`;
- return`${box}${sum}${kopf}<div class="kw-tabwrap"><table class="kw-tab lxl-tab ew-tab"><thead><tr><th>Name</th><th>Jetzt</th><th>Check-in<br><small>1. Versuch</small></th><th>Weg</th><th>Üben</th><th>Check-out<br><small>1. Versuch</small></th><th>Zuwachs</th><th>Selbst&shy;einschätzung</th><th>Hinweis</th></tr></thead><tbody>${zeigen.map(zeile).join("")||`<tr><td colspan="9">${akt[3]||"Keine Schüler:innen gefunden."}</td></tr>`}</tbody></table></div>
- <p class="ew-leg">Ampel: rot unter ${set.rot} %, gelb bis ${set.gruen-1} %, grün ab ${set.gruen} %. Zuwachs = Check-out minus Check-in, jeweils erster Versuch. <b>Braucht Bestärkung:</b> mindestens gelb, schätzt sich aber als „noch nicht“ ein. <b>Könnte Tutor machen:</b> ab 85 %, Anwendungsaufgaben überwiegend richtig, fühlt sich mindestens teilweise sicher. <b>Selbstbild klären:</b> unter 60 %, schätzt sich aber als „sicher“ ein. Grundlage ist der Check-out, sonst der Check-in. Namen siehst du nur mit geladenem Klassenschlüssel.</p>${lsxUnterLive(tid,D)}`;
+}
+function lxLiveHTML(docs, roster, D) {
+ D = D || EWL.D || {
+  ci: [],
+  ub: [],
+  fort: {}
+ };
+ const set = EW.set,
+  jetzt = Date.now(),
+  ms = d => d.ts && d.ts.toMillis ? d.ts.toMillis() : jetzt;
+ const l = docs.filter(d => jetzt - ms(d) < 12 * 3600e3).sort((a, b) => ms(b) - ms(a));
+ const vor = t => {
+  const m = Math.round((jetzt - t) / 60000);
+  return m < 1 ? "gerade eben" : m < 60 ? `vor ${m} Min.` : `vor ${Math.round(m/60)} Std.`
+ };
+ const live = {};
+ l.forEach(d => {
+  live[d.uid || d.id] = d
+ });
+ const aktiv = l.filter(d => jetzt - ms(d) < 4 * 60000);
+ const themen = ewThemenListe(D, l);
+ const ks = !!(zuordnungMap && zuordnungMap.size && !window.__zAus);
+ const box = `<p class="ew-ks${ks?" an":""}">${ks?"Klassenschlüssel aktiv: Du siehst zum Pseudonym auch den Namen.":"Es werden nur Pseudonyme angezeigt. Mit dem Klassenschlüssel (Menü oben) siehst du zusätzlich die Namen."}</p>`;
+ if (!themen.length) return `${box}<div class="lxl-sum"><b>${aktiv.length} aktiv</b></div><p class="kw-leer">Noch keine Check-in-Ergebnisse. Sobald jemand einen Check-in abgibt, siehst du sie hier.</p>`;
+ let tid = window.__ewThema;
+ if (!tid || !themen.includes(tid)) tid = ewStandardThema(l, D, themen);
+ const zeilen = (roster || []).map(u => ewZeile(u, live[u.uid], tid, D, set, jetzt));
+ const rang = {
+  rot: 0,
+  orange: 1,
+  gruen: 2
+ };
+ zeilen.sort((a, b) => (b.hilfe - a.hilfe) || ((a.s1 ? rang[a.s1] : 3) - (b.s1 ? rang[b.s1] : 3)) || anzeigeName(a.u).localeCompare(anzeigeName(b.u), "de"));
+ const neu = z => !z.e1 && !z.e2 && !z.uN && !(z.live && z.live.themaId === tid);
+ const filter = [
+  ["alle", "Alle", () => true, ""],
+  ["hilfe", "Begleitung anbieten", z => z.hilfe, "Gerade steht keine Begleitung an."],
+  ["staerken", "Rückmeldung geben", z => z.staerken, "Niemand mit gutem Ergebnis und unsicherem Gefühl."],
+  ["tutor", "Als Tutor anfragen", z => z.tutor, "Noch niemand erreicht 85 % und fühlt sich dabei sicher genug."],
+  ["neu", "Noch nicht begonnen", neu, "Alle haben begonnen."]
+ ];
+ const akt = filter.find(f => f[0] === window.__ewNur) || filter[0];
+ const z1 = s => zeilen.filter(z => z.s1 === s).length,
+  nCi = zeilen.filter(z => z.e1).length,
+  nCo = zeilen.filter(z => z.e2).length;
+ const zeigen = zeilen.filter(akt[2]);
+ const karte = (k, titel, farbe) => {
+  const f = filter.find(x => x[0] === k),
+   w = zeilen.filter(f[2]);
+  return `<button type="button" class="ls2-hk ${farbe}${akt[0]===k?" an":""}" onclick="ewFilter('${akt[0]===k?"alle":k}')"><b>${titel} (${w.length})</b><span>${w.length?w.map(z=>lsxName(z.u)).join(", "):"niemand"}</span></button>`
+ };
+ const offen = window.__lsAuf || {};
+ const zeile = z => {
+  const lv = z.live,
+   a = lv && jetzt - ms(lv) < 4 * 60000,
+   c = lv && LXL_FARBE[lv.schritt];
+  const jetztZ = lv ? `<i class="lxl-pkt ${a?"an":""}"></i>${c?`<span class="lxl-chip" style="background:${c[0]}">${c[1]}</span>`:`<span class="lxl-chip grau">${esc(lv.ort||"")}</span>`}${lv.themaId&&lv.themaId!==tid?`<small class="ew-and">${esc(lv.thema||"")}</small>`:""}<small class="ew-and">${vor(ms(lv))}</small>` : '<span class="ew-leer">nicht aktiv</span>';
+  const zu = z.e1 && z.e2 ? Math.round((z.e2.q - z.e1.q) * 100) : null;
+  const zuZ = zu == null ? "" : `<small class="ls2-zu" style="color:${zu>0?EW_FARBE.gruen:zu<0?EW_FARBE.rot:"#5b6b7b"}">Zuwachs ${zu>0?"+":zu<0?"−":"±"}${Math.abs(zu)}</small>`;
+  const ueb = z.uN ? `<b>${z.uN}</b> <small>Üb.${z.uQ!=null?" · "+Math.round(z.uQ*100)+" %":""}</small>` : '<span class="ew-leer">–</span>';
+  const sigT = z.sig.filter(s => s.t),
+   hin = sigT.length ? sigT.map(s => `<span class="ew-sig ${s.k}">${esc(s.t)}</span>`).join("") : '<span class="ew-leer">–</span>';
+  const auf = !!offen[z.u.uid];
+  let det = "";
+  if (auf) {
+   const w = z.weg.co || z.weg.ci,
+    gew = w && ewSchrittInfo(w.wahl),
+    ziele = lsxZiele(z.u.uid, tid, D).filter(x => x.s === false || x.s === 0).map(x => x.t);
+   const letzte = (e, n) => e && e.n > 1 ? `<div><small>${n}</small><b>${e.n} Versuche, letzter ${Math.round(e.last*100)} %</b></div>` : "";
+   det = `<tr class="ls2-det"><td colspan="6"><div class="ls2-dg">
+    <div><small>Selbsteinschätzung</small><b>${z.sicher?CI_SICHER[z.sicher]:"–"}</b></div>
+    <div><small>Empfohlener Schritt</small><b>${z.empf?esc(z.empf.t):"–"}</b></div>
+    <div><small>Selbst gewählt</small><b>${gew?esc(gew.t):"noch offen"}</b></div>
+    ${letzte(z.e1,"Check-in")}${letzte(z.e2,"Check-out")}</div>
+    <p><small>Noch unsicher bei</small><br>${ziele.length?ziele.map(esc).join(" · "):"nichts Auffälliges gemessen"}</p>
+    <button type="button" class="secondary" data-ls="detail" data-uid="${esc(z.u.uid)}">Alle Ergebnisse dieser Person</button></td></tr>`;
+  }
+  return `<tr class="${z.hilfe?"ew-hilfe":""}"><td><button type="button" class="ls2-name" aria-expanded="${auf}" onclick="lsAuf('${esc(z.u.uid)}')">${auf?"▾":"▸"} ${esc(zName(anzeigeName(z.u)))}</button></td><td data-l="Jetzt">${jetztZ}</td><td data-l="Check-in">${ewErgZelle(z.e1,z.s1)}</td><td data-l="Übungen">${ueb}</td><td data-l="Check-out">${ewErgZelle(z.e2,z.s2)}${zuZ}</td><td data-l="Hinweis">${hin}</td></tr>${det}`;
+ };
+ const opt = themen.map(t => `<option value="${esc(t)}"${t===tid?" selected":""}>${esc(lsThemaName(t))}</option>`).join("");
+ const kopf = `<div class="ew-kopf"><label>Thema <select onchange="ewThemaWahl(this.value)">${opt}</select></label>
+  <details class="ew-schw"><summary>Schwellen</summary><div>rot unter <input id="ewRot" type="number" min="5" max="95" value="${set.rot}"> % · grün ab <input id="ewGruen" type="number" min="10" max="100" value="${set.gruen}"> % · Hinweis-Schwelle <input id="ewBasis" type="number" min="5" max="99" value="${ewBasis(set)}"> % <button type="button" class="secondary" onclick="ewSchwellenSpeichern()">Speichern</button><small>Rot und grün gelten für alle Ampeln. Unter der Hinweis-Schwelle empfehlen wir den Lernenden Infotexte, Lernvideo und Selbstlernkurs, ab der Schwelle AFB I bis III.</small></div></details></div>`;
+ const sum = `<div class="lxl-sum"><b>${aktiv.length} aktiv</b> · Check-in: ${nCi} von ${zeilen.length} · <span style="color:${EW_FARBE.gruen}">${z1("gruen")} grün</span> · <span style="color:#8a6600">${z1("orange")} gelb</span> · <span style="color:${EW_FARBE.rot}">${z1("rot")} rot</span> · Check-out: ${nCo}</div>`;
+ const karten = `<div class="ls2-hks">${karte("hilfe","Begleitung anbieten","r")}${karte("staerken","Rückmeldung geben","y")}${karte("tutor","Als Tutor anfragen","g")}</div>`;
+ const fil = `<div class="ew-fil">${filter.map(f=>`<button type="button" class="${f===akt?"an":""}" onclick="ewFilter('${f[0]}')">${f[1]} (${zeilen.filter(f[2]).length})</button>`).join("")}</div>`;
+ const g = ewGrenzen(set);
+ const leg = `<details class="ls2-leg"><summary>Was bedeuten Werte und Hinweise?</summary><p class="ew-leg">Check-in und Check-out: 1. Versuch. Übungen: letzter Stand je Übung. Ampel: rot unter ${set.rot} %, gelb bis ${set.gruen-1} %, grün ab ${set.gruen} %. Zuwachs = Check-out minus Check-in. <b>Rückmeldung geben:</b> mindestens gelb, schätzt sich aber als „noch nicht“ ein. <b>Als Tutor anfragen:</b> ab 85 %, Anwendungsaufgaben überwiegend richtig, fühlt sich mindestens teilweise sicher. Grundlage ist der Check-out, sonst der Check-in. <b>Empfehlung an die Lernenden:</b> unter ${g[0]} % Infotexte, bis ${g[1]-1} % Lernvideo, bis ${g[2]-1} % Selbstlernkurs (jeweils mit Hinweis auf die beiden anderen Wege), ab ${g[2]} % AFB I, ab ${g[3]} % AFB II, ab ${g[4]} % AFB III.</p></details>`;
+ return `${box}${kopf}${sum}${karten}${fil}<div class="kw-tabwrap"><table class="kw-tab lxl-tab ew-tab ls2-tab"><thead><tr><th>Name</th><th>Jetzt</th><th>Check-in</th><th>Übungen</th><th>Check-out</th><th>Hinweis</th></tr></thead><tbody>${zeigen.map(zeile).join("")||`<tr><td colspan="6">${akt[3]||"Keine Schüler:innen gefunden."}</td></tr>`}</tbody></table></div>${leg}${lsxUnterLive(tid,D)}`;
 }
 async function lxThemaAbschliessen(themaId) {
  if (!currentUser || isTeacher() || !themaId) return;
@@ -25978,3 +26502,587 @@ const LX_WEGROH = [
  ]
 ];
 const LX_WEGC = {};
+async function renderPruefung() {
+ await kwLaden().catch(() => {});
+ const L = await lxMeinLaden(true),
+  alle = lxMeineThemen(L).filter(x => kwErledigt(x.e.id) || x.m.c || x.m.ubN);
+ const lbs = [...new Set(alle.map(x => x.ph.lbNum))].sort();
+ let lb = window.__prLb;
+ if (!lbs.includes(lb)) {
+  const fertig = alle.filter(x => kwErledigt(x.e.id)).map(x => x.ph.lbNum);
+  lb = fertig.length ? Math.max(...fertig) : (lbs[0] || 1);
+  window.__prLb = lb
+ }
+ const zurueck = '<div class="kw-links" style="margin:0 0 10px"><button type="button" class="secondary" data-lsfach="">\u2190 Alle F\xE4cher</button></div>';
+ const kopf = pageHead("MEINE LERNST\xC4NDE", "F\u00fcr die Schulaufgabe lernen", "W\u00e4hle den Lernbereich. Oben stehen die Themen, bei denen du am meisten wiederholen solltest. Du kannst Check-in und \u00dcbungen jederzeit noch einmal machen.");
+ const chips = lbs.length ? `<div class="pr-chips">${lbs.map(n=>{const F=kwFarbe(n),ph=kwPhase(n);return`<button type="button" class="pr-chip${n===lb?" an":""}" data-lspr="${n}" style="--c:${F.c}">LB ${n}${ph?" \u00b7 "+esc(ph.lbTitel):""}</button>`}).join("")}</div>` : "";
+ const liste = alle.filter(x => x.ph.lbNum === lb).sort((a, b) => (a.m.q == null ? .5 : a.m.q) - (b.m.q == null ? .5 : b.m.q));
+ const zeilen = liste.map(x => {
+  const m = x.m,
+   w = [m.c ? `Check-in ${lxProz(m.wcLetzt)}` : "", m.ubN ? `\u00dcbungen ${lxProz(m.ubLetzt)}` : "", m.selbst ? LX_SELBST[m.selbst - 1][1] : ""].filter(Boolean).join(" \u00b7 ") || "noch nicht gemessen";
+  return `<div class="pr-z"><div class="pr-t">${m.ampel?lxPunkt(m.ampel,LX_AMP[m.ampel][1]):lxPunkt(null,"noch keine Messung")}<div><b>${esc(x.e.nr)}. ${esc(kwKurz(x.e))}</b><small>${esc(w)}</small></div></div><div class="pr-b"><button type="button" class="secondary" data-kw="checkin" data-id="${esc(x.e.id)}">Check-in nochmal</button><button type="button" class="primary" data-kw="thema" data-id="${esc(x.e.id)}">Thema \u00f6ffnen</button></div></div>`
+ }).join("");
+ return zurueck + kopf + chips + (zeilen ? `<div class="pr-liste">${zeilen}</div><p class="pr-hint">Die Ampel kommt aus deinem Check-out, sonst aus deinem Check-in (1. Versuch). Rot und gelb zuerst wiederholen.</p>` : '<div class="kw-leer">Sobald du Themen bearbeitet hast, stehen sie hier zum Wiederholen.</div>') + `<div class="kw-aktionen" style="margin:14px 0"><button type="button" class="secondary" onclick="go('karteikarten')">Karteikarten \u00f6ffnen</button></div>` + footer()
+}
+async function lxFertigKachel() {
+ let n = 0;
+ try {
+  const L = await lxMeinLaden();
+  n = lxMeineThemen(L).filter(x => kwErledigt(x.e.id)).length
+ } catch (x) {}
+ return `<button type="button" class="lxt-k an" style="--fc:#B8460B;--fb:#FCEBD6;--ft:#8A3608" data-lsfach="pruefung"><div class="lxt-kopf"><h3>F\u00fcr die Schulaufgabe lernen</h3></div><div class="lxt-fuss"><div class="lxt-cap"><span>Wiederholen nach Ampel</span><em class="lxt-pill">Pr\u00fcfung</em></div><small class="lxt-sub">Bearbeitete Themen eines Lernbereichs, die schw\u00e4chsten zuerst, mit Check-in und \u00dcbungen zum Wiederholen.</small></div></button><button type="button" class="lxt-k an fertig" style="--fc:#2E7D57;--fb:#E6F3EC;--ft:#1F5C40" data-lsfach="fertig"><div class="lxt-kopf"><h3>Bearbeitete Themen</h3></div><div class="lxt-fuss"><div class="lxt-cap"><span>${n} abgeschlossen</span><em class="lxt-pill ok">Sammlung</em></div><small class="lxt-sub">Deine Ergebnisse, das Abschlussdatum und ob rechtzeitig oder nachgeholt.</small></div></button>`
+}
+async function renderBearbeiteteThemen() {
+ await kwLaden().catch(() => {});
+ const L = await lxMeinLaden(true),
+  T = lxMeineThemen(L).filter(x => kwErledigt(x.e.id));
+ const iso = f => {
+  try {
+   const t = f && f.abgeschlossenAt;
+   return t && t.toMillis ? lxIso(new Date(t.toMillis())) : ""
+  } catch (x) {
+   return ""
+  }
+ };
+ const frist = id => {
+  let b = "";
+  (LXWA.d || []).forEach(a => {
+   if ((a.themen || []).includes(id) && a.bis && (!b || a.bis < b)) b = a.bis
+  });
+  return b
+ };
+ const zurueck = '<div class="kw-links" style="margin:0 0 10px"><button type="button" class="secondary" data-lsfach="">\u2190 Alle F\xE4cher</button> <button type="button" class="primary" data-lsfach="pruefung">F\u00fcr die Schulaufgabe lernen</button></div>';
+ const kopf = pageHead("MEINE LERNST\xC4NDE", "Bearbeitete Themen", T.length ? `${T.length} abgeschlossen. Hier siehst du deine Ergebnisse. Du kannst jedes Thema wieder \xF6ffnen und \xFCben.` : "Sobald du den Check-out eines Themas abgegeben hast, steht das Thema hier.");
+ const gr = {};
+ T.forEach(x => {
+  (gr[x.ph.lbNum] = gr[x.ph.lbNum] || {
+   ph: x.ph,
+   l: []
+  }).l.push(x)
+ });
+ const bl = Object.values(gr).sort((a, b) => a.ph.lbNum - b.ph.lbNum).map(g => {
+  const F = kwFarbe(g.ph.lbNum);
+  const z = g.l.map(x => {
+   const m = x.m,
+    f = KW.fort[x.e.id] || {},
+    d = iso(f),
+    fr = frist(x.e.id);
+   const status = d && fr ? (d <= fr ? "rechtzeitig" : "nachgeholt") : "";
+   const erg = [m.c ? `Check-in ${lxProz(m.wcErst)}` : "", m.ende ? `Check-out ${lxProz(m.wcLetzt)}` : "", m.ubN ? `${m.ubN} \xDCbungen` : "", m.selbst ? `Selbsteinsch\u00E4tzung ${m.selbst} von 4` : ""].filter(Boolean).join(" \u00B7 ");
+   const dat = d ? "abgeschlossen am " + d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(0, 4) + (status ? " (" + status + ")" : "") : "";
+   return `<button type="button" class="kw-row" data-kw="thema" data-id="${esc(x.e.id)}"><i class="kw-bx d"></i><em>${esc(x.e.nr)}</em><span>${esc(kwKurz(x.e))}</span><small>${esc([erg,dat].filter(Boolean).join(" \u00B7 "))}</small></button>`
+  }).join("");
+  return `<article class="kw-tile" style="--c:${F.c};--bg:${F.bg};--t:${F.t}"><header class="kw-th"><div><small>LB ${g.ph.lbNum}</small><b>${esc(g.ph.lbTitel)}</b></div></header><div class="kw-rows">${z}</div></article>`
+ }).join("");
+ return zurueck + kopf + (bl ? `<div class="kw-wand">${bl}</div>` : '<div class="kw-leer">Noch kein Thema abgeschlossen.</div>') + footer()
+}
+function lxLsSek(nr, farbe, bg, titel, beschr, inhalt) {
+ return `<section class="lsx-sek" style="--sc:${farbe};--sb:${bg}"><header class="lsx-kopf"><span class="lsx-nr">${nr}</span><div><h2>${titel}</h2><p>${beschr}</p></div></header><div class="lsx-inh">${inhalt}</div></section>`
+}
+function lxLsErkl() {
+ const k = (c, t, x) => `<div class="lsx-m" style="--mc:${c}"><b>${t}</b><span>${x}</span></div>`;
+ return `<section class="lsx-erkl"><h2>Was wird hier gemessen?</h2><p>Alle Zahlen kommen automatisch aus dem, was die Sch\u00fcler:innen in der App tun. Sie sind Orientierung f\u00fcr deinen Unterricht, keine Note.</p><div class="lsx-mg">${
+  k("#3A8FD4","Check-in","Wissenstest vor dem Thema. Zeigt das Vorwissen. Der erste Versuch gilt als Startwert.")+
+  k("#2E7D57","Check-out","Test am Ende, etwas anspruchsvoller als der Check-in. Check-out minus Check-in ist der Lernzuwachs.")+
+  k("#D9822B","\u00dcbungen","Ergebnisse der \u00dcbungsstationen, getrennt nach 1. Versuch und letztem Versuch.")+
+  k("#6B3F9B","Fachaufsatz-Training","Selbsteinsch\u00e4tzung der eigenen L\u00f6sung. Z\u00e4hlt nicht in die Ampel.")+
+  k("#4B6477","Selbsteinsch\u00e4tzung","Wie sicher f\u00fchlt sich die Person beim Thema (1 bis 4). Weicht sie stark von der Messung ab, steht ein \u201E!\u201C.")+
+  k("#B8860B","Tests","K-Prim-Check-outs und digitale Tests der Lehrkraft, mit Notenpunkten.")}</div><p class="lsx-amp"><span><i style="background:#2E7D57"></i>gr\u00fcn ab ${EW.set.gruen} %</span><span><i style="background:#E0A800"></i>gelb ab ${EW.set.rot} %</span><span><i style="background:#C0392B"></i>rot unter ${EW.set.rot} %</span><span><i style="background:#C5CCD3"></i>grau noch keine Messung</span><em>\u00c4ltere Messungen z\u00e4hlen weniger als neue.</em></p></section>`
+}
+function lxLsLehrerSeite(e, a, n, i, r) {
+ const P = {};
+ let last = 0;
+ e.replace(/<!--LSX:(\w+)-->([\s\S]*?)<!--\/LSX-->/g, (m, k, v, o) => {
+  P[k] = v;
+  last = o + m.length;
+  return m
+ });
+ const ersteM = e.indexOf("<!--LSX:nav-->"),
+  kopf = ersteM < 0 ? e : e.slice(0, ersteM),
+  rest = e.slice(last);
+ return kopf.replace(a, a + lxLsErkl()) +
+  lxLsSek(1, "#3A8FD4", "#EAF3FB", "Lernstand der Klasse", "Je Lernbereich und Thema: Check-in, Check-out, Zuwachs und Übungen. Darunter die Lernentwicklung. Wem du Begleitung anbieten kannst, steht oben bei der Live-Ansicht.", (i || "") + (r || "")) +
+  lxLsSek(2, "#2E7D57", "#E8F4EE", "Lernstand-\u00dcbersichten", "Tabelle Personen \u00d7 Themen. Jede Zelle ist eine Ampel aus Check-in und \u00dcbungen. Ein \u201E!\u201C hei\u00dft: Selbstbild und Messung passen nicht zusammen. Zelle anklicken \u00f6ffnet die Details der Person.", P.uebers || "") +
+  lxLsSek(3, "#6B3F9B", "#F1EAF7", "Je Sch\u00fcler:in", "Alles, was eine einzelne Person geleistet hat: Check-ins mit Ampel, Check-outs und K-Prim-Tests mit durchschnittlichen Notenpunkten, digitale Tests. \u00dcber \u201EDetails\u201C siehst du die Person im Verlauf.", P.schueler || "") +
+  lxLsSek(4, "#4B6477", "#EDF1F4", "Check-outs und Tests", "Pro Lernbereich Check-outs, K-Prim-Tests und digitale Tests. Hier legst du Tests an und verwaltest die Check-outs.", (P.nav || "") + lsxOhneCheckins(P.lb || "") + (P.verw || "")) +
+  rest
+}
+function lsxStil() {
+ if (document.getElementById("lsxCss")) return;
+ const s = document.createElement("style");
+ s.id = "lsxCss";
+ s.textContent = ".lsx-box{background:#fff;border:1px solid #dce7ef;border-radius:14px;padding:12px 16px;margin:12px 0;text-align:left}.lsx-box h3{font-size:16px;margin:0 0 8px}.lsx-box>summary{cursor:pointer;font-weight:800}.lsx-box table{border-collapse:collapse;width:100%;font-size:13px}.lsx-box th,.lsx-box td{border-bottom:1px solid #e3ebf2;padding:7px 8px;text-align:left;vertical-align:top}.lsx-schritt{border-left:6px solid #1688cf}.lsx-leise{color:#55697b;font-size:13px}.lsx-check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.lsx-check input{width:auto;margin-top:3px}.lsx-fall{background:#eef4fa;border-radius:10px;padding:10px 12px}.lsx-text{white-space:pre-wrap;background:#f6f8fa;border-radius:10px;padding:10px 12px}";
+ document.head.appendChild(s);
+}
+function lsxThemen() {
+ const out = [];
+ LX_CFG.phasen().slice().sort((a, b) => a.lbNum - b.lbNum).forEach(ph => kwThemenVonPhase(ph).forEach(t => {
+  if (!t.leistung) out.push(t)
+ }));
+ return out;
+}
+function lsxZiele(uid, tid, D) {
+ return ceZiele(ceMess(uid, tid, D), tid).map(z => ({
+  t: z.t,
+  s: z.b != null ? z.b : z.a
+ }))
+}
+function lsxName(u) {
+ return esc(zName(anzeigeName(u)))
+}
+var LSX_RASTER = ["Nennen", "Erklären", "Verdeutlichen (Transfer)"];
+function lsxPruefen(uid, tid) {
+ const tr = (((EWL.D || {}).fort || {})[uid] || {})[tid + "__tr"],
+  a = LSX_TRANSFER[tid],
+  u = (EWL.roster || []).find(x => x.uid === uid);
+ if (!tr || !u) return;
+ modal(`<button class="modal-close" onclick="closeModal()">×</button><div class="kicker">TRANSFER (AFB III)</div><h2>${lsxName(u)}</h2>${a?`<p class="lsx-fall">${esc(a.fall)}<br><br><b>${esc(a.auftrag)}</b></p><details><summary>Erwartete Inhalte</summary><ul>${a.erwartung.map((e,i)=>`<li><b>${LSX_RASTER[i]}:</b> ${esc(e)}</li>`).join("")}</ul></details>`:""}<p class="lsx-text">${esc(tr.text||"")}</p>${LSX_RASTER.map((k,i)=>`<label class="lsx-check"><input type="checkbox" id="lsxL${i}" ${(tr.lehrkraft||[])[i]?"checked":""}><span>${k} erfüllt <span class="lsx-leise">(Selbstcheck: ${(tr.selbst||[])[i]?"ja":"nein"})</span></span></label>`).join("")}<label>Hinweis an die Person<textarea id="lsxHinweis" rows="3" maxlength="600">${esc(tr.hinweis||"")}</textarea></label><div class="form-actions"><button type="button" class="secondary" data-lsx="urteil" data-uid="${esc(uid)}" data-id="${esc(tid)}" data-v="zurueck">Zurückgeben</button><button type="button" class="primary" data-lsx="urteil" data-uid="${esc(uid)}" data-id="${esc(tid)}" data-v="ok">Bestätigen</button></div>`);
+}
+async function lsxUrteil(uid, tid, status) {
+ const l = LSX_RASTER.map((k, i) => !!($("lsxL" + i) && $("lsxL" + i).checked));
+ if (status === "ok" && !l.every(Boolean)) {
+  toast("Bestätigen geht, wenn alle drei Punkte erfüllt sind. Sonst gib die Antwort zurück.");
+  return
+ }
+ try {
+  await setDoc(doc(db, "lehrplanFortschritt", `${uid}_${tid}__tr`), {
+   status,
+   lehrkraft: l,
+   hinweis: String($("lsxHinweis").value || "").slice(0, 600),
+   geprueftAt: serverTimestamp()
+  }, {
+   merge: true
+  });
+  const f = ((EWL.D || {}).fort || {})[uid];
+  if (f && f[tid + "__tr"]) Object.assign(f[tid + "__tr"], {
+   status,
+   lehrkraft: l,
+   hinweis: $("lsxHinweis").value
+  });
+  window.__fsDirty = Date.now();
+  closeModal();
+  toast(status === "ok" ? "Bestätigt." : "Zurückgegeben.");
+  ewLiveZeichnen();
+ } catch (e) {
+  console.error("Transfer prüfen:", e);
+  toast("Das konnte nicht gespeichert werden.")
+ }
+}
+async function lsxTrLaden(tid) {
+ try {
+  const s = await getDoc(doc(db, "lehrplanFortschritt", `${currentUser.uid}_${tid}__tr`));
+  return s.exists() ? s.data() : null
+ } catch (e) {
+  return null
+ }
+}
+async function lsxSchritt() {
+ lsxStil();
+ await ewEinstLaden().catch(() => {});
+ const M = await lxMeinLaden(true);
+ await lxTitelLaden().catch(() => {});
+ const uid = currentUser.uid,
+  D = {
+   ci: Object.values(M.ci),
+   ub: M.ub,
+   fa: M.fa
+  },
+  kann = {},
+  uebt = {},
+  offen = [],
+  ohneEnde = [],
+  transfer = [];
+ for (const t of lsxThemen().filter(x => lxThemaSichtbar(x))) {
+  const z = lsxZiele(uid, t.id, D).filter(x => x.s != null),
+   m = ceMess(uid, t.id, D);
+  if (LSX_TRANSFER[t.id]) {
+   const tr = await lsxTrLaden(t.id);
+   transfer.push({
+    id: t.id,
+    tr
+   });
+   if (tr && tr.status === "ok")(kann[t.id] = kann[t.id] || []).push("Transfer (AFB III), von der Lehrkraft bestätigt")
+  }
+  if (!z.length) {
+   if (checkinAusBank(t.id).length) offen.push(t.id);
+   continue
+  }
+  z.forEach(x => {
+   const ziel = x.s ? kann : uebt;
+   (ziel[t.id] = ziel[t.id] || []).push(x.t)
+  });
+  if (m.a != null && m.b == null) ohneEnde.push(t.id);
+ }
+ const u = Object.keys(uebt).sort((a, b) => uebt[b].length - uebt[a].length)[0],
+  zur = transfer.find(x => x.tr && x.tr.status === "zurueck");
+ const thema = (id, text, k) => `<button type="button" class="${k||"secondary"}" data-kw="thema" data-id="${esc(id)}">${text}</button>`;
+ const schritt = zur ? `<p>Deine Transfer-Antwort zu <b>${esc(lsThemaName(zur.id))}</b> ist zurück. Überarbeite sie.</p><button type="button" class="primary" data-lsx="transfer" data-id="${esc(zur.id)}">Überarbeiten</button>` :
+  u ? `<p>Übe bei <b>${esc(lsThemaName(u))}</b>: ${esc(uebt[u].join(", "))}.</p>${thema(u,"Jetzt üben","primary")}` :
+  ohneEnde[0] ? `<p>Mach den Check-out zu <b>${esc(lsThemaName(ohneEnde[0]))}</b>.</p>${thema(ohneEnde[0],"Zum Check-out","primary")}` :
+  offen[0] ? `<p>Starte mit dem Check-in zu <b>${esc(lsThemaName(offen[0]))}</b>.</p>${thema(offen[0],"Zum Check-in","primary")}` :
+  "<p>Im Moment ist nichts offen. Warte auf das nächste Thema.</p>";
+ const liste = (o, leer) => Object.keys(o).map(id => `<p><b>${esc(lsThemaName(id))}</b></p><ul>${o[id].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("") || `<p class="lsx-leise">${leer}</p>`;
+ const tr = transfer.length ? `<div class="lsx-box"><h3>Transfer (AFB III)</h3><table><tbody>${transfer.map(x=>`<tr><td>${esc(lsThemaName(x.id))}</td><td>${x.tr?{offen:"abgegeben",ok:"bestätigt",zurueck:"zurück"}[x.tr.status]||"":"offen"}</td><td><button type="button" class="secondary" data-lsx="transfer" data-id="${esc(x.id)}">${x.tr?"Ansehen":"Bearbeiten"}</button></td></tr>`).join("")}</tbody></table></div>` : "";
+ return `<div class="lsx-box lsx-schritt"><h3>Dein nächster Schritt</h3>${schritt}</div><details class="lsx-box"><summary>Das kann ich</summary>${liste(kann,"Noch nichts gemessen.")}</details><details class="lsx-box"><summary>Daran arbeite ich</summary>${liste(uebt,"Zurzeit nichts.")}</details>${tr}`;
+}
+async function lsxTransfer(tid) {
+ const a = LSX_TRANSFER[tid];
+ if (!a || !currentUser) return;
+ lsxStil();
+ const tr = await lsxTrLaden(tid),
+  fest = tr && (tr.status === "ok" || tr.status === "offen") || isTeacher();
+ modal(`<button class="modal-close" onclick="closeModal()">×</button><div class="kicker">TRANSFER (AFB III)</div><h2>${esc(lsThemaName(tid))}</h2><p class="lsx-fall">${esc(a.fall)}<br><br><b>${esc(a.auftrag)}</b></p>${tr&&tr.hinweis?`<p><b>Hinweis deiner Lehrkraft:</b> ${esc(tr.hinweis)}</p>`:""}<label>Deine Antwort (bitte keine echten Namen)<textarea id="lsxAntwort" rows="9" maxlength="3000" ${fest?"readonly":""}>${esc(tr&&tr.text||"")}</textarea></label>${fest?"":`<div class="form-actions"><button type="button" class="primary" data-lsx="selbst" data-id="${esc(tid)}">Weiter zum Selbstcheck</button></div>`}<div id="lsxSelbst"></div>`);
+}
+function lsxSelbstcheck(tid) {
+ const a = LSX_TRANSFER[tid];
+ if (String($("lsxAntwort").value || "").trim().length < 80) {
+  toast("Schreib zuerst eine ausführlichere Antwort.");
+  return
+ }
+ $("lsxSelbst").innerHTML = `<h3>Selbstcheck</h3><p class="lsx-leise">Vergleiche deine Antwort mit den erwarteten Inhalten. Du kannst sie oben noch ändern.</p>${a.erwartung.map((e,i)=>`<label class="lsx-check"><input type="checkbox" id="lsxS${i}"><span><b>${LSX_RASTER[i]}:</b> ${esc(e)}</span></label>`).join("")}<div class="form-actions"><button type="button" class="primary" data-lsx="abgeben" data-id="${esc(tid)}">An die Lehrkraft abgeben</button></div>`;
+}
+async function lsxAbgeben(tid) {
+ const text = String($("lsxAntwort").value || "").trim().slice(0, 3000),
+  selbst = LSX_RASTER.map((k, i) => !!($("lsxS" + i) && $("lsxS" + i).checked));
+ try {
+  await setDoc(doc(db, "lehrplanFortschritt", `${currentUser.uid}_${tid}__tr`), {
+   uid: currentUser.uid,
+   art: "transfer",
+   themaId: tid,
+   text,
+   selbst,
+   status: "offen",
+   lehrkraft: [false, false, false],
+   updatedAt: serverTimestamp()
+  }, {
+   merge: true
+  });
+  window.__fsDirty = Date.now();
+  closeModal();
+  toast("Abgegeben. Es zählt, sobald deine Lehrkraft bestätigt hat.");
+  render();
+ } catch (e) {
+  console.error("Transfer abgeben:", e);
+  toast("Das konnte nicht gespeichert werden.")
+ }
+}
+function lsxOhneCheckins(html) {
+ const box = document.createElement("template");
+ box.innerHTML = html;
+ box.content.querySelectorAll(".ls-sek").forEach(s => {
+  const h = s.querySelector("h4");
+  if (h && /^Check-ins/.test(h.textContent)) s.remove()
+ });
+ box.content.querySelectorAll(".ls-lbk>span").forEach(s => s.remove());
+ return box.innerHTML;
+}
+
+/* Transfer-Aufgaben je Thema-ID (Fall, Auftrag, Erwartung). Für die 11. Klasse noch leer. */
+var LSX_TRANSFER={};
+function lsLetzteUeb(ub, uid, tid) {
+ const st = {};
+ (ub || []).filter(r => r.uid === uid && r.wocheId === tid && r.max > 0).sort((a, b) => lxMs(a) - lxMs(b)).forEach(r => {
+  st[r.stationId] = r
+ });
+ return Object.values(st);
+}
+function lsAuf(uid) {
+ const s = window.__lsAuf = window.__lsAuf || {};
+ s[uid] = !s[uid];
+ ewLiveZeichnen()
+}
+function lsxUnterLive(tid, D) {
+ lsxStil();
+ const alle = (EWL.roster || []).map(u => {
+  const m = ceMess(u.uid, tid, D),
+   q = m.b != null ? m.b : m.a;
+  return {
+   u,
+   q,
+   tutor: ewZeile(u, null, tid, D, EW.set, Date.now()).tutor,
+   z: lsxZiele(u.uid, tid, D),
+   tr: ((D.fort || {})[u.uid] || {})[tid + "__tr"]
+  }
+ });
+ const ziele = [];
+ alle.forEach(r => r.z.forEach(z => {
+  if (!ziele.includes(z.t)) ziele.push(z.t)
+ }));
+ const je = ziele.map(t => {
+  const w = alle.map(r => ({
+   r,
+   s: (r.z.find(z => z.t === t) || {}).s
+  })).filter(x => x.s != null);
+  return {
+   t,
+   n: w.length,
+   ja: w.filter(x => x.s).map(x => x.r),
+   nein: w.filter(x => !x.s).map(x => x.r)
+  }
+ });
+ const schwach = je.filter(x => x.n && x.ja.length / x.n < EW.set.gruen / 100).sort((a, b) => a.ja.length / a.n - b.ja.length / b.n);
+ const auf = k => `${window[k]?"open":""} ontoggle="window.${k}=this.open"`;
+ const erkl = `<details class="lsx-box" ${auf("__lsxErkl")}><summary>Noch einmal erklären (${schwach.length} ${schwach.length===1?"Lernziel":"Lernziele"})</summary>${schwach.length?`<div class="kw-tabwrap"><table><tbody>${schwach.map(x=>`<tr><td><b>${esc(x.t)}</b></td><td>${x.ja.length} von ${x.n} sicher</td><td>Kleingruppe: ${x.nein.map(r=>lsxName(r.u)).join(", ")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="lsx-leise">${ziele.length?`Kein Lernziel liegt unter ${EW.set.gruen} %.`:"Noch keine Ergebnisse zu diesem Thema."}</p>`}</details>`;
+ /* Helfen kann, wer auch oben unter „Als Tutor anfragen“ steht und das Lernziel sicher hat; höchstens zwei Personen je Tutor */
+ const betreut = new Map(),
+  zeilen = [],
+  von = h => betreut.get(h.u.uid) || new Set(),
+  ohne = alle.filter(r => r.q == null && !r.z.length);
+ je.forEach(x => x.nein.forEach(r => {
+  const rang = h => von(h).has(r.u.uid) ? -1 : von(h).size;
+  const t = x.ja.filter(h => h.tutor && (von(h).has(r.u.uid) || von(h).size < 2)).sort((a, b) => rang(a) - rang(b))[0];
+  if (t) betreut.set(t.u.uid, von(t).add(r.u.uid));
+  const k = r.u.uid + "|" + (t ? t.u.uid : "");
+  let e = zeilen.find(y => y.k === k);
+  if (!e) zeilen.push(e = {
+   k,
+   r,
+   t,
+   ziele: []
+  });
+  e.ziele.push(x.t);
+ }));
+ zeilen.sort((a, b) => lsxName(a.r.u).localeCompare(lsxName(b.r.u), "de") || !!b.t - !!a.t);
+ const personen = new Set(zeilen.map(e => e.r.u.uid)).size;
+ const tutor = `<details class="lsx-box" ${auf("__lsxTutor")}><summary>Begleitung und Tutoren (${personen} ${personen===1?"Person":"Personen"})</summary>${zeilen.length?`<p class="lsx-leise">Nur ein Vorschlag für dich. Frag die Person persönlich. Die Lernenden sehen diese Liste nicht.</p><div class="kw-tabwrap"><table><thead><tr><th>Begleitung für</th><th>Lernziele</th><th>Als Tutor anfragen</th></tr></thead><tbody>${zeilen.map(e=>`<tr><td>${lsxName(e.r.u)}</td><td>${e.ziele.map(esc).join("<br>")}</td><td>${e.t?`<b>${lsxName(e.t.u)}</b>`:'<span class="lsx-leise">selbst ansprechen</span>'}</td></tr>`).join("")}</tbody></table></div>`:'<p class="lsx-leise">Zurzeit ist kein Lernziel offen.</p>'}${zeilen.length&&ohne.length?`<p class="lsx-leise">Noch nicht begonnen, bitte selbst ansprechen: ${ohne.map(r=>lsxName(r.u)).join(", ")}</p>`:""}</details>`;
+ const abg = alle.filter(r => r.tr),
+  offen = abg.filter(r => r.tr.status === "offen").length;
+ const transfer = LSX_TRANSFER[tid] || abg.length ? `<details class="lsx-box" ${auf("__lsxTr")}><summary>Transfer (AFB III) prüfen${offen?` · ${offen} offen`:""}</summary>${abg.length?`<table><tbody>${abg.map(r=>`<tr><td>${lsxName(r.u)}</td><td>${{offen:"wartet auf dich",ok:"bestätigt",zurueck:"zurückgegeben"}[r.tr.status]||""}</td><td><button type="button" class="secondary" data-lsx="pruefen" data-uid="${esc(r.u.uid)}" data-id="${esc(tid)}">Ansehen</button></td></tr>`).join("")}</tbody></table>`:'<p class="lsx-leise">Noch keine Abgaben.</p>'}</details>` : "";
+ return erkl + tutor + transfer;
+}
+function lsErklaerung() {
+ return `<details class="ls2-leg"><summary>Was wird hier gemessen?</summary><p class="ew-leg"><b>Check-in</b> (Start) und <b>Check-out</b> (Ende) zählen im 1. Versuch. <b>Zuwachs</b> = Check-out minus Check-in, nur bei Personen mit beidem. <b>Übungen:</b> letzter Stand je Übung. <b>Ampel:</b> Check-out, sonst Check-in; grün ab ${EW.set.gruen} %, gelb ab ${EW.set.rot} %, rot darunter, grau ohne Messung. <b>Fachaufsatz-Training</b> und <b>Selbsteinschätzung</b> gehen nicht in die Ampel ein. Alle Werte sind Orientierung für den Unterricht, keine Note.</p></details>`;
+}
+function lsTabWahl(t) {
+ window.__lsTab = t;
+ document.querySelectorAll("[data-lstab]").forEach(b => {
+  const an = b.dataset.lstab === t;
+  b.classList.toggle("an", an);
+  b.setAttribute("aria-selected", an)
+ });
+ document.querySelectorAll("[data-lspanel]").forEach(p => {
+  p.hidden = p.dataset.lspanel !== t
+ });
+}
+function lxStandHelfer() {
+ const co = KW.co;
+ return {
+  ewEinstLaden,
+  lxMeinLaden,
+  lxTitelLaden,
+  kwUbKatalog,
+  lxUebMeta,
+  lxBereichArt,
+  ewErster,
+  lsxZiele,
+  lsThemaName,
+  lxThemaSichtbar,
+  kwThemenVonPhase,
+  LX_CFG,
+  KW,
+  checkinAusBank,
+  lxFachFarbe,
+  lxFachFigur,
+  lxFigurSVG,
+  lxWegBei,
+  lxWegPfad,
+  LX_WEGFORM,
+  lxFaecherAlle,
+  kwSchuelerBanner,
+  footer,
+  esc,
+  uid: currentUser.uid,
+  banner: co ? checkoutLiveBannerHTML(co) : ""
+ }
+}
+async function lsSchuelerNaechstes() {
+ lsxStil();
+ const M = await lxMeinLaden(true);
+ await lxTitelLaden().catch(() => {});
+ const uid = currentUser.uid,
+  D = {
+   ci: Object.values(M.ci),
+   ub: M.ub,
+   fa: M.fa
+  },
+  kann = {},
+  uebt = {},
+  transfer = [];
+ const themen = lsxThemen().filter(x => lxThemaSichtbar(x));
+ for (const t of themen) {
+  if (LSX_TRANSFER[t.id]) {
+   const tr = await lsxTrLaden(t.id);
+   transfer.push({
+    id: t.id,
+    tr
+   });
+   if (tr && tr.status === "ok")(kann[t.id] = kann[t.id] || []).push("Transfer (AFB III), von der Lehrkraft bestätigt")
+  }
+  lsxZiele(uid, t.id, D).filter(x => x.s != null).forEach(x => {
+   const z = x.s ? kann : uebt;
+   (z[t.id] = z[t.id] || []).push(x.t)
+  });
+ }
+ const T = lxMeineThemen(M);
+ const knopf = (attr, text) => `<button type="button" class="secondary" ${attr}>${text}</button>`;
+ const punkte = [],
+  genannt = new Set();
+ const neu = (tid, text, btn) => {
+  if (tid) {
+   if (genannt.has(tid)) return;
+   genannt.add(tid)
+  }
+  punkte.push(`<li><span>${text}</span>${btn}</li>`)
+ };
+ lxCoHinweise().forEach(h => neu("", esc(h.t), knopf(`onclick="go('${h.go}')"`, "Öffnen")));
+ transfer.filter(x => x.tr && x.tr.status === "zurueck").forEach(x => neu(x.id, `Deine Transfer-Antwort zu <b>${esc(lsThemaName(x.id))}</b> ist zurück. Überarbeite sie.`, knopf(`data-lsx="transfer" data-id="${esc(x.id)}"`, "Überarbeiten")));
+ /* Empfehlung aus der jüngsten Messung zuerst */
+ const zeit = d => {
+  if (!d) return 0;
+  const v = ciVerlauf(d);
+  return (v.length && v[v.length - 1].t) || (d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0)
+ };
+ T.filter(x => x.m.ref != null && !x.m.erledigt).sort((a, b) => Math.max(zeit(M.ci[b.e.id]), zeit(M.ci[b.e.id + "@ende"])) - Math.max(zeit(M.ci[a.e.id]), zeit(M.ci[a.e.id + "@ende"]))).forEach(x => {
+  const s = ewSchrittFuer(x.m.ref);
+  neu(x.e.id, `<b>${esc(lsThemaName(x.e.id))}:</b> ${esc(ewSchrittText(s,x.e.id))}`, knopf(`data-ew="ziel" data-id="${esc(x.e.id)}" data-weg="${s.k}"`, "Starten"));
+ });
+ T.filter(x => x.m.c && x.m.coErst == null && x.m.ref >= EW.set.gruen / 100).forEach(x => neu(x.e.id, `<b>${esc(lsThemaName(x.e.id))}:</b> Check-out machen`, knopf(`data-kw="thema" data-id="${esc(x.e.id)}"`, "Zum Thema")));
+ const ohne = T.find(x => !x.m.c && checkinAusBank(x.e.id).length);
+ if (ohne) neu(ohne.e.id, `<b>${esc(lsThemaName(ohne.e.id))}:</b> Mit dem Check-in starten`, knopf(`data-kw="thema" data-id="${esc(ohne.e.id)}"`, "Zum Thema"));
+ const rows = T.map(g => {
+  const ci = g.m.ciErst,
+   co = g.m.coErst;
+  return {
+   ...g,
+   ci,
+   co,
+   ciN: g.m.wcAnz,
+   coN: co == null ? 0 : 1
+  }
+ });
+ const mehr = punkte.slice(3);
+ const liste = `<div class="lsx-box lsx-schritt ls2-next"><h3>Als Nächstes</h3>${punkte.length?`<ol>${punkte.slice(0,3).join("")}</ol>`:"<p>Im Moment ist nichts offen. Warte auf das nächste Thema.</p>"}<details><summary>${mehr.length?`Weitere Hinweise (${mehr.length}) und Lerntipp`:"Lerntipp"}</summary>${mehr.length?`<ul>${mehr.join("")}</ul>`:""}${lxLerntipp(rows)}</details></div>`;
+ const li = (o, leer) => Object.keys(o).map(id => `<p><b>${esc(lsThemaName(id))}</b></p><ul>${o[id].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("") || `<p class="lsx-leise">${leer}</p>`;
+ const tr = transfer.length ? `<details class="lsx-box"><summary>Transfer (AFB III)</summary><table><tbody>${transfer.map(x=>`<tr><td>${esc(lsThemaName(x.id))}</td><td>${x.tr?{offen:"abgegeben",ok:"bestätigt",zurueck:"zurück"}[x.tr.status]||"":"offen"}</td><td><button type="button" class="secondary" data-lsx="transfer" data-id="${esc(x.id)}">${x.tr?"Ansehen":"Bearbeiten"}</button></td></tr>`).join("")}</tbody></table></details>` : "";
+ return {
+  liste,
+  rest: `<details class="lsx-box"><summary>Das kann ich</summary>${li(kann,"Noch nichts gemessen.")}</details><details class="lsx-box"><summary>Daran arbeite ich</summary>${li(uebt,"Zurzeit nichts.")}</details>${tr}`
+ };
+}
+async function lxHinweisBox0() {
+ if (await kwLaden(), kwLehrer()) {
+  const r = await lxKlasseLaden(),
+   a = r.schueler.length,
+   s = [];
+  return LX_CFG.phasen().slice().sort((l, o) => l.lbNum - o.lbNum).forEach(l => kwThemenVonPhase(l).forEach(o => {
+   const d = r.schueler.map(h => lxMetrik(h.uid, o.id, r)),
+    c = d.filter(h => h.ampel);
+   if (c.length < 2) return;
+   const u = c.filter(h => h.ampel !== "gruen").length,
+    g = u / c.length;
+   g >= .4 && u >= 2 && s.push({
+    e: o,
+    schwer: u,
+    n: c.length,
+    anteil: g,
+    ub: lxMittel(d.map(h => h.ubErst).filter(h => h != null)),
+    uns: d.filter(h => h.selbst && h.selbst <= 2).length
+   })
+  })), s.sort((l, o) => o.anteil - l.anteil || o.schwer - l.schwer), s.length ? `<div class="lx-ueben"><b>Hier haben viele noch Schwierigkeiten</b><ul>${s.slice(0,5).map(l=>`<li><button type="button" class="text-button" data-ls="thema" data-id="${esc(l.e.id)}">${esc(lsThemaName(l.e.id))}</button>: ${l.schwer} von ${l.n} im gelben oder roten Bereich${l.ub!=null?`, \xDCbungen beim 1. Versuch \xD8 ${lxProz(l.ub)}`:""}${l.uns?`, ${l.uns} sch\xE4tzen sich unsicher ein`:""}. Eine Wiederholung oder \xDCbungsstunde w\xFCrde helfen.</li>`).join("")}</ul></div>` : '<div class="lx-ueben ok"><b>Hinweis f\xFCr den Unterricht:</b> Im Moment f\xE4llt kein Thema auf, bei dem viele Schwierigkeiten haben.</div>'
+ }
+ const e = await lxMeinLaden(!0),
+  t = lxMeineThemen(e),
+  n = lxCoHinweise().map(r => `<li><button type="button" class="text-button" onclick="go('${r.go}')">${esc(r.t)}</button></li>`);
+ t.filter(r => r.hin.length && !r.m.erledigt).sort((r, a) => (r.m.q == null ? .5 : r.m.q) - (a.m.q == null ? .5 : a.m.q)).slice(0, 5).forEach(r => n.push(`<li><button type="button" class="text-button" data-kw="thema" data-id="${esc(r.e.id)}">${esc(lsThemaName(r.e.id))}</button>: ${esc(r.hin[0])}</li>`));
+ const i = t.map(r => `<tr><th scope="row"><button type="button" class="text-button" data-kw="thema" data-id="${esc(r.e.id)}">${esc(lsThemaName(r.e.id))}</button></th><td>${r.m.ampel?lxPunkt(r.m.ampel,LX_AMP[r.m.ampel][1]):"\u2013"}</td><td>${r.m.c?lxProz(r.m.wcLetzt):"\u2013"}</td><td>${r.m.ubN?lxProz(r.m.ubErst):"\u2013"}</td><td>${r.m.faN?lxProz(r.m.faQ):"\u2013"}</td><td>${r.m.selbst?LX_SELBST[r.m.selbst-1][1]:"\u2013"}</td></tr>`).join("");
+ return `${n.length?`<div class="lx-ueben"><b>Das kannst du als N\u00E4chstes tun</b><ul>${n.join("")}</ul></div>`:'<div class="lx-ueben ok"><b>Im Moment ist nichts offen.</b></div>'}
+ <details class="kw-card"><summary><b>Mein Stand je Thema</b> <small>Check-in, \xDCbungen (1. Versuch), Fachaufsatz, Selbsteinsch\xE4tzung</small></summary><div class="kw-tabwrap"><table class="kw-tab"><thead><tr><th>Thema</th><th>Stand</th><th>Check-in</th><th>\xDCbungen</th><th>Aufsatz</th><th>Selbst</th></tr></thead><tbody>${i}</tbody></table></div></details>`
+}
+function ewSchrittFuer(q, set) {
+ const g = ewGrenzen(set),
+  p = q * 100 + 1e-9;
+ return EW_STUFEN[p < g[0] ? 0 : p < g[1] ? 1 : p < g[2] ? 2 : p < g[3] ? 3 : p < g[4] ? 4 : 5];
+}
+function ewSchrittText(x, basis) {
+ return x.k === "video" && !ewHatVideo(basis) ? "Infotext (Lernvideo noch nicht da)" : x.t
+}
+document.addEventListener("click", e => {
+ const t = e.target.closest && e.target.closest("[data-lstab]");
+ if (t) lsTabWahl(t.dataset.lstab)
+});
+document.addEventListener("click", ev => {
+ const t = ev.target.closest && ev.target.closest("[data-lsx]");
+ if (!t) return;
+ const a = t.dataset.lsx,
+  id = t.dataset.id;
+ if (a === "pruefen") lsxPruefen(t.dataset.uid, id);
+ else if (a === "urteil") lsxUrteil(t.dataset.uid, id, t.dataset.v);
+ else if (a === "transfer") lsxTransfer(id);
+ else if (a === "selbst") lsxSelbstcheck(id);
+ else if (a === "abgeben") lsxAbgeben(id);
+});
+function ewGrenzen(set) {
+ set = set || EW.set;
+ const b = ewBasis(set);
+ return [Math.round(b / 3), Math.round(b * 2 / 3), b, Math.round((b + set.gruen) / 2), set.gruen]
+}
+var EW_STUFEN = [{
+  k: "info",
+  t: "Infotexte lesen",
+  kurz: "Infotexte",
+  s: "infotext"
+ },
+ {
+  k: "video",
+  t: "Interaktives Lernvideo",
+  kurz: "Lernvideo",
+  s: "infotext",
+  f: "video"
+ },
+ {
+  k: "slk",
+  t: "Selbstlernkurs",
+  kurz: "Selbstlernkurs",
+  s: "ueben",
+  f: "slk"
+ },
+ {
+  k: "afb1",
+  t: "Übungen AFB I",
+  kurz: "AFB I",
+  s: "ueben",
+  n: "g"
+ },
+ {
+  k: "afb2",
+  t: "Übungen AFB II",
+  kurz: "AFB II",
+  s: "ueben",
+  n: "e"
+ },
+ {
+  k: "afb3",
+  t: "Übungen AFB III",
+  kurz: "AFB III",
+  s: "ueben",
+  n: "a"
+ }
+];
+function ewHatVideo(basis) {
+ const m = (KW && KW.mat && KW.mat[basis]) || [];
+ return m.some(v => v.kategorie === "video")
+}
+function ewBasis(set) {
+ set = set || EW.set;
+ const b = Number(set.basis);
+ return b >= 5 && b < set.gruen ? b : Math.min(45, set.gruen - 1)
+}
+function ewSchrittInfo(k) {
+ k = EW_ALT[k] || k;
+ return EW_STUFEN.find(s => s.k === k) || null
+}
+var EW_ALT = {
+ b: "afb1",
+ t: "afb2",
+ a: "afb3"
+};
