@@ -4051,7 +4051,8 @@ async function lxStartNeu(wp){
  if(!auf)auf=`<p class="lxs-leer">Diese Woche gibt es keine Aufträge.</p>`;
  const bis=WA.length?lxTagKurz(WA[0].bis).toUpperCase():"FREITAG, "+I.fr;
  return`<div class="lxs"><div class="lxs-kopf"><div><small>KW ${I.kw} · FÄLLIG BIS ${esc(bis)}</small><h1>Hallo${name?" "+esc(name):""}, das ist deine Woche.</h1></div></div>
- <div class="lxs-zwei2"><section class="lxs-auf"><h2>Deine Aufträge diese Woche</h2><div class="lxs-ag">${auf}</div></section>${lxWocheAnsicht(wp)}</div>
+ ${lxNeuStart(wp,`<div class="lxs-zwei2"><section class="lxs-auf"><h2>Deine Aufträge diese Woche</h2><div class="lxs-ag">${auf}</div></section>${lxWocheAnsicht(wp)}</div>`)}
+ ${lxOptionalHTML()}
  <div class="lxs-unten"><section class="lxs-fr"><h3>Fachliche Frage?</h3><p>Stelle sie im Forum. Deine Lehrkräfte lesen mit.</p><button type="button" class="secondary" onclick="go('forum-board')">Zum Forum</button></section><section class="lxs-fr"><h3>Unser Klassenteam</h3><p>Steckbriefe, Geburtstage und wo wir zu Hause sind.</p><button type="button" class="secondary" onclick="go('klassenteam')">Zum Klassenteam</button></section></div></div>`;
 }
 async function lxThemaHub(e,lehrer){
@@ -4080,7 +4081,7 @@ async function renderStart(){
  const upcomingTime=nextCalendar?.time?` · ${esc(nextCalendar.time)} Uhr`:"";
  
  const schueS=(!isTeacher()||window.__lxBereich==="s");
- return`${coBanner}${schueS?await lxStartNeu(wochenplan):""}${schueS?`<details class="lxs-mehr"><summary>Mehr vom Campus</summary>`:""}<section class="hero"><a class="hero-qr"href="https://fosbos-wm.github.io/F11Sb/"target="_blank"rel="noopener"title="F11Sb im Browser öffnen oder mit dem Handy scannen"aria-label="QR-Code: Link zur F11Sb-App"><img src="qr-f11sb.png"alt="QR-Code zur F11Sb-App"width="108"height="108"></a><div><span class="badge"> F11Sb</span><h1>Willkommen auf dem Campus.</h1><p>Hier
+ return`${schueS?lxNewsBanner(news):""}${coBanner}${schueS?await lxStartNeu(wochenplan):""}${schueS?`<details class="lxs-mehr"><summary>Mehr vom Campus</summary>`:""}<section class="hero"><a class="hero-qr"href="https://fosbos-wm.github.io/F11Sb/"target="_blank"rel="noopener"title="F11Sb im Browser öffnen oder mit dem Handy scannen"aria-label="QR-Code: Link zur F11Sb-App"><img src="qr-f11sb.png"alt="QR-Code zur F11Sb-App"width="108"height="108"></a><div><span class="badge"> F11Sb</span><h1>Willkommen auf dem Campus.</h1><p>Hier
 verbinden wir Lernen, Projekte, Praxis und Gemeinschaft. Alle angemeldeten Mitglieder arbeiten am selben digitalen Campus.</p>
 </div></section>
  ${isTeacher()&&window.__lxBereich!=="s"?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="primary"onclick="openNewsForm()">＋ News veröffentlichen</button>${isAdmin()?`<button class="secondary"onclick="openUserManagement()">Benutzer verwalten</button>`:""}</div>`:""}
@@ -4090,7 +4091,7 @@ verbinden wir Lernen, Projekte, Praxis und Gemeinschaft. Alle angemeldeten Mitgl
  ${await lxOffenKachel()}
  <div class="grid grid-3"style="gap:20px;margin-bottom:20px">
  <div class="card card-compact"style="border-left:4px solid #4a90d9"><h3> Campus-News</h3><div class="list">${news.slice(0,3).map(p=>`<div
-class="list-item"><div><strong>${esc(p.title||p.text)}</strong>${p.title?`<small>${esc(p.text)} · ${fmtDate(p.createdAt)}</small>`:`<small>${fmtDate(p.createdAt)}</small>`}</div><div style="display:flex;align-items:center;gap:8px"><span class="pill">Info</span>${isAdmin()?`<button class="secondary"onclick="deleteNews('${p.id}')">Löschen</button>`:""}</div>
+class="list-item"><div><strong>${esc(p.title||p.text)}</strong>${p.title?`<small>${esc(p.text)} · ${fmtDate(p.createdAt)}</small>`:`<small>${fmtDate(p.createdAt)}</small>`}</div><div style="display:flex;align-items:center;gap:8px"><span class="pill">Info</span>${isTeacher()?`<button class="secondary"onclick="openNewsForm('${p.id}')">Bearbeiten</button>`:""}${isAdmin()?`<button class="secondary"onclick="deleteNews('${p.id}')">Löschen</button>`:""}</div>
 </div>`).join("")||`<div class="empty">Noch keine News.</div>`}</div></div>
  <div class="card card-compact"style="border-left:4px solid #9b59b6"><h3> Nächster Termin</h3><div class="list">${nextCalendar?`<div class="list-item"><div><strong>${esc(nextCalendar.title||nextCalendar.name||"Termin")}</strong><small>${esc(upcomingDateText)}${upcomingTime}</small></div><span class="pill green">Termin</span></div>`:`<div class="empty">Noch keine anstehenden Termine.</div>`}</div></div>
  <div class="card card-compact"style="border-left:4px solid #e0629e"><h3> Geburtstage</h3>${
@@ -21324,16 +21325,58 @@ async function addTask(){
  try{await addDoc(collection(db,"tasks"),{title:$("fTitle").value.trim()||"Neue Aufgabe",ownerName:$("fOwner").value.trim()||anzeigeName(profile,currentUser),ownerUid:currentUser.uid,deadline:cleanDateInput($("fDeadline").
 value),status:$("fStatus").value,next:$("fNext").value.trim()||"Nächsten Schritt festlegen",createdBy:currentUser.uid,createdAt:serverTimestamp()});closeModal();await render();toast("Aufgabe gespeichert.");showMotivationsBild(false,"planung")}catch(e){toast("Speichern nicht möglich.");console.error(e)}
 }
-function openNewsForm(){
- if(!isTeacher()){toast("Nur Lehrkräfte können News veröffentlichen.");return}
- modal(`<button class="modal-close"onclick="closeModal()">×</button><div class="kicker">CAMPUS-NEWS · LEHRKRAFT</div><h2>News veröffentlichen</h2><div class="form"><label>Überschrift<input id="newsTitle"placeholder="Kurze Überschrift"required></label><label>News<textarea id="newsText"rows="6"placeholder="Was sollen die Campus-Mitglieder wissen?"required></textarea></label><div style="margin-top:-8px;margin-bottom:10px">${emojiPickerHTML("newsText","emojiPickerNews")}</div><div class="form-actions"><button class="secondary"onclick="closeModal()">Abbrechen</button><button class="primary"onclick="addNews()">Veröffentlichen</button></div></div>`);
+async function openNewsForm(nid) {
+ if (!isTeacher()) {
+  toast("Nur Lehrkr\xE4fte k\xF6nnen News ver\xF6ffentlichen.");
+  return
+ }
+ let N = null;
+ if (nid) {
+  try {
+   const r = await getDoc(doc(db, "news", nid));
+   if (r.exists()) N = r.data()
+  } catch (x) {
+   console.error(x)
+  }
+  if (!N) {
+   toast("News nicht gefunden.");
+   return
+  }
+ }
+ modal(`<button class="modal-close"onclick="closeModal()">\xD7</button><div class="kicker">CAMPUS-NEWS \xB7 LEHRKRAFT</div><h2>${N?"News bearbeiten":"News ver\xF6ffentlichen"}</h2><div class="form"><label>\xDCberschrift<input id="newsTitle"placeholder="Kurze \xDCberschrift"value="${esc(N?N.title||"":"")}"required></label><label>News<textarea id="newsText"rows="6"placeholder="Was sollen die Campus-Mitglieder wissen?"required>${esc(N?N.text||"":"")}</textarea></label><div style="margin-top:-8px;margin-bottom:10px">${emojiPickerHTML("newsText","emojiPickerNews")}</div><div class="form-actions"><button class="secondary"onclick="closeModal()">Abbrechen</button><button class="primary"onclick="addNews(${N?`'${esc(nid)}'`:''})">${N?"Speichern":"Ver\xF6ffentlichen"}</button></div></div>`)
 }
 
-async function addNews(){
- if(!isTeacher()){toast("Nur Lehrkräfte können News veröffentlichen.");return}
- const title=$("newsTitle")?.value.trim()||"",text=$("newsText")?.value.trim()||"";
- if(!title||!text){toast("Bitte Überschrift und News eingeben.");return}
- try{await addDoc(collection(db,"news"),{authorUid:currentUser.uid,authorName:anzeigeName(profile,currentUser),title,text,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});closeModal();await render();toast("News veröffentlicht.")}catch(e){console.error(e);toast("News konnte nicht veröffentlicht werden.")}
+async function addNews(nid) {
+ if (!isTeacher()) {
+  toast("Nur Lehrkr\xE4fte k\xF6nnen News ver\xF6ffentlichen.");
+  return
+ }
+ const e = $("newsTitle")?.value.trim() || "",
+  t = $("newsText")?.value.trim() || "";
+ if (!e || !t) {
+  toast("Bitte \xDCberschrift und News eingeben.");
+  return
+ }
+ try {
+  if (nid) {
+   await updateDoc(doc(db, "news", nid), {
+    title: e,
+    text: t,
+    updatedAt: serverTimestamp()
+   }), closeModal(), await render(), toast("News gespeichert.");
+   return
+  }
+  await addDoc(collection(db, "news"), {
+   authorUid: currentUser.uid,
+   authorName: anzeigeName(profile, currentUser),
+   title: e,
+   text: t,
+   createdAt: serverTimestamp(),
+   updatedAt: serverTimestamp()
+  }), closeModal(), await render(), toast("News ver\xF6ffentlicht.")
+ } catch (n) {
+  console.error(n), toast("News konnte nicht ver\xF6ffentlicht werden.")
+ }
 }
 
 // ---- Emoji-Picker (wiederverwendbar für Forum-Beiträge und Nachrichten) --
@@ -22852,15 +22895,19 @@ function lxLandkartenKacheln(lehrer){
 function kwHatMaterial(e){return !!e&&((KW.mat[e.id]||[]).length>0||kwModuleThema(e.id).length>0)}
 function kwThemenSicht(ph){const t=kwThemenVonPhase(ph);return kwLehrer()?t:t.filter(kwHatMaterial)}
 // Teile-Punkte (Check-in, Infotext, Selbstlernkurs, Üben, Check-out) und „Schüler ab“-Datum je Thema (Lehrkraft-Ansicht der Kachelwand)
-function lxThemaPunkte(e,ph){
- const mats=KW.mat[e.id]||[],mod=kwModuleThema(e.id);
- const has=k=>mats.some(m=>m.kategorie===k||(k==="vertiefung"&&/^vertiefung/.test(m.kategorie||"")));
- const teile=[
-  [1,has("checkin")||checkinAusBank(e.id).length>0],[2,has("einfuehrung")||has("lernsituation")||has("lehrtext")||has("arbeitsblatt")||has("audio")||has("video")||has("tafel")||has("lernuebersicht")],
-  [4,mod.some(m=>m.modul!=="fachaufsatz"&&m.modul!=="apt")],[3,has("uebung")||has("vertiefung")||mod.some(m=>m.modul==="fachaufsatz"||m.modul==="apt")],[6,checkinAusBank(e.id+"@ende").length>0]];
- const pts=teile.map(([n,ok])=>`<i class="lx-pt${ok?" an":""}" style="--k:${LXD[n]||LXF[n].c}" title="${esc(LXF[n].n)}: ${ok?"vorhanden":"fehlt"}"></i>`).join("");
- const st=lxThemaStart(e);
- return`<small class="lx-pts" aria-label="Vorhandene Teile">${pts}</small>${st?`<small class="lx-ab">Sch\u00FCler ab ${esc(fmtKurz(st))}</small>`:""}`;
+function lxThemaPunkte(e, t) {
+ const n = KW.mat[e.id] || [],
+  i = kwModuleThema(e.id),
+  r = o => n.some(d => d.kategorie === o || o === "vertiefung" && /^vertiefung/.test(d.kategorie || "")),
+  s = [
+   [1, r("checkin") || checkinAusBank(e.id).length > 0],
+   [2, r("einfuehrung") || r("lernsituation") || r("lehrtext") || r("arbeitsblatt") || r("audio") || r("video") || r("tafel") || r("lernuebersicht")],
+   [4, i.some(o => o.modul !== "fachaufsatz" && o.modul !== "apt") || lxSlkVoran(e.id)],
+   [3, r("uebung") || r("vertiefung") || i.some(o => o.modul === "fachaufsatz" || o.modul === "apt")],
+   [6, checkinAusBank(e.id + "@ende").length > 0]
+  ].map(([o, d]) => `<i class="lx-pt${d?" an":""}" style="--k:${LXD[o]||LXF[o].c}" title="${esc(LXF[o].n)}: ${d?"vorhanden":"fehlt"}"></i>`).join(""),
+  l = lxThemaStart(e);
+ return `<small class="lx-pts" aria-label="Vorhandene Teile">${s}</small>${l?`<small class="lx-ab">Sch\xFCler ab ${esc(fmtKurz(l))}</small>`:""}`
 }
 function kwKachelHTML(ph,lehrer){
  const F=kwFarbe(ph.lbNum),themen=kwThemenSicht(ph),heute=lxHeute();
@@ -22898,18 +22945,25 @@ function kwKachelHTML(ph,lehrer){
 }
 
 /* ---------- Neue Meine Lernpfade (Entwurf) ---------- */
-function lxLandkarteNeu(){
- const heute=lxHeute(),FACH=["Pädagogik / Psychologie", "Deutsch", "Englisch", "Mathematik", "Geschichte", "Sozialwirtschaft und Recht", "Chemie", "fpV (Praktikum)"];
- const phasen=[...LX_CFG.phasen()].sort((a,b)=>a.lbNum-b.lbNum);
- const akt=phasen.find(p=>p.start<=heute&&heute<=p.end)||phasen.find(p=>p.start>heute)||phasen[phasen.length-1];
- const spalte=ph=>{
-  const th=kwThemenSicht(ph).filter(e=>e.typ!=="projekt"),pr=PP_EINHEITEN_PROJEKT(ph),cur=ph===akt;
-  const rows=th.map(e=>{const f=KW.fort[e.id]||{},z=f.abgeschlossen?"f":(f.info?"h":"");return`<button type="button" class="lxl-th" data-kw="thema" data-id="${esc(e.id)}" title="${z==="f"?"geschafft":(z==="h"?"begonnen":"noch offen")}"><em>${esc(e.nr)}</em><span>${esc(kwKurz(e))}${(LXWA.d||[]).some(w=>(w.themen||[]).includes(e.id)&&(w.bis||"")>=heute)?`<b class="lxl-wa">Diese Woche</b>`:""}</span><span class="lxl-pk"><i class="${z} t"></i></span></button>`}).join("");
-  return`<section class="lxl-lb"><header class="lxl-kopf"><small>LB ${ph.lbNum}</small>${cur?`<span class="lxl-akt">AKTUELL</span>`:""}<h3>${esc(ph.lbTitel||"")}</h3><span class="lxl-n">${th.length} Themen</span>${pr}</header><div class="lxl-liste">${rows||`<div class="kw-leer">Noch keine Themen freigeschaltet.</div>`}</div></section>`;
- };
- const first=kwThemenSicht(akt).find(e=>e.typ!=="projekt");
- return`${kwSchuelerBanner()}<div class="lxl"><div class="lxl-tabs">${FACH.map((f,i)=>`<button type="button" class="lxl-tab${i?"":" an"}" data-lxf="${i}">${esc(f)}</button>`).join("")}</div><h1>Meine Lernpfade</h1><p class="lxl-h">Deine Bibliothek: Alle Themen mit Infotext, Übungen und Check-out. Du entscheidest, womit du anfängst. Der Punkt zeigt: offen, begonnen oder geschafft.</p>
- <div class="lxl-spalten">${phasen.map(spalte).join("")}</div><div class="lxl-folgt kw-leer" hidden>Dieses Fach folgt. Themen und Material kommen aus deinen Unterlagen.</div></div>${footer()}`;
+function lxLandkarteNeu() {
+ const e = lxHeute(),
+  t = ["Pädagogik / Psychologie", "Deutsch", "Englisch", "Mathematik", "Geschichte", "Sozialwirtschaft und Recht", "Chemie", "fpV (Praktikum)"],
+  n = [...LX_CFG.phasen()].sort((s, l) => s.lbNum - l.lbNum),
+  i = n.find(s => s.start <= e && e <= s.end) || n.find(s => s.start > e) || n[n.length - 1],
+  r = s => {
+   const l = kwThemenSicht(s).filter(u => u.typ !== "projekt"),
+    o = PP_EINHEITEN_PROJEKT(s),
+    d = s === i,
+    c = l.map(u => {
+     const g = KW.fort[u.id] || {},
+      h = g.abgeschlossen ? "f" : g.info ? "h" : "";
+     return `<button type="button" class="lxl-th" data-kw="thema" data-id="${esc(u.id)}" title="${h==="f"?"geschafft":h==="h"?"begonnen":"noch offen"}"><em>${esc(u.nr)}</em><span>${esc(kwKurz(u))}${(LXWA.d||[]).some(f=>(f.themen||[]).includes(u.id)&&(f.bis||"")>=e)?'<b class="lxl-wa">Diese Woche</b>':""}</span><span class="lxl-pk"><i class="${h} t"></i></span></button>`
+    }).join("");
+   return `<section class="lxl-lb"><header class="lxl-kopf"><small>LB ${s.lbNum}</small>${d?'<span class="lxl-akt">AKTUELL</span>':""}<h3>${esc(s.lbTitel||"")}</h3><span class="lxl-n">${l.length} Themen</span>${o}</header><div class="lxl-liste">${c||'<div class="kw-leer">Noch keine Themen freigeschaltet.</div>'}</div></section>`
+  },
+  a = kwThemenSicht(i).find(s => s.typ !== "projekt");
+ return `${kwSchuelerBanner()}<div class="lxl"><div class="lxl-tabs">${t.map((s,l)=>`<button type="button" class="lxl-tab${l?"":" an"}" data-lxf="${l}" style="--fc:${lxFachFarbe(s).c}">${esc(s)}</button>`).join("")}</div><h1>Meine Lernpfade</h1><p class="lxl-h">Deine Bibliothek: Alle Themen mit Infotext, \xDCbungen und Check-out. Du entscheidest, womit du anf\xE4ngst. Der Punkt zeigt: offen, begonnen oder geschafft.</p>
+ <div class="lxl-spalten">${n.map(r).join("")}</div><div class="lxl-folgt kw-leer" hidden>Dieses Fach folgt. Themen und Material kommen aus deinen Unterlagen.</div></div>${footer()}`
 }
 function PP_EINHEITEN_PROJEKT(ph){
  const t=String((ph.titel||"")).trim(),a=ph.projektStart||ph.start,b=ph.projektEnde||ph.end;
@@ -23216,38 +23270,204 @@ async function lxThemaPfadSeite(e,ph,F){
 }
 
 /* --- Lehrkräfte: Wochenauftrag und Pflichttermine --- */
-async function renderWocheL(){
- if(!isTeacher())return`<div class="card"><p>Diese Seite ist für Lehrkräfte.</p></div>`;
- await kwLaden().catch(()=>{});await lxWaLaden(true);const ptSch=await lxPtSchuelerFeld();
- const heute=lxHeute(),fr=lxFreitag(lxPlus(1)),phasen=[...LX_CFG.phasen()].sort((a,b)=>a.lbNum-b.lbNum);
- const KL=await lxKlasseLaden().catch(()=>({schueler:[],fort:{}})),gesch=id=>(KL.schueler||[]).filter(u=>((KL.fort[u.uid]||{})[id]||{}).abgeschlossen).length;
- const themen=phasen.map(ph=>`<details class="lxw-lb" style="--c:${PP_FARBEN[ph.lbNum]||'#8a99a3'}"><summary><b>LB ${ph.lbNum} · ${esc(ph.lbTitel||"")}</b><span class="lxw-n"></span></summary><div class="lxw-chips">${kwThemenVonPhase(ph).map(e=>`<label class="lxw-chip"><input type="checkbox" name="waThema" value="${esc(e.id)}"><span>${esc(kwKurz(e))}</span></label>`).join("")}</div></details>`).join("");
- const fo=LXW_FAECHER.map(f=>`<option>${esc(f)}</option>`).join("");
- const WA=LXWA.d.filter(w=>(w.bis||"")>=lxPlus(-7)).sort((a,b)=>(a.bis||"")<(b.bis||"")?-1:1);
- const PT=LXWA.pt.filter(t=>lxPtBis(t)>=heute).sort((a,b)=>((a.datum||"")+(a.zeit||""))<((b.datum||"")+(b.zeit||""))?-1:1);
- const titel=id=>{const t=kwThemaById(id);return t?kwKurz(t):id};
- return`<div class="lx-seite">${pageHead("LEHRKRÄFTE · WOCHE PLANEN","Arbeitsaufträge für die Woche und Pflichttermine planen","Hier gibst du den Arbeitsauftrag bis Freitag vor und planst verpflichtende Termine. Die Live-Ansicht findest du bei den Lernständen.","")}
- <div class="lxw-raster"><section class="lxw-k"><h3>Arbeitsauftrag für die Woche</h3>
-  <div class="lxw-row"><label>Fach<select id="waFach">${fo}</select></label>
-  <label>Fällig bis<input type="date" id="waBis" value="${fr}"></label></div>
-  <div class="lxw-fr"><button type="button" class="secondary" data-wa="fr0">Dieser Freitag</button><button type="button" class="secondary" data-wa="fr1">Nächster Freitag</button></div>
-  <div class="lxw-sub"><b>Diese Themen müssen bis dahin bearbeitet sein</b> <span id="waZahl" class="lxw-zahl">0 gewählt</span></div>
-  <p class="lxw-hint">Die Schüler:innen gehen selbst in die Bibliothek: Check-in, Infotext, bei Bedarf Übungen, dann Check-out.</p>${themen}
-  <label>Hinweis (optional)<textarea id="waText" rows="2" placeholder="Nur wenn nötig, sonst reichen die Themen."></textarea></label>
-  <div class="kw-aktionen"><button class="primary" data-wa="save">Veröffentlichen</button></div>
-  <div class="lxw-liste"><h4>Aktuelle Aufträge</h4>${WA.map(w=>`<div class="lxw-z"><div><b>${esc(w.fach||"")}</b> · bis ${esc(lxTagKurz(w.bis))}<small>${esc(w.text||"")}${(w.themen||[]).map(x=>`<span class="lxw-th1">${esc(titel(x))}: <b>${gesch(x)} von ${(KL.schueler||[]).length}</b> geschafft</span>`).join("")}</small></div><button class="secondary" data-wa="del" data-id="${esc(w.id)}">Löschen</button></div>`).join("")||`<div class="kw-leer">Noch kein Arbeitsauftrag.</div>`}</div></section>
- <section class="lxw-k lxw-g"><h3>Termin einplanen</h3>
-  <p class="lxw-hint">Erscheint den Schüler:innen auf der Startseite, je nach Auswahl als verpflichtend oder optional.</p>
+async function renderWocheL() {
+ if (!isTeacher()) return '<div class="card"><p>Diese Seite ist f\xFCr Lehrkr\xE4fte.</p></div>';
+ await kwLaden().catch(() => {}), await lxWaLaden(!0);
+ LXG.sel = null, LXG.drag = null, setTimeout(() => lxGrRender(), 0);
+ const e = await lxPtSchuelerFeld(),
+  t = lxHeute(),
+  n = lxFreitag(lxPlus(1)),
+  i = [...LX_CFG.phasen()].sort((u, g) => u.lbNum - g.lbNum),
+  r = await lxKlasseLaden().catch(() => ({
+   schueler: [],
+   fort: {}
+  })),
+  a = u => (r.schueler || []).filter(g => ((r.fort[g.uid] || {})[u] || {}).abgeschlossen).length,
+  s = i.map(u => `<details class="lxw-lb" style="--c:${PP_FARBEN[u.lbNum]||"#8a99a3"}"><summary><b>LB ${u.lbNum} \xB7 ${esc(u.lbTitel||"")}</b><span class="lxw-n"></span></summary><div class="lxw-chips">${kwThemenVonPhase(u).map(g=>`<label class="lxw-chip"><input type="checkbox" name="waThema" value="${esc(g.id)}"><span>${esc(kwKurz(g))}</span></label>`).join("")}</div></details>`).join(""),
+  l = LXW_FAECHER.map(u => `<option>${esc(u)}</option>`).join(""),
+  o = LXWA.d.filter(u => (u.bis || "") >= lxPlus(-7)).sort((u, g) => (u.bis || "") < (g.bis || "") ? -1 : 1),
+  d = LXWA.pt.filter(u => lxPtBis(u) >= t).sort((u, g) => (u.datum || "") + (u.zeit || "") < (g.datum || "") + (g.zeit || "") ? -1 : 1),
+  c = u => {
+   const g = kwThemaById(u);
+   return g ? kwKurz(g) : u
+  };
+ return `<div class="lx-seite">${pageHead("LEHRKR\xC4FTE \xB7 WOCHE PLANEN","Arbeitsauftr\xE4ge f\xFCr die Woche und Pflichttermine planen","Hier gibst du den Arbeitsauftrag bis Freitag vor und planst verpflichtende Termine. Die Live-Ansicht findest du bei den Lernst\xE4nden.","")}
+ <div class="lxw-raster"><section class="lxw-k"><h3>Arbeitsauftrag f\xFCr die Woche</h3>
+  <div class="lxw-row"><label>Fach<select id="waFach">${l}</select></label>
+  <label>F\xE4llig bis<input type="date" id="waBis" value="${n}"></label></div>
+  <div class="lxw-fr"><button type="button" class="secondary" data-wa="fr0">Dieser Freitag</button><button type="button" class="secondary" data-wa="fr1">N\xE4chster Freitag</button></div>
+  <div class="lxw-sub"><b>Diese Themen m\xFCssen bis dahin bearbeitet sein</b> <span id="waZahl" class="lxw-zahl">0 gew\xE4hlt</span></div>
+  <p class="lxw-hint">Die Sch\xFCler:innen gehen selbst in die Bibliothek: Check-in, Informieren, bei Bedarf \xDCbungen, dann Check-out.</p>${s}${lxOptFormHTML()}
+  <label>Hinweis (optional)<textarea id="waText" rows="2" placeholder="Nur wenn n\xF6tig, sonst reichen die Themen."></textarea></label>
+  <div class="kw-aktionen"><button class="primary" data-wa="save">Ver\xF6ffentlichen</button></div>
+  <div class="lxw-liste"><h4>Reihenfolge (Rang) \u2013 per Drag &amp; Drop</h4>${lxRangHtml()}</div><div class="lxw-liste"><h4>Aktuelle Auftr\xE4ge</h4>${lxWaGruppen(o,u=>`<div class="lxw-z"><div><b>${esc(u.fach||"")}</b> \xB7 bis ${esc(lxTagKurz(u.bis))}<small>${esc(u.text||"")}${(u.themen||[]).map(g=>`<span class="lxw-th1">${esc(c(g))}: <b>${a(g)} von ${(r.schueler||[]).length}</b> geschafft</span>`).join("")}${(u.optional||[]).map(o=>`<span class="lxw-th1">Optional: ${esc(lxOptTxt(o))}</span>`).join("")}</small></div><button class="secondary" data-wa="del" data-id="${esc(u.id)}">L\xF6schen</button></div>`)||'<div class="kw-leer">Noch kein Arbeitsauftrag.</div>'}</div></section>
+ <section class="lxw-k lxw-g lxw-2"><h3>Gemeinsame Unterrichtszeit / Anwesenheit Lehrkr\xE4fte</h3>
+  <div class="lxg-tabs"><button type="button" class="lxg-tab${LXG.tab==="an"?"":" on"}" data-lxtab="pt">Unterrichtszeit planen</button><button type="button" class="lxg-tab${LXG.tab==="an"?" on":""}" data-lxtab="an">Meine Anwesenheit</button></div>
+  <p class="lxw-hint">Klicke eine Stunde im Raster oder ziehe \xFCber mehrere Stunden: Datum und Uhrzeit werden \xFCbernommen. Farbe = Fach, K\xFCrzel oben rechts = anwesende Lehrkr\xE4fte.</p>
+  <div id="lxgBox" class="lxg-box">${lxGrHTML()}</div><div id="lxgSel" class="lxg-sel">${LXG.sel?"":"Noch nichts markiert."}</div>
+  <div id="lxPtPanel"${LXG.tab==="an"?" hidden":""}>
+  <p class="lxw-hint">Zu diesem Termin plant die Lehrkraft eine gemeinsame Stunde, z. B. Instruktion, Gruppen\xFCbung oder Rollenspiel. Der Termin erscheint den Sch\xFCler:innen auf der Startseite; sie blocken die Zeit in ihrer Wochenplanung (je nach Auswahl verpflichtend oder optional).</p>
   <div class="lxw-row"><label>Datum<input type="date" id="ptDatum" value="${lxFreitag(lxPlus(3))}"></label><label>bis Datum (optional, z. B. Projekt)<input type="date" id="ptDatumBis"></label>
   </div><div class="lxw-row"><label>Uhrzeit von<input type="time" id="ptZeit"></label><label>bis (optional)<input type="time" id="ptZeitBis"></label></div>
-  <label>Fach<select id="ptFach">${fo}</select></label>
-  <label>Art<select id="ptArt"><option>Unterrichtsstunde</option><option>\xDCbung</option><option>Rollenspiel</option><option>Lernrallye</option><option>Selbstlernkurs</option><option>Fachaufsatztraining</option><option>K-Prim-Test</option><option>Projekt</option><option>Lernstandsgespr\xE4ch</option><option>Test</option><option>R\xFCckgabe Kurzarbeit/Schulaufgabe</option><option>Sonstiges</option></select></label>${ptSch}<div id="ptTrWrap" class="lxw-tr" hidden></div>
+  <label>Fach<select id="ptFach">${l}</select></label>
+  <label>Art<select id="ptArt"><option>Unterrichtsstunde</option><option>\xDCbung</option><option>Rollenspiel</option><option>Lernrallye</option><option>Selbstlernkurs</option><option>Fachaufsatztraining</option><option>K-Prim-Test</option><option>Projekt</option><option>Lernstandsgespr\xE4ch</option><option>Test</option><option>R\xFCckgabe Kurzarbeit/Schulaufgabe</option><option>Block-Feedback</option><option>Sonstiges</option></select></label>${e}<div id="ptTrWrap" class="lxw-tr" hidden></div>
   <label>Verbindlichkeit<select id="ptPflicht"><option value="pflicht">Verpflichtend</option><option value="optional">Optional (freiwillig)</option></select></label>
-  <label>Titel<input type="text" id="ptTitel" maxlength="90" placeholder="z. B. Instruktion Pädagogik/Psychologie"></label>
+  <label>Raum (optional)<input type="text" id="ptRaum" maxlength="20" placeholder="z. B. A12"></label><label>Titel<input type="text" id="ptTitel" maxlength="90" placeholder="z. B. Instruktion P\xE4dagogik/Psychologie"></label>
   <div class="kw-aktionen"><button class="primary" data-wa="ptsave">Termin ansetzen</button></div><div class="kw-aktionen" id="ptNeuWrap"><button type="button" class="secondary" data-wa="ptneu">Termin ansetzen und gleich erstellen</button></div>
-  <div class="lxw-liste"><h4>Geplante Pflichttermine</h4>${PT.map(t=>`<div class="lxw-z"><div><b>${esc(lxPtDat(t))}${t.zeit?" · "+esc(lxZ(t)):""}</b> · ${esc(t.art||"")}${t.optional?" \u00B7 optional":""}${t.schuelerName?" \u00B7 "+esc(t.schuelerName):""}<small>${t.fach?esc(t.fach)+(t.titel?": ":""):""}${esc(t.titel||"")}${(t.trainings||[]).length?" \u00B7 "+t.trainings.length+" Selbstlernkurs"+(t.trainings.length>1?"e":""):""}</small></div>${lxPtArbBtn(t)}<button class="secondary" data-wa="ptdel" data-id="${esc(t.id)}">Löschen</button></div>`).join("")||`<div class="kw-leer">Noch keine Termine.</div>`}</div></section></div></div>${footer()}`;
+  <div class="lxw-liste"><h4>Geplante Pflichttermine</h4>${d.map(u=>`<div class="lxw-z"><div><b>${esc(lxPtDat(u))}${u.zeit?" \xB7 "+esc(lxZ(u)):""}</b> \xB7 ${esc(u.art||"")}${u.optional?" \xB7 optional":""}${u.schuelerName?" \xB7 "+esc(zName(u.schuelerName)):""}<small>${u.fach?esc(u.fach)+(u.titel?": ":""):""}${esc(u.titel||"")}${(u.trainings||[]).length?" \xB7 "+u.trainings.length+" Selbstlernkurs"+(u.trainings.length>1?"e":""):""}</small></div>${lxPtArbBtn(u)}<button class="secondary" data-wa="ptdel" data-id="${esc(u.id)}">L\xF6schen</button></div>`).join("")||'<div class="kw-leer">Noch keine Termine.</div>'}</div></div><div id="lxAnPanel"${LXG.tab==="an"?"":" hidden"}>${lxAnForm()}</div></section></div></div>${footer()}`
 }
-document.addEventListener("change",ev=>{if(!ev.target.matches||!ev.target.matches('input[name="waThema"]'))return;const z=document.getElementById("waZahl");if(z)z.textContent=document.querySelectorAll('input[name="waThema"]:checked').length+" gewählt";const d=ev.target.closest("details.lxw-lb"),nn=d&&d.querySelector(".lxw-n");if(nn){const k=d.querySelectorAll("input:checked").length;nn.textContent=k?k+" gewählt":""}});
+document.addEventListener("change", e => {
+ if (!e.target.matches || !e.target.matches('input[name="waThema"]')) return;
+ const t = document.getElementById("waZahl");
+ t && (t.textContent = document.querySelectorAll('input[name="waThema"]:checked').length + " gew\xE4hlt");
+ const n = e.target.closest("details.lxw-lb"),
+  i = n && n.querySelector(".lxw-n");
+ if (i) {
+  const r = n.querySelectorAll("input:checked").length;
+  i.textContent = r ? r + " gew\xE4hlt" : ""
+ }
+}), document.addEventListener("click", async e => {
+ const t = e.target.closest && e.target.closest("[data-wa]");
+ if (!t || !currentUser || !isTeacher()) return;
+ const n = t.dataset.wa,
+  i = r => ($(r) || {}).value || "";
+ try {
+  if (n === "fr0" || n === "fr1") {
+   const r = $("waBis");
+   r && (r.value = lxFreitag(lxPlus(n === "fr0" ? 1 : 8)));
+   return
+  }
+  if (n === "save") {
+   const r = [...document.querySelectorAll('input[name="waThema"]:checked')].map(o => o.value),
+    a = [...document.querySelectorAll('input[name="waProjekt"]:checked')].map(o => Number(o.value)),
+    s = i("waText").trim(),
+    l = i("waBis");
+   if (!l) return toast("Bitte ein Datum w\xE4hlen.");
+   if (!s && !r.length && !a.length && !(window.__waOpt || []).length) return toast("Bitte mindestens ein Thema, Projekt oder eine optionale Aufgabe w\xE4hlen.");
+   const op = await lxOptVorbereiten(Number(((window.__waOpt || [])[0] || {}).lb) || 1);
+   await addDoc(collection(db, "wochenauftraege"), {
+    fach: i("waFach"),
+    bis: l,
+    text: s.slice(0, 600),
+    themen: r,
+    projekte: a,
+    optional: op,
+    kz: lxKzAuto(),
+    von: currentUser.uid,
+    vonName: anzeigeName(profile, currentUser),
+    createdAt: serverTimestamp()
+   }), LXWA.t = 0, toast("Arbeitsauftrag ver\xF6ffentlicht."), render()
+  } else if (n === "autodel") {
+   if (!confirm("Dieses Thema aus den Auftr\xE4gen entfernen? Die \xFCbrigen Themen bleiben als Auftrag bestehen.")) return;
+   const r = (t.dataset.all || "").split(",").filter(s => s && s !== t.dataset.t),
+    a = t.dataset.bis && t.dataset.bis >= lxHeute() ? t.dataset.bis : lxFreitag(lxPlus(1));
+   await addDoc(collection(db, "wochenauftraege"), {
+    fach: "P\xE4dagogik / Psychologie",
+    bis: a,
+    text: "",
+    themen: r,
+    projekte: [],
+    von: currentUser.uid,
+    vonName: anzeigeName(profile, currentUser),
+    createdAt: serverTimestamp()
+   }), LXWA.t = 0, toast("Thema entfernt. Die \xFCbrigen Themen stehen jetzt als Auftrag bis " + lxTagKurz(a) + "."), render()
+  } else if (n === "themadel") {
+   if (!confirm("Dieses Thema aus dem Auftrag entfernen?")) return;
+   const r = (LXWA.d || []).find(s => s.id === t.dataset.id);
+   if (!r) return;
+   const a = (r.themen || []).filter(s => s !== t.dataset.t);
+   !a.length && !(r.projekte || []).length && !(r.text || "").trim() ? await deleteDoc(doc(db, "wochenauftraege", r.id)) : await updateDoc(doc(db, "wochenauftraege", r.id), {
+    themen: a
+   }), LXWA.t = 0, toast("Thema entfernt."), render()
+  } else if (n === "del") {
+   if (!confirm("Diesen Arbeitsauftrag l\xF6schen?")) return;
+   await deleteDoc(doc(db, "wochenauftraege", t.dataset.id)), LXWA.t = 0, render()
+  } else if (n === "ptsave" || n === "ptneu") {
+   const r = i("ptDatum"),
+    a = i("ptTitel").trim(),
+    s = i("ptArt"),
+    l = Number(i("ptLb")) || 1,
+    o = i("ptArt") === "Lernstandsgespr\xE4ch",
+    d = o ? i("ptSchueler") : "",
+    c = $("ptSchueler");
+   if (!r) return toast("Bitte ein Datum w\xE4hlen.");
+   const u = i("ptDatumBis");
+   if (u && u < r) return toast("Das Enddatum liegt vor dem Beginn.");
+   if (i("ptZeitBis") && (!i("ptZeit") || i("ptZeitBis") <= i("ptZeit"))) return toast("Das Ende muss nach dem Beginn liegen.");
+   if (o && !d) return toast("Bitte eine Sch\xFClerin oder einen Sch\xFCler w\xE4hlen.");
+   let g = [];
+   if (s === "R\xFCckgabe Kurzarbeit/Schulaufgabe") {
+    const f = [...document.querySelectorAll(".ptTrCb:checked")].map(p => p.value);
+    if (f.length) {
+     for (const p of f) {
+      const b = await einarbeitungInfo(p).catch(() => null),
+       m = await addDoc(collection(db, "ppModule"), {
+        modul: "selbstlern",
+        lb: l,
+        titel: b ? b.titel : p,
+        start: "",
+        dauer: "w1",
+        wochen: 1,
+        notiz: "",
+        kursId: "ea:" + p,
+        themen: [],
+        training: !0,
+        ord: 0,
+        createdBy: currentUser.uid,
+        createdAt: serverTimestamp()
+       });
+      g.push({
+       id: m.id,
+       titel: b ? b.titel : p
+      })
+     }
+     await ppmLaden(!0)
+    }
+   }
+   const h = await addDoc(collection(db, "pflichttermine"), {
+    ...g.length ? {
+     trainings: g
+    } : {},
+    optional: i("ptPflicht") === "optional",
+    datum: r,
+    ...u && u > r ? {
+     datumBis: u
+    } : {},
+    zeit: i("ptZeit"),
+    zeitBis: i("ptZeit") ? i("ptZeitBis") : "",
+    fach: i("ptFach"),
+    art: i("ptArt"),
+    lb: Number(i("ptLb")) || 0,
+    titel: a.slice(0, 90),
+    raum: i("ptRaum").trim().slice(0, 20),
+    ...d ? {
+     uid: d,
+     schuelerName: (c && c.selectedOptions[0] ? c.selectedOptions[0].textContent : "").slice(0, 80)
+    } : {},
+    von: currentUser.uid,
+    createdAt: serverTimestamp()
+   });
+   if (LXWA.t = 0, toast("Pflichttermin angesetzt."), render(), n === "ptneu") {
+    const f = {
+     id: h.id,
+     datum: r,
+     lb: l,
+     titel: a,
+     art: s
+    };
+    (LXWA.pt = LXWA.pt || []).push(f), await lxPtAusarbeiten(f.id)
+   }
+  } else if (n === "ptarb") {
+   await lxPtAusarbeiten(t.dataset.id);
+   return
+  } else if (n === "ptdel") {
+   if (!confirm("Diesen Termin l\xF6schen?")) return;
+   await deleteDoc(doc(db, "pflichttermine", t.dataset.id)), LXWA.t = 0, render()
+  }
+ } catch (r) {
+  console.error(r), toast("Das hat nicht geklappt. Wurden die neuen Firestore-Regeln ver\xF6ffentlicht?")
+ }
+});
 document.addEventListener("click",async ev=>{
  const b=ev.target.closest&&ev.target.closest("[data-wa]");if(!b||!currentUser||!isTeacher())return;
  const a=b.dataset.wa,v=id=>($(id)||{}).value||"";
@@ -23838,12 +24058,19 @@ document.addEventListener("click",async ev=>{
  }catch(err){console.error(err);toast("Das hat nicht geklappt.")}
 });
 
-async function renderPPAuftraege(){
- await kwLaden().catch(()=>{});await lxWaLaden().catch(()=>{});
- const heute=lxHeute();
- const W=(LXWA.d||[]).filter(w=>(w.bis||"")>=heute&&(!w.fach||/dagogik/.test(w.fach))).sort((a,b)=>(a.bis||"")<(b.bis||"")?-1:1);
- const karte=w=>{const T=(w.themen||[]).map(kwThemaById).filter(Boolean);return`<section class="lxa-k"><header><span class="lxa-fach">${esc(w.fach||"Pädagogik / Psychologie")}</span><span class="lxa-bis">bis ${esc(lxTagKurz(w.bis))}</span></header>${w.text?`<p class="lxa-tx">${esc(w.text)}</p>`:""}${T.length?`<div class="lxa-th">${T.map(e=>{const f=!!(KW.fort[e.id]||{}).abgeschlossen,lb=e.lbNum||String(e.phase||"").replace("lb","");return`<button type="button" class="lxa-t${f?" ok":""}" data-kw="thema" data-id="${esc(e.id)}"><i class="lxa-m">${f?"✓":""}</i><span class="lxa-tn">${lb?`<small>Lernbereich ${esc(lb)}</small>`:""}<b>${esc(kwKurz(e))}</b></span><em aria-hidden="true">›</em></button>`}).join("")}</div>`:""}</section>`};
- return`${kwSchuelerBanner()}<div class="kw kw-seite"><button class="secondary lxa-back" onclick="go('unterricht')">← Meine Lernpfade</button>${pageHead("PÄDAGOGIK / PSYCHOLOGIE","Deine Arbeitsaufträge","Das steht diese Woche an. Öffne ein Thema und arbeite dich durch Check-in, Infotext, Üben und Check-out.")}${W.length?W.map(karte).join(""):`<div class="kw-leer">Diese Woche gibt es keinen Arbeitsauftrag.</div>`}<div class="kw-aktionen" style="margin-top:14px"><button type="button" class="secondary" onclick="go('start')">Alle Themen ansehen</button></div></div>${footer()}`;
+async function renderPPAuftraege() {
+ await kwLaden().catch(() => {}), await lxWaLaden().catch(() => {}), await ppmLaden().catch(() => {}), await ppmMeineLaden().catch(() => {});
+ const e = lxHeute(),
+  t = (LXWA.d || []).filter(i => (i.bis || "") >= e && (!i.fach || /dagogik/.test(i.fach))).sort((i, r) => (i.bis || "") < (r.bis || "") ? -1 : 1),
+  n = i => {
+   const r = (i.themen || []).map(kwThemaById).filter(Boolean),
+    opt = (i.optional || []).map(lxaOptZeile).join("");
+   if (!r.length && !opt && !i.text) return "";
+   return `<section class="lxa-k"><header><span class="lxa-fach">${esc(i.fach||"P\xE4dagogik / Psychologie")}</span><span class="lxa-bis">bis ${esc(lxTagKurz(i.bis))}</span></header>${i.text?`<p class="lxa-tx">${esc(i.text)}</p>`:""}${r.length?`<div class="lxa-th">${r.map(a=>{const s=!!(KW.fort[a.id]||{}).abgeschlossen,l=a.lbNum||String(a.phase||"").replace("lb","");return`<button type="button" class="lxa-t${s?" ok":""}" data-kw="thema" data-id="${esc(a.id)}"><i class="lxa-m">${s?"\u2713":""}</i><span class="lxa-tn">${l?`<small>Lernbereich ${esc(l)}</small>`:""}<b>${esc(kwKurz(a))}</b></span><em aria-hidden="true">\u203A</em></button>`
+  }).join("")
+} < /div>`:""}${opt?`<div class="lxa-th">${opt}</div > `:""}</section>`
+};
+return `${kwSchuelerBanner()}<div class="kw kw-seite"><button class="secondary lxa-back" onclick="go('unterricht')">\u2190 Meine Lernpfade</button>${pageHead("P\xC4DAGOGIK / PSYCHOLOGIE","Deine Arbeitsauftr\xE4ge","Das steht diese Woche an. \xD6ffne ein Thema und arbeite dich durch Check-in, Informieren, \xDCben und Check-out.")}${t.length?t.map(n).join(""):'<div class="kw-leer">Diese Woche gibt es keinen Arbeitsauftrag.</div>'}<div class="kw-aktionen" style="margin-top:14px"><button type="button" class="secondary" onclick="go('start')">Alle Themen ansehen</button></div></div>${footer()}`
 }
 async function renderKwThema(){
  await kwLaden();
@@ -24085,7 +24312,15 @@ function lxCoHinweise(){
  return out;
 }
 async function lxHinweisBox() {
- return lxHinweisBox0()
+ const h = await lxHinweisBox0();
+ if (!kwLehrer()) return h;
+ let x = "";
+ try {
+  x = await lxHilfeBox()
+ } catch (e) {
+  console.warn("Hilfe-Box:", e)
+ }
+ return x + h
 }
 
 /* ---------- Neue Lernstände: Check-in, Check-out, Übungen, Tests ---------- */
@@ -25244,49 +25479,70 @@ async function lbLoesen(feld){
 async function pp12Loesen(d){lbLoesenDialog("z",d);}
 // ---- Lernübersichten aus der Repo-Datei bereitstellen ----
 // Datei: lernuebersichten/lernuebersichten.json (Liste von Einträgen: id, thema, unter, datum (optional, nur F12Sb), modul (optional: Modultitel oder Liste von Titeln), frage, wissen, mitte, begriffe, zusammen, fall, anker)
-async function lbBereitstellen(){
- if(!kwLehrer())return;
- let liste;
- try{
-  const r=await fetch("lernuebersichten/lernuebersichten.json?v="+Date.now());
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  liste=await r.json();
- }catch(err){console.error("Lernübersichten-Datei:",err);toast("Die Datei lernuebersichten/lernuebersichten.json wurde nicht gefunden.");return;}
- if(!Array.isArray(liste)||!liste.length){toast("Die Datei enthält keine Lernübersichten.");return;}
- if(!confirm(liste.length+" Lernübersicht"+(liste.length===1?"":"en")+" bereitstellen? Bereits bereitgestellte werden mit dem Inhalt aus der Datei überschrieben (deine Änderungen an diesen Whiteboards gehen verloren). Eigene Kopien der Schüler:innen bleiben unverändert."))return;
- let neu=0,akt=0,fehler=0;
- for(const e of liste){
-  try{
-   if(!e.id||!e.thema)throw new Error("id oder thema fehlt");
-   const alt=await getDocs(query(collection(db,"whiteboards"),where("lernKey","==",e.id)));
-   let bid;
-   if(alt.docs.length){
-    bid=alt.docs[0].id;
-    const its=await getDocs(query(collection(db,"whiteboardItems"),where("boardId","==",bid)));
-    for(let i=0;i<its.docs.length;i+=20)await Promise.all(its.docs.slice(i,i+20).map(d=>deleteDoc(doc(db,"whiteboardItems",d.id))));
-    await updateDoc(doc(db,"whiteboards",bid),{title:(e.thema+" – Lernübersicht").slice(0,120)});
-    akt++;
-   }else{
-    const r=await addDoc(collection(db,"whiteboards"),{title:(e.thema+" – Lernübersicht").slice(0,120),description:"Lernübersicht: Zusammenfassung der Lehrkraft, Schüler:innen bekommen eine eigene Kopie zum Ergänzen",art:"tafel",schreibschutz:true,seiten:1,bg:"weiss",lernVorlage:true,lernKey:e.id,createdBy:currentUser.uid,createdByName:anzeigeName(profile,currentUser),createdAt:serverTimestamp()});
-    bid=r.id;neu++;
-   }
-   await lbItemsSchreiben(bid,lbLernItems(0,0,e.thema,e));
-   if(e.modul&&typeof ppmLaden==="function"){
-    await ppmLaden(true);
-    const namen=(Array.isArray(e.modul)?e.modul:[e.modul]).map(x=>String(x).trim().toLowerCase());
-    for(const m of PPM.liste){
-     if(LB_AUSGENOMMEN.includes(m.modul))continue;
-     if(namen.includes(String(lbModulTitel(m)).trim().toLowerCase()))await updateDoc(doc(db,"ppModule",m.id),{lernBoardId:bid});
-    }
-   }
-   if(e.datum&&typeof PP12_CACHE!=="undefined"){
-    await setDoc(doc(db,"lehrplanTafeln",e.datum),{lernBoardId:bid},{merge:true});
-    PP12_CACHE.tafeln[e.datum]={...(PP12_CACHE.tafeln[e.datum]||{}),lernBoardId:bid};
-   }
-  }catch(err){fehler++;console.error("Lernübersicht bereitstellen:",e&&e.id,err);}
+async function lbBereitstellen() {
+ if (!isTeacher()) return;
+ let e;
+ try {
+  const r = await fetch("lernuebersichten/lernuebersichten.json?v=" + Date.now());
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  e = await r.json()
+ } catch (r) {
+  console.error("Lern\xFCbersichten-Datei:", r), toast("Die Datei lernuebersichten/lernuebersichten.json wurde nicht gefunden.");
+  return
  }
- toast(`Lernübersichten: ${neu} neu, ${akt} aktualisiert${fehler?`, ${fehler} Fehler (Konsole)`:""}.`);
- await render();
+ if (!Array.isArray(e) || !e.length) {
+  toast("Die Datei enth\xE4lt keine Lern\xFCbersichten.");
+  return
+ }
+ if (!confirm(e.length + " Lern\xFCbersicht" + (e.length === 1 ? "" : "en") + " bereitstellen und mit ihren Themen verkn\xFCpfen? Bereits bereitgestellte werden mit dem Inhalt aus der Datei \xFCberschrieben (deine \xC4nderungen an diesen Whiteboards gehen verloren). Eigene Kopien der Sch\xFCler:innen bleiben unver\xE4ndert.")) return;
+ let t = 0,
+  n = 0,
+  i = 0,
+  lv = 0;
+ for (const r of e) try {
+  if (!r.id || !r.thema) throw new Error("id oder thema fehlt");
+  const a = await getDocs(query(collection(db, "whiteboards"), where("lernKey", "==", r.id)));
+  let s;
+  if (a.docs.length) {
+   s = a.docs[0].id;
+   const l = await getDocs(query(collection(db, "whiteboardItems"), where("boardId", "==", s)));
+   for (let o = 0; o < l.docs.length; o += 20) await Promise.all(l.docs.slice(o, o + 20).map(d => deleteDoc(doc(db, "whiteboardItems", d.id))));
+   await updateDoc(doc(db, "whiteboards", s), {
+    title: (r.thema + " \u2013 Lern\xFCbersicht").slice(0, 120)
+   }), n++
+  } else s = (await addDoc(collection(db, "whiteboards"), {
+   title: (r.thema + " \u2013 Lern\xFCbersicht").slice(0, 120),
+   description: "Lern\xFCbersicht: Zusammenfassung der Lehrkraft, Sch\xFCler:innen bekommen eine eigene Kopie zum Erg\xE4nzen",
+   art: "tafel",
+   schreibschutz: !0,
+   seiten: 1,
+   bg: "weiss",
+   lernVorlage: !0,
+   lernKey: r.id,
+   createdBy: currentUser.uid,
+   createdByName: anzeigeName(profile, currentUser),
+   createdAt: serverTimestamp()
+  })).id, t++;
+  if (await lbItemsSchreiben(s, lbLernItems(0, 0, r.thema, r)), r.modul && typeof ppmLaden == "function") {
+   await ppmLaden(!0);
+   const l = (Array.isArray(r.modul) ? r.modul : [r.modul]).map(o => String(o).trim().toLowerCase());
+   for (const o of PPM.liste) LB_AUSGENOMMEN.includes(o.modul) || l.includes(String(lbModulTitel(o)).trim().toLowerCase()) && await updateDoc(doc(db, "ppModule", o.id), {
+    lernBoardId: s
+   })
+  }
+  lv += await lbKwVerknuepfen(r, s);
+  r.datum && typeof PP12_CACHE < "u" && (await setDoc(doc(db, "lehrplanTafeln", r.datum), {
+   lernBoardId: s
+  }, {
+   merge: !0
+  }), PP12_CACHE.tafeln[r.datum] = {
+   ...PP12_CACHE.tafeln[r.datum] || {},
+   lernBoardId: s
+  })
+ } catch (a) {
+  i++, console.error("Lern\xFCbersicht bereitstellen:", r && r.id, a)
+ }
+ toast(`Lern\xFCbersichten: ${t} neu, ${n} aktualisiert, ${lv} mit Themen verkn\xFCpft${i?`, ${i} Fehler (Konsole)`:""}.`), await render()
 }
 // ---- Lernübersichten für ein Thema auswählen (Baustein „Lernübersicht“): legt fehlende Whiteboards automatisch aus der Datei an ----
 async function lbEintragSicher(e){
@@ -27086,3 +27342,1226 @@ var EW_ALT = {
  t: "afb2",
  a: "afb3"
 };
+document.addEventListener("click", e => {
+ const b = e.target.closest && e.target.closest("[data-lspr]");
+ if (b) {
+  window.__prLb = Number(b.dataset.lspr);
+  render()
+ }
+});
+
+function lxNeuFarbe(fach) {
+ const k = lxFachKey(fach);
+ return (LX_FACHFARBEN[k] || ["#64748B"])[0]
+}
+function lxNeuKurz(fach) {
+ const k = lxFachKey(fach);
+ return LXN_KURZ[k] || ""
+}
+function lxNeuWoche() {
+ const t = window.__lxWo || 0,
+  n = new Date;
+ n.setDate(n.getDate() + t * 7);
+ const i = n.getDay() || 7,
+  r = new Date(n);
+ r.setDate(n.getDate() - i + 1);
+ const days = [0, 1, 2, 3, 4].map(p => {
+  const b = new Date(r);
+  b.setDate(r.getDate() + p);
+  return lxIso(b)
+ });
+ const c = new Date(Date.UTC(r.getFullYear(), r.getMonth(), r.getDate() + 3)),
+  u = new Date(Date.UTC(c.getUTCFullYear(), 0, 1));
+ return {
+  off: t,
+  days,
+  kw: Math.ceil(((c - u) / 864e5 + 1) / 7)
+ }
+}
+function lxOptKey(o) {
+ return String(o.eaId || o.url || o.thema || (o.kurs && o.kurs.id) || o.titel || o.art || "")
+}
+function lxOptEa(o) {
+ if (!o) return "";
+ if (o.kind === "ea") return String(o.eaId || "");
+ if (!o.kurs) return "";
+ const m = ppmById(o.kurs.id),
+  k = m && m.modul === "selbstlern" ? String(m.kursId || "") : "";
+ return k.startsWith("ea:") ? k.slice(3) : ""
+}
+function lxOptStartHTML(o) {
+ const ea = lxOptEa(o);
+ if (ea) return `<button type="button" class="primary" data-kw="ea" data-id="${esc(ea)}" onclick="closeModal()">Starten</button>`;
+ try {
+  if (o.kurs) return ppmById(o.kurs.id) ? `<button type="button" class="primary" data-kw="modul" data-id="${esc(o.kurs.id)}" onclick="closeModal()">Starten</button>` : "";
+  if (o.kind === "ea") return `<button type="button" class="primary" data-kw="ea" data-id="${esc(o.eaId)}" onclick="closeModal()">Starten</button>`;
+  if (o.kind === "url") {
+   const u = String(o.url || "");
+   if (u.startsWith("fa:")) return `<button type="button" class="primary" data-kw="faueb" data-id="${esc(u.slice(3))}" onclick="closeModal()">Starten</button>`;
+   return `<a class="primary" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener">Starten</a>`
+  }
+  if (o.thema) return `<button type="button" class="primary" data-kw="thema" data-id="${esc(o.thema)}" onclick="closeModal()">Zum Thema</button>`
+ } catch {}
+ return ""
+}
+function lxNeuCards(all) {
+ const heute = lxHeute(),
+  cards = [],
+  seen = new Set();
+ const grenze = (() => {
+   const d = new Date(heute + "T12:00:00");
+   d.setDate(d.getDate() - 21);
+   return lxIso(d)
+  })(),
+  lehr = isTeacher();
+ const aufs = (LXWA.d || []).filter(a => (a.bis || "") >= heute || (!lehr && (a.bis || "") >= grenze && (a.themen || []).length > 0)).sort((x, y) => (x.bis || "") < (y.bis || "") ? -1 : (x.bis || "") > (y.bis || "") ? 1 : 0);
+ const add = c => {
+  const k = c.fach + "|" + (c.tid || ("lb" + c.lb) || c.aid) + "|" + (c.frei ? c.aid : "") + "|" + (c.opt ? lxOptKey(c.opt) : "");
+  if (seen.has(k)) return;
+  seen.add(k);
+  {
+   const d = (LXWA.d || []).find(x => x.id === c.aid);
+   c.o = d && d.ord ? d.ord[lxCk(c)] : void 0
+  }
+  cards.push(c)
+ };
+ aufs.forEach(a => {
+  const kz = a.kz || lxKzVon(a.vonName),
+   ids = a.themen || [],
+   pr = a.projekte || [];
+  ids.forEach(id => {
+   const th = kwThemaById(id);
+   if (th) add({
+    fach: a.fach || "",
+    titel: kwKurz(th),
+    bis: a.bis || "",
+    hint: a.text || "",
+    kz,
+    tid: id,
+    aid: a.id
+   })
+  });
+  pr.forEach(lb => {
+   const ph = (a.bis || "") < heute ? null : kwPhase(lb);
+   if (ph) add({
+    fach: a.fach || "",
+    titel: "Projekt LB " + lb + (ph.titel ? ": " + ph.titel : ""),
+    bis: a.bis || "",
+    hint: a.text || "",
+    kz,
+    lb,
+    aid: a.id
+   })
+  });
+  (a.optional || []).forEach(o => {
+   if (o && (o.art || o.kind || o.kurs)) {
+    const t = lxOptTitel(o) || o.art || "Optionale Aufgabe";
+    add({
+     fach: a.fach || "",
+     titel: t,
+     bis: a.bis || "",
+     hint: String(a.text || "").trim() || LXOPT_HINT[o.art] || "",
+     kz,
+     aid: a.id,
+     frei: true,
+     opt: o
+    })
+   }
+  });
+  if (!ids.length && !pr.length && !(a.optional || []).length) {
+   const tx = String(a.text || "").trim();
+   add({
+    fach: a.fach || "",
+    titel: tx ? (tx.length > 60 ? tx.slice(0, 58) + "\u2026" : tx) : "Arbeitsauftrag",
+    bis: a.bis || "",
+    hint: tx,
+    kz,
+    aid: a.id,
+    frei: true
+   })
+  }
+ });
+ const PP = "P\u00e4dagogik / Psychologie";
+ if (0 && !cards.some(c => c.fach === PP)) {
+  try {
+   const ph = LX_CFG.phasen().slice().sort((x, y) => x.start < y.start ? -1 : 1),
+    cur = ph.find(x => x.start <= heute && heute <= x.end) || ph.find(x => x.start > heute) || ph[ph.length - 1];
+   kwThemenSicht(cur).slice(0, 6).forEach(th => add({
+    fach: PP,
+    titel: kwKurz(th),
+    bis: "",
+    hint: "",
+    kz: "",
+    tid: th.id,
+    aid: ""
+   }))
+  } catch {}
+ }
+ cards.sort((x, y) => (x.o == null ? 1e9 : x.o) - (y.o == null ? 1e9 : y.o));
+ const rank = {};
+ cards.forEach(c => {
+  const f = c.tid ? (KW.fort[c.tid] || {}) : {};
+  c.done = !all && !!f.abgeschlossen;
+  c.over = !c.done && !!c.bis && c.bis < heute;
+  c.begun = Object.keys(f).length > 0;
+  if (!c.done) {
+   rank[c.fach] = (rank[c.fach] || 0) + 1;
+   c.rang = rank[c.fach]
+  } else c.rang = 0
+ });
+ const out = cards.sort((x, y) => (x.done - y.done) || ((x.rang || 99) - (y.rang || 99)) || ((x.bis || "9") < (y.bis || "9") ? -1 : (x.bis || "9") > (y.bis || "9") ? 1 : 0));
+ window.__lx3Fertig = out.filter(c => c.done).length;
+ return out.filter(c => !c.done)
+}
+function lxNewsBanner(N) {
+ const t = Date.now(),
+  L = (N || []).filter(x => {
+   const d = x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : t;
+   return t - d < 14 * 864e5
+  }).slice(0, 3);
+ return L.length ? `<section class="lxs-msg" role="status" aria-label="News"><h2>News von deinen Lehrkr\xE4ften</h2>${L.map(x=>{const d=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toLocaleDateString("de-DE"):"";return`<div class="lxs-msg1"><b>${esc(x.title||"")}</b><span>${esc(x.text||"")}</span><small>${esc(x.authorName||"")}${d?" \xB7 "+d:""}</small></div>`}).join("")}</section>` : ""
+}
+function lxOptThemen() {
+ const A = typeof KW_THEMEN < "u" ? KW_THEMEN : PP_EINHEITEN;
+ return A.filter(x => !x.leistung && x.typ !== "projekt").map(x => ({
+  id: x.id,
+  lb: x.lbNum || Number(String(x.phase || "").replace(/\D/g, "")) || 0,
+  name: kwKurz(x)
+ }))
+}
+function lxOptTitel(o) {
+ if (o.kurs) return o.kurs.titel;
+ if (o.titel) return o.titel;
+ try {
+  return kwKurz(kwThemaById(o.thema))
+ } catch {
+  return ""
+ }
+}
+function lxOptTxt(o) {
+ const t = lxOptTitel(o);
+ return o.art + (o.afb ? " " + o.afb : "") + (t ? ": " + t : "")
+}
+async function lxOptKatalog(art, afb) {
+ const TH = lxOptThemen(),
+  L = [];
+ if (art === "Selbstlernkurs") {
+  const ids = [];
+  TH.forEach(t => [
+   ["", ""],
+   ["-plus", " \u00B7 Stufe II"],
+   ["-vertieft", " \u00B7 Stufe III"]
+  ].forEach(([sf, lab]) => ids.push({
+   t,
+   id: t.id + sf,
+   lab
+  })));
+  const I = await Promise.all(ids.map(o => einarbeitungInfo(o.id).catch(() => null)));
+  ids.forEach((o, i) => {
+   const n = I[i];
+   n && !n.entwurf && L.push({
+    lb: o.t.lb,
+    label: o.t.name + ": " + (n.titel || "") + o.lab,
+    o: {
+     kind: "ea",
+     eaId: o.id,
+     titel: (n.titel || o.t.name) + o.lab
+    }
+   })
+  });
+  const X = ["f12-transfer", "f12-bindung-transfer"],
+   XI = await Promise.all(X.map(x => einarbeitungInfo(x).catch(() => null)));
+  X.forEach((x, i) => {
+   const n = XI[i];
+   n && !n.entwurf && L.push({
+    lb: n.lb || 0,
+    label: "Transfer-Training: " + n.titel,
+    o: {
+     kind: "ea",
+     eaId: x,
+     titel: n.titel
+    }
+   })
+  })
+ } else if (art === "Fachaufsatztraining") {
+  const F = await faLaden().catch(() => []);
+  (F || []).forEach(f => {
+   const t = TH.find(x => x.id === f.thema);
+   L.push({
+    lb: f.lb || (t ? t.lb : 0),
+    label: (t ? t.name + ": " : "") + f.titel,
+    o: {
+     kind: "url",
+     url: "fa:" + f.id,
+     titel: f.titel
+    }
+   })
+  });
+  const T = typeof KW_TRAININGS_ALLE < "u" ? KW_TRAININGS_ALLE : [],
+   I = await Promise.all(T.map(x => einarbeitungInfo(x).catch(() => null)));
+  T.forEach((x, i) => {
+   const n = I[i];
+   n && !n.entwurf && L.push({
+    lb: n.lb || 0,
+    label: "Training: " + n.titel,
+    o: {
+     kind: "ea",
+     eaId: x,
+     titel: n.titel
+    }
+   })
+  })
+ } else if (art.startsWith("\u00DCbungsaufgabe") || art === "K-Prim-Test") {
+  const U = await kwUbKatalog().catch(() => []),
+   want = ({
+    "AFB I": 1,
+    "AFB II": 2,
+    "AFB III": 3
+   })[afb] || 1;
+  (U || []).forEach(u => {
+   const url = "uebungsbausteine/station.html?s=" + u.id,
+    m = lxUebMeta({
+     url
+    }, "uebung", {
+     fa: [],
+     ub: U
+    }, {
+     thema: "",
+     kurz: ""
+    }, {
+     lbNum: 1
+    }),
+    kp = /K-Prim/i.test(m.art || "");
+   if (art === "K-Prim-Test" ? !kp : kp) return;
+   if (!kp) {
+    const ix = ({
+     b: 1,
+     t: 2,
+     a: 3
+    })[lxBereichArt(m.art, m.niv === "a" ? "vertiefung3" : m.niv === "e" ? "vertiefung2" : "uebung")] || 1;
+    if (ix !== want) return
+   }
+   L.push({
+    lb: m.lb || 0,
+    label: (m.thema ? m.thema + ": " : "") + u.titel + (m.art ? " (" + m.art + ")" : ""),
+    o: {
+     kind: "url",
+     url,
+     titel: u.titel
+    }
+   })
+  })
+ } else {
+  TH.forEach(t => L.push({
+   lb: t.lb,
+   label: t.name,
+   o: {
+    kind: "thema",
+    thema: t.id,
+    titel: t.name
+   }
+  }))
+ }
+ return L
+}
+async function lxOptLaden() {
+ const el = id => document.getElementById(id),
+  s = el("waOptThema"),
+  a = el("waOptArt");
+ if (!s || !a) return;
+ const art = a.value;
+ if (art === "Nachbereitung Schulaufgabe/Kurzarbeit") return;
+ const afb = (el("waOptAfb") || {}).value || "AFB I";
+ s.innerHTML = "<option>Lade \u2026</option>";
+ s.disabled = !0;
+ let L = [];
+ try {
+  L = await lxOptKatalog(art, afb)
+ } catch (e) {
+  console.error("Optionale Aufgabe laden:", e)
+ }
+ if (el("waOptArt") && el("waOptArt").value !== art) return;
+ L.sort((x, y) => (x.lb || 99) - (y.lb || 99) || String(x.label).localeCompare(String(y.label), "de"));
+ window.__optCat = L;
+ const lbs = [...new Set(L.map(x => x.lb || 0))].sort((x, y) => (x || 99) - (y || 99));
+ s.innerHTML = L.length ? lbs.map(n => `<optgroup label="${n?"Lernbereich "+n:"Weitere"}">${L.map((x,i)=>(x.lb||0)===n?`<option value="${i}">${esc(x.label)}</option>`:"").join("")}</optgroup>`).join("") : '<option value="">Keine Eintr\u00E4ge gefunden</option>';
+ s.disabled = !1
+}
+function lxOptFormHTML() {
+ return `<details class="lxw-lb lxw-opt" style="--c:#64748B"><summary><b>Optionale Aufgabe</b><span class="lxw-n"></span></summary><div class="lxw-optbox"><p class="lxw-hint">Zus\u00E4tzlich zu den Themen: eine freiwillige Aufgabe f\u00FCr die Sch\u00FCler:innen. Nach der Art erscheinen alle passenden Inhalte aus Lernbereich 1 bis 4.</p><label>Art<select id="waOptArt">${LXOPT_ARTEN.map(a=>`<option>${esc(a)}</option>`).join("")}</select></label><label id="waOptAfbW" hidden>Anforderungsbereich<select id="waOptAfb"><option>AFB I</option><option>AFB II</option><option>AFB III</option></select></label><label id="waOptThemaW">Auswahl<select id="waOptThema"><option>Wird beim \u00D6ffnen geladen \u2026</option></select></label><label id="waOptTrW" hidden>Selbstlernkurs zur Nachbereitung<select id="waOptTr"><option value="">Lade \u2026</option></select></label><button type="button" class="secondary" data-wo="add">Optionale Aufgabe hinzuf\u00FCgen</button><div id="waOptListe" class="lxw-optl">${lxOptListeHTML()}</div></div></details>`
+}
+function lxOptListeHTML() {
+ const L = window.__waOpt || [];
+ return L.length ? L.map((o, i) => `<div class="lxw-optz"><span>${esc(lxOptTxt(o))}</span><button type="button" class="secondary" data-wo="rm" data-i="${i}" title="Entfernen">\u2715</button></div>`).join("") : ""
+}
+async function lxOptVorbereiten(lb) {
+ const out = [];
+ for (const o of window.__waOpt || []) {
+  if (o.kursEa) {
+   const b = await einarbeitungInfo(o.kursEa).catch(() => null),
+    m = await addDoc(collection(db, "ppModule"), {
+     modul: "selbstlern",
+     lb: lb || 1,
+     titel: b ? b.titel : o.kursTitel,
+     start: "",
+     dauer: "w1",
+     wochen: 1,
+     notiz: "",
+     kursId: "ea:" + o.kursEa,
+     themen: [],
+     training: !0,
+     ord: 0,
+     createdBy: currentUser.uid,
+     createdAt: serverTimestamp()
+    });
+   out.push({
+    art: o.art,
+    kurs: {
+     id: m.id,
+     titel: b ? b.titel : o.kursTitel
+    }
+   })
+  } else out.push(o)
+ }
+ window.__waOpt = [];
+ try {
+  await ppmLaden(!0)
+ } catch {}
+ return out
+}
+function lxOptionalHTML() {
+ const R = [];
+ (LXWA.d || []).filter(u => (u.bis || "") >= lxHeute()).forEach(u => (u.optional || []).forEach(o => R.push({
+  u,
+  o
+ })));
+ if (!R.length) return "";
+ return `<section class="lxs-ob"><h2>Optionale Aufgaben</h2><p>Freiwillig. Das hilft dir beim \u00DCben und Vertiefen.</p>${R.map(({u,o})=>{const fc=lxFachFarbe(u.fach||""),n=lxOptTitel(o),ea=lxOptEa(o);let b="";if(ea)b=` < button type = "button"
+ class = "primary"
+ data - kw = "ea"
+ data - id = "${esc(ea)}" > Starten < /button>`;else if(o.kurs)b=ppmById(o.kurs.id)?`<button type="button" class="primary" data-kw="modul" data-id="${esc(o.kurs.id)}">Starten</button > `:"";else if(o.kind==="ea")b=` < button type = "button"
+ class = "primary"
+ data - kw = "ea"
+ data - id = "${esc(o.eaId)}" > Starten < /button>`;else if(o.kind==="url")try{b=kwDateiHTML(o.titel||"Aufgabe",o.url,"","")}catch{b=""}else b=`<button type="button" class="primary" data-kw="thema" data-id="${esc(o.thema||"")}">Zum Thema</button > `;return` < div class = "lxs-ob1"
+ style = "cursor:pointer;--fc:${fc.c};--fb:${fc.bg}" > < span > < small > $ {
+  esc(u.fach || "")
+ }
+ \u00B7 $ {
+  esc(o.art)
+ }
+ $ {
+  o.afb ? " \u00B7 " + esc(o.afb) : ""
+ }
+ \u00B7 bis $ {
+  esc(lxTagKurz(u.bis))
+ } < /small><b>${esc(n)}</b > < small > $ {
+  esc(LXOPT_HINT[o.art] || "")
+ } < /small></span > $ {
+  b
+ } < /div>`}).join("")}</section > `}
+function lxNeuStart(e, alt) {
+ try {
+  return lxNeuStartX(e)
+ } catch (err) {
+  console.error("Startseite neu:", err);
+  return alt
+ }
+}
+function lxNeuStartX(e) {
+ const W = lxNeuWoche(),
+  days = W.days,
+  heute = lxHeute(),
+  T = lxLehrerSicht(),
+  uid = currentUser && currentUser.uid,
+  L = ["Mo", "Di", "Mi", "Do", "Fr"];
+ const pt = (LXWA.pt || []).filter(p => !p.uid || T || p.uid === uid),
+  an = LXWA.an || [];
+ const pad = h => (h < 10 ? "0" : "") + h,
+  hr = z => Math.max(0, parseInt(String(z || "").slice(0, 2), 10) || 0);
+ const attrFor = p => !T && p.art !== "Projekt" ? "" : p.modulId && !T ? `data-kw="modul" data-id="${esc(p.modulId)}"` : `data-ptinfo="${esc(p.id||"")}"`;
+ /* Projektbalken */
+ const bars = [];
+ pt.filter(p => lxPtBis(p) > p.datum && (T || p.art === "Projekt")).forEach(p => {
+  const a = days.findIndex(d => lxPtAn(p, d));
+  if (a < 0) return;
+  let b = a;
+  days.forEach((d, ix) => {
+   if (lxPtAn(p, d)) b = ix
+  });
+  const isP = p.art === "Projekt";
+  bars.push({
+   a,
+   b,
+   c: isP ? (p.fach ? lxNeuFarbe(p.fach) : "#6B3F9B") : "#7a8fa3",
+   opt: !!p.optional && !isP,
+   txt: (p.art || "Termin") + (p.titel ? ": " + p.titel : ""),
+   sub: lxPtDat(p) + (p.fach && lxNeuKurz(p.fach) ? " \u00b7 " + lxNeuKurz(p.fach) : ""),
+   at: attrFor(p),
+   del: ""
+  })
+ });
+ const linked = new Set(pt.map(p => p.modulId).filter(Boolean));
+ (typeof PPM !== "undefined" && PPM.liste || []).filter(m => m.modul === "projekt" && !linked.has(m.id)).forEach(m => {
+  let w = [];
+  try {
+   w = ppmWochen(m)
+  } catch {}
+  if (!w.length) return;
+  const s0 = w[0].start,
+   s1 = w[w.length - 1].end,
+   a = days.findIndex(d => d >= s0 && d <= s1);
+  if (a < 0) return;
+  let b = a;
+  days.forEach((d, ix) => {
+   if (d >= s0 && d <= s1) b = ix
+  });
+  const fs = m.faecher || [];
+  bars.push({
+   a,
+   b,
+   c: fs.length === 1 ? lxNeuFarbe(fs[0]) : "#6B3F9B",
+   opt: false,
+   txt: "Projekt: " + lbModulTitelX(m),
+   sub: fmtKurz(s0) + "\u2013" + fmtKurz(s1),
+   at: `data-kw="modul" data-id="${esc(m.id)}"`,
+   del: T ? `<button type="button" class="lx3-x" data-pjdel="${esc(m.id)}" title="Projekt l\u00f6schen">\u2715</button>` : ""
+  })
+ });
+ bars.sort((x, y) => x.a - y.a || y.b - x.b);
+ const lanes = [];
+ bars.forEach(b => {
+  let k = lanes.findIndex(l => l < b.a);
+  if (k < 0) {
+   k = lanes.length;
+   lanes.push(-1)
+  }
+  lanes[k] = b.b;
+  b.lane = k
+ });
+ const nL = lanes.length;
+ /* Stundenbereich */
+ let h0 = 8,
+  h1 = 15;
+ const rng = (z, zb) => {
+  if (!z) return;
+  h0 = Math.min(h0, hr(z));
+  const m = zb ? hr(zb) - (String(zb).slice(3, 5) === "00" ? 1 : 0) : hr(z);
+  h1 = Math.max(h1, m, hr(z))
+ };
+ pt.forEach(p => {
+  if (days.some(d => lxPtAn(p, d)) && !(lxPtBis(p) > p.datum)) rng(p.zeit, p.zeitBis)
+ });
+ an.forEach(x => {
+  if (days.some(d => lxPtAn(x, d))) rng(x.zeit, x.zeitBis)
+ });
+ h0 = Math.max(6, h0);
+ h1 = Math.min(20, h1);
+ const anW = an.filter(x => days.some(d => lxPtAn(x, d)) && x.zeit);
+ const hatAn = anW.length > 0;
+ /* Zeile ohne Uhrzeit */
+ const ohne = days.map(d => {
+  const arr = [];
+  pt.filter(p => !(lxPtBis(p) > p.datum) && lxPtAn(p, d) && !p.zeit && (T || p.art !== "Unterrichtsstunde")).forEach(p => arr.push(`<div class="lx3-t${p.optional?" opt":""}" ${attrFor(p)}${attrFor(p)?' role="button" tabindex="0"':""} title="${attrFor(p)?"Details":""}"><b>${esc(p.titel||p.art||"Termin")}</b>${p.fach&&lxNeuKurz(p.fach)?" \u00b7 "+esc(lxNeuKurz(p.fach)):""}</div>`));
+  (T ? [...new Set((LXWA.d || []).filter(a => a.bis === d).map(a => a.fach || ""))] : []).forEach(f => arr.push(`<div class="lx3-t ab"><b>F\u00e4llig</b> \u00b7 ${esc(lxNeuKurz(f)||f)}</div>`));
+  (e || []).filter(x => !x.done && x.dueDate === d).forEach(x => arr.push(`<div class="lx3-t pl"><b>${esc(x.title)}</b></div>`));
+  return arr
+ });
+ const hatOhne = ohne.some(a => a.length);
+ const rP = 2,
+  rO = rP + nL,
+  rH = rO + (hatOhne ? 1 : 0);
+ let g = `<div class="lx3-lab"></div>`.replace('class="lx3-lab"', 'class="lx3-lab" style="grid-row:1;grid-column:1"');
+ days.forEach((d, i) => {
+  g += `<div class="lx3-dk${d===heute?" heute":""}" style="grid-row:1;grid-column:${i+2}">${L[i]} ${fmtKurz(d)}</div>`
+ });
+ for (let k = 0; k < nL; k++) {
+  g += `<div class="lx3-lab" style="grid-row:${rP+k};grid-column:1">${k?"":"Projekt"}</div>`
+ }
+ bars.forEach(b => {
+  g += `<div class="lx3-b${b.opt?" opt":""}" style="grid-row:${rP+b.lane};grid-column:${b.a+2}/${b.b+3};--c:${b.c}" ${b.at}${b.at?' role="button" tabindex="0"':""} title="${esc(b.txt)}"><span><b>${esc(b.txt)}</b><small>${esc(b.sub)}</small></span>${b.del}</div>`
+ });
+ if (hatOhne) {
+  g += `<div class="lx3-lab" style="grid-row:${rO};grid-column:1">ganzt\u00e4gig</div>`;
+  days.forEach((d, i) => {
+   g += `<div class="lx3-o" style="grid-row:${rO};grid-column:${i+2}">${ohne[i].join("")}</div>`
+  })
+ }
+ for (let h = h0; h <= h1; h++) {
+  const row = rH + (h - h0);
+  g += `<div class="lx3-lab lx3-st" style="grid-row:${row};grid-column:1">${pad(h)}:00</div>`;
+  days.forEach((d, i) => {
+   const ks = [...new Set(anW.filter(x => lxPtAn(x, d) && x.zeit < pad(h + 1) + ":00" && (x.zeitBis || "23:59") > pad(h) + ":00").map(x => x.kz || "?"))].sort();
+   const ts = pt.filter(p => !(lxPtBis(p) > p.datum) && lxPtAn(p, d) && p.zeit && hr(p.zeit) === h).sort((x, y) => (x.zeit || "") < (y.zeit || "") ? -1 : 1)
+    .map(p => {
+     const fk = lxNeuKurz(p.fach);
+     return `<div class="lx3-t${p.optional?" opt":""}" ${attrFor(p)}${attrFor(p)?' role="button" tabindex="0"':""} title="${esc((p.art||"")+(p.titel?": "+p.titel:"")+(p.raum?" \u00b7 Raum "+p.raum:""))}"><b>${esc(lxZ(p))}</b> ${esc(p.titel||p.art||"Termin")}${fk?" \u00b7 "+esc(fk):""}${p.raum?" \u00b7 R. "+esc(p.raum):""}</div>`
+    }).join("");
+   g += `<div class="lx3-h${d===heute?" heute":""}" style="grid-row:${row};grid-column:${i+2}"><div class="lx3-ks">${hatAn?(ks.length?ks.map(k=>`<span class="lx3-kz">${esc(k)}</span>`).join(""):'<span class="lx3-no">\u2013</span>'):""}</div>${ts}</div>`
+  })
+ }
+ const names = {};
+ anW.forEach(x => {
+  if (x.kz && x.name) names[x.kz] = x.name
+ });
+ const kzLeg = Object.keys(names).sort().map(k => `<b>${esc(k)}</b> ${esc(names[k])}`).join(" \u00b7 ");
+ /* Auftragskarten */
+ const cards = lxNeuCards();
+ const btn = (c, i) => `<button type="button" class="lx3-c${c.done?" done":""}${c.over?" over":""}" data-lx3="${i}" style="--fc:${lxNeuFarbe(c.fach)}"><span class="lx3-r">${c.done?"\u2713":c.rang}</span><span class="lx3-ct"><small><i></i>${esc(c.fach||"Auftrag")}</small><b>${esc(c.titel)}</b><em>${c.over?"\u00fcberf\u00e4llig seit "+esc(lxTagKurz(c.bis)):c.bis?"bis "+esc(lxTagKurz(c.bis)):"laufende Phase"}</em>${(c.hint&&!(c.frei&&c.hint===c.titel))?`<u>Hinweis von ${esc(c.kz||"Lehrkraft")} lesen</u>`:""}</span></button>`;
+ const grp = [];
+ cards.forEach((c, i) => {
+  const f = c.fach || "Auftrag";
+  let G = grp.find(x => x.f === f);
+  G || grp.push(G = {
+   f,
+   l: []
+  });
+  G.l.push(btn(c, i))
+ });
+ const row = grp.map(G => {
+  const k = "f:" + G.f,
+   col = lxNeuFarbe(G.f);
+  return `<details class="lx3-fg lx3-fold" data-zk="${esc(k)}" style="--fc:${col}"${lx3Zu(k)?"":" open"}><summary class="lx3-fs"><i class="lx3-pf"></i><b>${esc(G.f)}</b><em>${G.l.length} ${G.l.length===1?"Auftrag":"Auftr\u00e4ge"}</em></summary><div class="lx3-row">${G.l.join("")}</div></details>`
+ }).join("");
+ window.__lx3Cards = cards;
+ const kopf = `<summary class="lx3-kopf"><h2><i class="lx3-pf"></i>Meine Woche \u00b7 KW ${W.kw} \u00b7 ${fmtKurz(days[0])}\u2013${fmtKurz(days[4])}</h2><div><button type="button" class="secondary" data-lxwo="${W.off-1}">\u2039</button><button type="button" class="secondary" data-lxwo="0">Diese Woche</button><button type="button" class="secondary" data-lxwo="${W.off+1}">\u203a</button></div></summary>`;
+ const leg = `<p class="lx3-leg"><span class="lx3-l pf">Pflichttermin</span><span class="lx3-l op">optional</span>${hatAn?'<span class="lx3-l kz">K\u00fcrzel oben rechts = Lehrkraft da</span>':""}<span class="lx3-l pj">Projekt \u00fcber mehrere Tage</span></p>`.replace("K\u00fcrzel", "K\u00fcrzel");
+ return `<div class="lx3"><details class="lx3-w lx3-fold" data-zk="woche"${lx3Zu("woche")?"":" open"}>${kopf}<div class="lx3-fb">${leg}<div class="lx3-gw"><div class="lx3-g">${g}</div></div>${kzLeg?`<p class="lx3-kl">${kzLeg}</p>`:""}</div></details>
+ <section class="lx3-auf"><h2>Auftr\u00e4ge f\u00fcr die Woche <small>Rang 1 zuerst \u00b7 Klick startet den Auftrag</small>${T?"":'<button type="button" class="secondary lx3-rang" onclick="lxZuPruefung()">F\u00fcr die Schulaufgabe lernen</button>'}${T&&cards.some(c=>c.aid)?'<button type="button" class="secondary lx3-rang" data-lx3rang="1">Reihenfolge \u00e4ndern</button>':""}</h2>${cards.length?`<div class="lx3-fgs">${row}</div>`:(window.__lx3Fertig>0?'<p class="lxs-leer">Alles erledigt \u2713 <button type="button" class="secondary" onclick="lxZuBearbeitet()">Bearbeitete Themen ansehen</button></p>':'<p class="lxs-leer">Diese Woche gibt es keine Auftr\u00e4ge.</p>')}</section></div>`
+}
+function lxNeuLos(c) {
+ const b = document.createElement("button");
+ b.type = "button";
+ b.style.display = "none";
+ if (c.tid) {
+  b.dataset.kw = "thema";
+  b.dataset.id = c.tid
+ } else if (c.lb) {
+  b.dataset.kw = "projekt";
+  b.dataset.lb = c.lb
+ } else return;
+ document.body.appendChild(b);
+ b.click();
+ b.remove()
+}
+function lxRangHtml() {
+ let cards = [];
+ try {
+  cards = lxNeuCards(!0).filter(c => c.aid)
+ } catch {}
+ if (!cards.length) return '<p class="lxw-hint">Noch keine Aufträge mit Themen vorhanden.</p>';
+ const by = {};
+ cards.forEach(c => {
+  (by[c.fach || "Auftrag"] = by[c.fach || "Auftrag"] || []).push(c)
+ });
+ return Object.keys(by).map(f => `<div class="lx3-rf"><h5 style="--fc:${lxNeuFarbe(f)}"><i></i>${esc(f)}</h5><div class="lx3-rl" data-rl="${esc(f)}">${by[f].map((c,i)=>`<div class="lx3-ri" data-aid="${esc(c.aid)}" data-k="${esc(lxCk(c))}"><span class="lx3-rh" title="Ziehen zum Verschieben" aria-label="Ziehen zum Verschieben">☰</span><span class="lx3-rn">${i+1}</span><span class="lx3-rt"><b>${esc(c.titel)}</b>${c.bis?"<small>bis "+esc(lxTagKurz(c.bis))+"</small>":""}</span><span class="lx3-rb"><button type="button" data-lxmv="-1" aria-label="Nach oben">▲</button><button type="button" data-lxmv="1" aria-label="Nach unten">▼</button></span></div>`).join("")}</div></div>`).join("")
+}
+function lxRangNum(l) {
+ [...l.children].forEach((it, i) => {
+  const n = it.querySelector(".lx3-rn");
+  if (n) n.textContent = i + 1
+ })
+}
+async function lxRangSave(l) {
+ lxRangNum(l);
+ const per = {};
+ [...l.children].forEach((it, i) => {
+  (per[it.dataset.aid] = per[it.dataset.aid] || {})[it.dataset.k] = i + 1
+ });
+ try {
+  for (const aid of Object.keys(per)) {
+   const d = (LXWA.d || []).find(x => x.id === aid);
+   if (!d) continue;
+   const ord = Object.assign({}, d.ord || {}, per[aid]);
+   await updateDoc(doc(db, "wochenauftraege", aid), {
+    ord
+   });
+   d.ord = ord
+  }
+  toast("Reihenfolge gespeichert.")
+ } catch (e) {
+  console.error(e);
+  toast("Die Reihenfolge konnte nicht gespeichert werden.")
+ }
+}
+function lxRangEnde() {
+ const g = window.__lxDrag;
+ if (!g) return;
+ window.__lxDrag = null;
+ g.it.classList.remove("drag");
+ lxRangSave(g.l)
+}
+async function lxHilfeBox() {
+ const r = await lxKlasseLaden();
+ await lxWaLaden().catch(() => {});
+ const S = r.schueler || [],
+  heute = lxHeute(),
+  proz = v => Math.round(v * 100) + " %";
+ const abg = (uid, tid) => !!(((r.fort || {})[uid] || {})[tid] || {}).abgeschlossen;
+ const hilfe = [];
+ LX_CFG.phasen().slice().sort((a, b) => a.lbNum - b.lbNum).forEach(ph => kwThemenVonPhase(ph).forEach(th => {
+  S.forEach(sc => {
+   const m = lxMetrik(sc.uid, th.id, r),
+    g = [];
+   let schwer = false;
+   if (m.ende && m.wcLetzt != null) {
+    if (m.wcLetzt < .5) {
+     g.push("Check-out " + proz(m.wcLetzt));
+     if (m.wcLetzt < .4) schwer = true
+    }
+   } else if (m.c && m.wcLetzt != null && m.wcLetzt < .5) {
+    g.push("Check-in " + proz(m.wcLetzt) + (m.wcAnz > 1 ? " (nach " + m.wcAnz + " Versuchen)" : ""));
+    if (m.wcLetzt < .4) schwer = true
+   }
+   if (m.ubN && m.ubLetzt != null && m.ubLetzt < .5) g.push("\u00dcbungen " + proz(m.ubLetzt) + " (auch nach Wiederholung)");
+   else if (m.ubN && m.ubErst != null && m.ubErst < .5) g.push("\u00dcbungen im 1. Versuch " + proz(m.ubErst));
+   if (m.faN && m.faQ != null && m.faQ < .5) g.push("Fachaufsatz-Training " + proz(m.faQ));
+   if (m.selbst === 1) g.push("f\u00fchlt sich noch unsicher");
+   if (g.length >= 2 || schwer) hilfe.push({
+    sc,
+    th,
+    g,
+    n: g.length + (schwer ? 1 : 0)
+   });
+  })
+ }));
+ hilfe.sort((a, b) => b.n - a.n || anzeigeName(a.sc).localeCompare(anzeigeName(b.sc), "de"));
+ const grenze = (() => {
+   const d = new Date(heute + "T12:00:00");
+   d.setDate(d.getDate() - 14);
+   return lxIso(d)
+  })(),
+  offen = [],
+  seen = new Set();
+ (LXWA.d || []).filter(a => a.bis && a.bis < heute && a.bis >= grenze).sort((a, b) => a.bis < b.bis ? -1 : 1).forEach(a => (a.themen || []).forEach(tid => {
+  if (seen.has(tid)) return;
+  seen.add(tid);
+  const o = S.filter(sc => !abg(sc.uid, tid));
+  if (o.length) offen.push({
+   tid,
+   bis: a.bis,
+   o,
+   n: S.length
+  })
+ }));
+ const nm = sc => esc(zName(anzeigeName(sc)));
+ const b1 = hilfe.length ? `<div class="lx-ueben"><b>Hier kannst du Begleitung anbieten</b><ul>${hilfe.slice(0,12).map(h=>`<li><b>${nm(h.sc)}</b> \u00b7 <button type="button" class="text-button" data-ls="thema" data-id="${esc(h.th.id)}">${esc(lsThemaName(h.th.id))}</button>: ${esc(h.g.join(", "))}</li>`).join("")}</ul>${hilfe.length>12?`<small>und ${hilfe.length-12} weitere</small>`:""}</div>` : "";
+ const b2 = offen.length ? `<div class="lx-ueben"><b>Noch nicht abgeschlossen (Frist in den letzten 2 Wochen)</b><ul>${offen.map(x=>`<li><button type="button" class="text-button" data-ls="thema" data-id="${esc(x.tid)}">${esc(lsThemaName(x.tid))}</button> (bis ${esc(lxTagKurz(x.bis))}): ${x.o.length} von ${x.n} offen \u2013 ${x.o.map(nm).join(", ")}</li>`).join("")}</ul></div>` : "";
+ return b1 + b2 || '<div class="lx-ueben ok"><b>Alles ruhig:</b> Im Moment steht keine Begleitung an, und es sind keine Auftr\u00e4ge der letzten 2 Wochen offen.</div>'
+}
+const LXN_KURZ = {
+ pp: "P/P",
+ deutsch: "D",
+ englisch: "E",
+ mathe: "M",
+ geschichte: "G",
+ swr: "SWR",
+ chemie: "Ch",
+ fpv: "fpV",
+ religion: "Rel",
+ politik: "PuG",
+ biologie: "Bio",
+ soziologie: "Soz",
+ wahl: "WP",
+ wahl2: "WP"
+};
+function lxCk(c) {
+ return String(c.tid || (c.lb ? "lb" + c.lb : (c.opt ? "opt" + lxOptKey(c.opt) : "frei"))).replace(/[.\/]/g, "_")
+}
+function lxKzVon(n) {
+ const w = String(n || "").trim().split(/\s+/).filter(Boolean);
+ return w.length > 1 ? (w[0][0] + w[w.length - 1][0]).toUpperCase() : (w[0] || "").slice(0, 2).toUpperCase()
+}
+const LXOPT_HINT = {
+ "Selbstlernkurs": "Starte den Selbstlernkurs und arbeite ihn selbstst\u00E4ndig durch.",
+ "Fachaufsatztraining": "Bearbeite die \u00DCbung zum Fachaufsatz.",
+ "\u00DCbungsaufgabe (AFB I bis III)": "Bearbeite die \u00DCbung. Dein Ergebnis wird gespeichert.",
+ "Lern\u00FCbersicht": "\u00D6ffne das Thema und geh zu \u00DCben und Vertiefen.",
+ "K-Prim-Test": "Bearbeite den K-Prim-Test. Dein Ergebnis wird gespeichert.",
+ "Nachbereitung Schulaufgabe/Kurzarbeit": "Starte den Selbstlernkurs und arbeite deine R\u00FCckgabe nach."
+};
+const LXOPT_ARTEN = ["Selbstlernkurs", "Fachaufsatztraining", "Nachbereitung Schulaufgabe/Kurzarbeit", "\u00DCbungsaufgabe (AFB I bis III)", "Lern\u00FCbersicht", "K-Prim-Test"];
+function lxLehrerSicht() {
+ return isTeacher() && window.__lxNavBer !== "s"
+}
+function lx3Zu(k) {
+ try {
+  return (JSON.parse(localStorage.getItem("lx3zu") || "[]")).includes(k)
+ } catch {
+  return !1
+ }
+}
+function lxSlkVoran(e) {
+ const t = einarbeitungCache[e];
+ if (!t || t.entwurf || t.voran === !1) return !1;
+ const n = (KW.basis || {})[e];
+ return !(n && n.aus && Array.from(n.aus).includes("ea:" + e))
+}
+function lxFachPunkt(n) {
+ return `<i class="lxt-dot" style="background:${lxFachFarbe(n).c}" aria-hidden="true"></i>`
+}
+function lxGrTage() {
+ const d = new Date;
+ d.setDate(d.getDate() + LXG.w * 7);
+ const k = d.getDay() || 7;
+ d.setDate(d.getDate() - k + 1);
+ return [0, 1, 2, 3, 4].map(i => {
+  const x = new Date(d);
+  x.setDate(d.getDate() + i);
+  return lxIso(x)
+ })
+}
+function lxGrBer(p) {
+ const z = p.zeit;
+ if (!z) return null;
+ const e = p.zeitBis || "";
+ let a = -1,
+  b = -1;
+ LXW_STUNDEN.forEach((s, i) => {
+  const ok = e ? (z < s[1] && e > s[0]) : (z >= s[0] && z < s[1]);
+  if (ok) {
+   if (a < 0) a = i;
+   b = i
+  }
+ });
+ return a < 0 ? null : [a, b]
+}
+function lxGrHTML() {
+ const T = lxGrTage(),
+  H = lxHeute(),
+  uid = currentUser && currentUser.uid,
+  N = ["Mo", "Di", "Mi", "Do", "Fr"],
+  S = LXG.sel,
+  pts = (LXWA.pt || []).filter(p => !p.uid || isTeacher()),
+  an = LXWA.an || [],
+  pT = T.map(d => pts.filter(p => lxPtAn(p, d)).map(p => ({
+   p,
+   r: lxGrBer(p)
+  }))),
+  aT = T.map(d => an.filter(a => lxPtAn(a, d)).map(a => ({
+   a,
+   r: lxGrBer(a)
+  }))),
+  tip = p => [p.art, p.fach, lxZ(p), p.raum ? "Raum " + p.raum : "", p.optional ? "optional" : "verpflichtend", p.titel].filter(Boolean).join(" · "),
+  chip = (p, txt) => {
+   const f = lxFachFarbe(p.fach);
+   return `<span class="lxg-t" style="--fc:${f.c};--fb:${f.bg};--ft:${f.t}" title="${esc(tip(p))}">${esc(txt)}</span>`
+  };
+ let h = `<div class="lxg-nav"><button type="button" class="secondary" data-lxg="prev" aria-label="Vorherige Woche">‹</button><b>${esc(lxTagKurz(T[0]))} – ${esc(lxTagKurz(T[4]))}</b><button type="button" class="secondary" data-lxg="next" aria-label="Nächste Woche">›</button>${LXG.w?'<button type="button" class="secondary" data-lxg="heute">Diese Woche</button>':""}</div><div class="lxg"><div class="lxg-h"></div>`;
+ h += T.map((d, i) => `<div class="lxg-h${d===H?" heute":""}">${N[i]}<small>${esc(fmtKurz(d))}</small></div>`).join("");
+ h += (pT.some(a => a.some(x => !x.r && (x.p.art === "Projekt" || x.p.zeit))) || aT.some(a => a.some(x => !x.r)) ? `<div class="lxg-s"><small>ohne Zeit</small></div>` + T.map((d, i) => `<div class="lxg-c lxg-o">${pT[i].filter(x=>!x.r&&(x.p.art==="Projekt"||x.p.zeit)).map(x=>chip(x.p,(x.p.zeit?x.p.zeit+" ":"")+(x.p.titel||x.p.art||""))).join("")}${aT[i].filter(x=>!x.r).map(x=>`<span class="lxg-k${x.a.von===uid?" lxg-me":""}">${esc(x.a.kz||"")}</span>`).join("")}</div>`).join("") : "");
+ for (let n = 0; n < LXW_STUNDEN.length; n++) {
+  h += `<div class="lxg-s"><b>${n+1}</b><small>${LXW_STUNDEN[n][0]}</small></div>`;
+  T.forEach((d, i) => {
+   const ps = pT[i].filter(x => x.r && n >= x.r[0] && n <= x.r[1]),
+    as = aT[i].filter(x => x.r && n >= x.r[0] && n <= x.r[1]),
+    sel = S && S.d === d && n >= S.a && n <= S.b;
+   h += `<div class="lxg-c${sel?" sel":""}" data-c="${d}|${n}">${ps.map(x=>chip(x.p,n===x.r[0]?(x.p.titel||x.p.art||""):"")).join("")}${as.length?`<span class="lxg-k">${as.map(x=>`<i class="${x.a.von===uid?"lxg-me":""}">${esc(x.a.kz||"")}</i>`).join(" ")}</span>`:""}</div>`
+  })
+ }
+ return h + "</div>"
+}
+function lxGrRender() {
+ const el = $("lxgBox");
+ el && (el.innerHTML = lxGrHTML());
+ const f = $("ptFach");
+ f && (f.style.borderLeft = "6px solid " + lxFachFarbe(f.value).c)
+}
+function lxGrSel(d, a, b) {
+ const S = LXG.sel = {
+   d,
+   a: Math.min(a, b),
+   b: Math.max(a, b)
+  },
+  z = LXW_STUNDEN[S.a][0],
+  e = LXW_STUNDEN[S.b][1],
+  set = (id, v) => {
+   const x = $(id);
+   x && (x.value = v)
+  };
+ set("ptDatum", d);
+ set("ptZeit", z);
+ set("ptZeitBis", e);
+ set("ptDatumBis", "");
+ set("anDatum", d);
+ set("anVon", z);
+ set("anBis", e);
+ set("anDatumBis", "");
+ const t = $("lxgSel");
+ t && (t.innerHTML = "<b>" + esc(lxTagKurz(d)) + "</b> · " + (S.a + 1) + (S.b > S.a ? ".–" + (S.b + 1) : "") + ". Stunde · " + z + "–" + e + " Uhr");
+ lxGrRender()
+}
+function lxGrTab() {
+ const a = LXG.tab === "an";
+ [
+  ["lxPtPanel", !a],
+  ["lxAnPanel", a]
+ ].forEach(([id, on]) => {
+  const x = $(id);
+  x && (x.hidden = !on)
+ });
+ document.querySelectorAll("[data-lxtab]").forEach(b => b.classList.toggle("on", b.dataset.lxtab === LXG.tab))
+}
+function lxKzAuto() {
+ try {
+  const v = localStorage.getItem("lxKz");
+  if (v) return v
+ } catch {}
+ try {
+  const n = String(anzeigeName(profile, currentUser) || "").trim().split(/\s+/).filter(Boolean);
+  if (n.length > 1) return (n[0][0] + n[n.length - 1][0]).toUpperCase();
+  if (n[0]) return n[0].slice(0, 2).toUpperCase()
+ } catch {}
+ return ""
+}
+function lxEaLos(id) {
+ const b = document.createElement("button");
+ b.type = "button";
+ b.style.display = "none";
+ b.dataset.kw = "ea";
+ b.dataset.id = id;
+ document.body.appendChild(b);
+ b.click();
+ b.remove()
+}
+function lxAnForm() {
+ const kz = lxKzAuto(),
+  uid = currentUser && currentUser.uid,
+  mine = (LXWA.an || []).filter(a => a.von === uid && lxPtBis(a) >= lxHeute()).sort((x, y) => ((x.datum || "") + (x.zeit || "")) < ((y.datum || "") + (y.zeit || "")) ? -1 : 1);
+ return `<div class="lxg-an"><h4>Meine Anwesenheit</h4><p class="lxw-hint">Dein K\u00fcrzel erscheint den Sch\u00fcler:innen im Wochenraster oben rechts in der Stunde. Bei mehreren Tagen gilt die Zeit f\u00fcr jeden Tag.</p>
+ <div class="lxw-row"><label>K\u00fcrzel<input type="text" id="anKz" maxlength="4" value="${esc(kz)}" placeholder="z. B. TZ"></label><label>Datum<input type="date" id="anDatum" value="${lxHeute()}"></label></div>
+ <div class="lxw-row"><label>bis Datum (optional)<input type="date" id="anDatumBis"></label><label>von<input type="time" id="anVon" value="08:00"></label><label>bis<input type="time" id="anBis" value="12:00"></label></div>
+ <div class="kw-aktionen"><button class="primary" data-an="save">Anwesenheit eintragen</button></div>
+ <div class="lxw-liste"><h4>Meine Anwesenheiten</h4>${mine.map(a=>`<div class="lxw-z"><div><b>${esc(lxPtDat(a))}</b> \u00b7 ${esc(lxZ(a))}<small>${esc(a.kz||"")}</small></div><button class="secondary" data-wa="ptdel" data-id="${esc(a.id)}">L\u00f6schen</button></div>`).join("")||'<div class="kw-leer">Noch keine Anwesenheit eingetragen.</div>'}</div></div>`
+}
+async function lbKwVerknuepfen(r, s) {
+ const ks = [].concat(r.kw || []).filter(Boolean);
+ let n = 0;
+ for (const k of ks) {
+  const q = await getDocs(query(collection(db, "lehrplanMaterialien"), where("wocheId", "==", k)));
+  if (q.docs.some(d => d.data().url === "board:" + s)) continue;
+  await addDoc(collection(db, "lehrplanMaterialien"), {
+   wocheId: k,
+   fach: "paedagogik",
+   kategorie: "lernuebersicht",
+   titel: r.thema,
+   url: "board:" + s,
+   dateiName: "",
+   createdBy: currentUser.uid,
+   createdAt: serverTimestamp()
+  });
+  n++
+ }
+ return n
+}
+document.addEventListener("mousedown", e => {
+ const c = e.target.closest && e.target.closest(".lxg-c[data-c]");
+ if (!c || !isTeacher()) return;
+ const [d, n] = c.dataset.c.split("|");
+ LXG.drag = {
+  d,
+  n: +n
+ };
+ e.preventDefault();
+ lxGrSel(d, +n, +n)
+});
+document.addEventListener("mouseover", e => {
+ if (!LXG.drag) return;
+ const c = e.target.closest && e.target.closest(".lxg-c[data-c]");
+ if (!c) return;
+ const [d, n] = c.dataset.c.split("|");
+ if (d === LXG.drag.d && !(LXG.sel && LXG.sel.a === Math.min(LXG.drag.n, +n) && LXG.sel.b === Math.max(LXG.drag.n, +n))) lxGrSel(d, LXG.drag.n, +n)
+});
+document.addEventListener("mouseup", () => {
+ LXG.drag = null
+});
+document.addEventListener("click", e => {
+ const b = e.target.closest && e.target.closest("[data-lxg]");
+ if (b) {
+  const k = b.dataset.lxg;
+  LXG.w = k === "prev" ? LXG.w - 1 : k === "next" ? LXG.w + 1 : 0;
+  lxGrRender();
+  return
+ }
+ const t = e.target.closest && e.target.closest("[data-lxtab]");
+ if (t) {
+  LXG.tab = t.dataset.lxtab;
+  lxGrTab()
+ }
+});
+document.addEventListener("change", e => {
+ if (e.target && e.target.id === "ptFach") lxGrRender()
+});
+(() => {
+ const m = e => {
+   try {
+    const o = e.scrollTop > 4,
+     u = e.scrollTop + e.clientHeight < e.scrollHeight - 4;
+    e.dataset.sc = (o ? "o" : "") + (u ? "u" : "") || "-"
+   } catch {}
+  },
+  all = () => document.querySelectorAll(".lxs-ag").forEach(m);
+ document.addEventListener("scroll", ev => {
+  const t = ev.target;
+  t && t.classList && t.classList.contains("lxs-ag") && m(t)
+ }, true);
+ window.addEventListener("resize", all);
+ setInterval(() => {
+  document.querySelectorAll(".lxs-ag:not([data-sc])").forEach(m)
+ }, 700)
+})();
+document.addEventListener("click", ev => {
+ const r = ev.target.closest && ev.target.closest(".lxs-ob1");
+ if (!r || ev.target.closest("button,a")) return;
+ const b = r.querySelector("button,a");
+ b && b.click()
+});
+document.addEventListener("toggle", ev => {
+ const d = ev.target;
+ if (!d || !d.classList || !d.classList.contains("lx3-fold")) return;
+ try {
+  let a = JSON.parse(localStorage.getItem("lx3zu") || "[]").filter(x => x !== d.dataset.zk);
+  d.open || a.push(d.dataset.zk);
+  localStorage.setItem("lx3zu", JSON.stringify(a))
+ } catch {}
+}, !0);
+document.addEventListener("toggle", e => {
+ const t = e.target;
+ t && t.classList && t.classList.contains("lxw-opt") && t.open && lxOptLaden()
+}, !0);
+document.addEventListener("change", async e => {
+ if (!e.target) return;
+ if (e.target.id === "waOptAfb") {
+  lxOptLaden();
+  return
+ }
+ if (e.target.id !== "waOptArt") return;
+ const a = e.target.value,
+  nb = a === "Nachbereitung Schulaufgabe/Kurzarbeit",
+  el = id => document.getElementById(id);
+ el("waOptAfbW").hidden = !a.startsWith("\u00DCbungsaufgabe");
+ el("waOptThemaW").hidden = nb;
+ el("waOptTrW").hidden = !nb;
+ const s = el("waOptTr");
+ if (nb) {
+  if (s && !s.dataset.ok) {
+   s.dataset.ok = "1";
+   const T = typeof KW_TRAININGS_ALLE < "u" ? KW_TRAININGS_ALLE : [],
+    I = await Promise.all(T.map(r => einarbeitungInfo(r).catch(() => null)));
+   s.innerHTML = T.map((r, i) => I[i] && !I[i].entwurf ? `<option value="${esc(r)}">${esc(I[i].titel)}</option>` : "").join("") || '<option value="">Keine Kurse hinterlegt</option>'
+  }
+ } else lxOptLaden()
+});
+document.addEventListener("click", e => {
+ const t = e.target.closest && e.target.closest("[data-wo]");
+ if (!t || !isTeacher()) return;
+ const el = id => document.getElementById(id);
+ if (t.dataset.wo === "rm") {
+  window.__waOpt.splice(Number(t.dataset.i), 1)
+ } else {
+  const a = el("waOptArt").value,
+   nb = a === "Nachbereitung Schulaufgabe/Kurzarbeit",
+   o = {
+    art: a
+   };
+  if (nb) {
+   const s = el("waOptTr");
+   if (!s.value) return toast("Bitte einen Selbstlernkurs w\u00E4hlen.");
+   o.kursEa = s.value;
+   o.kursTitel = s.selectedOptions[0].textContent
+  } else {
+   const x = (window.__optCat || [])[Number(el("waOptThema").value)];
+   if (!x) return toast("Bitte eine Auswahl treffen.");
+   Object.assign(o, x.o);
+   o.lb = x.lb || 0;
+   if (a.startsWith("\u00DCbungsaufgabe")) o.afb = el("waOptAfb").value
+  }
+  window.__waOpt.push(o)
+ }
+ const l = el("waOptListe");
+ l && (l.innerHTML = lxOptListeHTML())
+});
+document.addEventListener("click", ev => {
+ const el = ev.target.closest && ev.target.closest("[data-lx3]");
+ if (!el) return;
+ const c = (window.__lx3Cards || [])[Number(el.dataset.lx3)];
+ if (!c) return;
+ const T = isTeacher(),
+  hint = (c.hint && !(c.frei && c.hint === c.titel)) ? c.hint : "",
+  startbar = !!(c.tid || c.lb);
+ const ea = lxOptEa(c.opt);
+ if (ea && !ev.target.closest("u")) {
+  lxEaLos(ea);
+  return
+ }
+ if (startbar && !hint && !T) {
+  lxNeuLos(c);
+  return
+ }
+ const lab = c.done ? "Ansehen" : c.begun ? "Weiter" : "Starten";
+ const btn = c.opt ? lxOptStartHTML(c.opt) : c.tid ? `<button type="button" class="primary" data-kw="thema" data-id="${esc(c.tid)}" onclick="closeModal()">${lab}</button>` : c.lb ? `<button type="button" class="primary" data-kw="projekt" data-lb="${c.lb}" onclick="closeModal()">\u00D6ffnen</button>` : "";
+ const del = T && c.aid ? `<button type="button" class="secondary" data-wa="del" data-id="${esc(c.aid)}" onclick="closeModal()">Auftrag l\u00F6schen</button>` : "";
+ modal(`<button class="modal-close" onclick="closeModal()">\u00D7</button><div class="kicker">${esc(c.fach||"AUFTRAG").toUpperCase()}${c.bis?" \u00B7 BIS "+esc(lxTagKurz(c.bis)).toUpperCase():""}</div><h2 style="margin:4px 0 10px">${esc(c.titel)}</h2>${c.opt?`<p style="margin:0 0 10px;color:#4f677b;font-size:14px"><b>Optional</b> \u00B7 ${esc(c.opt.art||"")}</p>`:""}${hint?`<div style="background:#f2f7fb;border-left:5px solid ${lxNeuFarbe(c.fach)};border-radius:10px;padding:10px 12px;margin:0 0 12px"><small style="font-weight:700;color:#4f677b">HINWEIS${c.kz?" VON "+esc(c.kz):""}</small><p style="margin:4px 0 0;font-size:15px;line-height:1.45">${esc(hint)}</p></div>`:`<p style="color:#4f677b">Kein zus\u00E4tzlicher Hinweis.</p>`}<div class="kw-aktionen">${btn}${del}</div>`)
+});
+document.addEventListener("click", async ev => {
+ const t = ev.target.closest && ev.target.closest('[data-an="save"]');
+ if (!t || !currentUser || !isTeacher()) return;
+ const v = id => (($(id) || {}).value || "").trim(),
+  kz = v("anKz").toUpperCase().slice(0, 4),
+  d = v("anDatum"),
+  db2 = v("anDatumBis"),
+  von = v("anVon"),
+  bis = v("anBis");
+ if (!kz) return toast("Bitte ein K\u00fcrzel eintragen.");
+ if (!d) return toast("Bitte ein Datum w\u00e4hlen.");
+ if (db2 && db2 < d) return toast("Das Enddatum liegt vor dem Beginn.");
+ if (!von || !bis || bis <= von) return toast("Bitte eine Uhrzeit von\u2013bis angeben (Ende nach Beginn).");
+ try {
+  try {
+   localStorage.setItem("lxKz", kz)
+  } catch {}
+  await addDoc(collection(db, "pflichttermine"), {
+   art: "Anwesenheit",
+   kz,
+   name: String(anzeigeName(profile, currentUser) || "").slice(0, 60),
+   datum: d,
+   ...db2 && db2 > d ? {
+    datumBis: db2
+   } : {},
+   zeit: von,
+   zeitBis: bis,
+   titel: "Anwesenheit " + kz,
+   fach: "",
+   optional: true,
+   von: currentUser.uid,
+   createdAt: serverTimestamp()
+  });
+  LXWA.t = 0;
+  toast("Anwesenheit eingetragen.");
+  render()
+ } catch (err) {
+  console.error(err);
+  toast("Das hat nicht geklappt.")
+ }
+});
+document.addEventListener("pointerdown", ev => {
+ const h = ev.target.closest && ev.target.closest(".lx3-rh");
+ if (!h) return;
+ const it = h.closest(".lx3-ri");
+ if (!it) return;
+ ev.preventDefault();
+ it.classList.add("drag");
+ try {
+  h.setPointerCapture(ev.pointerId)
+ } catch {}
+ window.__lxDrag = {
+  it,
+  l: it.parentNode
+ }
+});
+document.addEventListener("pointermove", ev => {
+ const g = window.__lxDrag;
+ if (!g) return;
+ ev.preventDefault();
+ const y = ev.clientY,
+  {
+   it,
+   l
+  } = g,
+  sib = [...l.children].filter(x => x !== it);
+ let ref = null;
+ for (const s of sib) {
+  const r = s.getBoundingClientRect();
+  if (y < r.top + r.height / 2) {
+   ref = s;
+   break
+  }
+ }
+ if (ref !== it.nextSibling) {
+  l.insertBefore(it, ref);
+  lxRangNum(l)
+ }
+}, {
+ passive: false
+});
+document.addEventListener("pointerup", lxRangEnde);
+document.addEventListener("pointercancel", lxRangEnde);
+document.addEventListener("click", ev => {
+ const b = ev.target.closest && ev.target.closest("[data-lxmv]");
+ if (!b) return;
+ const it = b.closest(".lx3-ri"),
+  l = it.parentNode,
+  d = Number(b.dataset.lxmv);
+ if (d < 0 && it.previousElementSibling) l.insertBefore(it, it.previousElementSibling);
+ else if (d > 0 && it.nextElementSibling) l.insertBefore(it.nextElementSibling, it);
+ else return;
+ lxRangSave(l)
+});
+document.addEventListener("click", ev => {
+ const b = ev.target.closest && ev.target.closest("[data-lx3rang]");
+ if (!b) return;
+ modal(`<button class="modal-close" onclick="closeModal();render()">×</button><div class="kicker">REIHENFOLGE</div><h2 style="margin:4px 0 6px">Rang der Aufträge</h2><p class="lxw-hint">Ziehe mit ☰ (oder nutze ▲▼). Rang 1 erscheint den Schüler:innen zuerst.</p>${lxRangHtml()}<div class="kw-aktionen"><button type="button" class="primary" onclick="closeModal();render()">Fertig</button></div>`)
+});
+window.lxZuPruefung = function() {
+ go("lernstaende");
+ setTimeout(() => {
+  window.__lsFach = "pruefung";
+  render()
+ }, 80)
+};
+window.lxZuBearbeitet = function() {
+ go("lernstaende");
+ setTimeout(() => {
+  window.__lsFach = "fertig";
+  render()
+ }, 80)
+};
+window.__waOpt = window.__waOpt || [];
+window.__optCat = [];
+window.lsAuf = lsAuf;
+var LXG = {
+ w: 0,
+ sel: null,
+ drag: null,
+ tab: "pt"
+};
+function lxWaGruppen(L, f) {
+ const G = new Map();
+ L.forEach(u => {
+  const k = u.fach || "Ohne Fach";
+  (G.get(k) || G.set(k, []).get(k)).push(u)
+ });
+ return [...G].map(([k, a], i) => {
+  const fc = lxFachFarbe(k);
+  return `<details class="lxw-fg"style="--fc:${fc.c};--fb:${fc.bg}"${i===0?" open":""}><summary><span class="lxw-fgn">${esc(k)}</span><span class="lxw-fgz">${a.length} ${a.length>1?"Auftr\xE4ge":"Auftrag"}</span></summary>${a.map(f).join("")}</details>`
+ }).join("")
+}
+function lxaOptZeile(o) {
+ if (!o || !(o.art || o.kind || o.kurs)) return "";
+ const ea = lxOptEa(o),
+  u = String(o.url || "");
+ let a = "";
+ if (ea) a = `data-kw="ea" data-id="${esc(ea)}"`;
+ else if (o.kurs) {
+  if (!ppmById(o.kurs.id)) return "";
+  a = `data-kw="modul" data-id="${esc(o.kurs.id)}"`
+ } else if (u.startsWith("fa:")) a = `data-kw="faueb" data-id="${esc(u.slice(3))}"`;
+ else if (!u) {
+  if (!o.thema) return "";
+  a = `data-kw="thema" data-id="${esc(o.thema)}"`
+ }
+ const done = !!(ea && ((PPM.meine.ea || {})[ea] || {}).einarbeitungAbgeschlossen),
+  innen = `<i class="lxa-m">${done?"\u2713":""}</i><span class="lxa-tn"><small>Optional \xB7 ${esc(o.art||"freiwillig")}</small><b>${esc(lxOptTitel(o)||o.art||"Optionale Aufgabe")}</b></span><em aria-hidden="true">\u203A</em>`;
+ return a ? `<button type="button" class="lxa-t${done?" ok":""}" ${a}>${innen}</button>` : `<a class="lxa-t" style="text-decoration:none;color:inherit" href="${esc(u)}" target="_blank" rel="noopener">${innen}</a>`
+}
+const LXW_STUNDEN = [
+ ["08:00", "08:45"],
+ ["08:45", "09:30"],
+ ["09:45", "10:30"],
+ ["10:30", "11:15"],
+ ["11:30", "12:15"],
+ ["12:15", "13:00"],
+ ["13:00", "13:45"],
+ ["13:45", "14:30"],
+ ["14:30", "15:15"],
+ ["15:15", "16:00"]
+];
