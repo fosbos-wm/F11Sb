@@ -310,7 +310,7 @@
     if (!schritte.length) schritte.push(["Zum Thema", "Alles zum Wiederholen an einem Ort", thBtn("Öffnen")]);
     var cs = '<section class="ls4-box"><h2>Dein nächster Schritt</h2>' + schritte.slice(0, 3).map(function (s, i) {
       return '<div class="ls4-schritt"><em>' + (i + 1) + "</em><div><b>" + s[0] + "</b><small>" + s[1] + "</small></div>" + s[2].replace("CLS", i ? "ls4-hell" : "ls4-dunkel") + "</div>";
-    }).join("") + '<button type="button" class="ls4-hell" data-kw="thema" data-id="' + X.esc(t.id) + '">Zum ganzen Thema</button></section>';
+    }).join("") + '<button type="button" class="ls4-hell" data-kw="thema" data-offen="2" data-id="' + X.esc(t.id) + '">Zum ganzen Thema</button></section>';
 
     var zeilen = gemacht.concat(offen).map(function (u) {
       var z = zustand(u.letzt), s = ST[z];
