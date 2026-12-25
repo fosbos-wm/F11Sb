@@ -26435,7 +26435,7 @@ function lxLiveHTML(docs, roster, D) {
     <div><small>Empfohlener Schritt</small><b>${z.empf?esc(z.empf.t):"–"}</b></div>
     <div><small>Selbst gewählt</small><b>${gew?esc(gew.t):"noch offen"}</b></div>
     ${letzte(z.e1,"Check-in")}${letzte(z.e2,"Check-out")}</div>
-    <p><small>Noch unsicher bei</small><br>${ziele.length?ziele.map(esc).join(" · "):"nichts Auffälliges gemessen"}</p>
+    <div><small>Noch unsicher bei</small>${(window.WH&&WH.person(z.u.uid,tid,D,WH_X))||`<p>${ziele.length?ziele.map(esc).join(" · "):"nichts Auffälliges gemessen"}</p>`}</div>
     <button type="button" class="secondary" data-ls="detail" data-uid="${esc(z.u.uid)}">Alle Ergebnisse dieser Person</button></td></tr>`;
   }
   return `<tr class="${z.hilfe?"ew-hilfe":""}"><td><button type="button" class="ls2-name" aria-expanded="${auf}" onclick="lsAuf('${esc(z.u.uid)}')">${auf?"▾":"▸"} ${esc(zName(anzeigeName(z.u)))}</button></td><td data-l="Jetzt">${jetztZ}</td><td data-l="Check-in">${ewErgZelle(z.e1,z.s1)}</td><td data-l="Übungen">${ueb}</td><td data-l="Check-out">${ewErgZelle(z.e2,z.s2)}${zuZ}</td><td data-l="Hinweis">${hin}</td></tr>${det}`;
@@ -27208,6 +27208,9 @@ function lsAuf(uid) {
  s[uid] = !s[uid];
  ewLiveZeichnen()
 }
+/* Inhaltliche Auswertung für „Noch einmal erklären“ (wiederholen.js) */
+var WH_X={esc:esc,name:u=>lsxName(u),thema:t=>lsThemaName(t),mischen:checkinMischen,bank:checkinAusBank,bankAlt:checkinAusBankAlt,norm:ciNorm,wortOk:ciWortOk,
+ eigene:async id=>{const s=await getDoc(doc(db,"basischeckFragen",id));return s.exists()?s.data():null},neu:()=>ewLiveZeichnen()};
 function lsxUnterLive(tid, D) {
  lsxStil();
  const alle = (EWL.roster || []).map(u => {
@@ -27239,7 +27242,8 @@ function lsxUnterLive(tid, D) {
  });
  const schwach = je.filter(x => x.n && x.ja.length / x.n < EW.set.gruen / 100).sort((a, b) => a.ja.length / a.n - b.ja.length / b.n);
  const auf = k => `${window[k]?"open":""} ontoggle="window.${k}=this.open"`;
- const erkl = `<details class="lsx-box" ${auf("__lsxErkl")}><summary>Noch einmal erklären (${schwach.length} ${schwach.length===1?"Lernziel":"Lernziele"})</summary>${schwach.length?`<div class="kw-tabwrap"><table><tbody>${schwach.map(x=>`<tr><td><b>${esc(x.t)}</b></td><td>${x.ja.length} von ${x.n} sicher</td><td>Kleingruppe: ${x.nein.map(r=>lsxName(r.u)).join(", ")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="lsx-leise">${ziele.length?`Kein Lernziel liegt unter ${EW.set.gruen} %.`:"Noch keine Ergebnisse zu diesem Thema."}</p>`}</details>`;
+ const wh=window.WH?WH.klasse(tid,D,EWL.roster||[],WH_X):null;
+ const erkl=`<details class="lsx-box" ${auf("__lsxErkl")}><summary>Noch einmal erklären${wh&&wh.n?` (${wh.n} ${wh.n===1?"Inhalt":"Inhalte"})`:""}</summary>${wh?wh.html:schwach.length?`<p>${schwach.map(x=>esc(x.t)).join(", ")}</p>`:'<p class="lsx-leise">Zurzeit nichts.</p>'}</details>`;
  /* Helfen kann, wer auch oben unter „Als Tutor anfragen“ steht und das Lernziel sicher hat; höchstens zwei Personen je Tutor */
  const betreut = new Map(),
   zeilen = [],
@@ -27261,7 +27265,7 @@ function lsxUnterLive(tid, D) {
  }));
  zeilen.sort((a, b) => lsxName(a.r.u).localeCompare(lsxName(b.r.u), "de") || !!b.t - !!a.t);
  const personen = new Set(zeilen.map(e => e.r.u.uid)).size;
- const tutor = `<details class="lsx-box" ${auf("__lsxTutor")}><summary>Begleitung und Tutoren (${personen} ${personen===1?"Person":"Personen"})</summary>${zeilen.length?`<p class="lsx-leise">Nur ein Vorschlag für dich. Frag die Person persönlich. Die Lernenden sehen diese Liste nicht.</p><div class="kw-tabwrap"><table><thead><tr><th>Begleitung für</th><th>Lernziele</th><th>Als Tutor anfragen</th></tr></thead><tbody>${zeilen.map(e=>`<tr><td>${lsxName(e.r.u)}</td><td>${e.ziele.map(esc).join("<br>")}</td><td>${e.t?`<b>${lsxName(e.t.u)}</b>`:'<span class="lsx-leise">selbst ansprechen</span>'}</td></tr>`).join("")}</tbody></table></div>`:'<p class="lsx-leise">Zurzeit ist kein Lernziel offen.</p>'}${zeilen.length&&ohne.length?`<p class="lsx-leise">Noch nicht begonnen, bitte selbst ansprechen: ${ohne.map(r=>lsxName(r.u)).join(", ")}</p>`:""}</details>`;
+ const tutor = `<details class="lsx-box" ${auf("__lsxTutor")}><summary>Begleitung und Tutoren (${personen} ${personen===1?"Person":"Personen"})</summary>${zeilen.length?`<p class="lsx-leise">Nur ein Vorschlag für dich. Frag die Person persönlich. Die Lernenden sehen diese Liste nicht.</p><div class="kw-tabwrap"><table><thead><tr><th>Begleitung für</th><th>Inhalte</th><th>Als Tutor anfragen</th></tr></thead><tbody>${zeilen.map(e=>`<tr><td>${lsxName(e.r.u)}</td><td>${(l=>l.slice(0,4).map(esc).join("<br>")+(l.length>4?`<br><span class="lsx-leise">und ${l.length-4} weitere (Name oben in der Tabelle anklicken)</span>`:""))([...new Set(e.ziele.flatMap(z=>window.WH?WH.zumTitel(e.r.u.uid,tid,z,D,WH_X):[z]))])}</td><td>${e.t?`<b>${lsxName(e.t.u)}</b>`:'<span class="lsx-leise">selbst ansprechen</span>'}</td></tr>`).join("")}</tbody></table></div>`:'<p class="lsx-leise">Zurzeit ist kein Lernziel offen.</p>'}${zeilen.length&&ohne.length?`<p class="lsx-leise">Noch nicht begonnen, bitte selbst ansprechen: ${ohne.map(r=>lsxName(r.u)).join(", ")}</p>`:""}</details>`;
  const abg = alle.filter(r => r.tr),
   offen = abg.filter(r => r.tr.status === "offen").length;
  const transfer = LSX_TRANSFER[tid] || abg.length ? `<details class="lsx-box" ${auf("__lsxTr")}><summary>Transfer (AFB III) prüfen${offen?` · ${offen} offen`:""}</summary>${abg.length?`<table><tbody>${abg.map(r=>`<tr><td>${lsxName(r.u)}</td><td>${{offen:"wartet auf dich",ok:"bestätigt",zurueck:"zurückgegeben"}[r.tr.status]||""}</td><td><button type="button" class="secondary" data-lsx="pruefen" data-uid="${esc(r.u.uid)}" data-id="${esc(tid)}">Ansehen</button></td></tr>`).join("")}</tbody></table>`:'<p class="lsx-leise">Noch keine Abgaben.</p>'}</details>` : "";
